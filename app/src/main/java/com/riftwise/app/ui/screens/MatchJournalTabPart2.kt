@@ -1,0 +1,351 @@
+package com.riftwise.app.ui.screens
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.VolumeUp
+import androidx.compose.material.icons.filled.Analytics
+import androidx.compose.material.icons.filled.AutoAwesome
+import androidx.compose.material.icons.filled.DeleteOutline
+import androidx.compose.material.icons.filled.Stop
+import androidx.compose.material.icons.filled.WarningAmber
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ModalBottomSheet
+import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.Surface
+import androidx.compose.material3.Text
+import androidx.compose.material3.minimumInteractiveComponentSize
+import androidx.compose.material3.rememberModalBottomSheetState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.dp
+import com.riftwise.app.ai.CoachSpeechState
+import com.riftwise.app.data.model.AppLanguage
+import com.riftwise.app.data.model.ChampionData
+import com.riftwise.app.data.model.ItemData
+import com.riftwise.app.data.model.MatchJournalEntryData
+import com.riftwise.app.domain.engine.MatchJournalAggregator
+import com.riftwise.app.domain.engine.MatchJournalSummary
+import com.riftwise.app.ui.components.ChampionCrestAvatar
+import com.riftwise.app.ui.components.HextechCard
+import com.riftwise.app.ui.components.ItemIconSlot
+import com.riftwise.app.ui.theme.AdvantageEmerald
+import com.riftwise.app.ui.theme.ArcaneCyan
+import com.riftwise.app.ui.theme.HextechGold
+import com.riftwise.app.ui.theme.HextechGoldBright
+import com.riftwise.app.ui.theme.LocalInGameMiniMode
+import com.riftwise.app.ui.theme.LocalRiftPalette
+import com.riftwise.app.ui.theme.ThreatCrimson
+import com.riftwise.app.ui.theme.WarningAmber
+import com.riftwise.app.ui.theme.minimalSurfaceBorder
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+
+
+
+fun MatchJournalTab(
+  entries: List<MatchJournalEntryData>,
+  summary: MatchJournalSummary,
+  championsById: Map<String, ChampionData>,
+  itemsById: Map<String, ItemData>,
+  language: AppLanguage,
+  speechState: CoachSpeechState,
+  onOpenPostGameScanner: () -> Unit,
+  onToggleSpeak: (String, String) -> Unit,
+  onAskCoachAboutMatch: (MatchJournalEntryData) -> Unit,
+  onDeleteEntry: (Long) -> Unit,
+) {
+  val isMiniMode = LocalInGameMiniMode.current
+  var selectedEntry by remember { mutableStateOf<MatchJournalEntryData?>(null) }
+
+  LazyColumn(
+    modifier = Modifier.fillMaxSize().testTag("match_journal_lazy_column"),
+    contentPadding = PaddingValues(if (isMiniMode) 10.dp else 16.dp),
+    verticalArrangement = Arrangement.spacedBy(if (isMiniMode) 9.dp else 14.dp),
+  ) {
+    // Primary Scan CTA (compact header)
+    item {
+      HextechCard(accentColor = HextechGold) {
+        Text(
+          text = "Match Journal & Post-Game Review",
+          style = MaterialTheme.typography.titleMedium,
+          color = HextechGoldBright,
+        )
+        Spacer(modifier = Modifier.height(8.dp))
+        Button(
+          onClick = onOpenPostGameScanner,
+          modifier =
+            Modifier.fillMaxWidth()
+              .minimumInteractiveComponentSize()
+              .testTag("journal_scan_post_game_button"),
+          colors =
+            ButtonDefaults.buttonColors(
+              containerColor = HextechGold,
+              contentColor = Color(0xFF140F02),
+            ),
+        ) {
+          Icon(Icons.Default.Analytics, contentDescription = null, modifier = Modifier.size(18.dp))
+          Spacer(modifier = Modifier.width(8.dp))
+          Text(
+            text =
+              if (language == AppLanguage.TH) "+ สแกน / บันทึกผลหลังจบเกม"
+              else "+ Scan / Log Post-Game Match",
+            fontWeight = FontWeight.Bold,
+          )
+        }
+      }
+    }
+
+    if (entries.isEmpty()) {
+      item {
+        HextechCard {
+          Text(
+            text =
+              if (language == AppLanguage.TH) {
+                "ยังไม่มีประวัติแมตช์ที่บันทึก กด '+ สแกน / บันทึกผลหลังจบเกม' ด้านบน"
+              } else {
+                "No matches logged yet. Tap '+ Scan / Log Post-Game Match' above."
+              },
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+          )
+        }
+      }
+    } else {
+      // Overall Performance Snapshot
+      item {
+        HextechCard(accentColor = ArcaneCyan, modifier = Modifier.testTag("journal_summary_card")) {
+          Text(
+            text =
+              if (language == AppLanguage.TH) "สถิติรวม (${summary.totalGames} เกม)"
+              else "Overall Stats (${summary.totalGames} Games)",
+            style = MaterialTheme.typography.titleMedium,
+            color = ArcaneCyan,
+          )
+          Spacer(modifier = Modifier.height(8.dp))
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+          ) {
+            JournalMetricChip(
+              label = "Winrate",
+              value = "${summary.winRatePct}% (${summary.wins}W-${summary.losses}L)",
+              accent = if (summary.winRatePct >= 50) AdvantageEmerald else WarningAmber,
+              modifier = Modifier.weight(1f),
+            )
+            JournalMetricChip(
+              label = "Avg KDA",
+              value = String.format(Locale.US, "%.1f", summary.avgKda),
+              accent = HextechGoldBright,
+              modifier = Modifier.weight(0.8f),
+            )
+            JournalMetricChip(
+              label = if (language == AppLanguage.TH) "ความแม่นบิลด์" else "Build Acc",
+              value = "${summary.avgBuildAccuracyPct}%",
+              accent = if (summary.avgBuildAccuracyPct >= 75) AdvantageEmerald else ArcaneCyan,
+              modifier = Modifier.weight(1f),
+            )
+          }
+
+          if (summary.perChampionStats.isNotEmpty()) {
+            Spacer(modifier = Modifier.height(8.dp))
+            LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+              items(summary.perChampionStats.take(6), key = { it.championId }) { cStat ->
+                val palette = LocalRiftPalette.current
+                Surface(
+                  shape = MaterialTheme.shapes.small,
+                  color = palette.surfaceHigh,
+                  border = minimalSurfaceBorder(HextechGold.copy(alpha = 0.4f)),
+                ) {
+                  Column(modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp)) {
+                    Text(
+                      text = cStat.championName,
+                      style = MaterialTheme.typography.labelMedium,
+                      fontWeight = FontWeight.Bold,
+                      color = HextechGoldBright,
+                    )
+                    Text(
+                      text = "${cStat.wins}W-${cStat.games - cStat.wins}L • ${cStat.avgBuildAccuracyPct}% build",
+                      style = MaterialTheme.typography.labelSmall,
+                      color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+
+      if (summary.recurringMistakes.isNotEmpty()) {
+        item {
+          HextechCard(accentColor = WarningAmber, modifier = Modifier.testTag("journal_mistakes_card")) {
+            Row(
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+              Icon(Icons.Default.WarningAmber, contentDescription = null, tint = WarningAmber)
+              Text(
+                text =
+                  if (language == AppLanguage.TH) "จุดพลาดที่พบบ่อย"
+                  else "Recurring Mistakes",
+                style = MaterialTheme.typography.titleSmall,
+                color = WarningAmber,
+              )
+            }
+            Spacer(modifier = Modifier.height(6.dp))
+            summary.recurringMistakes.take(2).forEach { m ->
+              Text(
+                text = "• ${m.label(language)} (${m.count}x)",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.padding(vertical = 2.dp),
+              )
+            }
+          }
+        }
+      }
+
+      // Concise Match Summary Cards (tap to open full Review Detail Sheet)
+      items(entries, key = { it.id }) { entry ->
+        val champ = championsById[entry.championId]
+        val statusColor = if (entry.isWin) AdvantageEmerald else ThreatCrimson
+        val dateText =
+          remember(entry.playedAt) {
+            SimpleDateFormat("dd MMM HH:mm", Locale.getDefault()).format(Date(entry.playedAt))
+          }
+
+        HextechCard(
+          accentColor = statusColor,
+          modifier = Modifier.fillMaxWidth().testTag("journal_entry_card_${entry.id}"),
+          onClick = { selectedEntry = entry },
+        ) {
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            if (champ != null) {
+              ChampionCrestAvatar(champion = champ, size = 40.dp)
+              Spacer(modifier = Modifier.width(10.dp))
+            }
+            Column(modifier = Modifier.weight(1f)) {
+              Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+              ) {
+                Surface(
+                  shape = RoundedCornerShape(4.dp),
+                  color = statusColor.copy(alpha = 0.2f),
+                ) {
+                  Text(
+                    text = if (entry.isWin) "WIN" else "LOSS",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = statusColor,
+                    modifier = Modifier.padding(horizontal = 6.dp, vertical = 1.dp),
+                  )
+                }
+                Text(
+                  text = champ?.displayName(language) ?: entry.championId,
+                  style = MaterialTheme.typography.titleMedium,
+                  maxLines = 1,
+                  overflow = TextOverflow.Ellipsis,
+                )
+                Text(
+                  text = if (language == AppLanguage.TH) entry.lane.labelTh else entry.lane.labelEn,
+                  style = MaterialTheme.typography.labelSmall,
+                  color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+              }
+              Spacer(modifier = Modifier.height(2.dp))
+              Text(
+                text =
+                  "${entry.kills}/${entry.deaths}/${entry.assists} • Build ${entry.buildAccuracyPct}% • $dateText",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+              )
+            }
+            IconButton(
+              onClick = { onDeleteEntry(entry.id) },
+              modifier = Modifier.minimumInteractiveComponentSize(),
+            ) {
+              Icon(
+                Icons.Default.DeleteOutline,
+                contentDescription = "Delete match",
+                tint = MaterialTheme.colorScheme.onSurfaceVariant,
+              )
+            }
+          }
+        }
+      }
+    }
+  }
+
+  selectedEntry?.let { entry ->
+    val champ = championsById[entry.championId]
+    val palette = LocalRiftPalette.current
+    com.riftwise.app.ui.components.AdaptiveModalSheet(
+      onDismissRequest = { selectedEntry = null },
+      containerColor = palette.surface,
+    ) {
+      Column(
+        modifier =
+          Modifier.fillMaxWidth()
+            .padding(horizontal = 18.dp, vertical = 10.dp)
+            .testTag("journal_entry_detail_sheet"),
+        verticalArrangement = Arrangement.spacedBy(10.dp),
+      ) {
+        Row(
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+          if (champ != null) {
+            ChampionCrestAvatar(champion = champ, size = 44.dp)
+          }
+          Column(modifier = Modifier.weight(1f)) {
+            Text(
+              text =
+                "${champ?.displayName(language) ?: entry.championId} (${if (entry.isWin) "WIN" else "LOSS"})",
+              style = MaterialTheme.typography.titleMedium,
+              fontWeight = FontWeight.Bold,
+              color = if (entry.isWin) AdvantageEmerald else ThreatCrimson,
+            )
+            Text(
+              text = "${entry.kills}/${entry.deaths}/${entry.assists} • Build ${entry.buildAccuracyPct}%",
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+          }
+        }
+

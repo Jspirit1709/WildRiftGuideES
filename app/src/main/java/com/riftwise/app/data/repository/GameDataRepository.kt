@@ -1,0 +1,277 @@
+package com.riftwise.app.data.repository
+
+import android.content.Context
+import android.net.Uri
+import android.util.Log
+import com.riftwise.app.data.local.FavoriteChampionEntity
+import com.riftwise.app.data.local.GameDao
+import com.riftwise.app.data.local.PreferencesRepository
+import com.riftwise.app.data.local.SavedMatchupEntity
+import com.riftwise.app.data.local.toDomain
+import com.riftwise.app.data.local.toEntity
+import com.riftwise.app.data.local.toSummary
+import com.riftwise.app.data.model.ChampionData
+import com.riftwise.app.data.model.CustomBuildData
+import com.riftwise.app.data.model.ItemData
+import com.riftwise.app.data.model.Lane
+import com.riftwise.app.data.model.LenientPatchChangeTypeAdapter
+import com.riftwise.app.data.model.MatchJournalEntryData
+import com.riftwise.app.data.model.MatchupRuleData
+import com.riftwise.app.data.model.PatchNoteData
+import com.riftwise.app.data.model.PatchPackPayload
+import com.riftwise.app.data.model.PatchSnapshotSummary
+import com.riftwise.app.data.model.RuneData
+import com.riftwise.app.data.model.SpellData
+import com.riftwise.app.data.remote.ChampionMetaStatPatch
+import com.riftwise.app.data.validation.PatchDataValidator
+import com.riftwise.app.data.validation.ValidationResult
+import com.squareup.moshi.Moshi
+import com.squareup.moshi.kotlin.reflect.KotlinJsonAdapterFactory
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.sync.Mutex
+import kotlinx.coroutines.sync.withLock
+import kotlinx.coroutines.withContext
+
+private const val TAG = "GameDataRepository"
+private const val SEED_ASSET_FILE = "data/patch_pack.json"
+private const val CURRENT_SEED_REVISION = 1
+
+sealed interface ImportResult {
+  data class Success(val patchVersion: String, val validation: ValidationResult) : ImportResult
+  data class Invalid(val message: String, val validation: ValidationResult? = null) : ImportResult
+}
+
+class GameDataRepository(
+  private val context: Context,
+  private val dao: GameDao,
+  private val preferencesRepository: PreferencesRepository,
+  private val validator: PatchDataValidator = PatchDataValidator(),
+) {
+  private val moshi: Moshi =
+    Moshi.Builder()
+      .add(LenientPatchChangeTypeAdapter())
+      .addLast(KotlinJsonAdapterFactory())
+      .build()
+  internal val payloadAdapter = moshi.adapter(PatchPackPayload::class.java).indent("  ")
+  private val snapshotManager = PatchSnapshotManager(dao, preferencesRepository, payloadAdapter)
+
+  val champions: Flow<List<ChampionData>> = dao.observeChampions().map { it.map { e -> e.toDomain() } }
+  val items: Flow<List<ItemData>> = dao.observeItems().map { it.map { e -> e.toDomain() } }
+  val runes: Flow<List<RuneData>> = dao.observeRunes().map { it.map { e -> e.toDomain() } }
+  val spells: Flow<List<SpellData>> = dao.observeSpells().map { it.map { e -> e.toDomain() } }
+  val matchupRules: Flow<List<MatchupRuleData>> = dao.observeMatchupRules().map { it.map { e -> e.toDomain() } }
+  val patchNotes: Flow<List<PatchNoteData>> = dao.observePatchNotes().map { it.map { e -> e.toDomain() } }
+  val favoriteChampionIds: Flow<Set<String>> = dao.observeFavoriteIds().map { it.map { f -> f.championId }.toSet() }
+  val savedMatchups: Flow<List<SavedMatchupEntity>> = dao.observeSavedMatchups()
+  val customBuilds: Flow<List<CustomBuildData>> = dao.observeCustomBuilds().map { it.map { b -> b.toDomain() } }
+  val matchJournal: Flow<List<MatchJournalEntryData>> = dao.observeMatchJournal().map { it.map { m -> m.toDomain() } }
+  val patchSnapshots: Flow<List<PatchSnapshotSummary>> = dao.observePatchSnapshots().map { it.map { s -> s.toSummary() } }
+
+  private val seedMutex = Mutex()
+
+  suspend fun ensureSeeded() {
+    withContext(Dispatchers.IO) {
+      seedMutex.withLock {
+        val currentRev = preferencesRepository.preferencesFlow.first().seedRevision
+        val isEmpty = dao.getChampionCount() == 0
+        if (isEmpty || currentRev < CURRENT_SEED_REVISION) {
+          val result = seedFromAssets(replaceExisting = true)
+          if (result is ImportResult.Success) {
+            preferencesRepository.setSeedRevision(CURRENT_SEED_REVISION)
+          }
+        }
+      }
+    }
+  }
+
+  suspend fun resetToBundledSeed(): ImportResult =
+    withContext(Dispatchers.IO) {
+      dao.clearAllGameData()
+      val result = seedFromAssets(replaceExisting = true)
+      if (result is ImportResult.Success) {
+        preferencesRepository.setSeedRevision(CURRENT_SEED_REVISION)
+      }
+      result
+    }
+
+  private suspend fun seedFromAssets(replaceExisting: Boolean = true): ImportResult =
+    try {
+      val json = context.assets.open(SEED_ASSET_FILE).bufferedReader().use { it.readText() }
+      importPatchJson(json, replaceExisting = replaceExisting)
+    } catch (e: Exception) {
+      Log.w(TAG, "No bundled seed asset or failed to seed: ${e.message}")
+      ImportResult.Invalid(e.localizedMessage ?: "Failed to read seed data")
+    }
+
+  suspend fun importPatchFromUri(uri: Uri): ImportResult =
+    withContext(Dispatchers.IO) {
+      try {
+        val json =
+          context.contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+            ?: return@withContext ImportResult.Invalid("Unable to open selected file.")
+        if (dao.getChampionCount() > 0) capturePatchRollbackSnapshot()
+        importPatchJson(json, replaceExisting = false)
+      } catch (e: Exception) {
+        Log.e(TAG, "Failed to import JSON from URI", e)
+        ImportResult.Invalid(e.localizedMessage ?: "JSON file read error")
+      }
+    }
+
+  suspend fun importPatchJson(json: String, replaceExisting: Boolean = false): ImportResult =
+    withContext(Dispatchers.IO) {
+      val rawPayload =
+        try {
+          payloadAdapter.fromJson(json)
+        } catch (e: Exception) {
+          Log.e(TAG, "JSON syntax error during patch import", e)
+          return@withContext ImportResult.Invalid("Invalid JSON format: ${e.localizedMessage}")
+        } ?: return@withContext ImportResult.Invalid("Empty patch JSON payload.")
+
+      val existingChampions = if (replaceExisting) emptyList() else dao.getAllChampionsOnce().map { it.toDomain() }
+      val existingItems = if (replaceExisting) emptyList() else dao.getAllItemsOnce().map { it.toDomain() }
+      val existingRunes = if (replaceExisting) emptyList() else dao.getAllRunesOnce().map { it.toDomain() }
+      val existingSpells = if (replaceExisting) emptyList() else dao.getAllSpellsOnce().map { it.toDomain() }
+      val existingMatchups = if (replaceExisting) emptyList() else dao.getAllMatchupRulesOnce().map { it.toDomain() }
+
+      val merged =
+        PatchDeltaMerger.merge(
+          payload = rawPayload,
+          existingChampions = existingChampions,
+          existingItems = existingItems,
+          existingRunes = existingRunes,
+          existingSpells = existingSpells,
+          existingMatchups = existingMatchups,
+        )
+      if (merged.unknownDeltaErrors.isNotEmpty()) {
+        return@withContext ImportResult.Invalid(message = merged.unknownDeltaErrors.joinToString("\n"))
+      }
+
+      val payload = merged.payload
+      val validation =
+        validator.validate(
+          payload = payload,
+          existingChampions = existingChampions,
+          existingItems = existingItems,
+          existingRunes = existingRunes,
+          existingSpells = existingSpells,
+          existingMatchups = existingMatchups,
+        )
+      if (!validation.isValid) {
+        return@withContext ImportResult.Invalid(
+          message = validation.errors.joinToString("\n"),
+          validation = validation,
+        )
+      }
+
+      if (replaceExisting) dao.clearAllGameData()
+
+      dao.applyPatchPack(
+        champions = payload.champions.map { it.toEntity() },
+        items = payload.items.map { it.toEntity() },
+        runes = payload.runes.map { it.toEntity() },
+        spells = payload.spells.map { it.toEntity() },
+        matchupRules = payload.matchupRules.map { it.toEntity() },
+        patchNotes = payload.patchNotes.map { it.toEntity() },
+        deactivateOlderNotes = !replaceExisting,
+        syncPatchVersion = if (!replaceExisting) payload.patchVersion else null,
+        syncLastUpdated = if (!replaceExisting) payload.lastUpdated else null,
+      )
+
+      preferencesRepository.setPatchMetadata(
+        patchVersion = payload.patchVersion,
+        importInfo = "${payload.sourceLabel} (${payload.lastUpdated})",
+      )
+      ImportResult.Success(payload.patchVersion, validation)
+    }
+
+  suspend fun validateCurrentDatabase(): ValidationResult =
+    withContext(Dispatchers.IO) {
+      val champions = dao.getAllChampionsOnce().map { it.toDomain() }
+      val items = dao.getAllItemsOnce().map { it.toDomain() }
+      val runes = dao.getAllRunesOnce().map { it.toDomain() }
+      val spells = dao.getAllSpellsOnce().map { it.toDomain() }
+      val rules = dao.getAllMatchupRulesOnce().map { it.toDomain() }
+      validator.validate(
+        payload =
+          PatchPackPayload(
+            packVersion = 1,
+            patchVersion = champions.firstOrNull()?.patchVersion ?: "7.3h",
+            lastUpdated = champions.firstOrNull()?.lastUpdated ?: "2026-12-14",
+            sourceLabel = "Database Integrity Check",
+            champions = champions,
+            items = items,
+            runes = runes,
+            spells = spells,
+            matchupRules = rules,
+          )
+      )
+    }
+
+  fun buildSamplePatchPackTemplateJson(): String = snapshotManager.buildSampleTemplateJson()
+
+  suspend fun capturePatchRollbackSnapshot() = snapshotManager.captureRollbackSnapshot()
+
+  suspend fun rollbackToLatestSnapshot(): ImportResult =
+    snapshotManager.rollbackToLatestSnapshot { json -> importPatchJson(json, replaceExisting = true) }
+
+  suspend fun toggleFavorite(championId: String, currentlyFavorite: Boolean) {
+    withContext(Dispatchers.IO) {
+      if (currentlyFavorite) dao.removeFavorite(championId)
+      else dao.addFavorite(FavoriteChampionEntity(championId = championId))
+    }
+  }
+
+  suspend fun saveMatchupPreset(myChampionId: String, lane: Lane, enemyIds: List<String>, label: String) {
+    withContext(Dispatchers.IO) {
+      dao.insertSavedMatchup(SavedMatchupEntity(myChampionId = myChampionId, lane = lane, enemyIds = enemyIds, label = label))
+    }
+  }
+
+  suspend fun deleteSavedMatchup(id: Long) = withContext(Dispatchers.IO) { dao.deleteSavedMatchup(id) }
+
+  suspend fun saveCustomBuild(build: CustomBuildData): Long =
+    withContext(Dispatchers.IO) {
+      dao.upsertCustomBuild(build.copy(updatedAt = System.currentTimeMillis()).toEntity())
+    }
+
+  suspend fun deleteCustomBuild(id: Long) = withContext(Dispatchers.IO) { dao.deleteCustomBuild(id) }
+
+  suspend fun saveMatchJournalEntry(entry: MatchJournalEntryData): Long =
+    withContext(Dispatchers.IO) { dao.insertMatchJournal(entry.toEntity()) }
+
+  suspend fun deleteMatchJournalEntry(id: Long) = withContext(Dispatchers.IO) { dao.deleteMatchJournal(id) }
+
+  suspend fun getRecentMatchJournal(limit: Int = 20): List<MatchJournalEntryData> =
+    withContext(Dispatchers.IO) { dao.getRecentMatchJournalOnce(limit).map { it.toDomain() } }
+
+  suspend fun updateChampionMetaMetrics(
+    updates: List<ChampionMetaStatPatch>,
+    patchLabelOverride: String? = null,
+  ): Int =
+    withContext(Dispatchers.IO) {
+      if (updates.isEmpty()) return@withContext 0
+      val resolvedPatch =
+        patchLabelOverride?.takeIf { it.isNotBlank() }
+          ?: preferencesRepository.preferencesFlow.first().activePatchLabel
+      val byId = updates.associateBy { it.championId }
+      val current = dao.getAllChampionsOnce().map { it.toDomain() }
+      val updatedEntities =
+        current.mapNotNull { champ ->
+          val stat = byId[champ.id] ?: return@mapNotNull null
+          champ
+            .copy(
+              winRatePct = stat.winRatePct,
+              pickRatePct = stat.pickRatePct,
+              banRatePct = stat.banRatePct,
+              tierRank = stat.tierRank,
+              patchVersion = resolvedPatch.ifBlank { champ.patchVersion },
+            )
+            .toEntity()
+        }
+      if (updatedEntities.isNotEmpty()) dao.upsertChampions(updatedEntities)
+      updatedEntities.size
+    }
+}

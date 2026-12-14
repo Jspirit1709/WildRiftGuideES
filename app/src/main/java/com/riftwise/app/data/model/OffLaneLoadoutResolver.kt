@@ -1,0 +1,394 @@
+package com.riftwise.app.data.model
+
+
+internal object OffLaneLoadoutResolver {
+  private val supportStarters = setOf("relic_shield", "spectral_sickle")
+  private val pureSupportItems =
+    setOf(
+      "harmonic_echo",
+      "ardent_censer",
+      "staff_of_flowing_water",
+      "echoes_of_helia",
+      "diadem_of_songs",
+      "redemption",
+      "imperial_mandate",
+      "yordle_trap",
+    )
+
+  fun resolve(champ: ChampionData, lane: Lane): ResolvedLaneLoadout {
+    val isListed = lane in champ.lanes
+    val isPrimary = champ.lanes.firstOrNull() == lane
+    val explicit = champ.laneOverrides.firstOrNull { it.lane == lane }
+    val isTankLike = ChampionRole.TANK in champ.roles || champ.tankinessRating >= 8
+    val isAp = champ.damageType == DamageType.AP || ChampionRole.MAGE in champ.roles
+
+    if (explicit != null) {
+      return resolveExplicit(champ, lane, explicit, isListed, isPrimary, isTankLike, isAp)
+    }
+
+    if (isPrimary) {
+      val spells =
+        if (lane == Lane.JUNGLE) ensureJungleSpells(champ.defaultSpellIds)
+        else champ.defaultSpellIds
+      return ResolvedLaneLoadout(
+        lane = lane,
+        isPrimaryOrListedLane = true,
+        isOffMetaLane = false,
+        starterItemId = champ.starterItemId,
+        coreItemIds = champ.coreItemIds,
+        bootsId = champ.defaultBootsId,
+        enchantId = champ.defaultEnchantId,
+        keystoneId = champ.defaultKeystoneId,
+        minorRuneIds = champ.defaultMinorRuneIds,
+        spellIds = spells,
+        skillOrder = champ.skillOrder,
+        conditionNoteEn = "Primary ${lane.labelEn} setup for ${champ.nameEn}.",
+        conditionNoteTh = "เซ็ตมาตรฐานประจำ${lane.labelTh}ของ ${champ.nameTh}",
+      )
+    }
+
+    val hasPureSupportCore = champ.coreItemIds.any { it in pureSupportItems }
+    val nonSupStarter = nonSupportStarter(champ, isTankLike, isAp)
+    val supStarter = supportStarter(champ, isTankLike)
+
+    return when (lane) {
+      Lane.JUNGLE -> buildJungle(champ, isListed, isTankLike, isAp, hasPureSupportCore, nonSupStarter)
+      Lane.SUPPORT -> buildSupport(champ, isListed, isTankLike, isAp, supStarter)
+      Lane.MID -> buildMid(champ, isListed, isTankLike, isAp, hasPureSupportCore, nonSupStarter)
+      Lane.BARON -> buildBaron(champ, isListed, isTankLike, isAp, hasPureSupportCore, nonSupStarter)
+      Lane.DRAGON -> buildDragon(champ, isListed, isAp, nonSupStarter)
+    }
+  }
+
+  private fun resolveExplicit(
+    champ: ChampionData,
+    lane: Lane,
+    explicit: LaneBuildOverride,
+    isListed: Boolean,
+    isPrimary: Boolean,
+    isTankLike: Boolean,
+    isAp: Boolean,
+  ): ResolvedLaneLoadout {
+    val starter =
+      explicit.starterItemId
+        ?: if (lane == Lane.SUPPORT && champ.starterItemId !in supportStarters) supportStarter(champ, isTankLike)
+        else if (lane != Lane.SUPPORT && champ.starterItemId in supportStarters) nonSupportStarter(champ, isTankLike, isAp)
+        else champ.starterItemId
+    val rawSpells = explicit.spellIds.ifEmpty { champ.defaultSpellIds }
+    val spells =
+      when (lane) {
+        Lane.JUNGLE -> ensureJungleSpells(rawSpells)
+        Lane.SUPPORT -> if ("smite" in rawSpells) listOf("flash", "exhaust") else rawSpells
+        else ->
+          if ("smite" in rawSpells) {
+            listOf("flash", if (isAp || ChampionRole.MARKSMAN in champ.roles) "barrier" else "ignite")
+          } else rawSpells
+      }
+    return ResolvedLaneLoadout(
+      lane = lane,
+      isPrimaryOrListedLane = isListed,
+      isOffMetaLane = !isListed,
+      starterItemId = starter,
+      coreItemIds = explicit.coreItemIds.ifEmpty { champ.coreItemIds },
+      bootsId = explicit.bootsId ?: champ.defaultBootsId,
+      enchantId = explicit.enchantId ?: champ.defaultEnchantId,
+      keystoneId = explicit.keystoneId ?: champ.defaultKeystoneId,
+      minorRuneIds = explicit.minorRuneIds.ifEmpty { champ.defaultMinorRuneIds },
+      spellIds = spells,
+      skillOrder = explicit.skillOrder?.takeIf { it.isNotBlank() } ?: champ.skillOrder,
+      conditionNoteEn =
+        explicit.laneNoteEn.ifBlank {
+          if (isPrimary) "Primary ${lane.labelEn} setup for ${champ.nameEn}."
+          else "Off-role ${lane.labelEn} adaptation for ${champ.nameEn}."
+        },
+      conditionNoteTh =
+        explicit.laneNoteTh.ifBlank {
+          if (isPrimary) "เซ็ตมาตรฐานประจำ${lane.labelTh}ของ ${champ.nameTh}"
+          else "ปรับเซ็ตสำหรับเล่น${lane.labelTh}ของ ${champ.nameTh}"
+        },
+    )
+  }
+
+  private fun ensureJungleSpells(spells: List<String>): List<String> {
+    if ("smite" in spells) return spells
+    val primary = spells.firstOrNull { it != "smite" } ?: "flash"
+    return listOf(primary, "smite")
+  }
+
+  private fun nonSupportStarter(champ: ChampionData, isTankLike: Boolean, isAp: Boolean): String =
+    if (champ.starterItemId !in supportStarters) champ.starterItemId
+    else when {
+      isTankLike -> "ruby_crystal"
+      isAp -> "amplifying_tome"
+      ChampionRole.MARKSMAN in champ.roles -> "dagger"
+      else -> "long_sword"
+    }
+
+  private fun supportStarter(champ: ChampionData, isTankLike: Boolean): String =
+    if (isTankLike || ChampionRole.FIGHTER in champ.roles) "relic_shield" else "spectral_sickle"
+
+  private fun buildJungle(
+    champ: ChampionData,
+    isListed: Boolean,
+    isTankLike: Boolean,
+    isAp: Boolean,
+    hasPureSupportCore: Boolean,
+    starter: String,
+  ): ResolvedLaneLoadout {
+    val core =
+      when {
+        hasPureSupportCore && isAp -> listOf("ludens_echo", "infinity_orb", "rabadons_deathcap", "banshees_veil")
+        hasPureSupportCore -> listOf("sunfire_aegis", "heartsteel", "dead_mans_plate", "amaranths_twinguard")
+        isTankLike && "sunfire_aegis" !in champ.coreItemIds && "titanic_hydra" !in champ.coreItemIds ->
+          (listOf("sunfire_aegis") + champ.coreItemIds).distinct().take(4)
+        else -> champ.coreItemIds
+      }
+    val normalizedMinors = champ.defaultMinorRuneIds.map(::resolveLegacyRuneId)
+    val minors =
+      when {
+        normalizedMinors.size >= 4 && normalizedMinors.first() in setOf("cheap_shot", "empowered_attack", "sudden_impact") ->
+          listOf(normalizedMinors[0], normalizedMinors[1], "relentless_hunter", normalizedMinors[3])
+        normalizedMinors.size >= 4 -> normalizedMinors.take(3) + "relentless_hunter"
+        else -> listOf("triumph", "coup_de_grace", "legend_alacrity", "relentless_hunter")
+      }
+    val keystone =
+      if (champ.defaultKeystoneId in listOf("grasp_undying", "summon_aery", "arcane_comet")) {
+        when {
+          isTankLike -> "ice_overlord"
+          isAp -> "first_strike"
+          else -> "conqueror"
+        }
+      } else resolveLegacyRuneId(champ.defaultKeystoneId)
+    return ResolvedLaneLoadout(
+      lane = Lane.JUNGLE,
+      isPrimaryOrListedLane = isListed,
+      isOffMetaLane = !isListed,
+      starterItemId = starter,
+      coreItemIds = core,
+      bootsId = champ.defaultBootsId,
+      enchantId =
+        if (champ.defaultEnchantId in listOf("locket_enchant", "mikaels_blessing")) {
+          if (isTankLike) "gargoyle_enchant" else "stasis_enchant"
+        } else champ.defaultEnchantId,
+      keystoneId = keystone,
+      minorRuneIds = minors.distinct(),
+      spellIds = ensureJungleSpells(champ.defaultSpellIds),
+      skillOrder = champ.skillOrder,
+      conditionNoteEn =
+        if (isListed) "Jungle condition: Bring Smite, Relentless Hunter for map tempo, and clear toward CC lanes."
+        else "Off-meta Jungle condition: Smite + clear speed itemization and Relentless Hunter for gank tempo.",
+      conditionNoteTh =
+        if (isListed) "เงื่อนไขเลนป่า: พก Smite + รูน Relentless Hunter เร่งความเร็วเดินแก๊งและคุมมังกร/ปูแม่น้ำ"
+        else "เงื่อนไขปรับเล่นป่า: บังคับพก Smite + เสริมไอเทมเคลียร์ป่าและรูน Relentless Hunter สำหรับเดินแก๊ง",
+    )
+  }
+
+  private fun buildSupport(
+    champ: ChampionData,
+    isListed: Boolean,
+    isTankLike: Boolean,
+    isAp: Boolean,
+    starter: String,
+  ): ResolvedLaneLoadout {
+    val core =
+      when {
+        isTankLike -> listOf("yordle_trap", "dawnshroud", "zekes_convergence", "amaranths_twinguard")
+        ChampionRole.SUPPORT in champ.roles -> listOf("harmonic_echo", "echoes_of_helia", "ardent_censer", "imperial_mandate")
+        isAp -> listOf("imperial_mandate", "rylais_scepter", "liandrys_torment", "morellonomicon")
+        else -> listOf("yordle_trap", "black_cleaver", "chempunk_chainsword", "dead_mans_plate")
+      }
+    val boots =
+      when {
+        isTankLike -> "plated_steelcaps"
+        ChampionRole.SUPPORT in champ.roles -> "ionian_boots"
+        isAp -> "boots_of_mana"
+        else -> "ionian_boots"
+      }
+    val enchant =
+      when {
+        isTankLike -> "locket_enchant"
+        ChampionRole.SUPPORT in champ.roles -> "mikaels_blessing"
+        isAp -> "stasis_enchant"
+        else -> "locket_enchant"
+      }
+    val keystone =
+      when {
+        isTankLike -> "guardian"
+        ChampionRole.SUPPORT in champ.roles -> "summon_aery"
+        isAp -> "arcane_comet"
+        else -> "ice_overlord"
+      }
+    val minors =
+      if (isTankLike || (ChampionRole.SUPPORT !in champ.roles && !isAp)) {
+        listOf("font_of_life", "bone_plating", "perseverance", "transcendence")
+      } else {
+        listOf("manaflow_band", "transcendence", "scorch", "revitalize")
+      }
+    return ResolvedLaneLoadout(
+      lane = Lane.SUPPORT,
+      isPrimaryOrListedLane = isListed,
+      isOffMetaLane = !isListed,
+      starterItemId = starter,
+      coreItemIds = core,
+      bootsId = boots,
+      enchantId = enchant,
+      keystoneId = keystone,
+      minorRuneIds = minors,
+      spellIds = listOf("flash", if (isTankLike && champ.ccRating >= 7) "ignite" else "exhaust"),
+      skillOrder = champ.skillOrder,
+      conditionNoteEn =
+        if (isListed) "Support condition: Start with a Support Quest item, Exhaust/Ignite, and Locket/Mikael's utility."
+        else "Off-meta Support condition: Switch to Support Quest gold item, budget utility items, and Exhaust to peel ADC.",
+      conditionNoteTh =
+        if (isListed) "เงื่อนไขซัพพอร์ต: ออกไอเทมซัพพอร์ต (500g) พก Exhaust/Ignite และเน้นไอเทมช่วยทีม/Locket"
+        else "เงื่อนไขปรับเล่นซัพพอร์ต: เปลี่ยนไปออกไอเทมซัพพอร์ต 500g พก Exhaust และเน้นไอเทมราคาประหยัดช่วยแครี่",
+    )
+  }
+
+  private fun buildMid(
+    champ: ChampionData,
+    isListed: Boolean,
+    isTankLike: Boolean,
+    isAp: Boolean,
+    hasPureSupportCore: Boolean,
+    starter: String,
+  ): ResolvedLaneLoadout {
+    val core =
+      if (hasPureSupportCore || (isTankLike && isAp)) {
+        listOf("ludens_echo", "infinity_orb", "rabadons_deathcap", "banshees_veil")
+      } else {
+        champ.coreItemIds
+      }
+    val boots =
+      when {
+        isAp -> "boots_of_mana"
+        ChampionRole.ASSASSIN in champ.roles -> "boots_of_dynamism"
+        else -> champ.defaultBootsId
+      }
+    val keystone =
+      if (champ.defaultKeystoneId in listOf("grasp_undying", "ice_overlord", "guardian", "summon_aery")) {
+        when {
+          isAp && champ.burstRating >= 7 -> "electrocute"
+          isAp -> "arcane_comet"
+          else -> "conqueror"
+        }
+      } else resolveLegacyRuneId(champ.defaultKeystoneId)
+    val minors =
+      if (isAp) listOf("manaflow_band", "transcendence", "scorch", "cheap_shot")
+      else champ.defaultMinorRuneIds.map(::resolveLegacyRuneId)
+    return ResolvedLaneLoadout(
+      lane = Lane.MID,
+      isPrimaryOrListedLane = isListed,
+      isOffMetaLane = !isListed,
+      starterItemId = starter,
+      coreItemIds = core,
+      bootsId = boots,
+      enchantId =
+        if (champ.defaultEnchantId in listOf("locket_enchant", "mikaels_blessing")) "stasis_enchant"
+        else champ.defaultEnchantId,
+      keystoneId = keystone,
+      minorRuneIds = minors,
+      spellIds = listOf("flash", if (ChampionRole.MARKSMAN in champ.roles || champ.mobilityRating <= 4) "barrier" else "ignite"),
+      skillOrder = champ.skillOrder,
+      conditionNoteEn =
+        if (isListed) "Mid condition: Prioritize waveclear + burst boots and roam to side lanes after cannon waves."
+        else "Off-meta Mid condition: Swap to solo-lane burst/waveclear items and Flash + Ignite/Barrier.",
+      conditionNoteTh =
+        if (isListed) "เงื่อนไขเลนกลาง: เน้นเคลียร์เวฟไว ออกไอเทมเบิร์ส/Mana Boots และเดินแก๊งหลังเคลียร์เวฟรถถัง"
+        else "เงื่อนไขปรับเล่นเลนกลาง: ปรับเป็นไอเทมเคลียร์เวฟ/เบิร์สเดี่ยว พก Ignite หรือ Barrier สู้ 1v1",
+    )
+  }
+
+  private fun buildBaron(
+    champ: ChampionData,
+    isListed: Boolean,
+    isTankLike: Boolean,
+    isAp: Boolean,
+    hasPureSupportCore: Boolean,
+    starter: String,
+  ): ResolvedLaneLoadout {
+    val core =
+      when {
+        hasPureSupportCore && isAp -> listOf("riftmaker", "liandrys_torment", "cosmic_drive", "amaranths_twinguard")
+        hasPureSupportCore -> listOf("heartsteel", "sunfire_aegis", "iceborn_gauntlet", "amaranths_twinguard")
+        isAp && ChampionRole.TANK !in champ.roles && "riftmaker" !in champ.coreItemIds ->
+          (listOf("riftmaker") + champ.coreItemIds).distinct().take(4)
+        else -> champ.coreItemIds
+      }
+    val keystone =
+      if (champ.defaultKeystoneId in listOf("summon_aery", "guardian", "ice_overlord")) {
+        if (isTankLike) "grasp_undying" else "conqueror"
+      } else resolveLegacyRuneId(champ.defaultKeystoneId)
+    return ResolvedLaneLoadout(
+      lane = Lane.BARON,
+      isPrimaryOrListedLane = isListed,
+      isOffMetaLane = !isListed,
+      starterItemId = starter,
+      coreItemIds = core,
+      bootsId = if (isTankLike || ChampionRole.FIGHTER in champ.roles) "plated_steelcaps" else champ.defaultBootsId,
+      enchantId =
+        if (champ.defaultEnchantId in listOf("locket_enchant", "mikaels_blessing")) {
+          if (isTankLike) "gargoyle_enchant" else "stasis_enchant"
+        } else champ.defaultEnchantId,
+      keystoneId = keystone,
+      minorRuneIds = listOf("demolish", "bone_plating", "overgrowth", "last_stand"),
+      spellIds = listOf("flash", if (champ.mobilityRating <= 4 && isTankLike) "ghost" else "ignite"),
+      skillOrder = champ.skillOrder,
+      conditionNoteEn =
+        if (isListed) "Baron Lane condition: Build 1v1 sustain/durability with Grasp/Conqueror and Bone Plating."
+        else "Off-meta Baron condition: Focus on sustain, Bone Plating for short trades, and side-lane durability.",
+      conditionNoteTh =
+        if (isListed) "เงื่อนไขเลนบารอน: เสริมความถึก/ดูดเลือด 1v1 ด้วย Grasp หรือ Conqueror + Bone Plating"
+        else "เงื่อนไขปรับเล่นบารอน: ปรับรูน/ของให้ยืน 1v1 ไหว ใส่ Bone Plating ลดดาเมจเทรดในเลนยาว",
+    )
+  }
+
+  private fun buildDragon(
+    champ: ChampionData,
+    isListed: Boolean,
+    isAp: Boolean,
+    starter: String,
+  ): ResolvedLaneLoadout {
+    val isAdc = ChampionRole.MARKSMAN in champ.roles
+    val core =
+      when {
+        isAdc -> champ.coreItemIds
+        isAp -> listOf("ludens_echo", "liandrys_torment", "infinity_orb", "rabadons_deathcap")
+        else -> listOf("eclipse", "sundered_sky", "deaths_dance", "guardian_angel")
+      }
+    val boots =
+      when {
+        isAdc -> "berserkers_greaves"
+        isAp -> "boots_of_mana"
+        else -> champ.defaultBootsId
+      }
+    return ResolvedLaneLoadout(
+      lane = Lane.DRAGON,
+      isPrimaryOrListedLane = isListed,
+      isOffMetaLane = !isListed,
+      starterItemId = starter,
+      coreItemIds = core,
+      bootsId = boots,
+      enchantId =
+        if (isAdc) "quicksilver_enchant"
+        else if (isAp) "stasis_enchant"
+        else champ.defaultEnchantId,
+      keystoneId =
+        if (isAdc && champ.defaultKeystoneId !in listOf("lethal_tempo", "fleet_footwork", "empowerment", "conqueror")) {
+          "lethal_tempo"
+        } else resolveLegacyRuneId(champ.defaultKeystoneId),
+      minorRuneIds =
+        if (isAdc) listOf("brutal", "cut_down", "legend_bloodline", "bone_plating")
+        else champ.defaultMinorRuneIds.map(::resolveLegacyRuneId),
+      spellIds = listOf("flash", "barrier"),
+      skillOrder = champ.skillOrder,
+      conditionNoteEn =
+        if (isListed) "Dragon Lane condition: Take Flash + Barrier/Exhaust and scale around 2v2 skirmishes & QSS/Stasis."
+        else "Off-meta Dragon carry condition: Prioritize sustained DPS/waveclear with Flash + Barrier for 2v2 survival.",
+      conditionNoteTh =
+        if (isListed) "เงื่อนไขเลนดราก้อน: พก Flash + Barrier เล่น 2v2 คู่ซัพพอร์ตและเร่ง DPS ช่วงมังกร"
+        else "เงื่อนไขปรับเล่นเลนดราก้อน: ปรับของเป็นสาย DPS/ฟาร์มเวฟ พก Flash + Barrier เอาตัวรอดในเลน 2v2",
+    )
+  }
+}
+

@@ -1,0 +1,98 @@
+package com.riftwise.app
+
+import android.content.Context
+import androidx.test.core.app.ApplicationProvider
+import com.riftwise.app.core.AppContainer
+import com.riftwise.app.data.local.PreferencesRepository
+import com.riftwise.app.data.model.Lane
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.RobolectricTestRunner
+
+@RunWith(RobolectricTestRunner::class)
+class MatchContextSyncRobolectricTest {
+
+  @Test
+  fun matchupContextUpdatesSyncToDraftContext() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val container = AppContainer(context)
+
+    val seq =
+      container.updateSharedMatchupContext(
+        myChampionId = "ahri",
+        lane = Lane.MID,
+        enemyIds = listOf("yasuo", "zed"),
+      )
+
+    assertTrue(seq > 0L)
+    val matchup = container.sharedMatchupContext.value
+    val draft = container.sharedDraftContext.value
+
+    assertEquals("ahri", matchup.myChampionId)
+    assertEquals(Lane.MID, matchup.lane)
+    assertEquals(listOf("yasuo", "zed"), matchup.enemyIds)
+
+    assertEquals("ahri", draft.myChampionId)
+    assertEquals(Lane.MID, draft.intendedLane)
+    assertEquals(listOf("yasuo", "zed"), draft.enemyIds)
+    assertTrue("ahri" in draft.allyIds)
+  }
+
+  @Test
+  fun draftContextUpdatesSyncToMatchupContext() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val container = AppContainer(context)
+
+    val seq =
+      container.updateSharedDraftContext(
+        allyIds = listOf("garen", "lux"),
+        enemyIds = listOf("darius"),
+        intendedLane = Lane.BARON,
+        myChampionId = "garen",
+      )
+
+    assertTrue(seq > 0L)
+    val matchup = container.sharedMatchupContext.value
+    val draft = container.sharedDraftContext.value
+
+    assertEquals("garen", draft.myChampionId)
+    assertEquals("garen", matchup.myChampionId)
+    assertEquals(Lane.BARON, matchup.lane)
+    assertEquals(listOf("darius"), matchup.enemyIds)
+  }
+
+  @Test
+  fun restoreLastSelectionIfIdleOnlyAppliesBeforeFirstUpdate() {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val container = AppContainer(context)
+
+    val restoredSeq = container.restoreLastSelectionIfIdle("jinx", Lane.DRAGON)
+    assertEquals(1L, restoredSeq)
+    assertEquals("jinx", container.sharedMatchupContext.value.myChampionId)
+    assertEquals(Lane.DRAGON, container.sharedMatchupContext.value.lane)
+    assertEquals("jinx", container.sharedDraftContext.value.myChampionId)
+
+    // Subsequent restore call must not overwrite active selection
+    container.restoreLastSelectionIfIdle("ahri", Lane.MID)
+    assertEquals("jinx", container.sharedMatchupContext.value.myChampionId)
+    assertEquals(Lane.DRAGON, container.sharedMatchupContext.value.lane)
+  }
+
+  @Test
+  fun preferencesRepositoryPersistsLastMyChampAndRecentList() = runBlocking {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val prefsRepo = PreferencesRepository(context)
+
+    val champs = listOf("garen", "ahri", "jinx", "lee_sin", "thresh", "yasuo")
+    champs.forEach { id -> prefsRepo.setLastMyChampAndLane(id, Lane.MID) }
+
+    val prefs = prefsRepo.preferencesFlow.first()
+    assertEquals("yasuo", prefs.lastMyChampionId)
+    assertEquals(Lane.MID.name, prefs.lastSelectedLaneId)
+    assertEquals(listOf("yasuo", "thresh", "lee_sin", "jinx", "ahri"), prefs.recentChampionIds)
+  }
+}
