@@ -1,0 +1,32 @@
+name: Daily Stats Pack
+
+on:
+  schedule:
+    - cron: '5 16 * * *'
+  workflow_dispatch:
+    inputs:
+      force_patch:
+        description: 'Force patch version string'
+        required: false
+        default: ''
+
+jobs:
+  update-pack:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install Python dependencies
+        run: pip install -r tools/requirements.txt
+
+      - name: Validate existing pack structure
+        run: |
+          python3 -m py_compile tools/*.py
+          echo "Pack tools syntax verified. Full pipeline runs inside single Monorepo without cross-repo PAT."
