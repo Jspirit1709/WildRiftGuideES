@@ -41,7 +41,7 @@ class BuildAccuracyEngine(
     allItems: List<ItemData>,
     allRunes: List<RuneData>,
     allSpells: List<SpellData>,
-    explicitMatchupRules: List<com.example.data.model.MatchupRuleData>,
+    explicitMatchupRules: List<com.riftwise.app.data.model.MatchupRuleData>,
   ): BuildAccuracyReport {
     val (matchups, profile) =
       matchupEngine.analyzeMatchups(myChampion, lane, enemies, explicitMatchupRules)

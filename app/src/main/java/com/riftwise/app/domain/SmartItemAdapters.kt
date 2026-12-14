@@ -235,17 +235,17 @@ internal object SmartItemAdapters {
   fun selectAdaptiveRunesAndSpells(
     myChamp: ChampionData,
     myLane: Lane,
-    laneLoadout: com.example.data.model.ResolvedLaneLoadout,
+    laneLoadout: com.riftwise.app.data.model.ResolvedLaneLoadout,
     profile: EnemyTeamThreatProfile,
     runeMap: Map<String, RuneData>,
     spellMap: Map<String, SpellData>,
   ): RuneSpellBundle {
     var keystone =
-      runeMap[com.example.data.model.resolveLegacyRuneId(laneLoadout.keystoneId)]
-        ?: runeMap[com.example.data.model.resolveLegacyRuneId(myChamp.defaultKeystoneId)]
+      runeMap[com.riftwise.app.data.model.resolveLegacyRuneId(laneLoadout.keystoneId)]
+        ?: runeMap[com.riftwise.app.data.model.resolveLegacyRuneId(myChamp.defaultKeystoneId)]
     val minors =
       laneLoadout.minorRuneIds
-        .mapNotNull { runeMap[com.example.data.model.resolveLegacyRuneId(it)] }
+        .mapNotNull { runeMap[com.riftwise.app.data.model.resolveLegacyRuneId(it)] }
         .toMutableList()
     val spells = laneLoadout.spellIds.mapNotNull { spellMap[it] }.toMutableList()
     val notesEn = mutableListOf<String>()
