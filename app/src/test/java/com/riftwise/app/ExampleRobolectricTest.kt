@@ -385,8 +385,8 @@ class ExampleRobolectricTest {
       .performScrollToNode(hasTestTag("detail_build_items_row"))
     composeTestRule
       .onNodeWithTag("detail_build_items_row")
-      .performScrollToNode(hasTestTag("detail_item_manamune"))
-    composeTestRule.onNodeWithTag("detail_item_manamune").performClick()
+      .performScrollToNode(hasTestTag("detail_item_long_sword"))
+    composeTestRule.onNodeWithTag("detail_item_long_sword").performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("mini_info_box").assertIsDisplayed()
     composeTestRule.onNodeWithTag("mini_box_expand_button").performClick()
