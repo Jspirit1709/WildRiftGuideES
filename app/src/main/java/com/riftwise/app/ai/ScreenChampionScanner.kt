@@ -12,7 +12,9 @@ import com.riftwise.app.domain.ChampionScanMatcher
 import com.riftwise.app.domain.RawChampionScanPayload
 import com.riftwise.app.core.SecureApiKeyStore
 import com.riftwise.app.data.ai.AiModelCatalog
+import com.riftwise.app.data.ai.AiModelSpec
 import com.riftwise.app.data.ai.AiProviderId
+import com.riftwise.app.data.ai.ExternalApiKeyStatus
 import java.io.ByteArrayOutputStream
 import kotlin.math.max
 import kotlin.math.roundToInt
