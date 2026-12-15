@@ -382,8 +382,11 @@ class ExampleRobolectricTest {
 
     composeTestRule
       .onNodeWithTag("champion_detail_lazy_column")
-      .performScrollToNode(hasTestTag("detail_item_essence_reaver"))
-    composeTestRule.onNodeWithTag("detail_item_essence_reaver").performClick()
+      .performScrollToNode(hasTestTag("detail_build_items_row"))
+    composeTestRule
+      .onNodeWithTag("detail_build_items_row")
+      .performScrollToNode(hasTestTag("detail_item_manamune"))
+    composeTestRule.onNodeWithTag("detail_item_manamune").performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("mini_info_box").assertIsDisplayed()
     composeTestRule.onNodeWithTag("mini_box_expand_button").performClick()
