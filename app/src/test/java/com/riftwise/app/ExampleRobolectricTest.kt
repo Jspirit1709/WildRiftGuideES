@@ -116,7 +116,7 @@ class ExampleRobolectricTest {
   fun `read app name from context`() {
     val context = ApplicationProvider.getApplicationContext<Context>()
     val appName = context.getString(R.string.app_name)
-    assertEquals("WR-AI", appName)
+    assertEquals("RiftWise", appName)
     val googleAppIdRes =
       context.resources.getIdentifier("google_app_id", "string", context.packageName)
     if (googleAppIdRes != 0) {

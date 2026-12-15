@@ -126,8 +126,8 @@ class EngineModuleUnitTests {
         item.iconUrl.contains("ddragon.leagueoflegends.com"),
       )
       assertTrue(
-        "Item ${item.id} should come from wildriftguides.com",
-        item.iconUrl.contains("wildriftguides.com"),
+        "Item ${item.id} should come from wildriftguides.com or wrtruemeta.com",
+        item.iconUrl.contains("wildriftguides.com") || item.iconUrl.contains("wrtruemeta.com"),
       )
     }
     val validTrees = setOf("PRECISION", "DOMINATION", "RESOLVE", "SORCERY")

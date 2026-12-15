@@ -52,6 +52,11 @@ android {
       isIncludeAndroidResources = true
       all { test ->
         test.maxHeapSize = "2048m"
+        test.testLogging {
+          exceptionFormat = org.gradle.api.tasks.testing.logging.TestExceptionFormat.FULL
+          showCauses = true
+          showStackTraces = true
+        }
         test.systemProperty(
           "robolectric.dependency.repo.url",
           providers.systemProperty("robolectric.dependency.repo.url").orNull
