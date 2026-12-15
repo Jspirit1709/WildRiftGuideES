@@ -31,11 +31,11 @@ import coil.ImageLoader
 import com.riftwise.app.core.AppContainer
 import com.riftwise.app.data.ai.AiModelCatalog
 import com.riftwise.app.data.ai.AiProviderId
-import com.riftwise.app.data.ai.CoachSpeechController
-import com.riftwise.app.data.ai.CoachStreamEvent
+import com.riftwise.app.ai.CoachSpeechController
+import com.riftwise.app.ai.CoachStreamEvent
 import com.riftwise.app.ai.GeminiCoachService
 import com.riftwise.app.ai.LiveCoachVisionService
-import com.riftwise.app.data.ai.LiveScreenPhase
+import com.riftwise.app.ai.LiveScreenPhase
 import com.riftwise.app.data.local.AiCoachCacheEntity
 import com.riftwise.app.data.local.AppDatabase
 import com.riftwise.app.data.local.DEFAULT_OTA_PUBLIC_KEY_B64
@@ -1010,7 +1010,7 @@ class ExampleRobolectricTest {
           )
 
         // Fresh GeminiCoachService instance (simulating cold app restart with empty memory cache)
-        val freshService = GeminiCoachService(context = null, gameDao = db.gameDao())
+        val freshService = GeminiCoachService(context = context, gameDao = db.gameDao())
         val events = mutableListOf<CoachStreamEvent>()
         freshService
           .streamCoachingAdvice(

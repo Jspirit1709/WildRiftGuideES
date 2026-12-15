@@ -171,6 +171,9 @@ object AiModelCatalog {
       supportsVision = true,
     )
 
+  val OPENROUTER_FREE_ROUTER: AiModelSpec
+    get() = OPENROUTER_FREE
+
   val ALL_MODELS =
     listOf(
       AUTO_SPEC,
@@ -222,4 +225,8 @@ object AiModelCatalog {
 }
 
 typealias CoachErrorKind = com.riftwise.app.ai.CoachErrorKind
+typealias CoachSpeechController = com.riftwise.app.ai.CoachSpeechController
+typealias CoachStreamEvent = com.riftwise.app.ai.CoachStreamEvent
+typealias LiveScreenPhase = com.riftwise.app.ai.LiveScreenPhase
+
 

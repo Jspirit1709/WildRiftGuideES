@@ -358,4 +358,24 @@ class ExternalAiProvidersClient(
     provider: AiProviderId,
     rawKey: String,
   ): Result<List<AiModelSpec>> = fetchProviderModels(httpClient, provider, rawKey)
+
+  companion object {
+    fun extractOpenAiDeltaText(jsonLine: String, provider: AiProviderId, httpCode: Int): String =
+      ExternalAiModelDiscoveryUtils.extractOpenAiDeltaText(jsonLine, provider, httpCode)
+
+    fun extractOpenAiFullText(jsonString: String): String =
+      ExternalAiModelDiscoveryUtils.extractOpenAiFullText(jsonString)
+
+    fun extractAiStudioText(jsonString: String): String =
+      ExternalAiModelDiscoveryUtils.extractAiStudioText(jsonString)
+
+    fun extractErrorMessage(rawBody: String, code: Int, httpMessage: String): String =
+      ExternalAiModelDiscoveryUtils.extractErrorMessage(rawBody, code, httpMessage)
+
+    fun stripCodeFence(raw: String): String =
+      ExternalAiModelDiscoveryUtils.stripCodeFence(raw)
+
+    fun parseAvailableModels(provider: AiProviderId, jsonBody: String): List<AiModelSpec> =
+      ExternalAiModelDiscoveryUtils.parseAvailableModels(provider, jsonBody)
+  }
 }

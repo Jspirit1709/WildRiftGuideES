@@ -23,7 +23,7 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.withTimeout
 
 class GeminiCoachService(
-  private val context: Context,
+  private val context: Context? = null,
   private val gameDao: GameDao? = null,
   private val externalClient: ExternalAiProvidersClient = ExternalAiProvidersClient(),
   private val secureKeyStore: SecureApiKeyStore? = null,
@@ -48,6 +48,25 @@ class GeminiCoachService(
     pruneExpiredCooldowns(nowMs)
     return cooldownUntilByModel.filter { it.value > nowMs }.keys.toSet()
   }
+
+  fun buildTacticalPrompt(
+    question: String,
+    champion: ChampionData?,
+    lane: Lane,
+    enemies: List<ChampionData>,
+    patchVersion: String,
+    language: AppLanguage,
+    playerMemorySummary: String = "",
+  ): String =
+    CoachPromptAndErrorUtils.buildTacticalPrompt(
+      question = question,
+      champion = champion,
+      lane = lane,
+      enemies = enemies,
+      patchVersion = patchVersion,
+      language = language,
+      playerMemorySummary = playerMemorySummary,
+    )
 
   fun streamCoachingAdvice(
     question: String,
@@ -367,6 +386,25 @@ class GeminiCoachService(
       .firstOrNull { it.id != excludingModelId && (cooldownUntilByModel[it.id] ?: 0L) <= nowMs }
       ?.id ?: autoPool.firstOrNull { it.id != excludingModelId }?.id
   }
+
+  internal fun buildTacticalPrompt(
+    question: String,
+    champion: ChampionData,
+    lane: Lane,
+    enemies: List<ChampionData>,
+    patchVersion: String,
+    language: AppLanguage,
+    playerMemorySummary: String = "",
+  ): String =
+    CoachPromptAndErrorUtils.buildTacticalPrompt(
+      question = question,
+      champion = champion,
+      lane = lane,
+      enemies = enemies,
+      patchVersion = patchVersion,
+      language = language,
+      playerMemorySummary = playerMemorySummary,
+    )
 
   companion object {
     private const val TAG = "RiftCoachService"

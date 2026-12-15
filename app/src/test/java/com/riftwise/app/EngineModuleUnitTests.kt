@@ -627,20 +627,19 @@ class EngineModuleUnitTests {
     val service = GeminiCoachService()
     val keys = ExternalApiKeyStatus(hasGroqKey = true, hasOpenRouterKey = true, hasAiStudioKey = true)
 
-    val autoPool = service.buildCandidateModels(AiModelCatalog.AUTO_MODEL_ID, keyStatus = keys, keyStatus = keys)
+    val autoPool = service.buildCandidateModels(AiModelCatalog.AUTO_MODEL_ID, keyStatus = keys)
     assertTrue(autoPool.any { it.id == AiModelCatalog.AI_STUDIO_FLASH.id })
     assertTrue(autoPool.any { it.id == AiModelCatalog.GROQ_LLAMA_70B.id })
-    assertTrue(autoPool.any { it.id == AiModelCatalog.OPENROUTER_FREE_ROUTER.id })
+    assertTrue(autoPool.any { it.id == AiModelCatalog.OPENROUTER_FREE.id })
     assertTrue(autoPool.any { it.id == AiModelCatalog.AI_STUDIO_FLASH.id })
 
     val manualLocked =
-      service.buildCandidateModels(AiModelCatalog.GROQ_LLAMA_70B.id, keyStatus = keys, keyStatus = keys)
+      service.buildCandidateModels(AiModelCatalog.GROQ_LLAMA_70B.id, keyStatus = keys)
     assertEquals(listOf(AiModelCatalog.GROQ_LLAMA_70B), manualLocked)
 
     val nextSuggestion =
       service.suggestNextModelId(
         excludingModelId = AiModelCatalog.AI_STUDIO_FLASH.id,
-        keyStatus = keys,
         keyStatus = keys,
       )
     assertNotEquals(AiModelCatalog.AI_STUDIO_FLASH.id, nextSuggestion)
