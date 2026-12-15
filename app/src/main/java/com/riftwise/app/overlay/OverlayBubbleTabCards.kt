@@ -840,65 +840,6 @@ fun OverlayCoachCard(
       }
     }
 
-    // Dynamic AI Model Indicator & Quick Switcher
-    if (subMode == 1 || subMode == 2) {
-      val isLive = subMode == 2
-      val activeModelId = if (isLive) selectedLiveModelId else selectedCoachModelId
-      val activeSpec = remember(activeModelId) { AiModelCatalog.findById(activeModelId) }
-      Surface(
-        onClick = {
-          val candidates =
-            if (isLive) {
-              listOf(AiModelCatalog.AUTO_MODEL_ID) +
-                state.availableModels.filter { it.supportsVision }.map { it.id }
-            } else {
-              listOf(AiModelCatalog.AUTO_MODEL_ID) + state.availableModels.map { it.id }
-            }.distinct()
-          val currentIdx = candidates.indexOf(activeModelId)
-          val nextIdx = if (currentIdx >= 0) (currentIdx + 1) % candidates.size else 0
-          val nextModelId = candidates[nextIdx]
-          if (isLive) onSelectLiveModel(nextModelId) else onSelectCoachModel(nextModelId)
-        },
-        shape = RoundedCornerShape(8.dp),
-        color = palette.surface,
-        border = minimalSurfaceBorder(if (isLive) AdvantageEmerald else palette.secondary),
-        modifier = Modifier.fillMaxWidth().testTag("overlay_model_switcher_chip"),
-      ) {
-        Row(
-          modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp),
-          verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.SpaceBetween,
-        ) {
-          Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(5.dp),
-            modifier = Modifier.weight(1f, fill = false),
-          ) {
-            Icon(
-              imageVector = if (isLive) Icons.Default.CameraAlt else Icons.Default.AutoAwesome,
-              contentDescription = null,
-              tint = if (isLive) AdvantageEmerald else palette.secondary,
-              modifier = Modifier.size(13.dp),
-            )
-            Text(
-              text = if (isLive) "Vision: ${activeSpec.displayName}" else "AI: ${activeSpec.displayName}",
-              style = MaterialTheme.typography.labelSmall,
-              color = palette.textPrimary,
-              fontWeight = FontWeight.Medium,
-              maxLines = 1,
-              overflow = TextOverflow.Ellipsis,
-            )
-          }
-          Text(
-            text = if (lang == AppLanguage.TH) "แตะเปลี่ยน" else "Tap switch",
-            style = MaterialTheme.typography.labelSmall,
-            color = if (isLive) AdvantageEmerald else palette.secondary,
-            fontWeight = FontWeight.Bold,
-          )
-        }
-      }
-    }
-
     // Optional Inline Champion & Lane Selector Drawer (Zero Modal Windows)
     AnimatedVisibility(visible = showInlinePicker) {
       Surface(
@@ -1011,7 +952,7 @@ fun OverlayCoachCard(
         Row(
           modifier = Modifier.fillMaxWidth(),
           verticalAlignment = Alignment.CenterVertically,
-          horizontalArrangement = Arrangement.SpaceBetween,
+          horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
           Text(
             text = spotlightTitle,
@@ -1022,6 +963,38 @@ fun OverlayCoachCard(
             overflow = TextOverflow.Ellipsis,
             modifier = Modifier.weight(1f),
           )
+          if (subMode == 1 || subMode == 2) {
+            val isLive = subMode == 2
+            val activeModelId = if (isLive) selectedLiveModelId else selectedCoachModelId
+            val activeSpec = remember(activeModelId) { AiModelCatalog.findById(activeModelId) }
+            Surface(
+              onClick = {
+                val candidates =
+                  if (isLive) {
+                    listOf(AiModelCatalog.AUTO_MODEL_ID) +
+                      state.availableModels.filter { it.supportsVision }.map { it.id }
+                  } else {
+                    listOf(AiModelCatalog.AUTO_MODEL_ID) + state.availableModels.map { it.id }
+                  }.distinct()
+                val currentIdx = candidates.indexOf(activeModelId)
+                val nextIdx = if (currentIdx >= 0) (currentIdx + 1) % candidates.size else 0
+                val nextModelId = candidates[nextIdx]
+                if (isLive) onSelectLiveModel(nextModelId) else onSelectCoachModel(nextModelId)
+              },
+              shape = RoundedCornerShape(6.dp),
+              color = palette.surfaceHigh,
+              border = minimalSurfaceBorder(accentColor),
+              modifier = Modifier.testTag("overlay_model_switcher_chip"),
+            ) {
+              Text(
+                text = activeSpec.displayName.take(13),
+                style = MaterialTheme.typography.labelSmall,
+                color = accentColor,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+              )
+            }
+          }
           if (state.enemyContext.isNotEmpty()) {
             Row(horizontalArrangement = Arrangement.spacedBy(3.dp)) {
               state.enemyContext.take(3).forEach { enemy ->
