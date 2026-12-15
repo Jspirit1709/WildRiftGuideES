@@ -36,8 +36,8 @@ import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
 private const val TAG = "GameDataRepository"
-private const val SEED_ASSET_FILE = "data/patch_pack.json"
-private const val CURRENT_SEED_REVISION = 1
+private const val SEED_ASSET_FILE = "patch_7_3f_seed.json"
+private const val CURRENT_SEED_REVISION = 11
 
 sealed interface ImportResult {
   data class Success(val patchVersion: String, val validation: ValidationResult) : ImportResult
@@ -97,14 +97,33 @@ class GameDataRepository(
       result
     }
 
-  private suspend fun seedFromAssets(replaceExisting: Boolean = true): ImportResult =
-    try {
-      val json = context.assets.open(SEED_ASSET_FILE).bufferedReader().use { it.readText() }
-      importPatchJson(json, replaceExisting = replaceExisting)
-    } catch (e: Exception) {
-      Log.w(TAG, "No bundled seed asset or failed to seed: ${e.message}")
-      ImportResult.Invalid(e.localizedMessage ?: "Failed to read seed data")
+  private suspend fun seedFromAssets(replaceExisting: Boolean = true): ImportResult {
+    val candidates = listOf(
+      SEED_ASSET_FILE,
+      "data/patch_pack.json",
+    )
+    for (candidate in candidates) {
+      try {
+        val json = context.assets.open(candidate).bufferedReader().use { it.readText() }
+        val res = importPatchJson(json, replaceExisting = replaceExisting)
+        if (res is ImportResult.Success) return res
+      } catch (_: Exception) {}
     }
+    for (candidate in candidates) {
+      try {
+        val stream =
+          javaClass.classLoader?.getResourceAsStream(candidate)
+            ?: Thread.currentThread().contextClassLoader?.getResourceAsStream(candidate)
+        if (stream != null) {
+          val json = stream.bufferedReader().use { it.readText() }
+          val res = importPatchJson(json, replaceExisting = replaceExisting)
+          if (res is ImportResult.Success) return res
+        }
+      } catch (_: Exception) {}
+    }
+    Log.w(TAG, "No bundled seed asset or failed to seed: $candidates")
+    return ImportResult.Invalid("Failed to load seed asset from $candidates")
+  }
 
   suspend fun importPatchFromUri(uri: Uri): ImportResult =
     withContext(Dispatchers.IO) {

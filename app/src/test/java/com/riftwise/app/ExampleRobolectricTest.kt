@@ -962,6 +962,27 @@ class ExampleRobolectricTest {
       )
 
     v4OpenHelper.writableDatabase.use { rawDb ->
+      rawDb.execSQL("CREATE TABLE IF NOT EXISTS favorite_champions (championId TEXT NOT NULL PRIMARY KEY, addedAt INTEGER NOT NULL)")
+      rawDb.execSQL("CREATE TABLE IF NOT EXISTS saved_matchups (id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, myChampionId TEXT NOT NULL, lane TEXT NOT NULL, enemyIds TEXT NOT NULL, label TEXT NOT NULL, savedAt INTEGER NOT NULL)")
+      rawDb.execSQL(
+        """
+        CREATE TABLE IF NOT EXISTS custom_builds (
+          id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+          name TEXT NOT NULL,
+          championId TEXT NOT NULL,
+          lane TEXT NOT NULL,
+          starterItemId TEXT NOT NULL,
+          coreItemIds TEXT NOT NULL,
+          bootsId TEXT NOT NULL,
+          enchantId TEXT NOT NULL,
+          keystoneId TEXT NOT NULL,
+          minorRuneIds TEXT NOT NULL,
+          spellIds TEXT NOT NULL,
+          notes TEXT NOT NULL,
+          updatedAt INTEGER NOT NULL
+        )
+        """.trimIndent()
+      )
       rawDb.execSQL("INSERT INTO favorite_champions (championId, addedAt) VALUES ('sylas', 1700000000000)")
       rawDb.execSQL(
         "INSERT INTO saved_matchups (myChampionId, lane, enemyIds, label, savedAt) VALUES ('darius', 'BARON', '[\"malphite\"]', 'Top vs Malphite', 1700000000000)"
