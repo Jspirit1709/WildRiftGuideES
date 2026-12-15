@@ -288,11 +288,14 @@ class GeminiCoachService(
   }
 
   private suspend fun lookupCache(cacheKey: String, patchVersion: String): AiCoachCacheEntity? {
-    synchronized(memoryCache) {
-      val mem = memoryCache[cacheKey]
-      if (mem != null && mem.patchVersion == patchVersion) {
-        return mem
+    val memHit =
+      synchronized(memoryCache) {
+        val mem = memoryCache[cacheKey]
+        if (mem != null && mem.patchVersion == patchVersion) mem else null
       }
+    if (memHit != null) {
+      gameDao?.incrementCoachCacheHit(cacheKey, System.currentTimeMillis())
+      return memHit
     }
     val entity = gameDao?.getCoachCacheEntry(cacheKey) ?: return null
     if (entity.patchVersion != patchVersion) {
@@ -304,6 +307,7 @@ class GeminiCoachService(
       gameDao.deleteCoachCacheEntry(cacheKey)
       return null
     }
+    gameDao.incrementCoachCacheHit(cacheKey, System.currentTimeMillis())
     synchronized(memoryCache) { memoryCache[cacheKey] = entity }
     return entity
   }

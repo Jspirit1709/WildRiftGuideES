@@ -382,8 +382,8 @@ class ExampleRobolectricTest {
 
     composeTestRule
       .onNodeWithTag("champion_detail_lazy_column")
-      .performScrollToNode(hasTestTag("detail_item_essence_reaver"))
-    composeTestRule.onNodeWithTag("detail_item_essence_reaver").performClick()
+      .performScrollToNode(hasTestTag("detail_item_manamune"))
+    composeTestRule.onNodeWithTag("detail_item_manamune").performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("mini_info_box").assertIsDisplayed()
     composeTestRule.onNodeWithTag("mini_box_expand_button").performClick()
@@ -912,6 +912,45 @@ class ExampleRobolectricTest {
                     sourceType TEXT NOT NULL,
                     iconUrl TEXT NOT NULL,
                     tree TEXT NOT NULL
+                  )
+                  """.trimIndent()
+                )
+                db.execSQL(
+                  """
+                  CREATE TABLE IF NOT EXISTS favorite_champions (
+                    championId TEXT NOT NULL PRIMARY KEY,
+                    addedAt INTEGER NOT NULL
+                  )
+                  """.trimIndent()
+                )
+                db.execSQL(
+                  """
+                  CREATE TABLE IF NOT EXISTS saved_matchups (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    myChampionId TEXT NOT NULL,
+                    lane TEXT NOT NULL,
+                    enemyIds TEXT NOT NULL,
+                    label TEXT NOT NULL,
+                    savedAt INTEGER NOT NULL
+                  )
+                  """.trimIndent()
+                )
+                db.execSQL(
+                  """
+                  CREATE TABLE IF NOT EXISTS custom_builds (
+                    id INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                    name TEXT NOT NULL,
+                    championId TEXT NOT NULL,
+                    lane TEXT NOT NULL,
+                    starterItemId TEXT NOT NULL,
+                    coreItemIds TEXT NOT NULL,
+                    bootsId TEXT NOT NULL,
+                    enchantId TEXT NOT NULL,
+                    keystoneId TEXT NOT NULL,
+                    minorRuneIds TEXT NOT NULL,
+                    spellIds TEXT NOT NULL,
+                    notes TEXT NOT NULL,
+                    updatedAt INTEGER NOT NULL
                   )
                   """.trimIndent()
                 )
