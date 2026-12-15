@@ -522,21 +522,19 @@ fun CoachScreen(
         }
       }
 
-      // AI Model Switcher, Cache Counter & Free API Keys Bar (visible on AI & Live tabs)
-      if (selectedTab == 1 || selectedTab == 2) {
-        AiEngineControlStrip(
-          selectedModelId =
-            if (selectedTab == 2) state.selectedLiveModelId else state.selectedCoachModelId,
-          keyStatus = state.keyStatus,
-          cacheStats = state.cacheStats,
-          cooldownModelIds = state.cooldownModelIds,
-          forVision = selectedTab == 2,
-          language = lang,
-          onOpenModelPicker = { showModelPicker = true },
-          onOpenApiKeys = { showFreeKeysSheet = true },
-          onOpenCacheInfo = { showCacheInfoDialog = true },
-        )
-      }
+      // AI Model Switcher, Cache Counter & Free API Keys Bar (accessible across all Coach tabs)
+      AiEngineControlStrip(
+        selectedModelId =
+          if (selectedTab == 2) state.selectedLiveModelId else state.selectedCoachModelId,
+        keyStatus = state.keyStatus,
+        cacheStats = state.cacheStats,
+        cooldownModelIds = state.cooldownModelIds,
+        forVision = selectedTab == 2,
+        language = lang,
+        onOpenModelPicker = { showModelPicker = true },
+        onOpenApiKeys = { showFreeKeysSheet = true },
+        onOpenCacheInfo = { showCacheInfoDialog = true },
+      )
 
       // Optional TTS error banner (only shown if device TTS fails)
       speechState.errorMessage?.let { speechErr ->

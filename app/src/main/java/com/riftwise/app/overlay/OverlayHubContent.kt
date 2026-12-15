@@ -415,6 +415,11 @@ fun OverlayHubRootContent(
                       onToggleSpeak = coachVm::toggleSpeak,
                       onStartLiveCountdownScan = { onStartCountdownScan(CaptureTarget.LIVE_COACH) },
                       onInputFocusChanged = onInputFocusChanged,
+                      selectedCoachModelId = coachState.selectedCoachModelId,
+                      selectedLiveModelId = coachState.selectedLiveModelId,
+                      onSelectCoachModel = coachVm::selectCoachModel,
+                      onSelectLiveModel = coachVm::selectLiveModel,
+                      onClearLiveError = coachVm::clearLiveError,
                     )
                   }
 

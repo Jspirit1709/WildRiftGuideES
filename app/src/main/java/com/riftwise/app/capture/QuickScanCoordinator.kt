@@ -127,8 +127,10 @@ class QuickScanCoordinator(
         }
         repository.ensureSeeded()
         val catalog = repository.champions.first()
-        val lang = preferencesRepository.preferencesFlow.first().language
-        val outcome = scanner.scanUri(uri, catalog, lang)
+        val prefs = preferencesRepository.preferencesFlow.first()
+        val lang = prefs.language
+        val modelId = prefs.selectedLiveModelId
+        val outcome = scanner.scanUri(uri, catalog, lang, modelId)
         handleOutcome(outcome, lang)
       }
   }
@@ -153,8 +155,10 @@ class QuickScanCoordinator(
     }
     repository.ensureSeeded()
     val catalog = repository.champions.first()
-    val lang = preferencesRepository.preferencesFlow.first().language
-    val outcome = scanner.scanBitmap(bitmap, catalog, lang)
+    val prefs = preferencesRepository.preferencesFlow.first()
+    val lang = prefs.language
+    val modelId = prefs.selectedLiveModelId
+    val outcome = scanner.scanBitmap(bitmap, catalog, lang, modelId)
     handleOutcome(outcome, lang)
     return outcome
   }

@@ -115,6 +115,7 @@ fun SettingsScreen(
   onToggleMiniMode: (Boolean) -> Unit,
   onOpenMiniTutorial: () -> Unit = {},
   onSelectCoachModel: (String) -> Unit = {},
+  onSelectLiveModel: (String) -> Unit = {},
   onRefreshModels: () -> Unit = {},
   onAddCustomModel: (AiProviderId, String) -> Unit = { _, _ -> },
   onRemoveCustomModel: (String) -> Unit = {},
@@ -139,6 +140,7 @@ fun SettingsScreen(
   val inOverlay = LocalOverlayContainerMode.current
   val lang = preferences.language
   var showModelPicker by remember { mutableStateOf(false) }
+  var pickModelForVision by remember { mutableStateOf(false) }
   var showKeysSheet by remember { mutableStateOf(false) }
 
   Scaffold(
@@ -292,14 +294,15 @@ fun SettingsScreen(
         // AI Coach Free Models, External Keys & Persistent Cache
         item(key = "settings_ai_providers_section") {
           val activeSpec = AiModelCatalog.findById(preferences.selectedCoachModelId)
+          val activeLiveSpec = AiModelCatalog.findById(preferences.selectedLiveModelId)
           HextechCard(
             accentColor = palette.secondary,
             modifier = Modifier.testTag("settings_ai_providers_card"),
           ) {
             Text(
               text =
-                if (lang == AppLanguage.TH) "AI Coach: โมเดลฟรี, Key เสริม & แคชประหยัดโทเคน"
-                else "AI Coach: Free Models, Keys & Response Cache",
+                if (lang == AppLanguage.TH) "AI Coach & Vision: โมเดลฟรี, Key เสริม & แคชประหยัดโทเคน"
+                else "AI Coach & Vision: Free Models, Keys & Cache",
               style = MaterialTheme.typography.titleMedium,
               color = palette.secondary,
             )
@@ -307,11 +310,13 @@ fun SettingsScreen(
             Text(
               text =
                 if (lang == AppLanguage.TH) {
-                  "• โมเดลที่เลือก: ${activeSpec.displayName}\n" +
+                  "• โมเดลวิเคราะห์ (Text Coach): ${activeSpec.displayName}\n" +
+                    "• โมเดลสแกนภาพสด (Live Vision): ${activeLiveSpec.displayName}\n" +
                     "• Free API Key ที่ใส่แล้ว: ${keyStatus.configuredExternalCount}/3 (Groq / OpenRouter / AI Studio)\n" +
                     "• คำตอบที่แคชลงเครื่อง: ${cacheStats.entryCount} รายการ • ประหยัดซ้ำแล้ว ${cacheStats.totalHitsSaved} ครั้ง (0 โทเคน)"
                 } else {
-                  "• Active Model: ${activeSpec.displayName}\n" +
+                  "• Text Coach Model: ${activeSpec.displayName}\n" +
+                    "• Live Vision Model: ${activeLiveSpec.displayName}\n" +
                     "• External Free Keys: ${keyStatus.configuredExternalCount}/3 (Groq / OpenRouter / AI Studio)\n" +
                     "• Persistent Cache: ${cacheStats.entryCount} answers saved • ${cacheStats.totalHitsSaved} repeat hits served free"
                 },
@@ -324,7 +329,10 @@ fun SettingsScreen(
               verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
               Surface(
-                onClick = { showModelPicker = true },
+                onClick = {
+                  pickModelForVision = false
+                  showModelPicker = true
+                },
                 shape = RoundedCornerShape(10.dp),
                 color = palette.surfaceHigh,
                 border = minimalSurfaceBorder(palette.secondary),
@@ -338,9 +346,33 @@ fun SettingsScreen(
                   Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(16.dp))
                   Spacer(modifier = Modifier.width(6.dp))
                   Text(
-                    text = if (lang == AppLanguage.TH) "เลือกโมเดล AI" else "Select AI Model",
+                    text = if (lang == AppLanguage.TH) "โมเดลวิเคราะห์ (${activeSpec.displayName.take(12)})" else "Text Model (${activeSpec.displayName.take(12)})",
                     style = MaterialTheme.typography.labelLarge,
                     color = palette.secondary,
+                  )
+                }
+              }
+              Surface(
+                onClick = {
+                  pickModelForVision = true
+                  showModelPicker = true
+                },
+                shape = RoundedCornerShape(10.dp),
+                color = palette.surfaceHigh,
+                border = minimalSurfaceBorder(AdvantageEmerald),
+                modifier =
+                  Modifier.minimumInteractiveComponentSize().testTag("settings_select_vision_model_button"),
+              ) {
+                Row(
+                  modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
+                  verticalAlignment = Alignment.CenterVertically,
+                ) {
+                  Icon(Icons.Default.CameraAlt, contentDescription = null, tint = AdvantageEmerald, modifier = Modifier.size(16.dp))
+                  Spacer(modifier = Modifier.width(6.dp))
+                  Text(
+                    text = if (lang == AppLanguage.TH) "โมเดลสแกนภาพ (${activeLiveSpec.displayName.take(12)})" else "Vision Model (${activeLiveSpec.displayName.take(12)})",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = AdvantageEmerald,
                   )
                 }
               }
@@ -890,12 +922,15 @@ fun SettingsScreen(
 
   if (showModelPicker) {
     ModelPickerBottomSheet(
-      selectedModelId = preferences.selectedCoachModelId,
+      selectedModelId =
+        if (pickModelForVision) preferences.selectedLiveModelId else preferences.selectedCoachModelId,
       keyStatus = keyStatus,
       cooldownModelIds = cooldownModelIds,
-      forVision = false,
+      forVision = pickModelForVision,
       language = lang,
-      onSelectModel = onSelectCoachModel,
+      onSelectModel = { id ->
+        if (pickModelForVision) onSelectLiveModel(id) else onSelectCoachModel(id)
+      },
       onOpenApiKeys = { showKeysSheet = true },
       onDismiss = { showModelPicker = false },
       availableModels = availableModels,

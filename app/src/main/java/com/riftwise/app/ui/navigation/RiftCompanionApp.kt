@@ -795,6 +795,7 @@ fun RiftCompanionApp(appContainer: AppContainer) {
                   },
                   onOpenMiniTutorial = { showMiniTutorial = true },
                   onSelectCoachModel = coachVm::selectCoachModel,
+                  onSelectLiveModel = coachVm::selectLiveModel,
                   onRefreshModels = coachVm::refreshProviderModels,
                   onAddCustomModel = { prov, rawId -> coachVm.addCustomModel(prov, rawId, forVision = false) },
                   onRemoveCustomModel = coachVm::removeCustomModel,

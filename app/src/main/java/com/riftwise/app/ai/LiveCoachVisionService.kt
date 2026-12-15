@@ -111,16 +111,14 @@ class LiveCoachVisionService(
         }
       } catch (e: CancellationException) {
         if (e is TimeoutCancellationException) {
-          Log.w(TAG, "Live Coach ${spec.displayName} timed out", e)
+          Log.w(TAG, "Live Coach ${spec.displayName} timed out; attempting fallback", e)
           lastError = e
-          if (isManualLock) break
         } else {
           throw e
         }
       } catch (e: Exception) {
-        Log.w(TAG, "Live Coach ${spec.displayName} failed (${e::class.simpleName}): ${e.message}", e)
+        Log.w(TAG, "Live Coach ${spec.displayName} failed (${e::class.simpleName}): ${e.message}; attempting fallback", e)
         lastError = e
-        if (isManualLock) break
         if (!GeminiCoachService.shouldFallbackToSecondaryModel(e) &&
           GeminiCoachService.classifyError(e) == CoachErrorKind.NETWORK
         ) {
@@ -155,21 +153,7 @@ class LiveCoachVisionService(
     preferredModelId: String,
     keyStatus: ExternalApiKeyStatus,
   ): List<AiModelSpec> {
-    if (preferredModelId != AiModelCatalog.AUTO_MODEL_ID) {
-      val spec = AiModelCatalog.findById(preferredModelId)
-      if (!spec.supportsVision || spec.id == AiModelCatalog.AUTO_MODEL_ID) {
-        // Fallback smoothly to Auto Vision pool if user picked a text-only model for chat
-      } else {
-        if (spec.provider.requiresApiKey && !keyStatus.hasKeyFor(spec.provider)) return emptyList()
-        return listOf(spec)
-      }
-    }
-
-    return buildList {
-      if (false) {
-        add(AiModelCatalog.AI_STUDIO_FLASH)
-        add(AiModelCatalog.AI_STUDIO_FLASH)
-      }
+    val autoPool = buildList {
       if (keyStatus.hasAiStudioKey) {
         add(AiModelCatalog.AI_STUDIO_FLASH)
         add(AiModelCatalog.AI_STUDIO_FLASH_LITE)
@@ -177,7 +161,21 @@ class LiveCoachVisionService(
       if (keyStatus.hasGroqKey) {
         add(AiModelCatalog.GROQ_LLAMA4_SCOUT)
       }
+      AiModelCatalog.allKnownModels()
+        .filter { it.supportsVision && keyStatus.hasKeyFor(it.provider) }
+        .forEach { spec ->
+          if (!contains(spec)) add(spec)
+        }
     }
+
+    if (preferredModelId != AiModelCatalog.AUTO_MODEL_ID) {
+      val spec = AiModelCatalog.findById(preferredModelId)
+      if (spec.supportsVision && spec.id != AiModelCatalog.AUTO_MODEL_ID && keyStatus.hasKeyFor(spec.provider)) {
+        return listOf(spec) + autoPool.filter { it.id != spec.id }
+      }
+    }
+
+    return autoPool
   }
 
   internal fun parseAndResolve(

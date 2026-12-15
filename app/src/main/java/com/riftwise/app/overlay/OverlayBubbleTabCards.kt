@@ -1,6 +1,7 @@
 package com.riftwise.app.overlay
 
 import androidx.compose.animation.AnimatedVisibility
+import com.riftwise.app.data.ai.AiModelCatalog
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -611,6 +612,11 @@ fun OverlayCoachCard(
   onToggleSpeak: (String, String) -> Unit,
   onStartLiveCountdownScan: () -> Unit,
   onInputFocusChanged: (Boolean) -> Unit = {},
+  selectedCoachModelId: String = AiModelCatalog.AUTO_MODEL_ID,
+  selectedLiveModelId: String = AiModelCatalog.AUTO_MODEL_ID,
+  onSelectCoachModel: (String) -> Unit = {},
+  onSelectLiveModel: (String) -> Unit = {},
+  onClearLiveError: () -> Unit = {},
 ) {
   val palette = LocalRiftPalette.current
   val lang = preferences.language
@@ -834,6 +840,65 @@ fun OverlayCoachCard(
       }
     }
 
+    // Dynamic AI Model Indicator & Quick Switcher
+    if (subMode == 1 || subMode == 2) {
+      val isLive = subMode == 2
+      val activeModelId = if (isLive) selectedLiveModelId else selectedCoachModelId
+      val activeSpec = remember(activeModelId) { AiModelCatalog.findById(activeModelId) }
+      Surface(
+        onClick = {
+          val candidates =
+            if (isLive) {
+              listOf(AiModelCatalog.AUTO_MODEL_ID) +
+                state.availableModels.filter { it.supportsVision }.map { it.id }
+            } else {
+              listOf(AiModelCatalog.AUTO_MODEL_ID) + state.availableModels.map { it.id }
+            }.distinct()
+          val currentIdx = candidates.indexOf(activeModelId)
+          val nextIdx = if (currentIdx >= 0) (currentIdx + 1) % candidates.size else 0
+          val nextModelId = candidates[nextIdx]
+          if (isLive) onSelectLiveModel(nextModelId) else onSelectCoachModel(nextModelId)
+        },
+        shape = RoundedCornerShape(8.dp),
+        color = palette.surface,
+        border = minimalSurfaceBorder(if (isLive) AdvantageEmerald else palette.secondary),
+        modifier = Modifier.fillMaxWidth().testTag("overlay_model_switcher_chip"),
+      ) {
+        Row(
+          modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp),
+          verticalAlignment = Alignment.CenterVertically,
+          horizontalArrangement = Arrangement.SpaceBetween,
+        ) {
+          Row(
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
+            modifier = Modifier.weight(1f, fill = false),
+          ) {
+            Icon(
+              imageVector = if (isLive) Icons.Default.CameraAlt else Icons.Default.AutoAwesome,
+              contentDescription = null,
+              tint = if (isLive) AdvantageEmerald else palette.secondary,
+              modifier = Modifier.size(13.dp),
+            )
+            Text(
+              text = if (isLive) "Vision: ${activeSpec.displayName}" else "AI: ${activeSpec.displayName}",
+              style = MaterialTheme.typography.labelSmall,
+              color = palette.textPrimary,
+              fontWeight = FontWeight.Medium,
+              maxLines = 1,
+              overflow = TextOverflow.Ellipsis,
+            )
+          }
+          Text(
+            text = if (lang == AppLanguage.TH) "แตะเปลี่ยน" else "Tap switch",
+            style = MaterialTheme.typography.labelSmall,
+            color = if (isLive) AdvantageEmerald else palette.secondary,
+            fontWeight = FontWeight.Bold,
+          )
+        }
+      }
+    }
+
     // Optional Inline Champion & Lane Selector Drawer (Zero Modal Windows)
     AnimatedVisibility(visible = showInlinePicker) {
       Surface(
@@ -977,6 +1042,67 @@ fun OverlayCoachCard(
           overflow = TextOverflow.Ellipsis,
           modifier = Modifier.testTag("overlay_coach_spotlight_text"),
         )
+      }
+    }
+
+    // Live Vision Scan Error Recovery Card
+    if (subMode == 2 && liveState.errorMessage != null) {
+      Surface(
+        shape = RoundedCornerShape(10.dp),
+        color = ThreatCrimson.copy(alpha = 0.14f),
+        border = minimalSurfaceBorder(ThreatCrimson),
+        modifier = Modifier.fillMaxWidth().testTag("overlay_live_error_card"),
+      ) {
+        Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+          Text(
+            text = liveState.errorMessage.orEmpty(),
+            style = MaterialTheme.typography.bodySmall,
+            color = ThreatCrimson,
+          )
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            Surface(
+              onClick = {
+                onClearLiveError()
+                onStartLiveCountdownScan()
+              },
+              shape = RoundedCornerShape(8.dp),
+              color = AdvantageEmerald,
+              modifier = Modifier.weight(1f),
+            ) {
+              Text(
+                text = if (lang == AppLanguage.TH) "ลองสแกนใหม่" else "Retry Scan",
+                style = MaterialTheme.typography.labelSmall,
+                color = Color(0xFF03170D),
+                fontWeight = FontWeight.Bold,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                modifier = Modifier.padding(vertical = 6.dp),
+              )
+            }
+            Surface(
+              onClick = {
+                onSelectLiveModel(AiModelCatalog.AUTO_MODEL_ID)
+                onClearLiveError()
+              },
+              shape = RoundedCornerShape(8.dp),
+              color = palette.surfaceHigh,
+              border = minimalSurfaceBorder(palette.secondary),
+              modifier = Modifier.weight(1f),
+            ) {
+              Text(
+                text = if (lang == AppLanguage.TH) "สลับเป็น Auto" else "Use Auto",
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.secondary,
+                fontWeight = FontWeight.Bold,
+                textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                modifier = Modifier.padding(vertical = 6.dp),
+              )
+            }
+          }
+        }
       }
     }
 

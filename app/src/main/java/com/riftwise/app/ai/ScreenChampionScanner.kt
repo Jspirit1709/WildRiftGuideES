@@ -42,6 +42,7 @@ class ScreenChampionScanner(
     uri: Uri,
     catalog: List<ChampionData>,
     language: AppLanguage,
+    preferredModelId: String = AiModelCatalog.AUTO_MODEL_ID,
   ): ScreenScanOutcome {
     val bitmap =
       withContext(Dispatchers.IO) { decodeScaledBitmapFromUri(uri) }
@@ -52,110 +53,112 @@ class ScreenChampionScanner(
             "Could not decode screenshot image. Please capture or pick the image again."
           }
         )
-    return scanBitmap(bitmap, catalog, language)
+    return scanBitmap(bitmap, catalog, language, preferredModelId)
   }
 
   suspend fun scanBitmap(
     sourceBitmap: Bitmap,
     catalog: List<ChampionData>,
     language: AppLanguage,
+    preferredModelId: String = AiModelCatalog.AUTO_MODEL_ID,
   ): ScreenScanOutcome {
-    val apiKey = SecureApiKeyStore.getKey(context.applicationContext, AiProviderId.GOOGLE_AI_STUDIO).orEmpty().trim()
-    if (apiKey.isEmpty()) {
+    val keyStore = SecureApiKeyStore(context.applicationContext)
+    val keyStatus = keyStore.keyStatusFlow.value
+
+    val candidates = buildVisionCandidates(preferredModelId, keyStatus)
+    if (candidates.isEmpty()) {
       return ScreenScanOutcome.Failure(
         if (language == AppLanguage.TH) {
-          "ยังไม่ได้ตั้งค่า Gemini API Key (BYOK) ในหน้า Settings จึงยังไม่สามารถสแกนภาพด้วย AI ได้"
+          "ยังไม่ได้ตั้งค่า Free API Key ที่รองรับการสแกนภาพ (AI Studio, Groq Vision หรือ OpenRouter) กรุณาใส่ Key ในหน้า Settings"
         } else {
-          "Gemini API Key (BYOK) is not configured in Settings, so AI vision scan is unavailable."
+          "No vision-capable AI model available. Add an AI Studio, Groq, or OpenRouter key in Settings."
         }
       )
     }
 
-    val scaledBitmap =
-      withContext(Dispatchers.Default) { prepareScaledBitmap(sourceBitmap) }
-
+    val scaledBitmap = withContext(Dispatchers.Default) { prepareScaledBitmap(sourceBitmap) }
     val prompt = buildVisionPrompt(language)
-    var primaryError: Exception? = null
-    try {
-      val rawJson =
-        withTimeout(35_000L) {
-          externalClient.generateVisionJson(
-            spec = AiModelCatalog.AI_STUDIO_FLASH,
-            apiKey = apiKey,
-            bitmap = scaledBitmap,
-            prompt = prompt,
-          )
-        }.trim()
-      if (rawJson.isNotEmpty()) {
-        val parsed = parseRawPayload(rawJson)
-        val matched = matcher.resolve(parsed, catalog)
-        return ScreenScanOutcome.Success(matched)
-      }
-    } catch (e: TimeoutCancellationException) {
-      Log.w(TAG, "Primary vision scan timed out; trying fallback lite model", e)
-      primaryError = e
-    } catch (e: CancellationException) {
-      throw e
-    } catch (e: Exception) {
-      if (GeminiCoachService.shouldFallbackToSecondaryModel(e)) {
-        Log.w(TAG, "Primary vision scan failed (${e::class.simpleName}); trying fallback", e)
-        primaryError = e
-      } else {
-        Log.e(TAG, "Vision scan failed on primary model", e)
-        return ScreenScanOutcome.Failure(GeminiCoachService.buildDetailedErrorMessage(e, language))
+    var lastError: Exception? = null
+
+    for (spec in candidates) {
+      val apiKey = keyStore.getKey(spec.provider).orEmpty().trim()
+      if (apiKey.isEmpty()) continue
+
+      try {
+        val rawJson =
+          withTimeout(35_000L) {
+            externalClient.generateVisionJson(
+              spec = spec,
+              apiKey = apiKey,
+              bitmap = scaledBitmap,
+              prompt = prompt,
+            )
+          }.trim()
+
+        if (rawJson.isNotEmpty()) {
+          val parsed = parseRawPayload(rawJson)
+          val matched = matcher.resolve(parsed, catalog)
+          return ScreenScanOutcome.Success(matched)
+        }
+      } catch (e: CancellationException) {
+        if (e is TimeoutCancellationException) {
+          Log.w(TAG, "Vision scan with ${spec.displayName} timed out; attempting fallback", e)
+          lastError = e
+        } else {
+          throw e
+        }
+      } catch (e: Exception) {
+        Log.w(TAG, "Vision scan with ${spec.displayName} failed (${e::class.simpleName}): ${e.message}; attempting fallback", e)
+        lastError = e
+        if (!GeminiCoachService.shouldFallbackToSecondaryModel(e) &&
+          GeminiCoachService.classifyError(e) == CoachErrorKind.NETWORK
+        ) {
+          break
+        }
       }
     }
 
-    // Fallback model attempt
-    return try {
-      val liteSpec =
-        AiModelCatalog.buildDynamicSpec(
-          provider = AiProviderId.GOOGLE_AI_STUDIO,
-          remoteId = "gemini-2.5-flash-lite",
-          displayName = "Gemini 2.5 Flash-Lite",
-          supportsVision = true,
-        )
-      val rawJson =
-        withTimeout(25_000L) {
-          externalClient.generateVisionJson(
-            spec = liteSpec,
-            apiKey = apiKey,
-            bitmap = scaledBitmap,
-            prompt = prompt,
-          )
-        }.trim()
-      if (rawJson.isEmpty()) {
-        ScreenScanOutcome.Failure(
-          if (language == AppLanguage.TH) {
-            "ไม่พบข้อมูลแชมเปี้ยนในภาพหน้าจอ กรุณาลองแคปให้เห็นหน้าต่างเลือกตัวชัดเจนขึ้น"
-          } else {
-            "No champion data returned from screenshot. Capture a clearer view of champion select or loading screen."
-          }
-        )
-      } else {
-        val parsed = parseRawPayload(rawJson)
-        val matched = matcher.resolve(parsed, catalog)
-        ScreenScanOutcome.Success(matched)
-      }
-    } catch (e: TimeoutCancellationException) {
-      val prior = primaryError
-      if (prior != null && GeminiCoachService.classifyError(prior) == CoachErrorKind.QUOTA_LIMIT) {
-        ScreenScanOutcome.Failure(GeminiCoachService.buildDetailedErrorMessage(prior, language))
-      } else {
-        ScreenScanOutcome.Failure(
-          if (language == AppLanguage.TH) {
-            "หมดเวลาสแกนภาพหน้าจอ (60 วินาที) กรุณาลองใหม่อีกครั้ง"
-          } else {
-            "Screenshot scan timed out after 60 seconds. Please retry."
-          }
-        )
-      }
-    } catch (e: CancellationException) {
-      throw e
-    } catch (e: Exception) {
-      Log.e(TAG, "Vision scan fallback failed", e)
-      ScreenScanOutcome.Failure(GeminiCoachService.buildDetailedErrorMessage(e, language))
+    val err = lastError
+    return if (err != null) {
+      ScreenScanOutcome.Failure(GeminiCoachService.buildDetailedErrorMessage(err, language))
+    } else {
+      ScreenScanOutcome.Failure(
+        if (language == AppLanguage.TH) {
+          "ไม่พบข้อมูลแชมเปี้ยนในภาพหน้าจอ กรุณาลองแคปให้เห็นหน้าต่างเลือกตัวชัดเจนขึ้น"
+        } else {
+          "No champion data returned from screenshot. Capture a clearer view of champion select or loading screen."
+        }
+      )
     }
+  }
+
+  private fun buildVisionCandidates(
+    preferredModelId: String,
+    keyStatus: ExternalApiKeyStatus,
+  ): List<AiModelSpec> {
+    val autoPool = buildList {
+      if (keyStatus.hasAiStudioKey) {
+        add(AiModelCatalog.AI_STUDIO_FLASH)
+        add(AiModelCatalog.AI_STUDIO_FLASH_LITE)
+      }
+      if (keyStatus.hasGroqKey) {
+        add(AiModelCatalog.GROQ_LLAMA4_SCOUT)
+      }
+      AiModelCatalog.allKnownModels()
+        .filter { it.supportsVision && keyStatus.hasKeyFor(it.provider) }
+        .forEach { spec ->
+          if (!contains(spec)) add(spec)
+        }
+    }
+
+    if (preferredModelId != AiModelCatalog.AUTO_MODEL_ID) {
+      val spec = AiModelCatalog.findById(preferredModelId)
+      if (spec.supportsVision && spec.id != AiModelCatalog.AUTO_MODEL_ID && keyStatus.hasKeyFor(spec.provider)) {
+        return listOf(spec) + autoPool.filter { it.id != spec.id }
+      }
+    }
+
+    return autoPool
   }
 
   private fun parseRawPayload(jsonString: String): RawChampionScanPayload {

@@ -466,7 +466,7 @@ fun QuickScanBottomSheet(
         }
       }
 
-      // Error message if any
+      // Error message if any with dismiss action
       state.errorMessage?.let { err ->
         Surface(
           shape = MaterialTheme.shapes.small,
@@ -474,12 +474,28 @@ fun QuickScanBottomSheet(
           border = minimalSurfaceBorder(ThreatCrimson.copy(alpha = 0.6f)),
           modifier = Modifier.fillMaxWidth().testTag("quick_scan_error_card"),
         ) {
-          Text(
-            text = err,
-            style = MaterialTheme.typography.bodySmall,
-            color = ThreatCrimson,
-            modifier = Modifier.padding(10.dp),
-          )
+          Column(modifier = Modifier.padding(10.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+            Text(
+              text = err,
+              style = MaterialTheme.typography.bodySmall,
+              color = ThreatCrimson,
+            )
+            Surface(
+              onClick = { coordinator.clearError() },
+              shape = RoundedCornerShape(6.dp),
+              color = palette.surfaceHigh,
+              border = minimalSurfaceBorder(palette.secondary),
+              modifier = Modifier.align(Alignment.End),
+            ) {
+              Text(
+                text = if (language == AppLanguage.TH) "ปิดข้อความ" else "Dismiss",
+                style = MaterialTheme.typography.labelSmall,
+                color = palette.secondary,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+              )
+            }
+          }
         }
       }
 
