@@ -77,7 +77,31 @@ import org.robolectric.annotation.Config
 @Config(sdk = [34])
 class ExampleRobolectricTest {
 
-  @get:Rule val composeTestRule = createAndroidComposeRule<MainActivity>()
+  private val innerComposeRule = createAndroidComposeRule<MainActivity>()
+
+  @get:Rule
+  val ruleChain: org.junit.rules.RuleChain =
+    org.junit.rules.RuleChain.outerRule(
+      org.junit.rules.TestRule { base, _ ->
+        object : org.junit.runners.model.Statement() {
+          override fun evaluate() {
+            val appContext = ApplicationProvider.getApplicationContext<Context>()
+            val activityInfo =
+              android.content.pm.ActivityInfo().apply {
+                name = MainActivity::class.java.name
+                packageName = appContext.packageName
+                exported = true
+              }
+            org.robolectric.Shadows.shadowOf(appContext.packageManager)
+              .addOrUpdateActivity(activityInfo)
+            base.evaluate()
+          }
+        }
+      }
+    ).around(innerComposeRule)
+
+  private val composeTestRule
+    get() = innerComposeRule
 
   @Before
   fun resetSharedPreferences() {
