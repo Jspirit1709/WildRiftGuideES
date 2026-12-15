@@ -226,14 +226,30 @@ class PostGameVisionService(
     )
   }
 
-  @Suppress("UNCHECKED_CAST")
-  internal fun parseScoreboardDraft(jsonString: String, catalog: List<ChampionData>): PostGameScanDraft =
-    PostGameVisionHelpers.parseScoreboardDraft(jsonString, catalog, matcher)
+  private fun parseScoreboardDraft(
+    jsonString: String,
+    champions: List<ChampionData>,
+    items: List<ItemData>,
+    fallbackChampion: ChampionData?,
+    fallbackLane: Lane,
+    usedModelLabel: String,
+    language: AppLanguage,
+  ): PostGameScanDraft =
+    PostGameVisionHelpers.parseScoreboardDraft(
+      jsonString = jsonString,
+      champions = champions,
+      items = items,
+      fallbackChampion = fallbackChampion,
+      fallbackLane = fallbackLane,
+      usedModelLabel = usedModelLabel,
+      language = language,
+    )
 
   private fun buildOfflineThreeLessons(
     draft: PostGameScanDraft,
+    report: BuildAccuracyReport?,
     language: AppLanguage,
-  ): List<String> = PostGameVisionHelpers.buildOfflineThreeLessons(draft, language)
+  ): List<String> = PostGameVisionHelpers.buildOfflineThreeLessons(draft, report, language)
 
   private fun buildVisionCandidates(
     preferredModelId: String,
@@ -246,6 +262,16 @@ class PostGameVisionService(
   private fun prepareScaledBitmap(source: Bitmap): Bitmap =
     PostGameVisionHelpers.prepareScaledBitmap(source)
 
-  private fun buildScoreboardPrompt(language: AppLanguage): String =
-    PostGameVisionHelpers.buildScoreboardPrompt(language)
+  private fun buildScoreboardPrompt(
+    fallbackChampion: ChampionData?,
+    fallbackLane: Lane,
+    patchVersion: String,
+    language: AppLanguage,
+  ): String =
+    PostGameVisionHelpers.buildScoreboardPrompt(
+      fallbackChampion = fallbackChampion,
+      fallbackLane = fallbackLane,
+      patchVersion = patchVersion,
+      language = language,
+    )
 }

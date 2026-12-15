@@ -154,7 +154,7 @@ internal object CoachPromptAndErrorUtils {
     fun buildDetailedErrorMessage(e: Throwable, language: AppLanguage): String {
       val raw = e.localizedMessage ?: e.message ?: e::class.simpleName.orEmpty()
       return when (classifyError(e)) {
-        CoachErrorKind.APP_CHECK, CoachErrorKind.CONTENT_BLOCKED, CoachErrorKind.UNKNOWN ->
+        CoachErrorKind.APP_CHECK, CoachErrorKind.CONTENT_BLOCKED, CoachErrorKind.UNKNOWN, CoachErrorKind.OTHER ->
           if (language == AppLanguage.TH) {
             "การยืนยันสิทธิ์ BYOK App Check ไม่ผ่าน ($raw) คุณสามารถใส่ Key ฟรี (Groq / OpenRouter / AI Studio) หรือใช้ 'คู่มือโค้ชออฟไลน์' ได้ทันที"
           } else {

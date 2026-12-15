@@ -131,7 +131,7 @@ class GeminiCoachService(
       val accumulated = StringBuilder()
 
       try {
-        val apiKey = secureKeyStore?.getKey(context, modelSpec.provider).orEmpty()
+        val apiKey = secureKeyStore?.getKey(modelSpec.provider).orEmpty()
         if (apiKey.isBlank()) {
           throw ExternalAiHttpException(401, modelSpec.provider, "Missing saved API key")
         }

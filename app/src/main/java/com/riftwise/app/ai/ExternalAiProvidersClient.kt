@@ -5,7 +5,8 @@ import android.util.Base64
 import com.riftwise.app.data.ai.*
 import com.riftwise.app.ai.ExternalAiModelDiscoveryUtils.extractAiStudioText
 import com.riftwise.app.ai.ExternalAiModelDiscoveryUtils.extractErrorMessage
-import com.riftwise.app.ai.ExternalAiModelDiscoveryUtils.extractOpenAiText
+import com.riftwise.app.ai.ExternalAiModelDiscoveryUtils.extractOpenAiDeltaText
+import com.riftwise.app.ai.ExternalAiModelDiscoveryUtils.extractOpenAiFullText
 import com.riftwise.app.ai.ExternalAiModelDiscoveryUtils.stripCodeFence
 import com.riftwise.app.ai.ExternalAiModelDiscoveryUtils.toJson
 import com.riftwise.app.data.model.AppLanguage

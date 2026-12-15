@@ -145,12 +145,40 @@ object AiModelCatalog {
       supportsVision = false,
     )
 
+  val AI_STUDIO_FLASH_LITE =
+    AiModelSpec(
+      id = "aistudio:gemini-2.5-flash-lite",
+      provider = AiProviderId.GOOGLE_AI_STUDIO,
+      remoteModelId = "gemini-2.5-flash-lite",
+      displayName = "Gemini 2.5 Flash-Lite (AI Studio)",
+      shortBadge = "2.5 Lite",
+      descTh = "รุ่นประหยัดและเร็วมากสำหรับสแกนภาพและข้อความผ่าน AI Studio",
+      descEn = "Fast, lightweight Gemini 2.5 Flash-Lite via Google AI Studio.",
+      supportsText = true,
+      supportsVision = true,
+    )
+
+  val GROQ_LLAMA4_SCOUT =
+    AiModelSpec(
+      id = "groq:meta-llama/llama-4-scout-17b-16e-instruct",
+      provider = AiProviderId.GROQ,
+      remoteModelId = "meta-llama/llama-4-scout-17b-16e-instruct",
+      displayName = "Llama 4 Scout Vision (Groq)",
+      shortBadge = "Scout Vision",
+      descTh = "โมเดล Vision ความเร็วสูงบน Groq LPU",
+      descEn = "High-speed multimodal Llama 4 Scout on Groq LPU.",
+      supportsText = true,
+      supportsVision = true,
+    )
+
   val ALL_MODELS =
     listOf(
       AUTO_SPEC,
       AI_STUDIO_FLASH,
+      AI_STUDIO_FLASH_LITE,
       GROQ_LLAMA_70B,
       GROQ_LLAMA_8B,
+      GROQ_LLAMA4_SCOUT,
       OPENROUTER_FREE,
     )
 
@@ -193,6 +221,5 @@ object AiModelCatalog {
   }
 }
 
-typealias ApiKeyTestResult = com.riftwise.app.ai.ApiKeyTestResult
 typealias CoachErrorKind = com.riftwise.app.ai.CoachErrorKind
 

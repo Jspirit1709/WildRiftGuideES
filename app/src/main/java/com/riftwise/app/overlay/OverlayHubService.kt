@@ -1,6 +1,5 @@
 package com.riftwise.app.overlay
 
-import com.riftwise.app.R
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -33,7 +32,6 @@ import androidx.compose.ui.platform.ViewCompositionStrategy
 import androidx.core.app.NotificationCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.riftwise.app.MainActivity
-import com.riftwise.app.R
 import com.riftwise.app.capture.CaptureTarget
 import com.riftwise.app.capture.QuickCaptureActivity
 import com.riftwise.app.capture.QuickCaptureService

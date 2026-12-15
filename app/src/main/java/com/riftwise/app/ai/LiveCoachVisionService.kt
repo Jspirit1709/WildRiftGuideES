@@ -89,7 +89,7 @@ class LiveCoachVisionService(
 
     for (spec in candidates) {
       try {
-        val apiKey = secureKeyStore?.getKey(context, spec.provider).orEmpty()
+        val apiKey = secureKeyStore?.getKey(spec.provider).orEmpty()
         if (apiKey.isBlank()) {
           throw ExternalAiHttpException(401, spec.provider, "Missing saved API key")
         }
@@ -187,7 +187,7 @@ class LiveCoachVisionService(
     fallbackLane: Lane,
     usedModelLabel: String = "",
   ): LiveCoachAnalysisResult {
-    val json = JSONObject(ExternalAiProvidersClient.stripCodeFence(jsonString))
+    val json = JSONObject(ExternalAiModelDiscoveryUtils.stripCodeFence(jsonString))
     val rawPhase = json.optString("screenPhase", "UNKNOWN")
     val phase =
       when (rawPhase.uppercase()) {

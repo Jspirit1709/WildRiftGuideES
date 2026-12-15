@@ -1,7 +1,6 @@
 package com.riftwise.app.capture
 
 import android.app.Activity
-import com.riftwise.app.R
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -28,7 +27,6 @@ import android.util.Log
 import android.view.WindowManager
 import androidx.core.app.NotificationCompat
 import com.riftwise.app.MainActivity
-import com.riftwise.app.R
 import com.riftwise.app.core.AppContainer
 import com.riftwise.app.ai.ScreenScanOutcome
 import com.riftwise.app.data.model.OverlayHubTab
