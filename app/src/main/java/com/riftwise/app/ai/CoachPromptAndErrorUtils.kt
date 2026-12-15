@@ -57,6 +57,7 @@ enum class CoachErrorKind {
   CONTENT_BLOCKED,
   APP_CHECK,
   UNKNOWN,
+  OTHER,
 }
 
 

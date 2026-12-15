@@ -15,7 +15,7 @@ object ChampionComboSynergyEngine {
   }
 
   fun getCombosForChampion(champion: ChampionData): List<ChampionComboEntry> {
-    SIGNATURE_COMBOS[champion.id]?.let { curated ->
+    CURATED_COMBOS[champion.id]?.let { curated ->
       if (curated.isNotEmpty()) return curated
     }
     return synthesizeCombosFromKit(champion)
@@ -296,7 +296,7 @@ object ChampionComboSynergyEngine {
       "ori" to emptyList(),
     )
 
-  private fun curatedPartnersFor(
+  internal fun curatedPartnersFor(
     champion: ChampionData,
     byId: Map<String, ChampionData>,
   ): List<TeamSynergyPartner> {
@@ -318,10 +318,16 @@ object ChampionComboSynergyEngine {
     return emptyList()
   }
 
+  fun getTeamSynergies(
+    myChampion: ChampionData,
+    allChampions: List<ChampionData>,
+    limit: Int = 5,
+  ): List<TeamSynergyPartner> = TeamSynergyEngine.getTeamSynergies(myChampion, allChampions, limit)
 
   fun getTeamSynergies(
     myChampion: ChampionData,
     myLane: Lane,
     allChampions: List<ChampionData>,
-  ): List<TeamSynergyPartner> = TeamSynergyEngine.getTeamSynergies(myChampion, myLane, allChampions)
+    limit: Int = 5,
+  ): List<TeamSynergyPartner> = TeamSynergyEngine.getTeamSynergies(myChampion, allChampions, limit)
 }

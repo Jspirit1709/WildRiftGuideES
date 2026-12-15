@@ -15,7 +15,7 @@ internal object TeamSynergyEngine {
     if (allChampions.isEmpty()) return emptyList()
     val byId = allChampions.associateBy { it.id }
 
-    val curated = curatedPartnersFor(champion, byId)
+    val curated = ChampionComboSynergyEngine.curatedPartnersFor(champion, byId)
     val curatedIds = curated.map { it.champion.id }.toSet()
 
     val myPrimaryLane = champion.lanes.firstOrNull()

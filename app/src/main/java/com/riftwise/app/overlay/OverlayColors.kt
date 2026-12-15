@@ -1,16 +1,18 @@
 package com.riftwise.app.overlay
 
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
-import com.riftwise.app.ui.theme.DW
+import com.riftwise.app.ui.components.DW
 
 /** ARGB colors for the View-based overlay, read from the active app theme. */
 object OverlayColors {
-  val bg: Int get() = DW.palette.obsidian.toArgb()
-  val card: Int get() = DW.palette.scale.toArgb()
-  val cardTranslucent: Int get() = DW.palette.scale.copy(alpha = 0.9f).toArgb()
-  val accent: Int get() = DW.palette.ember.toArgb()
-  val ally: Int get() = DW.palette.ocean.toArgb()
-  val enemy: Int get() = DW.palette.infernal.toArgb()
-  val text: Int get() = DW.palette.text.toArgb()
-  val textDim: Int get() = DW.palette.textDim.toArgb()
+  private val scaleColor = Color(0xFF091428)
+  val bg: Int get() = DW.Obsidian.toArgb()
+  val card: Int get() = scaleColor.toArgb()
+  val cardTranslucent: Int get() = scaleColor.copy(alpha = 0.9f).toArgb()
+  val accent: Int get() = DW.Ember.toArgb()
+  val ally: Int get() = DW.Ocean.toArgb()
+  val enemy: Int get() = DW.Infernal.toArgb()
+  val text: Int get() = DW.Text.toArgb()
+  val textDim: Int get() = DW.TextDim.toArgb()
 }

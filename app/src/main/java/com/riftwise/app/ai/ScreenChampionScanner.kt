@@ -11,8 +11,8 @@ import com.riftwise.app.domain.ChampionScanMatchResult
 import com.riftwise.app.domain.ChampionScanMatcher
 import com.riftwise.app.domain.RawChampionScanPayload
 import com.riftwise.app.core.SecureApiKeyStore
+import com.riftwise.app.data.ai.AiModelCatalog
 import com.riftwise.app.data.ai.AiProviderId
-import okhttp3.OkHttpClient
 import java.io.ByteArrayOutputStream
 import kotlin.math.max
 import kotlin.math.roundToInt
@@ -36,59 +36,7 @@ class ScreenChampionScanner(
   private val context: Context,
   private val matcher: ChampionScanMatcher = ChampionScanMatcher(),
 ) {
-  private val scanSchema =
-    Schema.obj(
-      properties =
-        mapOf(
-          "screenType" to
-            Schema.enumeration(
-              values = listOf("CHAMP_SELECT", "LOADING_SCREEN", "SCOREBOARD", "UNKNOWN"),
-              description = "Type of Wild Rift screen shown in the screenshot",
-            ),
-          "myChampionName" to
-            Schema.string(
-              description =
-                "Exact English name of the player's own highlighted champion if clearly identifiable, else empty string",
-              nullable = true,
-            ),
-          "detectedLane" to
-            Schema.enumeration(
-              values = listOf("BARON", "MID", "DRAGON", "SUPPORT", "JUNGLE", "UNKNOWN"),
-              description = "Detected lane of the player if visible, else UNKNOWN",
-            ),
-          "allies" to
-            Schema.array(
-              items =
-                Schema.string(
-                  description =
-                    "Exact English Wild Rift champion name for each picked allied slot only"
-                ),
-              description =
-                "Allied team picked champions only. Skip any empty, picking, or unpicked slots.",
-            ),
-          "enemies" to
-            Schema.array(
-              items =
-                Schema.string(
-                  description =
-                    "Exact English Wild Rift champion name for each picked enemy slot only"
-                ),
-              description =
-                "Enemy team picked champions only. Skip any empty, picking, unpicked slots, and small ban icons.",
-            ),
-          "skippedEmptySlots" to
-            Schema.integer(
-              description = "Count of player slots that have not picked a champion yet and were skipped"
-            ),
-          "confidenceNote" to
-            Schema.string(
-              description = "Short 1-sentence note describing what was detected or skipped"
-            ),
-        ),
-      optionalProperties = listOf("myChampionName", "confidenceNote"),
-    )
-
-  private val externalClient by lazy { ExternalAiProvidersClient(OkHttpClient()) }
+  private val externalClient by lazy { ExternalAiProvidersClient() }
 
   suspend fun scanUri(
     uri: Uri,
@@ -112,7 +60,7 @@ class ScreenChampionScanner(
     catalog: List<ChampionData>,
     language: AppLanguage,
   ): ScreenScanOutcome {
-    val apiKey = SecureApiKeyStore.getKey(context.applicationContext, AiProviderId.GEMINI).orEmpty().trim()
+    val apiKey = SecureApiKeyStore.getKey(context.applicationContext, AiProviderId.GOOGLE_AI_STUDIO).orEmpty().trim()
     if (apiKey.isEmpty()) {
       return ScreenScanOutcome.Failure(
         if (language == AppLanguage.TH) {
@@ -132,9 +80,8 @@ class ScreenChampionScanner(
       val rawJson =
         withTimeout(35_000L) {
           externalClient.generateVisionJson(
-            provider = AiProviderId.GEMINI,
+            spec = AiModelCatalog.AI_STUDIO_FLASH,
             apiKey = apiKey,
-            model = "gemini-2.5-flash",
             bitmap = scaledBitmap,
             prompt = prompt,
           )
@@ -161,12 +108,18 @@ class ScreenChampionScanner(
 
     // Fallback model attempt
     return try {
+      val liteSpec =
+        AiModelCatalog.buildDynamicSpec(
+          provider = AiProviderId.GOOGLE_AI_STUDIO,
+          remoteId = "gemini-2.5-flash-lite",
+          displayName = "Gemini 2.5 Flash-Lite",
+          supportsVision = true,
+        )
       val rawJson =
         withTimeout(25_000L) {
           externalClient.generateVisionJson(
-            provider = AiProviderId.GEMINI,
+            spec = liteSpec,
             apiKey = apiKey,
-            model = "gemini-2.5-flash-lite",
             bitmap = scaledBitmap,
             prompt = prompt,
           )

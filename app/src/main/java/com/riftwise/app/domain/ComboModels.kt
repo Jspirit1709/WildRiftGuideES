@@ -65,6 +65,6 @@ internal fun combo(
   sequence = seq,
   summaryEn = summaryEn,
   summaryTh = summaryTh,
-  tipEn = tipEn,
-  tipTh = tipTh,
+  timingTipEn = tipEn,
+  timingTipTh = tipTh,
 )

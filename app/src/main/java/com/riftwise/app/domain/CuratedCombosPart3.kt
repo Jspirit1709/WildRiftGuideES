@@ -317,5 +317,6 @@ internal object CuratedCombosPart3 {
             "Track Passive circle cooldown per enemy: spreading 1 AA per diver roots multiple assassins!",
             "Passive จับขาคิดแยกตัวละ 1 รอบ ในไฟต์ให้สลับตบตัวละทีจะหยุดศัตรูได้หลายคนพร้อมกัน",
           ),
+        )
   )
 }

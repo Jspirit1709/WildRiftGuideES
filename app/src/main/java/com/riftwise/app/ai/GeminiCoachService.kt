@@ -32,6 +32,8 @@ class GeminiCoachService(
   private val cooldownUntilByModel = ConcurrentHashMap<String, Long>()
   private val _activeCooldownsFlow = MutableStateFlow<Set<String>>(emptySet())
   val activeCooldownsFlow: StateFlow<Set<String>> = _activeCooldownsFlow.asStateFlow()
+  val cooldownModelIds: StateFlow<Set<String>>
+    get() = activeCooldownsFlow
 
   suspend fun clearPersistentCache() {
     synchronized(memoryCache) { memoryCache.clear() }
@@ -60,13 +62,13 @@ class GeminiCoachService(
   ): Flow<CoachStreamEvent> = flow {
     val cacheKey =
       buildCacheKey(
-        championName = champion.nameEn,
-        role = champion.primaryRole,
-        allyNames = emptyList(),
-        enemyNames = enemies.map { it.nameEn },
+        question = question,
+        champion = champion,
+        lane = lane,
+        enemies = enemies,
+        patchVersion = patchVersion,
         language = language,
-        providerId = AiModelCatalog.findById(preferredModelId).provider,
-        modelId = preferredModelId,
+        playerMemorySummary = playerMemorySummary,
       )
 
     val cached = if (bypassCache) null else lookupCache(cacheKey, patchVersion)
@@ -278,7 +280,7 @@ class GeminiCoachService(
       gameDao.deleteCoachCacheEntry(cacheKey)
       return null
     }
-    val ageMs = System.currentTimeMillis() - entity.timestamp
+    val ageMs = System.currentTimeMillis() - entity.createdAt
     if (ageMs > CACHE_TTL_MS) {
       gameDao.deleteCoachCacheEntry(cacheKey)
       return null
@@ -301,16 +303,16 @@ class GeminiCoachService(
     val entry =
       AiCoachCacheEntity(
         cacheKey = cacheKey,
-        patchVersion = patchVersion,
+        normalizedQuestion = CoachPromptAndErrorUtils.normalizeQuestion(question),
         championId = champion.id,
         lane = lane.name,
-        question = question,
-        language = language.code,
+        patchVersion = patchVersion,
+        languageCode = language.code,
         responseText = responseText,
         modelId = modelSpec.id,
         modelLabel = modelSpec.displayName,
-        provider = modelSpec.provider.name,
-        timestamp = now,
+        createdAt = now,
+        lastAccessedAt = now,
       )
     synchronized(memoryCache) { memoryCache[cacheKey] = entry }
     gameDao?.let { dao ->
@@ -372,15 +374,27 @@ class GeminiCoachService(
     const val CACHE_TTL_MS = 86_400_000L * 7
     const val MAX_DB_CACHE_ENTRIES = 200
 
+    fun normalizeQuestion(question: String): String =
+      CoachPromptAndErrorUtils.normalizeQuestion(question)
+
     fun buildCacheKey(
-      championName: String,
-      role: com.riftwise.app.data.model.Role,
-      allyNames: List<String>,
-      enemyNames: List<String>,
+      question: String,
+      champion: ChampionData?,
+      lane: Lane,
+      enemies: List<ChampionData>,
+      patchVersion: String,
       language: AppLanguage,
-      providerId: AiProviderId = AiProviderId.GOOGLE_AI_STUDIO,
-      modelId: String = "",
-    ): String = CoachPromptAndErrorUtils.buildCacheKey(championName, role, allyNames, enemyNames, language, providerId, modelId)
+      playerMemorySummary: String = "",
+    ): String =
+      CoachPromptAndErrorUtils.buildCacheKey(
+        question = question,
+        champion = champion,
+        lane = lane,
+        enemies = enemies,
+        patchVersion = patchVersion,
+        language = language,
+        playerMemorySummary = playerMemorySummary,
+      )
 
     fun classifyError(e: Throwable): CoachErrorKind = CoachPromptAndErrorUtils.classifyError(e)
     fun shouldFallbackToSecondaryModel(e: Throwable): Boolean = CoachPromptAndErrorUtils.shouldFallbackToSecondaryModel(e)

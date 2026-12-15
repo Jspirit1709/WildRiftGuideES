@@ -72,6 +72,11 @@ data class ExternalApiKeyStatus(
     get() = listOf(hasGroqKey, hasOpenRouterKey, hasAiStudioKey).count { it }
 }
 
+data class ApiKeyTestResult(
+  val isValid: Boolean,
+  val message: String,
+)
+
 object AiModelCatalog {
   const val AUTO_MODEL_ID = "auto"
 
@@ -149,24 +154,45 @@ object AiModelCatalog {
       OPENROUTER_FREE,
     )
 
+  val externalProviders: List<AiProviderId> =
+    listOf(AiProviderId.GROQ, AiProviderId.OPENROUTER, AiProviderId.GOOGLE_AI_STUDIO)
+
+  private val dynamicModels = java.util.concurrent.CopyOnWriteArrayList<AiModelSpec>()
+
+  fun setDynamicModels(specs: List<AiModelSpec>) {
+    dynamicModels.clear()
+    dynamicModels.addAll(specs.filter { it.id != AUTO_MODEL_ID })
+  }
+
+  fun allKnownModels(): List<AiModelSpec> =
+    (ALL_MODELS + dynamicModels).distinctBy { it.id }
+
   fun findById(id: String?): AiModelSpec =
-    ALL_MODELS.firstOrNull { it.id == id } ?: AUTO_SPEC
+    allKnownModels().firstOrNull { it.id == id } ?: AUTO_SPEC
 
   fun buildDynamicSpec(
     provider: AiProviderId,
-    remoteId: String,
-    displayName: String = remoteId,
+    remoteId: String = "",
+    remoteModelId: String = remoteId,
+    displayName: String? = null,
     supportsVision: Boolean = false,
-  ): AiModelSpec =
-    AiModelSpec(
-      id = "${provider.name.lowercase()}:$remoteId",
+  ): AiModelSpec {
+    val actualRemoteId = if (remoteModelId.isNotBlank()) remoteModelId else remoteId
+    val actualDisplayName = displayName?.takeIf { it.isNotBlank() } ?: actualRemoteId
+    return AiModelSpec(
+      id = "${provider.name.lowercase()}:$actualRemoteId",
       provider = provider,
-      remoteModelId = remoteId,
-      displayName = displayName,
+      remoteModelId = actualRemoteId,
+      displayName = actualDisplayName,
       shortBadge = provider.shortLabel,
       descTh = "โมเดลจาก ${provider.shortLabel}",
       descEn = "Model from ${provider.shortLabel}",
       supportsText = true,
       supportsVision = supportsVision,
     )
+  }
 }
+
+typealias ApiKeyTestResult = com.riftwise.app.ai.ApiKeyTestResult
+typealias CoachErrorKind = com.riftwise.app.ai.CoachErrorKind
+

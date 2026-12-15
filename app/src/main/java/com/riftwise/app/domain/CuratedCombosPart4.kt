@@ -65,5 +65,6 @@ internal object CuratedCombosPart4 {
             "Get Excited! triggers on Epic Monster kills & Towers too — use Drake/Tower resets to chase!",
             "Passive ติดแม้ช่วยตีป้อมหรือมังกรแตก ใช้จังหวะเร่งสปีดนี้สลับไล่ยิงเก็บทั้งไฟต์",
           ),
+        )
   )
 }

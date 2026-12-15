@@ -3,7 +3,11 @@ package com.riftwise.app.ai
 import android.graphics.Bitmap
 import android.util.Base64
 import com.riftwise.app.data.ai.*
-import com.riftwise.app.ai.ExternalAiModelDiscoveryUtils.*
+import com.riftwise.app.ai.ExternalAiModelDiscoveryUtils.extractAiStudioText
+import com.riftwise.app.ai.ExternalAiModelDiscoveryUtils.extractErrorMessage
+import com.riftwise.app.ai.ExternalAiModelDiscoveryUtils.extractOpenAiText
+import com.riftwise.app.ai.ExternalAiModelDiscoveryUtils.stripCodeFence
+import com.riftwise.app.ai.ExternalAiModelDiscoveryUtils.toJson
 import com.riftwise.app.data.model.AppLanguage
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.Types
@@ -27,11 +31,6 @@ class ExternalAiHttpException(
   val provider: AiProviderId,
   override val message: String,
 ) : IOException("HTTP $statusCode from ${provider.shortLabel}: $message")
-
-data class ApiKeyTestResult(
-  val isValid: Boolean,
-  val message: String,
-)
 
 class ExternalAiProvidersClient(
   private val httpClient: OkHttpClient =

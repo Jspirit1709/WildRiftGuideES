@@ -154,6 +154,9 @@ interface GameDao {
   @Query("SELECT * FROM ai_coach_cache WHERE cacheKey = :cacheKey LIMIT 1")
   suspend fun getCoachCacheEntry(cacheKey: String): AiCoachCacheEntity?
 
+  @Query("DELETE FROM ai_coach_cache WHERE cacheKey = :cacheKey")
+  suspend fun deleteCoachCacheEntry(cacheKey: String)
+
   @Insert(onConflict = OnConflictStrategy.REPLACE)
   suspend fun upsertCoachCacheEntry(entry: AiCoachCacheEntity)
 

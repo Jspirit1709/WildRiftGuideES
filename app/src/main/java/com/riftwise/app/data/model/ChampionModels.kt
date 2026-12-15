@@ -113,6 +113,9 @@ data class ChampionData(
 
   fun latePlan(lang: AppLanguage): String = if (lang == AppLanguage.TH) latePlanTh else latePlanEn
 
+  val primaryRole: ChampionRole
+    get() = roles.firstOrNull() ?: ChampionRole.FIGHTER
+
   fun resolveForLane(lane: Lane): ResolvedLaneLoadout =
     OffLaneLoadoutResolver.resolve(this, lane)
 }

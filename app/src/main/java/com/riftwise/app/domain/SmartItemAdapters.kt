@@ -224,7 +224,7 @@ internal object SmartItemAdapters {
     )
   }
 
-  private data class RuneSpellBundle(
+  internal data class RuneSpellBundle(
     val keystone: RuneData?,
     val minors: List<RuneData>,
     val spells: List<SpellData>,
@@ -348,5 +348,4 @@ internal object SmartItemAdapters {
 
     return RuneSpellBundle(keystone, minors.distinctBy { it.id }, spells, finalReasonEn, finalReasonTh)
   }
-}
 }

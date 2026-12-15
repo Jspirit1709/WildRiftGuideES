@@ -10,7 +10,6 @@ import com.riftwise.app.ai.ScreenChampionScanner
 import com.riftwise.app.data.local.AppDatabase
 import com.riftwise.app.data.local.GameDao
 import com.riftwise.app.data.local.PreferencesRepository
-import com.riftwise.app.data.local.SecureApiKeyStore
 import com.riftwise.app.data.model.ChampionRole
 import com.riftwise.app.data.model.Lane
 import com.riftwise.app.data.remote.OfficialPatchVersionChecker

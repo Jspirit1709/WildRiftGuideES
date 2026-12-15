@@ -1,6 +1,9 @@
 package com.riftwise.app.ai
 
+import com.riftwise.app.data.model.ChampionData
+import com.riftwise.app.data.model.ItemData
 import com.riftwise.app.data.model.Lane
+import com.riftwise.app.domain.BuildAccuracyReport
 
 data class PostGameScanDraft(
   val isWin: Boolean,

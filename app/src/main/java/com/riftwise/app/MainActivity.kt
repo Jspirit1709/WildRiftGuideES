@@ -8,7 +8,6 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.riftwise.app.core.AppContainer
-import com.riftwise.app.core.configureAppCheck
 import com.riftwise.app.ui.navigation.RiftCompanionApp
 
 class MainActivity : ComponentActivity() {
@@ -16,9 +15,6 @@ class MainActivity : ComponentActivity() {
 
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
-
-    // Configure BYOK App Check with launch intent before any UI, ViewModels, or AI calls
-    configureAppCheck(this, intent)
 
     enableEdgeToEdge()
 

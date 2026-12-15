@@ -73,13 +73,13 @@ internal suspend fun fetchProviderModels(
       }
     }
 
-  private fun bitmapToJpegBase64(bitmap: Bitmap): String {
+  internal fun bitmapToJpegBase64(bitmap: Bitmap): String {
     val out = ByteArrayOutputStream()
     bitmap.compress(Bitmap.CompressFormat.JPEG, 82, out)
     return Base64.encodeToString(out.toByteArray(), Base64.NO_WRAP)
   }
 
-  private fun buildStrictJsonVisionPrompt(basePrompt: String): String =
+  internal fun buildStrictJsonVisionPrompt(basePrompt: String): String =
     """
       $basePrompt
 

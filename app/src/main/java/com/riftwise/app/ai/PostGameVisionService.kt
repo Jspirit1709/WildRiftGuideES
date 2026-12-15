@@ -5,6 +5,7 @@ import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.net.Uri
 import android.util.Log
+import com.riftwise.app.data.ai.*
 import com.riftwise.app.data.local.SecureApiKeyStore
 import com.riftwise.app.data.model.AppLanguage
 import com.riftwise.app.data.model.ChampionData
@@ -42,67 +43,6 @@ class PostGameVisionService(
   private val moshi: Moshi = Moshi.Builder().build()
   private val mapType = Types.newParameterizedType(Map::class.java, String::class.java, Any::class.java)
   private val mapAdapter = moshi.adapter<Map<String, Any?>>(mapType)
-
-  private val postGameSchema =
-    Schema.obj(
-      properties =
-        mapOf(
-          "result" to Schema.enumeration(values = listOf("WIN", "LOSS"), description = "Match outcome"),
-          "myChampionName" to Schema.string(description = "Player champion name in English"),
-          "detectedLane" to
-            Schema.enumeration(
-              values = listOf("BARON", "MID", "DRAGON", "SUPPORT", "JUNGLE", "UNKNOWN"),
-              description = "Player lane",
-            ),
-          "kills" to Schema.integer(description = "Player kills"),
-          "deaths" to Schema.integer(description = "Player deaths"),
-          "assists" to Schema.integer(description = "Player assists"),
-          "goldEarned" to Schema.integer(description = "Player total gold earned, 0 if unreadable"),
-          "durationMinutes" to Schema.integer(description = "Match duration in whole minutes, 18 if unreadable"),
-          "boughtItems" to
-            Schema.array(
-              items = Schema.string(),
-              description = "Exact English Wild Rift item, boot, and enchant names bought by the player",
-            ),
-          "enemyChampions" to
-            Schema.array(
-              items = Schema.string(),
-              description = "Enemy team champion names visible on scoreboard",
-            ),
-          "lessons" to
-            Schema.array(
-              items = Schema.string(),
-              description = "Exactly 3 concise actionable post-game lessons",
-            ),
-          "spokenBriefing" to
-            Schema.string(description = "2-3 sentence spoken summary of the 3 post-game lessons"),
-          "confidenceNote" to Schema.string(description = "Short extraction note"),
-        ),
-      optionalProperties = listOf("goldEarned", "durationMinutes", "confidenceNote"),
-    )
-
-  private val postGameConfig by lazy {
-    generationConfig {
-      temperature = 0.25f
-      maxOutputTokens = 1200
-      responseMimeType = "application/json"
-      responseSchema = postGameSchema
-    }
-  }
-
-  private val primaryVisionModel by lazy {
-    null.generativeModel(
-      modelName = AiModelCatalog.AI_STUDIO_FLASH.remoteModelId,
-      generationConfig = postGameConfig,
-    )
-  }
-
-  private val fallbackVisionModel by lazy {
-    null.generativeModel(
-      modelName = AiModelCatalog.AI_STUDIO_FLASH.remoteModelId,
-      generationConfig = postGameConfig,
-    )
-  }
 
   suspend fun scanScoreboardUri(
     uri: Uri,
@@ -150,14 +90,6 @@ class PostGameVisionService(
     language: AppLanguage,
     preferredModelId: String = AiModelCatalog.AUTO_MODEL_ID,
   ): PostGameScanOutcome {
-    val appCtx = context.applicationContext
-    if (Object.getApps(appCtx).isEmpty()) {
-      try {
-        Object.initializeApp(appCtx)
-      } catch (_: Exception) {
-        // Handled cleanly below
-      }
-    }
     val keyStatus = secureKeyStore?.keyStatusFlow?.value ?: ExternalApiKeyStatus()
     val candidates = buildVisionCandidates(preferredModelId, keyStatus)
     if (candidates.isEmpty()) {
@@ -177,22 +109,11 @@ class PostGameVisionService(
 
     for (spec in candidates) {
       try {
+        val apiKey = secureKeyStore?.getKey(spec.provider).orEmpty()
+        if (apiKey.isBlank()) throw ExternalAiHttpException(401, spec.provider, "Missing API key")
         val rawJson =
-          if (spec.provider == AiProviderId.GOOGLE_AI_STUDIO) {
-            val fbModel =
-              if (spec.id == AiModelCatalog.AI_STUDIO_FLASH.id) fallbackVisionModel
-              else primaryVisionModel
-            val contentInput = content {
-              image(scaledBitmap)
-              text(prompt)
-            }
-            withTimeout(40_000L) { fbModel.generateContent(contentInput) }.text?.trim().orEmpty()
-          } else {
-            val apiKey = secureKeyStore?.getKey(spec.provider).orEmpty()
-            if (apiKey.isBlank()) throw ExternalAiHttpException(401, spec.provider, "Missing API key")
-            withTimeout(40_000L) {
-              externalClient.generateVisionJson(spec, apiKey, scaledBitmap, prompt)
-            }
+          withTimeout(40_000L) {
+            externalClient.generateVisionJson(spec, apiKey, scaledBitmap, prompt)
           }
 
         if (rawJson.isNotEmpty()) {

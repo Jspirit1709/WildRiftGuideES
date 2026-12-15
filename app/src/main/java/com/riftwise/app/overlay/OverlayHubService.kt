@@ -1,5 +1,6 @@
 package com.riftwise.app.overlay
 
+import com.riftwise.app.R
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager

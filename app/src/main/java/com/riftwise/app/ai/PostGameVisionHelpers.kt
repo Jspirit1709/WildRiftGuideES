@@ -33,6 +33,13 @@ private const val POST_GAME_MAX_IMAGE_DIM_PX = 1440
 
 
 internal object PostGameVisionHelpers {
+  private val moshi: Moshi = Moshi.Builder().build()
+  private val mapType =
+    Types.newParameterizedType(Map::class.java, String::class.java, Any::class.java)
+  private val mapAdapter = moshi.adapter<Map<String, Any?>>(mapType)
+  private val matcher = ChampionScanMatcher()
+  private val accuracyEngine = BuildAccuracyEngine()
+
   internal fun parseScoreboardDraft(
     jsonString: String,
     champions: List<ChampionData>,
@@ -42,7 +49,7 @@ internal object PostGameVisionHelpers {
     usedModelLabel: String,
     language: AppLanguage,
   ): PostGameScanDraft {
-    val cleaned = ExternalAiProvidersClient.stripCodeFence(jsonString)
+    val cleaned = ExternalAiModelDiscoveryUtils.stripCodeFence(jsonString)
     val root = mapAdapter.fromJson(cleaned).orEmpty()
 
     val isWin = (root["result"] as? String)?.equals("WIN", ignoreCase = true) == true

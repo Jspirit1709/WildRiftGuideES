@@ -59,7 +59,7 @@ sealed interface GeminiUiState {
 
   data class Error(
     val message: String,
-    val errorKind: CoachErrorKind = CoachErrorKind.OTHER,
+    val errorKind: CoachErrorKind = CoachErrorKind.UNKNOWN,
     val failedModelId: String = "",
     val suggestedFallbackModelId: String? = null,
   ) : GeminiUiState
@@ -709,12 +709,14 @@ class CoachViewModel(
         GeminiUiState.Loading(modelLabel = loadingLabel)
       }
 
+    val targetChampion = current.selectedChampion ?: return
+
     streamJob =
       viewModelScope.launch {
         geminiCoachService
           .streamCoachingAdvice(
             question = question,
-            champion = current.selectedChampion,
+            champion = targetChampion,
             lane = current.selectedLane,
             enemies = current.enemyContext,
             patchVersion = current.activePatchVersion,
