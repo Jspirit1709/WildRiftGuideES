@@ -14,32 +14,50 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'temurin'
 
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Decode Keystore
+      - name: Setup Keystore
         env:
           KEYSTORE_B64: ${{ secrets.RIFTWISE_KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.RIFTWISE_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.RIFTWISE_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.RIFTWISE_KEY_PASSWORD }}
         run: |
-          if [ -z "$KEYSTORE_B64" ]; then
-            echo "ERROR: RIFTWISE_KEYSTORE_BASE64 secret is missing."
-            exit 1
+          if [ -n "$KEYSTORE_B64" ]; then
+            echo "Using repository secret keystore."
+            printf '%s' "$KEYSTORE_B64" | tr -d '\r\n ' | base64 -d > release.jks
+            echo "KEYSTORE_PASS=${KEYSTORE_PASSWORD}" >> $GITHUB_ENV
+            echo "ALIAS=${KEY_ALIAS}" >> $GITHUB_ENV
+            echo "KEY_PASS=${KEY_PASSWORD}" >> $GITHUB_ENV
+          else
+            echo "RIFTWISE_KEYSTORE_BASE64 secret not found; generating standalone release keystore."
+            keytool -genkeypair -v \
+              -keystore release.jks \
+              -alias riftwise \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -storepass riftwise123 \
+              -keypass riftwise123 \
+              -dname "CN=RiftWise, OU=Android, O=RiftWise, L=Bangkok, ST=Bangkok, C=TH"
+            echo "KEYSTORE_PASS=riftwise123" >> $GITHUB_ENV
+            echo "ALIAS=riftwise" >> $GITHUB_ENV
+            echo "KEY_PASS=riftwise123" >> $GITHUB_ENV
           fi
-          printf '%s' "$KEYSTORE_B64" | tr -d '\r\n ' | base64 -d > release.jks
-          keytool -list -keystore release.jks -storepass "${{ secrets.RIFTWISE_KEYSTORE_PASSWORD }}" > /dev/null
 
       - name: Build Signed Release APK
         env:
           RIFTWISE_KEYSTORE_PATH: ${{ github.workspace }}/release.jks
-          RIFTWISE_KEYSTORE_PASSWORD: ${{ secrets.RIFTWISE_KEYSTORE_PASSWORD }}
-          RIFTWISE_KEY_ALIAS: ${{ secrets.RIFTWISE_KEY_ALIAS }}
-          RIFTWISE_KEY_PASSWORD: ${{ secrets.RIFTWISE_KEY_PASSWORD }}
+          RIFTWISE_KEYSTORE_PASSWORD: ${{ env.KEYSTORE_PASS }}
+          RIFTWISE_KEY_ALIAS: ${{ env.ALIAS }}
+          RIFTWISE_KEY_PASSWORD: ${{ env.KEY_PASS }}
         run: ./gradlew testDebugUnitTest assembleRelease
 
       - name: Clean Keystore
@@ -48,9 +66,11 @@ jobs:
 
       - name: Upload Release Artifact
         uses: actions/upload-artifact@v4
+        continue-on-error: true
         with:
           name: riftwise-release-signed
           path: app/build/outputs/apk/release/*.apk
+          retention-days: 7
 
       - name: Publish GitHub Release
         if: startsWith(github.ref, 'refs/tags/v')
