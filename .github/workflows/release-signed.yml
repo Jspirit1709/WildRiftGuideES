@@ -64,17 +64,11 @@ jobs:
         if: always()
         run: rm -f release.jks
 
-      - name: Upload Release Artifact
-        uses: actions/upload-artifact@v4
-        continue-on-error: true
-        with:
-          name: riftwise-release-signed
-          path: app/build/outputs/apk/release/*.apk
-          retention-days: 7
-
+      # APK ผ่าน GitHub Release เท่านั้น (ไม่ใช้ Actions artifact storage)
       - name: Publish GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('build-{0}', github.run_number) }}
+          name: ${{ startsWith(github.ref, 'refs/tags/') && github.ref_name || format('Build {0}', github.run_number) }}
           files: app/build/outputs/apk/release/*.apk
           generate_release_notes: true
