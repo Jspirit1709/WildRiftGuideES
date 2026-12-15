@@ -333,25 +333,25 @@ import org.junit.Test
   }
 
   @Test
-  fun `GeminiCoachService routes Auto pool across Firebase and configured external keys`() {
+  fun `GeminiCoachService routes Auto pool across BYOK and configured external keys`() {
     val service = GeminiCoachService()
     val keys = ExternalApiKeyStatus(hasGroqKey = true, hasOpenRouterKey = true, hasAiStudioKey = true)
 
-    val autoPool = service.buildCandidateModels(AiModelCatalog.AUTO_MODEL_ID, firebaseReady = true, keyStatus = keys)
-    assertTrue(autoPool.any { it.id == AiModelCatalog.FIREBASE_FLASH.id })
+    val autoPool = service.buildCandidateModels(AiModelCatalog.AUTO_MODEL_ID, keyStatus = keys, keyStatus = keys)
+    assertTrue(autoPool.any { it.id == AiModelCatalog.AI_STUDIO_FLASH.id })
     assertTrue(autoPool.any { it.id == AiModelCatalog.GROQ_LLAMA_70B.id })
     assertTrue(autoPool.any { it.id == AiModelCatalog.OPENROUTER_FREE_ROUTER.id })
     assertTrue(autoPool.any { it.id == AiModelCatalog.AI_STUDIO_FLASH.id })
 
     val manualLocked =
-      service.buildCandidateModels(AiModelCatalog.GROQ_LLAMA_70B.id, firebaseReady = true, keyStatus = keys)
+      service.buildCandidateModels(AiModelCatalog.GROQ_LLAMA_70B.id, keyStatus = keys, keyStatus = keys)
     assertEquals(listOf(AiModelCatalog.GROQ_LLAMA_70B), manualLocked)
 
     val nextSuggestion =
       service.suggestNextModelId(
-        excludingModelId = AiModelCatalog.FIREBASE_FLASH.id,
-        firebaseReady = true,
+        excludingModelId = AiModelCatalog.AI_STUDIO_FLASH.id,
+        keyStatus = keys,
         keyStatus = keys,
       )
-    assertNotEquals(AiModelCatalog.FIREBASE_FLASH.id, nextSuggestion)
+    assertNotEquals(AiModelCatalog.AI_STUDIO_FLASH.id, nextSuggestion)
 

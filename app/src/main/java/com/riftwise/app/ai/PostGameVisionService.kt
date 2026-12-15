@@ -91,15 +91,15 @@ class PostGameVisionService(
   }
 
   private val primaryVisionModel by lazy {
-    Firebase.ai.generativeModel(
-      modelName = AiModelCatalog.FIREBASE_FLASH.remoteModelId,
+    null.generativeModel(
+      modelName = AiModelCatalog.AI_STUDIO_FLASH.remoteModelId,
       generationConfig = postGameConfig,
     )
   }
 
   private val fallbackVisionModel by lazy {
-    Firebase.ai.generativeModel(
-      modelName = AiModelCatalog.FIREBASE_FLASH_LITE.remoteModelId,
+    null.generativeModel(
+      modelName = AiModelCatalog.AI_STUDIO_FLASH.remoteModelId,
       generationConfig = postGameConfig,
     )
   }
@@ -151,9 +151,9 @@ class PostGameVisionService(
     preferredModelId: String = AiModelCatalog.AUTO_MODEL_ID,
   ): PostGameScanOutcome {
     val appCtx = context.applicationContext
-    if (FirebaseApp.getApps(appCtx).isEmpty()) {
+    if (Object.getApps(appCtx).isEmpty()) {
       try {
-        FirebaseApp.initializeApp(appCtx)
+        Object.initializeApp(appCtx)
       } catch (_: Exception) {
         // Handled cleanly below
       }
@@ -178,9 +178,9 @@ class PostGameVisionService(
     for (spec in candidates) {
       try {
         val rawJson =
-          if (spec.provider == AiProviderId.FIREBASE_AI) {
+          if (spec.provider == AiProviderId.GOOGLE_AI_STUDIO) {
             val fbModel =
-              if (spec.id == AiModelCatalog.FIREBASE_FLASH_LITE.id) fallbackVisionModel
+              if (spec.id == AiModelCatalog.AI_STUDIO_FLASH.id) fallbackVisionModel
               else primaryVisionModel
             val contentInput = content {
               image(scaledBitmap)

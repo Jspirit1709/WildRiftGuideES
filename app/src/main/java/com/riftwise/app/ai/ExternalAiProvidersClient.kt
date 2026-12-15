@@ -159,7 +159,7 @@ class ExternalAiProvidersClient(
             }
           }
         }
-        AiProviderId.AUTO_POOL, AiProviderId.FIREBASE_AI ->
+        AiProviderId.AUTO_POOL, AiProviderId.GOOGLE_AI_STUDIO ->
           throw IllegalArgumentException("External client only handles external providers")
       }
     }

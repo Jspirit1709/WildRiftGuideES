@@ -156,9 +156,9 @@ internal object CoachPromptAndErrorUtils {
       return when (classifyError(e)) {
         CoachErrorKind.APP_CHECK ->
           if (language == AppLanguage.TH) {
-            "การยืนยันสิทธิ์ Firebase App Check ไม่ผ่าน ($raw) คุณสามารถใส่ Key ฟรี (Groq / OpenRouter / AI Studio) หรือใช้ 'คู่มือโค้ชออฟไลน์' ได้ทันที"
+            "การยืนยันสิทธิ์ BYOK App Check ไม่ผ่าน ($raw) คุณสามารถใส่ Key ฟรี (Groq / OpenRouter / AI Studio) หรือใช้ 'คู่มือโค้ชออฟไลน์' ได้ทันที"
           } else {
-            "Firebase App Check attestation failed ($raw). You can add a free external API key (Groq/OpenRouter/AI Studio) or use Offline Playbook."
+            "BYOK App Check attestation failed ($raw). You can add a free external API key (Groq/OpenRouter/AI Studio) or use Offline Playbook."
           }
         CoachErrorKind.INVALID_KEY ->
           if (language == AppLanguage.TH) {

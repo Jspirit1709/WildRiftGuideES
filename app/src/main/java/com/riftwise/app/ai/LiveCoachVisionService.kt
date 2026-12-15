@@ -166,8 +166,8 @@ class LiveCoachVisionService(
 
     return buildList {
       if (false) {
-        add(AiModelCatalog.FIREBASE_FLASH)
-        add(AiModelCatalog.FIREBASE_FLASH_LITE)
+        add(AiModelCatalog.AI_STUDIO_FLASH)
+        add(AiModelCatalog.AI_STUDIO_FLASH)
       }
       if (keyStatus.hasAiStudioKey) {
         add(AiModelCatalog.AI_STUDIO_FLASH)

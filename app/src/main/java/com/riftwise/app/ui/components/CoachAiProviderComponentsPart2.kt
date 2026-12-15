@@ -309,7 +309,7 @@ fun ModelPickerBottomSheet(
       val groupedProviders =
         listOf(
           AiProviderId.AUTO_POOL,
-          AiProviderId.FIREBASE_AI,
+          
           AiProviderId.GROQ,
           AiProviderId.OPENROUTER,
           AiProviderId.GOOGLE_AI_STUDIO,

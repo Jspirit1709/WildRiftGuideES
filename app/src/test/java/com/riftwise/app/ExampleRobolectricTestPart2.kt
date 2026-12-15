@@ -234,8 +234,8 @@ import org.robolectric.annotation.Config
     composeTestRule.onNodeWithTag("model_picker_sheet").assertIsDisplayed()
     composeTestRule
       .onNodeWithTag("model_picker_lazy_column")
-      .performScrollToNode(hasTestTag("model_option_firebase:gemini-3.5-flash-lite"))
-    composeTestRule.onNodeWithTag("model_option_firebase:gemini-3.5-flash-lite").assertIsDisplayed()
+      .performScrollToNode(hasTestTag("model_option_aistudio:gemini-2.5-flash"))
+    composeTestRule.onNodeWithTag("model_option_aistudio:gemini-2.5-flash").assertIsDisplayed()
     composeTestRule.onNodeWithTag("close_model_picker_button").performClick()
     composeTestRule.waitForIdle()
 

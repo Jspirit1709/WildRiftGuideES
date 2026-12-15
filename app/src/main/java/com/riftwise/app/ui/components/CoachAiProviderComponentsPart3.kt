@@ -254,9 +254,9 @@ fun FreeApiKeysBottomSheet(
             Text(
               text =
                 if (language == AppLanguage.TH) {
-                  "เข้ารหัสเก็บเฉพาะบนเครื่องของคุณด้วย Android Keystore • ใช้ร่วมกับ Firebase ฟรีได้ทันที"
+                  "เข้ารหัสเก็บเฉพาะบนเครื่องของคุณด้วย Android Keystore • ใช้ร่วมกับ BYOK ฟรีได้ทันที"
                 } else {
-                  "Encrypted on-device via Android Keystore. Expands your free quota pool alongside Firebase AI."
+                  "Encrypted on-device via Android Keystore. Expands your free quota pool alongside BYOK AI."
                 },
               style = MaterialTheme.typography.bodySmall,
               color = palette.textSecondary,
