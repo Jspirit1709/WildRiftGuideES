@@ -151,4 +151,22 @@ object AiModelCatalog {
 
   fun findById(id: String?): AiModelSpec =
     ALL_MODELS.firstOrNull { it.id == id } ?: AUTO_SPEC
+
+  fun buildDynamicSpec(
+    provider: AiProviderId,
+    remoteId: String,
+    displayName: String = remoteId,
+    supportsVision: Boolean = false,
+  ): AiModelSpec =
+    AiModelSpec(
+      id = "${provider.name.lowercase()}:$remoteId",
+      provider = provider,
+      remoteModelId = remoteId,
+      displayName = displayName,
+      shortBadge = provider.shortLabel,
+      descTh = "โมเดลจาก ${provider.shortLabel}",
+      descEn = "Model from ${provider.shortLabel}",
+      supportsText = true,
+      supportsVision = supportsVision,
+    )
 }

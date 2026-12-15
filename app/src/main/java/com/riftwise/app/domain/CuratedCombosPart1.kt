@@ -2,7 +2,7 @@ package com.riftwise.app.domain
 
 internal object CuratedCombosPart1 {
   val entries: Map<String, List<ChampionComboEntry>> = mapOf(
-  private fun combo(
+  internal fun combo(
     id: String,
     diff: ComboDifficulty,
     sit: ComboSituation,

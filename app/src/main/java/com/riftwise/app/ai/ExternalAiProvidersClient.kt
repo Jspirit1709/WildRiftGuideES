@@ -2,6 +2,8 @@ package com.riftwise.app.ai
 
 import android.graphics.Bitmap
 import android.util.Base64
+import com.riftwise.app.data.ai.*
+import com.riftwise.app.ai.ExternalAiModelDiscoveryUtils.*
 import com.riftwise.app.data.model.AppLanguage
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.Types
