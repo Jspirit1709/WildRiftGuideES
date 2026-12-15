@@ -3,34 +3,35 @@ package com.riftwise.app.ui.theme
 import androidx.compose.ui.graphics.Color
 import com.riftwise.app.data.model.AppDarkThemePreset
 
-// OnePlus Games 10.32 Inspired Dark Tokens (Deep Carbon Slate & Cyber Neon Blue)
-val HextechObsidian = Color(0xFF0A0D12)
-val HextechNavy = Color(0xFF10151E)
-val HextechSurface = Color(0xFF161C28)
-val HextechSurfaceHigh = Color(0xFF1E2636)
-val HextechSurfaceHighest = Color(0xFF283246)
+// Modern Retro Hextech Arcade Dark Tokens (Deep Cyber Slate + Arcade Grid)
+val HextechObsidian = Color(0xFF090D16)
+val HextechNavy = Color(0xFF0D1424)
+val HextechSurface = Color(0xFF121B30)
+val HextechSurfaceHigh = Color(0xFF1A2642)
+val HextechSurfaceHighest = Color(0xFF223254)
 
-// OnePlus Cyber Neon Blue Accents + Muted Champion Gold (retained for mastery badges)
-val HextechGold = Color(0xFFD8B979)
-val HextechGoldBright = Color(0xFFEFE0BA)
-val HextechGoldMuted = Color(0xFF9B8352)
-val ArcaneCyan = Color(0xFF00D4FF)
-val ArcaneCyanSoft = Color(0xFF14B8E8)
+// Arcade Sunfire Gold & Neon Hextech Cyan + Retro Synth Magenta
+val HextechGold = Color(0xFFF59E0B)
+val HextechGoldBright = Color(0xFFFDE047)
+val HextechGoldMuted = Color(0xFFB45309)
+val ArcaneCyan = Color(0xFF00F0FF)
+val ArcaneCyanSoft = Color(0xFF0AC8E8)
+val RetroMagenta = Color(0xFFFF007F)
 
 // Clean High-Readability Text Tokens
 val TextPrimaryLight = Color(0xFFF3F6FA)
 val TextSecondaryLight = Color(0xFFCBD5E1)
-val TextMutedLight = Color(0xFF8C9AB0)
+val TextMutedLight = Color(0xFF8E9DB5)
 
-// Clean OxygenOS Tactical Semantic Colors
+// Tactical Semantic Colors (High-Contrast Retro Arcade)
 val AdvantageEmerald = Color(0xFF34D399)
-val ThreatCrimson = Color(0xFFF87171)
+val ThreatCrimson = Color(0xFFFF4D6D)
 val WarningAmber = Color(0xFFFBBF24)
-val SkillViolet = Color(0xFFA78BFA)
+val SkillViolet = Color(0xFFFF3D9A)
 
-// Hairline Neutral Outline Tokens (used sparingly or in High Contrast mode)
-val HextechOutline = Color(0xFF273144)
-val HextechOutlineHighContrast = Color(0xFF56C8EC)
+// Hairline Neutral & Neon Outline Tokens
+val HextechOutline = Color(0xFF243456)
+val HextechOutlineHighContrast = Color(0xFF00F0FF)
 
 data class RiftThemePalette(
   val preset: AppDarkThemePreset,
@@ -62,7 +63,7 @@ data class RiftThemePalette(
 
 fun riftPaletteFor(preset: AppDarkThemePreset): RiftThemePalette =
   when (preset) {
-    // 1. OnePlus Cyber Neon Blue + Deep Carbon Slate (Default Clean Gaming Hub)
+    // 1. Modern Retro Hextech Arcade (Neon Cyan + Arcade Gold + Synth Magenta on Deep Cyber Slate)
     AppDarkThemePreset.HEXTECH_OBSIDIAN ->
       RiftThemePalette(
         preset = preset,
@@ -71,21 +72,21 @@ fun riftPaletteFor(preset: AppDarkThemePreset): RiftThemePalette =
         surface = HextechSurface,
         surfaceHigh = HextechSurfaceHigh,
         surfaceHighest = HextechSurfaceHighest,
-        heroTopTint = Color(0xFF111C2B),
+        heroTopTint = Color(0xFF13203B),
         primary = ArcaneCyanSoft,
         primaryBright = ArcaneCyan,
-        primaryMuted = Color(0xFF0B89AB),
+        primaryMuted = Color(0xFF0891B2),
         onPrimary = Color(0xFF04131A),
-        primaryContainer = Color(0xFF102A3B),
-        secondary = Color(0xFF93C5FD),
-        secondarySoft = Color(0xFF60A5FA),
-        onSecondary = Color(0xFF071524),
-        secondaryContainer = Color(0xFF192436),
-        onSecondaryContainer = Color(0xFFE0ECFF),
+        primaryContainer = Color(0xFF0E293D),
+        secondary = HextechGold,
+        secondarySoft = HextechGoldBright,
+        onSecondary = Color(0xFF1A1002),
+        secondaryContainer = Color(0xFF2B200B),
+        onSecondaryContainer = Color(0xFFFEF3C7),
         tertiary = SkillViolet,
-        onTertiary = Color(0xFF121024),
+        onTertiary = Color(0xFF240615),
         outline = HextechOutline,
-        outlineVariant = Color(0xFF1B2332),
+        outlineVariant = Color(0xFF1A2540),
         outlineHighContrast = HextechOutlineHighContrast,
       )
 

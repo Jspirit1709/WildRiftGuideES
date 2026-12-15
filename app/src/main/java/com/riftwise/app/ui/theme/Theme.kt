@@ -34,11 +34,20 @@ fun minimalSurfaceBorder(
   width: Dp = 1.dp,
 ): BorderStroke? {
   val highContrast = LocalUserPrefs.current.highContrastCards
-  if (!highContrast) return null
   val palette = LocalRiftPalette.current
+  if (!highContrast) {
+    return if (palette.preset == AppDarkThemePreset.HEXTECH_OBSIDIAN) {
+      BorderStroke(
+        width = 0.8.dp,
+        color = (accentColor ?: palette.outline).copy(alpha = if (accentColor != null) 0.42f else 0.55f),
+      )
+    } else {
+      null
+    }
+  }
   return BorderStroke(
     width = width,
-    color = accentColor?.copy(alpha = 0.72f) ?: palette.outlineHighContrast,
+    color = accentColor?.copy(alpha = 0.78f) ?: palette.outlineHighContrast,
   )
 }
 
@@ -72,10 +81,10 @@ private fun buildColorScheme(palette: RiftThemePalette, highContrast: Boolean) =
 
 private val HextechShapes =
   Shapes(
-    small = RoundedCornerShape(12.dp),
-    medium = RoundedCornerShape(16.dp),
-    large = RoundedCornerShape(20.dp),
-    extraLarge = RoundedCornerShape(26.dp),
+    small = RoundedCornerShape(8.dp),
+    medium = RoundedCornerShape(12.dp),
+    large = RoundedCornerShape(16.dp),
+    extraLarge = RoundedCornerShape(20.dp),
   )
 
 @Composable

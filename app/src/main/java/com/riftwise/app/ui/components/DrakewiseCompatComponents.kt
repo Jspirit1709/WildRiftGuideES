@@ -17,13 +17,13 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
 object DW {
-  val Obsidian = Color(0xFF0A1428)
-  val Ocean = Color(0xFF0AC8B9)
-  val Ember = Color(0xFFC89B3C)
-  val Hextech = Color(0xFF0397AB)
-  val Infernal = Color(0xFFFF4655)
-  val Text = Color(0xFFF0E6D2)
-  val TextDim = Color(0xFFA09B8C)
+  val Obsidian = Color(0xFF090D16)
+  val Ocean = Color(0xFF00F0FF)
+  val Ember = Color(0xFFF59E0B)
+  val Hextech = Color(0xFF0AC8E8)
+  val Infernal = Color(0xFFFF007F)
+  val Text = Color(0xFFF3F6FA)
+  val TextDim = Color(0xFF8E9DB5)
 }
 
 @Composable
@@ -34,9 +34,9 @@ fun DwCard(
 ) {
   Card(
     modifier = modifier.fillMaxWidth(),
-    shape = RoundedCornerShape(14.dp),
-    colors = CardDefaults.cardColors(containerColor = Color(0xFF091428)),
-    border = BorderStroke(1.dp, accent.copy(alpha = 0.35f)),
+    shape = RoundedCornerShape(12.dp),
+    colors = CardDefaults.cardColors(containerColor = Color(0xFF121B30)),
+    border = BorderStroke(1.dp, accent.copy(alpha = 0.42f)),
   ) {
     Column(modifier = Modifier.padding(14.dp), content = content)
   }

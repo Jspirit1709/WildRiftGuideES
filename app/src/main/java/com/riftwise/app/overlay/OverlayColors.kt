@@ -6,10 +6,10 @@ import com.riftwise.app.ui.components.DW
 
 /** ARGB colors for the View-based overlay, read from the active app theme. */
 object OverlayColors {
-  private val scaleColor = Color(0xFF091428)
+  private val scaleColor = Color(0xFF121B30)
   val bg: Int get() = DW.Obsidian.toArgb()
   val card: Int get() = scaleColor.toArgb()
-  val cardTranslucent: Int get() = scaleColor.copy(alpha = 0.9f).toArgb()
+  val cardTranslucent: Int get() = scaleColor.copy(alpha = 0.92f).toArgb()
   val accent: Int get() = DW.Ember.toArgb()
   val ally: Int get() = DW.Ocean.toArgb()
   val enemy: Int get() = DW.Infernal.toArgb()

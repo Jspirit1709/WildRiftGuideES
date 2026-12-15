@@ -120,7 +120,7 @@ enum class AppDarkThemePreset(
   val shortLabelEn: String,
   val shortLabelTh: String,
 ) {
-  HEXTECH_OBSIDIAN("hextech_obsidian", "OnePlus Cyber", "ไซเบอร์นีออน (OnePlus)", "Cyber", "ไซเบอร์"),
+  HEXTECH_OBSIDIAN("hextech_obsidian", "Modern Retro", "เรโทรอาร์เคด (Hextech)", "Retro", "เรโทร"),
   VOID_ABYSS("void_abyss", "Dusk Slate", "สเลท ม่วงหม่น", "Slate", "สเลท"),
   SHADOW_EMERALD("shadow_emerald", "Matte Emerald", "เขียวมรกตด้าน", "Emerald", "มรกต"),
   TACTICAL_CARBON("tactical_carbon", "OLED Gold", "ดำสนิท OLED ทอง", "OLED", "OLED");
