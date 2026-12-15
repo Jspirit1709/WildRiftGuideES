@@ -72,7 +72,14 @@ class EngineModuleUnitTests {
         "../data-pack/wrai/patch_pack.json",
         "data-pack/wrai/patch_pack.json",
       )
-    val file = paths.map { File(it) }.first { it.exists() }
+    val file = paths.map { File(it) }.firstOrNull { it.exists() }
+      ?: javaClass.classLoader?.getResourceAsStream("patch_7_3f_seed.json")?.let { stream ->
+        val text = stream.bufferedReader().use { it.readText() }
+        val moshi = Moshi.Builder().addLast(KotlinJsonAdapterFactory()).build()
+        val adapter = moshi.adapter(PatchPackPayload::class.java)
+        return adapter.fromJson(text)!!
+      }
+      ?: error("Unable to find patch seed file in $paths")
     val moshi = Moshi.Builder().addLast(KotlinJsonAdapterFactory()).build()
     val adapter = moshi.adapter(PatchPackPayload::class.java)
     return adapter.fromJson(file.readText())!!
@@ -1288,7 +1295,7 @@ class EngineModuleUnitTests {
     assertTrue(
       OtaPatchRepository.isUpToDate(m13.copy(packVersion = 1), "7.3g", lastAppliedPackVersion = 0)
     )
-    assertEquals("yooyoo78/wr-patch", com.riftwise.app.data.local.UserPreferences().otaRepoSlug)
+    assertEquals(com.riftwise.app.data.local.DEFAULT_OTA_REPO_SLUG, com.riftwise.app.data.local.UserPreferences().otaRepoSlug)
     assertTrue(com.riftwise.app.data.local.UserPreferences().otaPublicKeyBase64.startsWith("MFkwEwYHKoZIzj0C"))
   }
 
