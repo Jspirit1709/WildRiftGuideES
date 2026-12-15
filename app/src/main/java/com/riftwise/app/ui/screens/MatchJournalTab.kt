@@ -54,8 +54,8 @@ import com.riftwise.app.data.model.AppLanguage
 import com.riftwise.app.data.model.ChampionData
 import com.riftwise.app.data.model.ItemData
 import com.riftwise.app.data.model.MatchJournalEntryData
-import com.riftwise.app.domain.engine.MatchJournalAggregator
-import com.riftwise.app.domain.engine.MatchJournalSummary
+import com.riftwise.app.domain.MatchJournalAggregator
+import com.riftwise.app.domain.MatchJournalSummary
 import com.riftwise.app.ui.components.ChampionCrestAvatar
 import com.riftwise.app.ui.components.HextechCard
 import com.riftwise.app.ui.components.ItemIconSlot

@@ -13,10 +13,10 @@ import com.riftwise.app.data.model.Lane
 import com.riftwise.app.data.model.MatchupRuleData
 import com.riftwise.app.data.model.RuneData
 import com.riftwise.app.data.model.SpellData
-import com.riftwise.app.domain.engine.BuildAccuracyEngine
-import com.riftwise.app.domain.engine.BuildAccuracyReport
-import com.riftwise.app.domain.engine.ChampionScanMatcher
-import com.riftwise.app.domain.engine.RawChampionScanPayload
+import com.riftwise.app.domain.BuildAccuracyEngine
+import com.riftwise.app.domain.BuildAccuracyReport
+import com.riftwise.app.domain.ChampionScanMatcher
+import com.riftwise.app.domain.RawChampionScanPayload
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.Types
 import java.io.ByteArrayOutputStream

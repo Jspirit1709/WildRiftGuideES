@@ -68,8 +68,8 @@ import com.riftwise.app.data.model.AppLanguage
 import com.riftwise.app.data.model.Lane
 import com.riftwise.app.data.remote.MetaRefreshState
 import com.riftwise.app.data.remote.MetaServerRegion
-import com.riftwise.app.domain.engine.TopMetaChampionEntry
-import com.riftwise.app.domain.engine.TopMetaSortMode
+import com.riftwise.app.domain.TopMetaChampionEntry
+import com.riftwise.app.domain.TopMetaSortMode
 import com.riftwise.app.ui.theme.AdvantageEmerald
 import com.riftwise.app.ui.theme.ArcaneCyan
 import com.riftwise.app.ui.theme.HextechGold

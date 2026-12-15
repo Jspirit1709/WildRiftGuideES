@@ -7,9 +7,9 @@ import android.net.Uri
 import android.util.Log
 import com.riftwise.app.data.model.AppLanguage
 import com.riftwise.app.data.model.ChampionData
-import com.riftwise.app.domain.engine.ChampionScanMatchResult
-import com.riftwise.app.domain.engine.ChampionScanMatcher
-import com.riftwise.app.domain.engine.RawChampionScanPayload
+import com.riftwise.app.domain.ChampionScanMatchResult
+import com.riftwise.app.domain.ChampionScanMatcher
+import com.riftwise.app.domain.RawChampionScanPayload
 import com.riftwise.app.core.SecureApiKeyStore
 import com.riftwise.app.data.ai.AiProviderId
 import okhttp3.OkHttpClient

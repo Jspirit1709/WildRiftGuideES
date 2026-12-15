@@ -32,8 +32,8 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.riftwise.app.data.model.AppLanguage
 import com.riftwise.app.data.model.LaneDifficulty
-import com.riftwise.app.domain.engine.EnemyMatchupAnalysis
-import com.riftwise.app.domain.engine.EnemyTeamThreatProfile
+import com.riftwise.app.domain.EnemyMatchupAnalysis
+import com.riftwise.app.domain.EnemyTeamThreatProfile
 import com.riftwise.app.ui.components.ChampionCrestAvatar
 import com.riftwise.app.ui.components.HextechCard
 import com.riftwise.app.ui.components.TacticalMeterBar

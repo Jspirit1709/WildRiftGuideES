@@ -79,8 +79,8 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.riftwise.app.ai.AiModelCatalog
-import com.riftwise.app.ai.AiProviderId
+import com.riftwise.app.data.ai.AiModelCatalog
+import com.riftwise.app.data.ai.AiProviderId
 import com.riftwise.app.ai.CoachErrorKind
 import com.riftwise.app.ai.CoachSpeechState
 import com.riftwise.app.data.local.UserPreferences

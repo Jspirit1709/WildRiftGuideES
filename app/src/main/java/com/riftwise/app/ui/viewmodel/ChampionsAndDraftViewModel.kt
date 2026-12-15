@@ -6,7 +6,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
 import com.riftwise.app.core.AppContainer
-import com.riftwise.app.ai.AiModelCatalog
+import com.riftwise.app.data.ai.AiModelCatalog
 import com.riftwise.app.ai.PostGameEvaluationResult
 import com.riftwise.app.ai.PostGameScanDraft
 import com.riftwise.app.ai.PostGameScanOutcome
@@ -23,10 +23,10 @@ import com.riftwise.app.data.model.MatchupRuleData
 import com.riftwise.app.data.model.RuneData
 import com.riftwise.app.data.model.SpellData
 import com.riftwise.app.data.repository.GameDataRepository
-import com.riftwise.app.domain.engine.DraftAnalysisReport
-import com.riftwise.app.domain.engine.DraftAssistantEngine
-import com.riftwise.app.domain.engine.MatchJournalAggregator
-import com.riftwise.app.domain.engine.MatchJournalSummary
+import com.riftwise.app.domain.DraftAnalysisReport
+import com.riftwise.app.domain.DraftAssistantEngine
+import com.riftwise.app.domain.MatchJournalAggregator
+import com.riftwise.app.domain.MatchJournalSummary
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted

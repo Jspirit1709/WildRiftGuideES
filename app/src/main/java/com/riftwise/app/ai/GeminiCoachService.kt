@@ -56,6 +56,7 @@ class GeminiCoachService(
     language: AppLanguage,
     preferredModelId: String = AiModelCatalog.AUTO_MODEL_ID,
     playerMemorySummary: String = "",
+    bypassCache: Boolean = false,
   ): Flow<CoachStreamEvent> = flow {
     val cacheKey =
       buildCacheKey(
@@ -68,7 +69,7 @@ class GeminiCoachService(
         modelId = preferredModelId,
       )
 
-    val cached = lookupCache(cacheKey, patchVersion)
+    val cached = if (bypassCache) null else lookupCache(cacheKey, patchVersion)
     if (cached != null) {
       emit(
         CoachStreamEvent.Completed(

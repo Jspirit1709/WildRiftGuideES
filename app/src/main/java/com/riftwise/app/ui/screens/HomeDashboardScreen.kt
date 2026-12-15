@@ -50,7 +50,7 @@ import com.riftwise.app.data.model.Lane
 import com.riftwise.app.data.remote.MetaRefreshState
 import com.riftwise.app.data.remote.MetaServerRegion
 import com.riftwise.app.data.remote.OtaCheckStatus
-import com.riftwise.app.domain.engine.TopMetaSortMode
+import com.riftwise.app.domain.TopMetaSortMode
 import com.riftwise.app.ui.components.ChampionCrestAvatar
 import com.riftwise.app.ui.components.DamageTypeBadge
 import com.riftwise.app.ui.components.HextechCard

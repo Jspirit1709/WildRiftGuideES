@@ -11,7 +11,7 @@ import com.riftwise.app.data.model.AppLanguage
 import com.riftwise.app.data.model.ChampionData
 import com.riftwise.app.data.model.Lane
 import com.riftwise.app.data.repository.GameDataRepository
-import com.riftwise.app.domain.engine.ChampionScanMatchResult
+import com.riftwise.app.domain.ChampionScanMatchResult
 import kotlin.math.max
 import kotlin.math.roundToInt
 import kotlinx.coroutines.CoroutineScope

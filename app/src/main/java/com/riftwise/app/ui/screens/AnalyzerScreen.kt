@@ -76,7 +76,7 @@ fun AnalyzerScreen(
   var selectedReportTab by remember { mutableIntStateOf(0) }
   var miniInspectTarget by remember { mutableStateOf<MiniInspectTarget?>(null) }
   var selectedMatchupDetail by remember {
-    mutableStateOf<com.riftwise.app.domain.engine.EnemyMatchupAnalysis?>(null)
+    mutableStateOf<com.riftwise.app.domain.EnemyMatchupAnalysis?>(null)
   }
 
   val myChamp = state.selectedChampion

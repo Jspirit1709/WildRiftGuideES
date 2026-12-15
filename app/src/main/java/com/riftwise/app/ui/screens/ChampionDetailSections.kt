@@ -42,9 +42,9 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.riftwise.app.data.model.AppLanguage
 import com.riftwise.app.data.model.ChampionData
-import com.riftwise.app.domain.engine.ChampionComboSynergyEngine
-import com.riftwise.app.domain.engine.ComboDifficulty
-import com.riftwise.app.domain.engine.ComboSituation
+import com.riftwise.app.domain.ChampionComboSynergyEngine
+import com.riftwise.app.domain.ComboDifficulty
+import com.riftwise.app.domain.ComboSituation
 import com.riftwise.app.ui.components.ChampionCrestAvatar
 import com.riftwise.app.ui.components.HextechCard
 import com.riftwise.app.ui.components.TacticalMeterBar

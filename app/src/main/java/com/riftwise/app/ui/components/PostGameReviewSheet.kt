@@ -78,7 +78,7 @@ import com.riftwise.app.data.model.ChampionData
 import com.riftwise.app.data.model.ItemData
 import com.riftwise.app.data.model.Lane
 import com.riftwise.app.data.model.MatchJournalEntryData
-import com.riftwise.app.domain.engine.MatchJournalAggregator
+import com.riftwise.app.domain.MatchJournalAggregator
 import com.riftwise.app.ui.theme.AdvantageEmerald
 import com.riftwise.app.ui.theme.ArcaneCyan
 import com.riftwise.app.ui.theme.HextechGold

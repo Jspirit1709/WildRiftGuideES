@@ -1138,7 +1138,7 @@ fun OverlayCounterBuildCard(
   onClearEnemies: () -> Unit,
   onAskCoach: () -> Unit,
   onInputFocusChanged: (Boolean) -> Unit = {},
-  draftReport: com.riftwise.app.domain.engine.DraftAnalysisReport? = null,
+  draftReport: com.riftwise.app.domain.DraftAnalysisReport? = null,
 ) {
   val palette = LocalRiftPalette.current
   val lang = preferences.language

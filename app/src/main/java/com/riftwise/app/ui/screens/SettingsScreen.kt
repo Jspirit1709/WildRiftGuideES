@@ -60,10 +60,10 @@ import androidx.compose.material.icons.filled.PhotoSizeSelectSmall
 import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material3.Surface
 import androidx.compose.ui.draw.clip
-import com.riftwise.app.ai.AiModelCatalog
-import com.riftwise.app.ai.AiModelSpec
-import com.riftwise.app.ai.AiProviderId
-import com.riftwise.app.ai.ExternalApiKeyStatus
+import com.riftwise.app.data.ai.AiModelCatalog
+import com.riftwise.app.data.ai.AiModelSpec
+import com.riftwise.app.data.ai.AiProviderId
+import com.riftwise.app.data.ai.ExternalApiKeyStatus
 import com.riftwise.app.data.local.CoachCacheStats
 import com.riftwise.app.data.local.UserPreferences
 import com.riftwise.app.data.model.AppDarkThemePreset

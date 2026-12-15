@@ -24,7 +24,7 @@ import androidx.compose.ui.unit.dp
 import com.riftwise.app.data.model.AppLanguage
 import com.riftwise.app.data.model.RuneData
 import com.riftwise.app.data.model.SpellData
-import com.riftwise.app.domain.engine.SmartBuildRecommendation
+import com.riftwise.app.domain.SmartBuildRecommendation
 import com.riftwise.app.ui.components.HextechCard
 import com.riftwise.app.ui.components.SpellIconSlot
 import com.riftwise.app.ui.components.WildRiftRuneLoadoutStrip

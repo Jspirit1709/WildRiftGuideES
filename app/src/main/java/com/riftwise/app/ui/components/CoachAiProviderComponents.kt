@@ -61,10 +61,10 @@ import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.riftwise.app.ai.AiModelCatalog
-import com.riftwise.app.ai.AiModelSpec
-import com.riftwise.app.ai.AiProviderId
-import com.riftwise.app.ai.ExternalApiKeyStatus
+import com.riftwise.app.data.ai.AiModelCatalog
+import com.riftwise.app.data.ai.AiModelSpec
+import com.riftwise.app.data.ai.AiProviderId
+import com.riftwise.app.data.ai.ExternalApiKeyStatus
 import com.riftwise.app.data.local.CoachCacheStats
 import com.riftwise.app.data.model.AppLanguage
 import com.riftwise.app.data.model.IconSizePreset

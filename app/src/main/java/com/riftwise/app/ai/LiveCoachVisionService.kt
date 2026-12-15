@@ -9,8 +9,8 @@ import com.riftwise.app.data.local.SecureApiKeyStore
 import com.riftwise.app.data.model.AppLanguage
 import com.riftwise.app.data.model.ChampionData
 import com.riftwise.app.data.model.Lane
-import com.riftwise.app.domain.engine.ChampionScanMatcher
-import com.riftwise.app.domain.engine.RawChampionScanPayload
+import com.riftwise.app.domain.ChampionScanMatcher
+import com.riftwise.app.domain.RawChampionScanPayload
 import java.io.ByteArrayOutputStream
 import kotlin.math.max
 import kotlin.math.roundToInt

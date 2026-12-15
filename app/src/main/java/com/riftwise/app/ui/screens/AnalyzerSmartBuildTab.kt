@@ -32,8 +32,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.riftwise.app.data.model.AppLanguage
 import com.riftwise.app.data.model.ItemData
-import com.riftwise.app.domain.engine.ItemRecommendationEntry
-import com.riftwise.app.domain.engine.SmartBuildRecommendation
+import com.riftwise.app.domain.ItemRecommendationEntry
+import com.riftwise.app.domain.SmartBuildRecommendation
 import com.riftwise.app.ui.components.HextechCard
 import com.riftwise.app.ui.components.ItemIconSlot
 import com.riftwise.app.ui.theme.AdvantageEmerald

@@ -52,11 +52,11 @@ import com.riftwise.app.data.model.OverlaySizePreset
 import com.riftwise.app.data.model.OverlayWindowRatioPreset
 import com.riftwise.app.data.repository.GameDataRepository
 import com.riftwise.app.data.repository.ImportResult
-import com.riftwise.app.domain.engine.ChampionComboSynergyEngine
-import com.riftwise.app.domain.engine.ChampionScanMatcher
-import com.riftwise.app.domain.engine.ComboDifficulty
-import com.riftwise.app.domain.engine.ComboSituation
-import com.riftwise.app.domain.engine.RawChampionScanPayload
+import com.riftwise.app.domain.ChampionComboSynergyEngine
+import com.riftwise.app.domain.ChampionScanMatcher
+import com.riftwise.app.domain.ComboDifficulty
+import com.riftwise.app.domain.ComboSituation
+import com.riftwise.app.domain.RawChampionScanPayload
 import com.riftwise.app.ui.viewmodel.CoachViewModel
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
