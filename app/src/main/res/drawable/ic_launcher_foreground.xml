@@ -1,0 +1,111 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Drop Shadow for Crest -->
+    <path
+        android:pathData="M54,29 L81,44 L81,67 L54,84 L27,67 L27,44 Z"
+        android:fillColor="#8004070D" />
+
+    <!-- Outer Retro Wing Flairs (Dragon Crest Accents) -->
+    <path
+        android:pathData="M27,44 L21,41 L25,48 Z"
+        android:fillColor="#D97706" />
+    <path
+        android:pathData="M81,44 L87,41 L83,48 Z"
+        android:fillColor="#F59E0B" />
+    <path
+        android:pathData="M54,23 L58,27 L54,30 L50,27 Z"
+        android:fillColor="#FDE047" />
+
+    <!-- Outer Faceted Hextech Shield - Gold Bevel -->
+    <path
+        android:pathData="M54,27 L80,42 L80,65 L54,82 L28,65 L28,42 Z"
+        android:fillColor="#F59E0B" />
+    <path
+        android:pathData="M54,27 L80,42 L54,45 L28,42 Z"
+        android:fillColor="#FDE047" />
+    <path
+        android:pathData="M54,82 L80,65 L54,63 L28,65 Z"
+        android:fillColor="#B45309" />
+
+    <!-- Shield Core Base (Dark Cyber Slate) -->
+    <path
+        android:pathData="M54,30 L77,44 L77,63 L54,79 L31,63 L31,44 Z"
+        android:fillColor="#0B111E" />
+
+    <!-- Neon Cyan Inner Frame Accent (Cyber Glow) -->
+    <path
+        android:pathData="M54,33 L74,45 L74,62 L54,76 L34,62 L34,45 Z"
+        android:strokeColor="#00F0FF"
+        android:strokeWidth="1.2"
+        android:fillColor="#00000000" />
+
+    <!-- Retro Magenta Underline Glow (Arcade Synth Flair) -->
+    <path
+        android:pathData="M38,71 L70,71"
+        android:strokeColor="#FF007F"
+        android:strokeWidth="1.6" />
+
+    <!-- THE "R" EMBLEM - Left Stem (Faceted Arcade Gold) -->
+    <!-- Left shadow/bevel -->
+    <path
+        android:pathData="M38,37 L42,37 L42,70 L38,67 Z"
+        android:fillColor="#D97706" />
+    <!-- Front face -->
+    <path
+        android:pathData="M42,37 L46,37 L46,70 L42,70 Z"
+        android:fillColor="#FDE047" />
+
+    <!-- THE "R" EMBLEM - Upper Loop -->
+    <!-- Loop Top Highlight -->
+    <path
+        android:pathData="M46,37 L64,37 L68,41 L64,43 L46,43 Z"
+        android:fillColor="#FFFBEB" />
+    <!-- Loop Outer Shell -->
+    <path
+        android:pathData="M46,37 L64,37 L70,43 L70,48 L64,54 L46,54 L46,49 L62,49 L65,46 L65,45 L62,42 L46,42 Z"
+        android:fillColor="#F59E0B" />
+    <!-- Loop Face Facet -->
+    <path
+        android:pathData="M46,43 L63,43 L67,47 L63,51 L46,51 Z"
+        android:fillColor="#FDE047" />
+
+    <!-- THE "R" EMBLEM - Diagonal Blade Leg -->
+    <!-- Upper blade face (Gold) -->
+    <path
+        android:pathData="M50,51 L56,51 L70,68 L64,68 Z"
+        android:fillColor="#F59E0B" />
+    <!-- Blade edge (Bright Sunfire) -->
+    <path
+        android:pathData="M53,51 L56,51 L70,68 L67,68 Z"
+        android:fillColor="#FDE047" />
+    <!-- Cyber Blade Accent (Neon Cyan Kick) -->
+    <path
+        android:pathData="M58,54 L62,54 L72,66 L68,66 Z"
+        android:fillColor="#00F0FF" />
+
+    <!-- HEXTECH CORE CRYSTAL (Inside "R" Loop) -->
+    <!-- Diamond Crystal Outer Glow -->
+    <path
+        android:pathData="M54,42 L58,45.5 L54,49 L50,45.5 Z"
+        android:fillColor="#00F0FF" />
+    <!-- Core Bright Spark -->
+    <path
+        android:pathData="M54,43.5 L56.5,45.5 L54,47.5 L51.5,45.5 Z"
+        android:fillColor="#E0F2FE" />
+
+    <!-- Retro Arcade Pixel Sparks (Top & Bottom Corners) -->
+    <path
+        android:pathData="M34,45 H36 V47 H34 Z"
+        android:fillColor="#00F0FF" />
+    <path
+        android:pathData="M72,45 H74 V47 H72 Z"
+        android:fillColor="#00F0FF" />
+    <path
+        android:pathData="M53,74 H55 V76 H53 Z"
+        android:fillColor="#FDE047" />
+</vector>
