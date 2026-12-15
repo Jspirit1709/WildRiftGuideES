@@ -2,6 +2,7 @@ package com.riftwise.app.capture
 
 import android.app.Activity
 import android.app.Notification
+import com.riftwise.app.R
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent

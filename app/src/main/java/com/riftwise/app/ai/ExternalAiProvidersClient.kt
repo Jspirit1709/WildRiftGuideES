@@ -3,12 +3,6 @@ package com.riftwise.app.ai
 import android.graphics.Bitmap
 import android.util.Base64
 import com.riftwise.app.data.ai.*
-import com.riftwise.app.ai.ExternalAiModelDiscoveryUtils.extractAiStudioText
-import com.riftwise.app.ai.ExternalAiModelDiscoveryUtils.extractErrorMessage
-import com.riftwise.app.ai.ExternalAiModelDiscoveryUtils.extractOpenAiDeltaText
-import com.riftwise.app.ai.ExternalAiModelDiscoveryUtils.extractOpenAiFullText
-import com.riftwise.app.ai.ExternalAiModelDiscoveryUtils.stripCodeFence
-import com.riftwise.app.ai.ExternalAiModelDiscoveryUtils.toJson
 import com.riftwise.app.data.model.AppLanguage
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.Types
@@ -58,7 +52,7 @@ class ExternalAiProvidersClient(
               "https://openrouter.ai/api/v1/chat/completions"
             }
           val payloadJson =
-            toJson(
+            ExternalAiModelDiscoveryUtils.toJson(
               mapOf(
                 "model" to spec.remoteModelId,
                 "messages" to listOf(mapOf("role" to "user", "content" to prompt)),
@@ -86,7 +80,7 @@ class ExternalAiProvidersClient(
               throw ExternalAiHttpException(
                 statusCode = response.code,
                 provider = spec.provider,
-                message = extractErrorMessage(errBody, response.code, response.message),
+                message = ExternalAiModelDiscoveryUtils.extractErrorMessage(errBody, response.code, response.message),
               )
             }
             val body = response.body ?: throw IOException("Empty response body from ${spec.provider.shortLabel}")
@@ -101,7 +95,7 @@ class ExternalAiProvidersClient(
                   val data = line.removePrefix("data:").trim()
                   if (data == "[DONE]") break
                   if (data.isEmpty()) continue
-                  val chunkText = extractOpenAiDeltaText(data, spec.provider, response.code)
+                  val chunkText = ExternalAiModelDiscoveryUtils.extractOpenAiDeltaText(data, spec.provider, response.code)
                   if (chunkText.isNotEmpty()) {
                     acc.append(chunkText)
                     emit(acc.toString())
@@ -110,7 +104,7 @@ class ExternalAiProvidersClient(
               }
             } else {
               val raw = body.string()
-              val fullText = extractOpenAiFullText(raw)
+              val fullText = ExternalAiModelDiscoveryUtils.extractOpenAiFullText(raw)
               if (fullText.isNotEmpty()) emit(fullText)
             }
           }
@@ -119,7 +113,7 @@ class ExternalAiProvidersClient(
           val url =
             "https://generativelanguage.googleapis.com/v1beta/models/${spec.remoteModelId}:streamGenerateContent?alt=sse"
           val payloadJson =
-            toJson(
+            ExternalAiModelDiscoveryUtils.toJson(
               mapOf(
                 "contents" to listOf(mapOf("parts" to listOf(mapOf("text" to prompt)))),
                 "generationConfig" to mapOf("temperature" to 0.6, "maxOutputTokens" to 1024),
@@ -140,7 +134,7 @@ class ExternalAiProvidersClient(
               throw ExternalAiHttpException(
                 statusCode = response.code,
                 provider = spec.provider,
-                message = extractErrorMessage(errBody, response.code, response.message),
+                message = ExternalAiModelDiscoveryUtils.extractErrorMessage(errBody, response.code, response.message),
               )
             }
             val body = response.body ?: throw IOException("Empty response body from AI Studio")
@@ -152,7 +146,7 @@ class ExternalAiProvidersClient(
                 val data = line.removePrefix("data:").trim()
                 if (data == "[DONE]") break
                 if (data.isEmpty()) continue
-                val chunkText = extractAiStudioText(data)
+                val chunkText = ExternalAiModelDiscoveryUtils.extractAiStudioText(data)
                 if (chunkText.isNotEmpty()) {
                   acc.append(chunkText)
                   emit(acc.toString())
@@ -180,7 +174,7 @@ class ExternalAiProvidersClient(
           val url =
             "https://generativelanguage.googleapis.com/v1beta/models/${spec.remoteModelId}:generateContent"
           val payloadJson =
-            toJson(
+            ExternalAiModelDiscoveryUtils.toJson(
               mapOf(
                 "contents" to
                   listOf(
@@ -213,16 +207,16 @@ class ExternalAiProvidersClient(
               throw ExternalAiHttpException(
                 statusCode = response.code,
                 provider = spec.provider,
-                message = extractErrorMessage(raw, response.code, response.message),
+                message = ExternalAiModelDiscoveryUtils.extractErrorMessage(raw, response.code, response.message),
               )
             }
-            stripCodeFence(extractAiStudioText(raw))
+            ExternalAiModelDiscoveryUtils.stripCodeFence(ExternalAiModelDiscoveryUtils.extractAiStudioText(raw))
           }
         }
         AiProviderId.GROQ -> {
           val url = "https://api.groq.com/openai/v1/chat/completions"
           val payloadJson =
-            toJson(
+            ExternalAiModelDiscoveryUtils.toJson(
               mapOf(
                 "model" to spec.remoteModelId,
                 "messages" to
@@ -258,10 +252,10 @@ class ExternalAiProvidersClient(
               throw ExternalAiHttpException(
                 statusCode = response.code,
                 provider = spec.provider,
-                message = extractErrorMessage(raw, response.code, response.message),
+                message = ExternalAiModelDiscoveryUtils.extractErrorMessage(raw, response.code, response.message),
               )
             }
-            stripCodeFence(extractOpenAiFullText(raw))
+            ExternalAiModelDiscoveryUtils.stripCodeFence(ExternalAiModelDiscoveryUtils.extractOpenAiFullText(raw))
           }
         }
         else -> throw UnsupportedOperationException("${spec.displayName} does not support Vision JSON")
@@ -325,7 +319,7 @@ class ExternalAiProvidersClient(
                 },
             )
           } else {
-            val detail = extractErrorMessage(bodyText, response.code, response.message)
+            val detail = ExternalAiModelDiscoveryUtils.extractErrorMessage(bodyText, response.code, response.message)
             ApiKeyTestResult(
               isValid = false,
               message =

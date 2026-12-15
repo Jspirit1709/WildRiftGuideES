@@ -178,7 +178,13 @@ internal object CoachPromptAndErrorUtils {
           } else {
             "Network connection error ($raw). Check your internet connection or use Offline Playbook."
           }
-        CoachErrorKind.UNKNOWN ->
+        CoachErrorKind.UNKNOWN, CoachErrorKind.OTHER ->
+          if (language == AppLanguage.TH) {
+            "เชื่อมต่อ AI Coach ไม่สำเร็จ: $raw"
+          } else {
+            "AI Coach error: $raw"
+          }
+        else ->
           if (language == AppLanguage.TH) {
             "เชื่อมต่อ AI Coach ไม่สำเร็จ: $raw"
           } else {
