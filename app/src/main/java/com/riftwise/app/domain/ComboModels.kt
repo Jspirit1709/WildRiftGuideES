@@ -44,3 +44,27 @@ data class TeamSynergyPartner(
   val reasonTh: String,
 )
 
+
+internal fun combo(
+  id: String,
+  diff: ComboDifficulty,
+  sit: ComboSituation,
+  titleEn: String,
+  titleTh: String,
+  seq: List<String>,
+  summaryEn: String,
+  summaryTh: String,
+  tipEn: String = "",
+  tipTh: String = "",
+) = ChampionComboEntry(
+  id = id,
+  difficulty = diff,
+  situation = sit,
+  titleEn = titleEn,
+  titleTh = titleTh,
+  sequence = seq,
+  summaryEn = summaryEn,
+  summaryTh = summaryTh,
+  tipEn = tipEn,
+  tipTh = tipTh,
+)

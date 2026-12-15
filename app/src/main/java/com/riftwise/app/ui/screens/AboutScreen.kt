@@ -1,5 +1,9 @@
 package com.riftwise.app.ui.screens
 
+import com.riftwise.app.core.tr
+import com.riftwise.app.core.t
+import com.riftwise.app.ui.components.DW
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
