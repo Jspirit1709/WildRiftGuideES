@@ -36,6 +36,8 @@
 -keep class com.riftwise.app.data.remote.** { *; }
 -keep class com.riftwise.app.data.local.** { *; }
 -keep class com.riftwise.app.data.ai.** { *; }
+-keep class com.riftwise.app.domain.** { *; }
+-keep class com.riftwise.app.core.** { *; }
 -keepclassmembers enum * {
     public static **[] values();
     public static ** valueOf(java.lang.String);
