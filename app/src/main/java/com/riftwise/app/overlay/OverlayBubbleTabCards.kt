@@ -95,9 +95,6 @@ import com.riftwise.app.ui.components.SpellIconSlot
 import com.riftwise.app.ui.components.rememberSafePickVisualMediaLauncher
 import com.riftwise.app.ui.components.rememberSafeScreenCaptureStarter
 import com.riftwise.app.ui.theme.AdvantageEmerald
-import com.riftwise.app.ui.theme.ArcaneCyan
-import com.riftwise.app.ui.theme.HextechGold
-import com.riftwise.app.ui.theme.HextechGoldBright
 import com.riftwise.app.ui.theme.LocalRiftPalette
 import com.riftwise.app.ui.theme.SkillViolet
 import com.riftwise.app.ui.theme.ThreatCrimson
@@ -253,7 +250,7 @@ fun OverlayScanCard(
             }
             OutlinedButton(
               onClick = { launchPhotoPicker() },
-              border = minimalSurfaceBorder(HextechGold),
+              border = minimalSurfaceBorder(palette.primary),
               colors =
                 ButtonDefaults.outlinedButtonColors(
                   containerColor = palette.surfaceHigh,
@@ -265,14 +262,14 @@ fun OverlayScanCard(
               Icon(
                 Icons.Default.PhotoLibrary,
                 contentDescription = if (lang == AppLanguage.TH) "เลือกรูป" else "Pick image",
-                tint = HextechGoldBright,
+                tint = palette.primaryBright,
                 modifier = Modifier.size(16.dp),
               )
               Spacer(modifier = Modifier.width(4.dp))
               Text(
                 text = if (lang == AppLanguage.TH) "รูป" else "Image",
                 style = MaterialTheme.typography.labelMedium,
-                color = HextechGoldBright,
+                color = palette.primaryBright,
               )
             }
           }
@@ -353,14 +350,14 @@ fun OverlayScanCard(
               onClick = { launchPhotoPicker() },
               shape = RoundedCornerShape(10.dp),
               color = palette.surfaceHigh,
-              border = minimalSurfaceBorder(HextechGold),
+              border = minimalSurfaceBorder(palette.primary),
               modifier = Modifier.size(40.dp).testTag("overlay_scan_pick_image"),
             ) {
               Box(contentAlignment = Alignment.Center) {
                 Icon(
                   Icons.Default.PhotoLibrary,
                   contentDescription = if (lang == AppLanguage.TH) "เลือกรูป" else "Pick image",
-                  tint = HextechGoldBright,
+                  tint = palette.primaryBright,
                   modifier = Modifier.size(17.dp),
                 )
               }
@@ -414,14 +411,14 @@ fun OverlayScanCard(
               CircularProgressIndicator(
                 modifier = Modifier.size(18.dp),
                 strokeWidth = 2.dp,
-                color = ArcaneCyan,
+                color = palette.primary,
               )
               Text(
                 text =
                   if (lang == AppLanguage.TH) "กำลังสแกนแชมเปี้ยนจากภาพเกมแบบไร้การบัง..."
                   else "Scanning unobstructed screen capture...",
                 style = MaterialTheme.typography.bodySmall,
-                color = ArcaneCyan,
+                color = palette.primary,
                 maxLines = 2,
               )
             }
@@ -515,7 +512,7 @@ fun OverlayScanCard(
                   text = "VS",
                   style = MaterialTheme.typography.labelSmall,
                   fontWeight = FontWeight.ExtraBold,
-                  color = HextechGoldBright,
+                  color = palette.secondarySoft,
                   modifier = Modifier.padding(horizontal = 2.dp),
                 )
               }
@@ -535,7 +532,7 @@ fun OverlayScanCard(
           ) {
             OutlinedButton(
               onClick = { onNavigateTab(OverlayHubTab.COUNTER_BUILD) },
-              border = minimalSurfaceBorder(HextechGold),
+              border = minimalSurfaceBorder(palette.secondary),
               colors =
                 ButtonDefaults.outlinedButtonColors(
                   containerColor = palette.surfaceHigh,
@@ -547,7 +544,7 @@ fun OverlayScanCard(
                 text = if (lang == AppLanguage.TH) "ดูไอเทมแก้ทาง" else "Counter Build",
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
-                color = HextechGoldBright,
+                color = palette.secondarySoft,
                 maxLines = 1,
               )
             }
@@ -1525,7 +1522,7 @@ fun OverlayCounterBuildCard(
       Surface(
         shape = RoundedCornerShape(14.dp),
         color = palette.surfaceHigh,
-        border = minimalSurfaceBorder(HextechGold),
+        border = minimalSurfaceBorder(palette.primary),
         modifier = Modifier.fillMaxWidth().testTag("overlay_counter_build_strip"),
       ) {
         Column(
@@ -1543,7 +1540,7 @@ fun OverlayCounterBuildCard(
                 else "Counter Build (Tap icon)",
               style = MaterialTheme.typography.labelMedium,
               fontWeight = FontWeight.Bold,
-              color = HextechGoldBright,
+              color = palette.primaryBright,
             )
             Surface(
               onClick = onAskCoach,
@@ -1583,7 +1580,7 @@ fun OverlayCounterBuildCard(
                 accentColor =
                   when {
                     inspectedItem?.id == entry.item.id -> palette.primaryBright
-                    entry.isAdapted -> HextechGold
+                    entry.isAdapted -> palette.secondary
                     else -> palette.outline
                   },
                 showCost = false,
@@ -1737,7 +1734,7 @@ fun OverlayCounterBuildCard(
                     },
                   style = MaterialTheme.typography.labelSmall,
                   fontWeight = FontWeight.Bold,
-                  color = HextechGold,
+                  color = palette.primary,
                   modifier = Modifier.width(38.dp),
                 )
                 ChampionCrestAvatar(champion = group.targetEnemy, size = 18.dp)

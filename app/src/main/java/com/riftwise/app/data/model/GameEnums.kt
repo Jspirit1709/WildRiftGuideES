@@ -120,10 +120,10 @@ enum class AppDarkThemePreset(
   val shortLabelEn: String,
   val shortLabelTh: String,
 ) {
-  HEXTECH_OBSIDIAN("hextech_obsidian", "Modern Retro", "เรโทรอาร์เคด (Hextech)", "Retro", "เรโทร"),
-  VOID_ABYSS("void_abyss", "Dusk Slate", "สเลท ม่วงหม่น", "Slate", "สเลท"),
-  SHADOW_EMERALD("shadow_emerald", "Matte Emerald", "เขียวมรกตด้าน", "Emerald", "มรกต"),
-  TACTICAL_CARBON("tactical_carbon", "OLED Gold", "ดำสนิท OLED ทอง", "OLED", "OLED");
+  HEXTECH_OBSIDIAN("hextech_obsidian", "Vintage Terracotta", "เรโทร ดินเผา & ทรายอุ่น", "Terracotta", "ดินเผา"),
+  VOID_ABYSS("void_abyss", "Sepia Espresso", "เซเปีย & กาแฟคั่วเข้ม", "Espresso", "เอสเพรสโซ"),
+  SHADOW_EMERALD("shadow_emerald", "Sage Olive", "มอสป่า & มะกอกขุ่น", "Sage", "โอลีฟ"),
+  TACTICAL_CARBON("tactical_carbon", "Basalt & Sandstone", "หินบะซอลต์ & หินทราย", "Basalt", "บะซอลต์");
 
   fun displayLabel(lang: AppLanguage): String = if (lang == AppLanguage.TH) labelTh else labelEn
 

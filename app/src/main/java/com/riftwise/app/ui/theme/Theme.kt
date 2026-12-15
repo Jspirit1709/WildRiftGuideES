@@ -36,14 +36,10 @@ fun minimalSurfaceBorder(
   val highContrast = LocalUserPrefs.current.highContrastCards
   val palette = LocalRiftPalette.current
   if (!highContrast) {
-    return if (palette.preset == AppDarkThemePreset.HEXTECH_OBSIDIAN) {
-      BorderStroke(
-        width = 0.8.dp,
-        color = (accentColor ?: palette.outline).copy(alpha = if (accentColor != null) 0.42f else 0.55f),
-      )
-    } else {
-      null
-    }
+    return BorderStroke(
+      width = 0.8.dp,
+      color = (accentColor ?: palette.outline).copy(alpha = if (accentColor != null) 0.45f else 0.55f),
+    )
   }
   return BorderStroke(
     width = width,

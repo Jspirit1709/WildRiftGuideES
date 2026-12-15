@@ -3,9 +3,12 @@ package com.riftwise.app.overlay
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.Crossfade
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectDragGestures
+import androidx.compose.ui.res.painterResource
+import com.riftwise.app.R
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -144,20 +147,11 @@ fun OverlayBubbleBadgeContent(
               )
             }
             else -> {
-              Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                Icon(
-                  imageVector = Icons.Default.AutoAwesome,
-                  contentDescription = if (lang == AppLanguage.TH) "เปิดการ์ด Bubble" else "Open Bubble Card",
-                  tint = palette.primaryBright,
-                  modifier = Modifier.size(21.dp),
-                )
-                Text(
-                  text = "WR",
-                  style = MaterialTheme.typography.labelSmall,
-                  fontWeight = FontWeight.ExtraBold,
-                  color = palette.textPrimary,
-                )
-              }
+              Image(
+                painter = painterResource(id = R.drawable.ic_launcher_foreground),
+                contentDescription = if (lang == AppLanguage.TH) "เปิดหน้าต่างลอย RiftWise" else "Open RiftWise Overlay",
+                modifier = Modifier.size(46.dp),
+              )
             }
           }
           if (quickScanState.isQuickCaptureActive && countdown == null) {
