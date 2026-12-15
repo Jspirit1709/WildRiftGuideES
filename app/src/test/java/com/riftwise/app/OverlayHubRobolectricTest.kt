@@ -141,7 +141,7 @@ class OverlayHubRobolectricTest {
     composeRule.waitForIdle()
     composeRule.onNodeWithTag("overlay_coach_mode_ai").performClick()
     composeRule.waitForIdle()
-    composeRule.onNodeWithTag("overlay_coach_quick_input").assertIsDisplayed()
+    composeRule.onNodeWithTag("overlay_coach_quick_input").performScrollTo().assertIsDisplayed()
 
     // 4. Switch to Counter & Build tab -> apply Heal+Burst preset -> tap build item -> verify inline tooltip
     composeRule.onNodeWithTag("overlay_tab_COUNTER_BUILD").performClick()
@@ -150,11 +150,11 @@ class OverlayHubRobolectricTest {
     composeRule.onNodeWithTag("overlay_counter_pick_enemy_button").performClick()
     composeRule.waitForIdle()
     composeRule.onNodeWithTag("overlay_counter_inline_drawer").assertIsDisplayed()
-    composeRule.onNodeWithTag("overlay_counter_preset_HEAL_BURST").performClick()
+    composeRule.onNodeWithTag("overlay_counter_preset_HEAL_BURST").performScrollTo().assertIsDisplayed().performClick()
     composeRule.waitForIdle()
 
-    composeRule.onNodeWithTag("overlay_counter_summary_card").assertIsDisplayed()
-    composeRule.onNodeWithTag("overlay_counter_build_strip").assertIsDisplayed()
+    composeRule.onNodeWithTag("overlay_counter_summary_card").performScrollTo().assertIsDisplayed()
+    composeRule.onNodeWithTag("overlay_counter_build_strip").performScrollTo().assertIsDisplayed()
 
     // Tap first rendered item icon in build strip and verify inline 2-line tooltip appears
     composeRule
@@ -165,11 +165,12 @@ class OverlayHubRobolectricTest {
         }
       )
       .onFirst()
+      .performScrollTo()
       .performClick()
     composeRule.waitForIdle()
-    composeRule.onNodeWithTag("overlay_counter_item_tooltip").assertIsDisplayed()
+    composeRule.onNodeWithTag("overlay_counter_item_tooltip").performScrollTo().assertIsDisplayed()
 
-    composeRule.onNodeWithTag("overlay_counter_ask_coach_button").performClick()
+    composeRule.onNodeWithTag("overlay_counter_ask_coach_button").performScrollTo().performClick()
     composeRule.waitForIdle()
     composeRule.onNodeWithTag("overlay_coach_card").assertIsDisplayed()
   }
