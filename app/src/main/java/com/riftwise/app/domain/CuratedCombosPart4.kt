@@ -4,7 +4,6 @@ import com.riftwise.app.domain.CuratedCombosPart1.combo
 
 internal object CuratedCombosPart4 {
   val entries: Map<String, List<ChampionComboEntry>> = mapOf(
-        ),
       "jinx" to
         listOf(
           combo(

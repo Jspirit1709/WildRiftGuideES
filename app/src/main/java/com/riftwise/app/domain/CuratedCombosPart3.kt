@@ -67,20 +67,6 @@ internal object CuratedCombosPart3 {
             "เช็คสกิลสตั๊นอีกฝั่งก่อนพุ่งเข้า เพราะถ้าโดน Hard CC กลางวง R จะถูกตัดทันที",
           ),
         ),
-      "lux" to (emptyList()), // replaced below cleanly? Wait - avoid duplicate key in mapOf!
-    )
-
-  // Clean separate map without duplicate keys (remove duplicate "lux" above and define extended curated map)
-  private val SIGNATURE_COMBOS: Map<String, List<ChampionComboEntry>> =
-      "ahri" to CURATED_COMBOS.getValue("ahri"),
-      "yasuo" to CURATED_COMBOS.getValue("yasuo"),
-      "yone" to CURATED_COMBOS.getValue("yone"),
-      "zed" to CURATED_COMBOS.getValue("zed"),
-      "lee_sin" to CURATED_COMBOS.getValue("lee_sin"),
-      "katarina" to CURATED_COMBOS.getValue("katarina"),
-      "xayah" to CURATED_COMBOS.getValue("xayah"),
-      "rakan" to CURATED_COMBOS.getValue("rakan"),
-      "samira" to CURATED_COMBOS.getValue("samira"),
       "lux" to
         listOf(
           combo(
