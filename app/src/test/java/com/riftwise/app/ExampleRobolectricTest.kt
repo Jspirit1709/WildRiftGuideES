@@ -382,8 +382,8 @@ class ExampleRobolectricTest {
 
     composeTestRule
       .onNodeWithTag("champion_detail_lazy_column")
-      .performScrollToNode(hasTestTag("detail_item_manamune"))
-    composeTestRule.onNodeWithTag("detail_item_manamune").performClick()
+      .performScrollToNode(hasTestTag("detail_item_essence_reaver"))
+    composeTestRule.onNodeWithTag("detail_item_essence_reaver").performClick()
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("mini_info_box").assertIsDisplayed()
     composeTestRule.onNodeWithTag("mini_box_expand_button").performClick()
@@ -912,6 +912,55 @@ class ExampleRobolectricTest {
                     sourceType TEXT NOT NULL,
                     iconUrl TEXT NOT NULL,
                     tree TEXT NOT NULL
+                  )
+                  """.trimIndent()
+                )
+                db.execSQL(
+                  """
+                  CREATE TABLE IF NOT EXISTS spells (
+                    id TEXT NOT NULL PRIMARY KEY,
+                    nameEn TEXT NOT NULL,
+                    nameTh TEXT NOT NULL,
+                    descEn TEXT NOT NULL,
+                    descTh TEXT NOT NULL,
+                    patchVersion TEXT NOT NULL,
+                    sourceType TEXT NOT NULL,
+                    iconUrl TEXT NOT NULL,
+                    cooldownNote TEXT NOT NULL
+                  )
+                  """.trimIndent()
+                )
+                db.execSQL(
+                  """
+                  CREATE TABLE IF NOT EXISTS matchup_rules (
+                    id TEXT NOT NULL PRIMARY KEY,
+                    champAId TEXT NOT NULL,
+                    champBId TEXT NOT NULL,
+                    advantageScore INTEGER NOT NULL,
+                    laneDifficulty TEXT NOT NULL,
+                    dangerAbilitiesEn TEXT NOT NULL,
+                    dangerAbilitiesTh TEXT NOT NULL,
+                    tipEn TEXT NOT NULL,
+                    tipTh TEXT NOT NULL,
+                    keySpikeEn TEXT NOT NULL,
+                    keySpikeTh TEXT NOT NULL,
+                    patchVersion TEXT NOT NULL,
+                    sourceType TEXT NOT NULL
+                  )
+                  """.trimIndent()
+                )
+                db.execSQL(
+                  """
+                  CREATE TABLE IF NOT EXISTS patch_notes (
+                    version TEXT NOT NULL PRIMARY KEY,
+                    releaseDate TEXT NOT NULL,
+                    headlineEn TEXT NOT NULL,
+                    headlineTh TEXT NOT NULL,
+                    summaryEn TEXT NOT NULL,
+                    summaryTh TEXT NOT NULL,
+                    sourceLabel TEXT NOT NULL,
+                    isActive INTEGER NOT NULL,
+                    changes TEXT NOT NULL
                   )
                   """.trimIndent()
                 )
