@@ -17,6 +17,12 @@ android {
   }
 
   signingConfigs {
+    create("debugConfig") {
+      storeFile = file("${rootDir}/debug.keystore")
+      storePassword = "android"
+      keyAlias = "androiddebugkey"
+      keyPassword = "android"
+    }
     val ksPath = System.getenv("RIFTWISE_KEYSTORE_PATH")
     if (!ksPath.isNullOrBlank() && file(ksPath).exists()) {
       create("release") {
@@ -29,16 +35,16 @@ android {
   }
 
   buildTypes {
-  release {
-    isMinifyEnabled = false
-    isShrinkResources = false
-    proguardFiles(
-      getDefaultProguardFile("proguard-android-optimize.txt"),
-      "proguard-rules.pro"
-    )
-    signingConfigs.findByName("release")?.let { signingConfig = it }
+    debug {
+      signingConfig = signingConfigs.getByName("debugConfig")
+    }
+    release {
+      isMinifyEnabled = true
+      isShrinkResources = true
+      proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+      signingConfigs.findByName("release")?.let { signingConfig = it }
+    }
   }
-}
 
   compileOptions {
     sourceCompatibility = JavaVersion.VERSION_17

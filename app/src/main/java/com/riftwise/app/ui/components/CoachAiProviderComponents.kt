@@ -490,14 +490,13 @@ fun ModelPickerBottomSheet(
           AiProviderId.GOOGLE_AI_STUDIO,
           AiProviderId.GROQ,
           AiProviderId.OPENROUTER,
-          AiProviderId.GOOGLE_AI_STUDIO,
         )
 
       groupedProviders.forEach { provider ->
         val models =
-          availableModels.filter {
-            it.provider == provider && (!forVision || it.supportsVision)
-          }
+          availableModels
+            .filter { it.provider == provider && (!forVision || it.supportsVision) }
+            .distinctBy { it.id }
         if (models.isNotEmpty()) {
           item(key = "header_${provider.name}") {
             Text(
