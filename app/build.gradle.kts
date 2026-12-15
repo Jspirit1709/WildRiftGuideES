@@ -17,11 +17,14 @@ android {
   }
 
   signingConfigs {
-    create("debugConfig") {
-      storeFile = file("${rootDir}/debug.keystore")
-      storePassword = "android"
-      keyAlias = "androiddebugkey"
-      keyPassword = "android"
+    val customDebugKs = file("${rootDir}/debug.keystore")
+    if (customDebugKs.exists()) {
+      create("debugConfig") {
+        storeFile = customDebugKs
+        storePassword = "android"
+        keyAlias = "androiddebugkey"
+        keyPassword = "android"
+      }
     }
     val ksPath = System.getenv("RIFTWISE_KEYSTORE_PATH")
     if (!ksPath.isNullOrBlank() && file(ksPath).exists()) {
@@ -36,7 +39,7 @@ android {
 
   buildTypes {
     debug {
-      signingConfig = signingConfigs.getByName("debugConfig")
+      signingConfigs.findByName("debugConfig")?.let { signingConfig = it }
     }
     release {
       isMinifyEnabled = true
