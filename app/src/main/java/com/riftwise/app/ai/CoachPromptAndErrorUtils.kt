@@ -4,7 +4,7 @@ import android.content.Context
 import android.util.Log
 import com.riftwise.app.data.local.AiCoachCacheEntity
 import com.riftwise.app.data.local.GameDao
-import com.riftwise.app.data.local.SecureApiKeyStore
+import com.riftwise.app.core.SecureApiKeyStore
 import com.riftwise.app.data.model.AppLanguage
 import com.riftwise.app.data.model.ChampionData
 import com.riftwise.app.data.model.Lane
@@ -61,7 +61,6 @@ enum class CoachErrorKind {
 
 
 internal object CoachPromptAndErrorUtils {
-  internal companion object {
     fun normalizeQuestion(question: String): String =
       question.trim().lowercase().replace(Regex("\\s+"), " ")
 
@@ -95,7 +94,7 @@ internal object CoachPromptAndErrorUtils {
         return when (e.statusCode) {
           401, 403 -> CoachErrorKind.INVALID_KEY
           429 -> CoachErrorKind.QUOTA_LIMIT
-          else -> CoachErrorKind.OTHER
+          else -> CoachErrorKind.UNKNOWN
         }
       }
       val combined =
@@ -132,7 +131,7 @@ internal object CoachPromptAndErrorUtils {
           "network" in combined ||
           "connect" in combined ||
           "unknownhost" in combined -> CoachErrorKind.NETWORK
-        else -> CoachErrorKind.OTHER
+        else -> CoachErrorKind.UNKNOWN
       }
     }
 
@@ -154,7 +153,7 @@ internal object CoachPromptAndErrorUtils {
     fun buildDetailedErrorMessage(e: Throwable, language: AppLanguage): String {
       val raw = e.localizedMessage ?: e.message ?: e::class.simpleName.orEmpty()
       return when (classifyError(e)) {
-        CoachErrorKind.APP_CHECK ->
+        CoachErrorKind.APP_CHECK, CoachErrorKind.CONTENT_BLOCKED, CoachErrorKind.UNKNOWN ->
           if (language == AppLanguage.TH) {
             "การยืนยันสิทธิ์ BYOK App Check ไม่ผ่าน ($raw) คุณสามารถใส่ Key ฟรี (Groq / OpenRouter / AI Studio) หรือใช้ 'คู่มือโค้ชออฟไลน์' ได้ทันที"
           } else {
@@ -178,7 +177,7 @@ internal object CoachPromptAndErrorUtils {
           } else {
             "Network connection error ($raw). Check your internet connection or use Offline Playbook."
           }
-        CoachErrorKind.OTHER ->
+        CoachErrorKind.UNKNOWN ->
           if (language == AppLanguage.TH) {
             "เชื่อมต่อ AI Coach ไม่สำเร็จ: $raw"
           } else {
@@ -186,7 +185,7 @@ internal object CoachPromptAndErrorUtils {
           }
       }
     }
-  }
+
 
   internal fun buildTacticalPrompt(
     question: String,

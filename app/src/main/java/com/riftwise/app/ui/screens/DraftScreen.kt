@@ -65,8 +65,6 @@ import com.riftwise.app.ui.theme.WarningAmber
 import com.riftwise.app.ui.theme.minimalSurfaceBorder
 import com.riftwise.app.ui.viewmodel.DraftUiState
 
-
-
 @Composable
 fun DraftScreen(
   state: DraftUiState,
@@ -398,3 +396,219 @@ fun DraftScreen(
           }
         }
 
+        if (report.laneCounterPicks.isNotEmpty()) {
+          item {
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+              text =
+                if (lang == AppLanguage.TH) "ตัวแก้ทางศัตรูฝั่งตรงข้าม (แยกตามเลน)"
+                else "Enemy Lane Counters (By Lane)",
+              style = MaterialTheme.typography.titleMedium,
+              color = ThreatCrimson,
+            )
+          }
+          items(report.laneCounterPicks, key = { "lane_counter_${it.lane.name}" }) { group ->
+            HextechCard(
+              accentColor = ThreatCrimson,
+              modifier = Modifier.testTag("draft_lane_counter_${group.lane.name}"),
+            ) {
+              Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween,
+              ) {
+                Text(
+                  text = if (lang == AppLanguage.TH) group.lane.labelTh else group.lane.labelEn,
+                  style = MaterialTheme.typography.titleSmall,
+                  color = HextechGold,
+                )
+                Row(
+                  verticalAlignment = Alignment.CenterVertically,
+                  horizontalArrangement = Arrangement.spacedBy(6.dp),
+                ) {
+                  Text(
+                    text = if (lang == AppLanguage.TH) "แก้ทาง:" else "vs",
+                    style = MaterialTheme.typography.labelSmall,
+                    color = ThreatCrimson,
+                  )
+                  ChampionCrestAvatar(champion = group.targetEnemy, size = 24.dp)
+                  Text(
+                    text = group.targetEnemy.displayName(lang),
+                    style = MaterialTheme.typography.labelMedium,
+                    color = ThreatCrimson,
+                  )
+                }
+              }
+              Spacer(modifier = Modifier.height(8.dp))
+              LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                items(group.counters, key = { "${group.lane.name}_${it.champion.id}" }) { counter ->
+                  Surface(
+                    onClick = { onToggleAlly(counter.champion.id) },
+                    shape = MaterialTheme.shapes.small,
+                    color = AdvantageEmerald.copy(alpha = 0.12f),
+                    border = minimalSurfaceBorder(AdvantageEmerald.copy(alpha = 0.55f)),
+                    modifier = Modifier.testTag("draft_counter_pick_${group.lane.name}_${counter.champion.id}"),
+                  ) {
+                    Row(
+                      modifier = Modifier.padding(horizontal = 10.dp, vertical = 6.dp),
+                      verticalAlignment = Alignment.CenterVertically,
+                      horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    ) {
+                      ChampionCrestAvatar(champion = counter.champion, size = 28.dp)
+                      Column {
+                        Text(
+                          text = counter.champion.displayName(lang),
+                          style = MaterialTheme.typography.labelMedium,
+                          fontWeight = FontWeight.Bold,
+                        )
+                        Text(
+                          text = "${counter.totalScore}%",
+                          style = MaterialTheme.typography.labelSmall,
+                          color = AdvantageEmerald,
+                        )
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+
+  if (pickingAllies) {
+    ChampionPickerBottomSheet(
+      title = strings.draftAlliesTitle,
+      champions = state.allChampions,
+      selectedIds = state.allies.map { it.id }.toSet(),
+      disabledIds = state.enemies.map { it.id }.toSet(),
+      language = lang,
+      onSelectChampion = { onToggleAlly(it.id) },
+      onDismiss = { pickingAllies = false },
+    )
+  }
+
+  if (pickingEnemies) {
+    ChampionPickerBottomSheet(
+      title = strings.draftEnemiesTitle,
+      champions = state.allChampions,
+      selectedIds = state.enemies.map { it.id }.toSet(),
+      disabledIds = state.allies.map { it.id }.toSet(),
+      language = lang,
+      onSelectChampion = { onToggleEnemy(it.id) },
+      onDismiss = { pickingEnemies = false },
+    )
+  }
+}
+
+@Composable
+private fun DraftFiveSlotRow(
+  champions: List<ChampionData>,
+  accent: Color,
+  tagPrefix: String,
+  myChampionId: String? = null,
+  onSetMyChampion: ((String) -> Unit)? = null,
+  onOpenPicker: () -> Unit,
+  onOpenProfile: (String) -> Unit,
+  onRemove: (String) -> Unit,
+) {
+  val isMiniMode = LocalInGameMiniMode.current
+  val palette = LocalRiftPalette.current
+  Row(
+    modifier = Modifier.fillMaxWidth(),
+    horizontalArrangement = Arrangement.spacedBy(if (isMiniMode) 4.dp else 8.dp),
+  ) {
+    for (i in 0 until 5) {
+      val champ = champions.getOrNull(i)
+      val isMe = champ != null && onSetMyChampion != null && champ.id == myChampionId
+      val slotAccent = if (isMe) HextechGold else accent
+      Surface(
+        modifier =
+          Modifier.weight(1f)
+            .height(if (isMiniMode) 58.dp else 68.dp)
+            .clip(MaterialTheme.shapes.small)
+            .then(if (champ == null) Modifier.clickable(onClick = onOpenPicker) else Modifier)
+            .testTag("${tagPrefix}_slot_$i"),
+        color =
+          if (champ != null) slotAccent.copy(alpha = if (isMe) 0.22f else 0.14f)
+          else palette.surfaceHigh,
+        border =
+          minimalSurfaceBorder(
+            if (champ != null) slotAccent.copy(alpha = if (isMe) 0.85f else 0.55f) else palette.outline
+          ),
+      ) {
+        Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize().padding(3.dp)) {
+          if (champ != null) {
+            Column(
+              horizontalAlignment = Alignment.CenterHorizontally,
+              verticalArrangement = Arrangement.Center,
+              modifier =
+                Modifier.fillMaxSize()
+                  .clip(MaterialTheme.shapes.small)
+                  .clickable { onOpenProfile(champ.id) }
+                  .padding(top = 4.dp)
+                  .testTag("${tagPrefix}_profile_$i"),
+            ) {
+              ChampionCrestAvatar(champion = champ, size = 32.dp)
+              Spacer(modifier = Modifier.height(3.dp))
+              Text(
+                text = champ.nameEn,
+                style = MaterialTheme.typography.labelSmall,
+                color = if (isMe) HextechGold else MaterialTheme.colorScheme.onSurface,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+              )
+            }
+            if (onSetMyChampion != null) {
+              Box(
+                modifier =
+                  Modifier.align(Alignment.TopStart)
+                    .size(20.dp)
+                    .clip(CircleShape)
+                    .background(
+                      if (isMe) HextechGold.copy(alpha = 0.9f)
+                      else MaterialTheme.colorScheme.surface.copy(alpha = 0.78f)
+                    )
+                    .clickable { onSetMyChampion(champ.id) }
+                    .testTag("${tagPrefix}_set_me_$i"),
+                contentAlignment = Alignment.Center,
+              ) {
+                Icon(
+                  Icons.Default.Star,
+                  contentDescription = "Set My Champion",
+                  tint = if (isMe) MaterialTheme.colorScheme.surface else HextechGold,
+                  modifier = Modifier.size(12.dp),
+                )
+              }
+            }
+            Box(
+              modifier =
+                Modifier.align(Alignment.TopEnd)
+                  .size(20.dp)
+                  .clip(CircleShape)
+                  .background(MaterialTheme.colorScheme.surface.copy(alpha = 0.78f))
+                  .clickable { onRemove(champ.id) }
+                  .testTag("${tagPrefix}_remove_$i"),
+              contentAlignment = Alignment.Center,
+            ) {
+              Icon(
+                Icons.Default.Close,
+                contentDescription = "Remove",
+                tint = accent,
+                modifier = Modifier.size(12.dp),
+              )
+            }
+          } else {
+            Icon(
+              Icons.Default.Add,
+              contentDescription = "Add",
+              tint = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+          }
+        }
+      }
+    }
+  }
+}

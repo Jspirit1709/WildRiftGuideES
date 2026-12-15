@@ -66,7 +66,6 @@ import com.riftwise.app.ui.theme.ThreatCrimson
 import com.riftwise.app.ui.theme.minimalSurfaceBorder
 import com.riftwise.app.ui.viewmodel.AnalyzerUiState
 
-
 @Composable
 fun AnalyzerMyChampionSetupCard(
   myChamp: ChampionData?,
@@ -370,3 +369,38 @@ fun AnalyzerEnemyTeamSetupCard(
   }
 }
 
+@Composable
+fun AnalyzerSavedMatchupsCard(
+  savedMatchups: List<SavedMatchupEntity>,
+  onLoadSavedMatchup: (SavedMatchupEntity) -> Unit,
+  onDeleteSavedMatchup: (Long) -> Unit,
+) {
+  val strings = LocalUiStrings.current
+  HextechCard {
+    Text(text = strings.savedMatchupsTitle, style = MaterialTheme.typography.titleSmall)
+    Spacer(modifier = Modifier.height(6.dp))
+    savedMatchups.take(3).forEach { saved ->
+      Row(
+        modifier =
+          Modifier.fillMaxWidth()
+            .clickable { onLoadSavedMatchup(saved) }
+            .padding(vertical = 4.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween,
+      ) {
+        Text(
+          text = "${saved.label} (${saved.lane.labelEn})",
+          style = MaterialTheme.typography.bodySmall,
+          modifier = Modifier.weight(1f),
+        )
+        IconButton(onClick = { onDeleteSavedMatchup(saved.id) }) {
+          Icon(
+            Icons.Default.DeleteOutline,
+            contentDescription = "Delete preset",
+            tint = ThreatCrimson,
+          )
+        }
+      }
+    }
+  }
+}

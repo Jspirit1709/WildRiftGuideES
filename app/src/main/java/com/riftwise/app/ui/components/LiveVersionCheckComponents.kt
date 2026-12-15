@@ -61,7 +61,6 @@ import com.riftwise.app.ui.theme.HextechSurfaceHigh
 import com.riftwise.app.ui.theme.TextMutedLight
 import com.riftwise.app.ui.theme.ThreatCrimson
 
-
 /**
  * Minimal Version Check control requested by user: ONLY a Check button ("ตรวจสอบ") + Red/Green status LED.
  */
@@ -157,3 +156,247 @@ fun TopBarVersionCheckPill(
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun LiveVersionCheckSheet(
+  state: LiveVersionCheckState,
+  language: AppLanguage,
+  onRecheck: () -> Unit,
+  onApplyOtaUpdate: () -> Unit,
+  onOpenPatchCenter: () -> Unit,
+  onDismiss: () -> Unit,
+) {
+  val context = LocalContext.current
+  AdaptiveModalSheet(
+    onDismissRequest = onDismiss,
+    containerColor = HextechSurface,
+  ) {
+    Column(
+      modifier =
+        Modifier.fillMaxWidth()
+          .padding(horizontal = 18.dp, vertical = 10.dp)
+          .testTag("live_version_check_sheet"),
+      verticalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        Text(
+          text =
+            if (language == AppLanguage.TH) "ตรวจสอบเวอร์ชั่นเกมล่าสุด"
+            else "Live Game Version Check",
+          style = MaterialTheme.typography.titleMedium,
+          fontWeight = FontWeight.Bold,
+          color = HextechGoldBright,
+        )
+        TopBarVersionCheckPill(
+          state = state,
+          language = language,
+          onClick = onRecheck,
+        )
+      }
+
+      when (state) {
+        is LiveVersionCheckState.Checking -> {
+          Surface(
+            shape = MaterialTheme.shapes.medium,
+            color = HextechSurfaceHigh,
+            modifier = Modifier.fillMaxWidth(),
+          ) {
+            Row(
+              modifier = Modifier.padding(14.dp),
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.spacedBy(10.dp),
+            ) {
+              CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
+              Text(
+                text =
+                  if (language == AppLanguage.TH) "กำลังเช็ค Patch Notes ทางการ และ OTA Pack..."
+                  else "Checking Official Patch Notes & OTA Pack...",
+                style = MaterialTheme.typography.bodyMedium,
+              )
+            }
+          }
+        }
+
+        is LiveVersionCheckState.Matched -> {
+          Surface(
+            shape = MaterialTheme.shapes.medium,
+            color = AdvantageEmerald.copy(alpha = 0.12f),
+            border = BorderStroke(1.dp, AdvantageEmerald.copy(alpha = 0.55f)),
+            modifier = Modifier.fillMaxWidth(),
+          ) {
+            Column(
+              modifier = Modifier.padding(14.dp),
+              verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+              Text(
+                text =
+                  if (language == AppLanguage.TH) {
+                    "เวอร์ชั่นตรงกับเกมล่าสุดแล้ว (Patch ${state.appPatch})"
+                  } else {
+                    "Up to date with Live Game (Patch ${state.appPatch})"
+                  },
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = AdvantageEmerald,
+              )
+              Text(
+                text =
+                  if (language == AppLanguage.TH) {
+                    "แอป: ${state.appPatch} • ทางการล่าสุด: ${state.officialPatch}"
+                  } else {
+                    "App: ${state.appPatch} • Official Live: ${state.officialPatch}"
+                  },
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+              )
+            }
+          }
+        }
+
+        is LiveVersionCheckState.Outdated -> {
+          Surface(
+            shape = MaterialTheme.shapes.medium,
+            color = ThreatCrimson.copy(alpha = 0.12f),
+            border = BorderStroke(1.dp, ThreatCrimson.copy(alpha = 0.6f)),
+            modifier = Modifier.fillMaxWidth(),
+          ) {
+            Column(
+              modifier = Modifier.padding(14.dp),
+              verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+              Text(
+                text =
+                  if (language == AppLanguage.TH) {
+                    "พบแพทช์เกมใหม่: ${state.officialPatch} (แอปปัจจุบัน ${state.appPatch})"
+                  } else {
+                    "Newer Live Patch ${state.officialPatch} detected (App: ${state.appPatch})"
+                  },
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = ThreatCrimson,
+              )
+              state.otaMessage?.let { hint ->
+                Text(
+                  text = hint,
+                  style = MaterialTheme.typography.bodySmall,
+                  color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+              }
+              if (state.otaReady != null) {
+                Button(
+                  onClick = onApplyOtaUpdate,
+                  modifier =
+                    Modifier.fillMaxWidth()
+                      .minimumInteractiveComponentSize()
+                      .testTag("version_sheet_apply_ota_button"),
+                  colors =
+                    ButtonDefaults.buttonColors(
+                      containerColor = AdvantageEmerald,
+                      contentColor = Color(0xFF041A11),
+                    ),
+                ) {
+                  Icon(Icons.Default.CloudDownload, contentDescription = null, modifier = Modifier.size(18.dp))
+                  Spacer(modifier = Modifier.width(8.dp))
+                  Text(
+                    text =
+                      if (language == AppLanguage.TH) {
+                        "อัปเดตเป็น Patch ${state.otaReady.diff.incomingPatchVersion} ทันที"
+                      } else {
+                        "Update to Patch ${state.otaReady.diff.incomingPatchVersion} Now"
+                      },
+                    fontWeight = FontWeight.Bold,
+                  )
+                }
+              }
+            }
+          }
+          TextButton(
+            onClick = {
+              runCatching {
+                context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(state.officialUrl)))
+              }
+            },
+            contentPadding = PaddingValues(horizontal = 4.dp),
+          ) {
+            Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
+            Spacer(modifier = Modifier.width(6.dp))
+            Text(if (language == AppLanguage.TH) "เปิดหน้า Patch Notes ทางการ" else "View Official Patch Notes")
+          }
+        }
+
+        is LiveVersionCheckState.Error -> {
+          Surface(
+            shape = MaterialTheme.shapes.medium,
+            color = ThreatCrimson.copy(alpha = 0.12f),
+            border = BorderStroke(1.dp, ThreatCrimson.copy(alpha = 0.5f)),
+            modifier = Modifier.fillMaxWidth(),
+          ) {
+            Text(
+              text = state.reason,
+              style = MaterialTheme.typography.bodySmall,
+              color = ThreatCrimson,
+              modifier = Modifier.padding(14.dp),
+            )
+          }
+        }
+
+        is LiveVersionCheckState.Idle -> {
+          Surface(
+            shape = MaterialTheme.shapes.medium,
+            color = HextechSurfaceHigh,
+            modifier = Modifier.fillMaxWidth(),
+          ) {
+            Text(
+              text =
+                if (language == AppLanguage.TH) {
+                  "เวอร์ชั่นแอปปัจจุบัน: Patch ${state.appPatch}" +
+                    (state.lastKnownOfficialPatch?.let { " • ล่าสุดที่เคยตรวจ: $it" } ?: "")
+                } else {
+                  "App Patch: ${state.appPatch}" +
+                    (state.lastKnownOfficialPatch?.let { " • Last official check: $it" } ?: "")
+                },
+              style = MaterialTheme.typography.bodyMedium,
+              modifier = Modifier.padding(14.dp),
+            )
+          }
+        }
+      }
+
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        OutlinedButton(
+          onClick = onRecheck,
+          modifier =
+            Modifier.weight(1f)
+              .minimumInteractiveComponentSize()
+              .testTag("version_sheet_recheck_button"),
+        ) {
+          Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
+          Spacer(modifier = Modifier.width(6.dp))
+          Text(if (language == AppLanguage.TH) "ตรวจสอบอีกครั้ง" else "Re-check")
+        }
+        OutlinedButton(
+          onClick = {
+            onDismiss()
+            onOpenPatchCenter()
+          },
+          modifier =
+            Modifier.weight(1f)
+              .minimumInteractiveComponentSize()
+              .testTag("version_sheet_open_patch_button"),
+        ) {
+          Icon(Icons.Default.Settings, contentDescription = null, modifier = Modifier.size(16.dp), tint = HextechGold)
+          Spacer(modifier = Modifier.width(6.dp))
+          Text(if (language == AppLanguage.TH) "ไป Patch Center" else "Patch Center")
+        }
+      }
+
+      Spacer(modifier = Modifier.height(10.dp))
+    }
+  }
+}

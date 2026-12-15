@@ -68,7 +68,6 @@ import com.riftwise.app.ui.theme.SkillViolet
 import com.riftwise.app.ui.theme.ThreatCrimson
 import com.riftwise.app.ui.theme.minimalSurfaceBorder
 
-
 @Composable
 fun CustomBuildsTab(
   customBuilds: List<CustomBuildData>,
@@ -207,3 +206,231 @@ fun CustomBuildsTab(
 }
 
 @OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun CustomBuildCard(
+  build: CustomBuildData,
+  champion: ChampionData?,
+  itemsById: Map<String, ItemData>,
+  runesById: Map<String, RuneData>,
+  spellsById: Map<String, SpellData>,
+  language: AppLanguage,
+  onEdit: () -> Unit,
+  onDuplicate: () -> Unit,
+  onDelete: () -> Unit,
+  onInspectItem: (ItemData) -> Unit,
+  onInspectRune: (RuneData) -> Unit,
+  onInspectSpell: (SpellData) -> Unit,
+  onOpenChampionDetail: (String) -> Unit = {},
+) {
+  val starter = itemsById[resolveLegacyItemId(build.starterItemId)]
+  val cores = build.coreItemIds.mapNotNull { itemsById[resolveLegacyItemId(it)] }.distinctBy { it.id }
+  val boots = itemsById[resolveLegacyItemId(build.bootsId)]
+  val tier3Boots = boots?.let { tier3BootUpgradeId(it.id) }?.let { itemsById[it] }
+  val active = itemsById[resolveLegacyItemId(build.enchantId)]
+  val keystone = runesById[resolveLegacyRuneId(build.keystoneId)]
+  val minors = build.minorRuneIds.mapNotNull { runesById[resolveLegacyRuneId(it)] }
+  val spells = build.spellIds.mapNotNull { spellsById[it] }
+
+  val totalGold =
+    (starter?.cost ?: 0) +
+      cores.sumOf { it.cost } +
+      (boots?.cost ?: 0) +
+      (active?.cost ?: 0)
+
+  HextechCard(
+    accentColor = HextechGold,
+    modifier = Modifier.fillMaxWidth().testTag("custom_build_card_${build.id}"),
+  ) {
+    Row(
+      modifier = Modifier.fillMaxWidth(),
+      verticalAlignment = Alignment.CenterVertically,
+    ) {
+      if (champion != null) {
+        ChampionCrestAvatar(
+          champion = champion,
+          size = 40.dp,
+          onClick = { onOpenChampionDetail(champion.id) },
+        )
+        Spacer(modifier = Modifier.width(10.dp))
+      }
+      Column(modifier = Modifier.weight(1f)) {
+        Text(
+          text = build.name,
+          style = MaterialTheme.typography.titleMedium,
+          color = HextechGoldBright,
+        )
+        Row(
+          horizontalArrangement = Arrangement.spacedBy(6.dp),
+          verticalAlignment = Alignment.CenterVertically,
+        ) {
+          if (champion != null) {
+            Text(
+              text = champion.displayName(language),
+              style = MaterialTheme.typography.labelSmall,
+              color = ArcaneCyan,
+            )
+          }
+          val palette = LocalRiftPalette.current
+          Surface(
+            shape = RoundedCornerShape(6.dp),
+            color = palette.surfaceHigh,
+            border = minimalSurfaceBorder(ArcaneCyan.copy(alpha = 0.4f)),
+          ) {
+            Text(
+              text = if (language == AppLanguage.TH) build.lane.labelTh else build.lane.labelEn,
+              style = MaterialTheme.typography.labelSmall,
+              color = ArcaneCyan,
+              modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+            )
+          }
+          Surface(
+            shape = RoundedCornerShape(6.dp),
+            color = HextechGold.copy(alpha = 0.14f),
+            border = minimalSurfaceBorder(HextechGold.copy(alpha = 0.45f)),
+          ) {
+            Text(
+              text = "${totalGold}g",
+              style = MaterialTheme.typography.labelSmall,
+              fontWeight = FontWeight.Bold,
+              color = HextechGoldBright,
+              modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+            )
+          }
+        }
+      }
+
+      IconButton(
+        onClick = onEdit,
+        modifier = Modifier.minimumInteractiveComponentSize().testTag("custom_build_edit_${build.id}"),
+      ) {
+        Icon(Icons.Default.Edit, contentDescription = "Edit build", tint = HextechGold)
+      }
+      IconButton(
+        onClick = onDuplicate,
+        modifier = Modifier.minimumInteractiveComponentSize().testTag("custom_build_duplicate_${build.id}"),
+      ) {
+        Icon(Icons.Default.ContentCopy, contentDescription = "Duplicate build", tint = ArcaneCyan)
+      }
+      IconButton(
+        onClick = onDelete,
+        modifier = Modifier.minimumInteractiveComponentSize().testTag("custom_build_delete_${build.id}"),
+      ) {
+        Icon(Icons.Default.DeleteOutline, contentDescription = "Delete build", tint = ThreatCrimson)
+      }
+    }
+
+    Spacer(modifier = Modifier.height(10.dp))
+
+    LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+      starter?.let { item ->
+        item(key = "cb_start_${item.id}") {
+          ItemIconSlot(
+            item = item,
+            language = language,
+            onClick = { onInspectItem(item) },
+            size = 42.dp,
+            accentColor = ArcaneCyan,
+            badgeText = "Start",
+            badgeColor = ArcaneCyan,
+            showCost = true,
+            showName = true,
+          )
+        }
+      }
+      items(cores.size, key = { idx -> "cb_core_${idx}_${cores[idx].id}" }) { idx ->
+        val item = cores[idx]
+        ItemIconSlot(
+          item = item,
+          language = language,
+          onClick = { onInspectItem(item) },
+          size = 42.dp,
+          accentColor = HextechGold,
+          badgeText = "#${idx + 1}",
+          badgeColor = HextechGold,
+          showCost = true,
+          showName = true,
+        )
+      }
+      boots?.let { item ->
+        item(key = "cb_boots_${item.id}") {
+          ItemIconSlot(
+            item = item,
+            language = language,
+            onClick = { onInspectItem(item) },
+            size = 42.dp,
+            accentColor = AdvantageEmerald,
+            badgeText = if (language == AppLanguage.TH) "รองเท้า" else "Boots",
+            badgeColor = AdvantageEmerald,
+            showCost = true,
+            showName = true,
+          )
+        }
+      }
+      active?.let { item ->
+        item(key = "cb_act_${item.id}") {
+          ItemIconSlot(
+            item = item,
+            language = language,
+            onClick = { onInspectItem(item) },
+            size = 42.dp,
+            accentColor = SkillViolet,
+            badgeText = "Active",
+            badgeColor = SkillViolet,
+            showCost = true,
+            showName = true,
+          )
+        }
+      }
+      tier3Boots?.let { t3Item ->
+        item(key = "cb_t3_${t3Item.id}") {
+          ItemIconSlot(
+            item = t3Item,
+            language = language,
+            onClick = { onInspectItem(t3Item) },
+            size = 42.dp,
+            accentColor = HextechGoldBright,
+            badgeText = if (language == AppLanguage.TH) "10น.+ T3" else "10m+ T3",
+            badgeColor = HextechGold,
+            showCost = true,
+            showName = true,
+          )
+        }
+      }
+    }
+
+    if (keystone != null || minors.isNotEmpty() || spells.isNotEmpty()) {
+      Spacer(modifier = Modifier.height(8.dp))
+      WildRiftRuneLoadoutStrip(
+        keystone = keystone,
+        minorRunes = minors,
+        language = language,
+        onInspectRune = onInspectRune,
+        tagPrefix = "cb_rune_${build.id}_",
+        compact = true,
+      )
+      if (spells.isNotEmpty()) {
+        Spacer(modifier = Modifier.height(6.dp))
+        Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+          spells.forEach { sp ->
+            SpellIconSlot(
+              spell = sp,
+              language = language,
+              onClick = { onInspectSpell(sp) },
+              size = 30.dp,
+              showLabel = false,
+            )
+          }
+        }
+      }
+    }
+
+    if (build.notes.isNotBlank()) {
+      Spacer(modifier = Modifier.height(6.dp))
+      Text(
+        text = build.notes,
+        style = MaterialTheme.typography.bodySmall,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+      )
+    }
+  }
+}

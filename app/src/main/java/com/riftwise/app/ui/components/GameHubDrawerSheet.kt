@@ -58,8 +58,6 @@ import com.riftwise.app.ui.theme.AdvantageEmerald
 import com.riftwise.app.ui.theme.LocalRiftPalette
 import com.riftwise.app.ui.theme.minimalSurfaceBorder
 
-
-
 @Composable
 fun GameHubDrawerSheet(
   currentRoute: String,
@@ -383,3 +381,117 @@ fun GameHubDrawerSheet(
         }
       }
 
+      item(key = "drawer_patch") {
+        DrawerHubItemRow(
+          icon = Icons.Default.Update,
+          title = if (language == AppLanguage.TH) "ศูนย์อัปเดตแพตช์ & OTA" else "Patch & OTA Center",
+          subtitle =
+            if (language == AppLanguage.TH) "ซิงค์แพตช์ นำเข้า JSON และสำรองย้อนแพตช์"
+            else "Sync patch metadata and signed OTA packs",
+          accent = palette.primaryBright,
+          selected = currentRoute == NavRoutes.PATCH_CENTER,
+          badgeText = activePatchVersion,
+          onClick = onOpenPatchCenter,
+          modifier = Modifier.testTag("drawer_patch_item"),
+        )
+      }
+
+      item(key = "drawer_settings") {
+        DrawerHubItemRow(
+          icon = Icons.Default.Settings,
+          title = if (language == AppLanguage.TH) "ตั้งค่ารูปแบบ & ระบบ" else "Appearance & Settings",
+          subtitle =
+            if (language == AppLanguage.TH) "ธีม ฟอนต์ ขนาดไอคอน โมเดล AI และ Bubble"
+            else "Themes, fonts, icon density, AI models, bubble",
+          accent = palette.textSecondary,
+          selected = currentRoute == NavRoutes.SETTINGS,
+          onClick = onOpenSettings,
+          modifier = Modifier.testTag("drawer_settings_item"),
+        )
+      }
+
+      item(key = "drawer_bottom_spacer") { Spacer(modifier = Modifier.height(8.dp)) }
+    }
+    }
+  }
+}
+
+@Composable
+private fun DrawerHubItemRow(
+  icon: ImageVector,
+  title: String,
+  subtitle: String,
+  accent: Color,
+  selected: Boolean,
+  badgeText: String? = null,
+  onClick: () -> Unit,
+  modifier: Modifier = Modifier,
+) {
+  val palette = LocalRiftPalette.current
+  Surface(
+    onClick = onClick,
+    shape = MaterialTheme.shapes.medium,
+    color = if (selected) palette.primaryContainer else palette.surface,
+    border = minimalSurfaceBorder(if (selected) palette.primary else null),
+    modifier = modifier.fillMaxWidth().minimumInteractiveComponentSize(),
+  ) {
+    Row(
+      modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 7.dp),
+      verticalAlignment = Alignment.CenterVertically,
+      horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+      Box(
+        modifier =
+          Modifier.size(32.dp)
+            .clip(RoundedCornerShape(8.dp))
+            .background(accent.copy(alpha = if (selected) 0.22f else 0.14f)),
+        contentAlignment = Alignment.Center,
+      ) {
+        Icon(
+          imageVector = icon,
+          contentDescription = null,
+          tint = accent,
+          modifier = Modifier.size(16.dp),
+        )
+      }
+      Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
+        Text(
+          text = title,
+          style = MaterialTheme.typography.labelLarge,
+          fontWeight = if (selected) FontWeight.Bold else FontWeight.SemiBold,
+          color = if (selected) palette.primaryBright else palette.textPrimary,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis,
+        )
+        Text(
+          text = subtitle,
+          style = MaterialTheme.typography.bodySmall,
+          color = palette.textMuted,
+          maxLines = 1,
+          overflow = TextOverflow.Ellipsis,
+        )
+      }
+      if (!badgeText.isNullOrBlank()) {
+        Surface(
+          shape = RoundedCornerShape(6.dp),
+          color = if (selected) palette.surfaceHigh else palette.primaryContainer,
+        ) {
+          Text(
+            text = badgeText,
+            style = MaterialTheme.typography.labelSmall,
+            fontWeight = FontWeight.Bold,
+            color = palette.primaryBright,
+            modifier = Modifier.padding(horizontal = 5.dp, vertical = 2.dp),
+            maxLines = 1,
+          )
+        }
+      }
+      Icon(
+        imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+        contentDescription = title,
+        tint = if (selected) palette.primaryBright else palette.textMuted,
+        modifier = Modifier.size(16.dp),
+      )
+    }
+  }
+}

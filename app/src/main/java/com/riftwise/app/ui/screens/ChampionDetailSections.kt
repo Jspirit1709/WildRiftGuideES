@@ -56,7 +56,6 @@ import com.riftwise.app.ui.theme.ThreatCrimson
 import com.riftwise.app.ui.theme.WarningAmber
 import com.riftwise.app.ui.theme.minimalSurfaceBorder
 
-
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ChampionGamePlanCard(champion: ChampionData, lang: AppLanguage) {
@@ -186,7 +185,7 @@ fun ChampionGamePlanCard(champion: ChampionData, lang: AppLanguage) {
   }
 }
 
-internal fun situationColor(situation: ComboSituation, palette: RiftThemePalette): Color =
+private fun situationColor(situation: ComboSituation, palette: RiftThemePalette): Color =
   when (situation) {
     ComboSituation.WAVE_CLEAR -> palette.secondary
     ComboSituation.LANE_TRADE -> SkillViolet
@@ -195,7 +194,7 @@ internal fun situationColor(situation: ComboSituation, palette: RiftThemePalette
     ComboSituation.ESCAPE_SURVIVAL -> AdvantageEmerald
   }
 
-internal fun keycapColor(token: String, palette: RiftThemePalette): Color {
+private fun keycapColor(token: String, palette: RiftThemePalette): Color {
   val norm = token.uppercase()
   return when {
     norm.startsWith("R") -> palette.primaryBright
@@ -208,3 +207,456 @@ internal fun keycapColor(token: String, palette: RiftThemePalette): Color {
 }
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
+@Composable
+fun ChampionCombosCard(champion: ChampionData, lang: AppLanguage) {
+  val palette = LocalRiftPalette.current
+  val allCombos =
+    remember(champion.id) { ChampionComboSynergyEngine.getCombosForChampion(champion) }
+  var selectedDifficulty by remember(champion.id) { mutableStateOf(ComboDifficulty.BASIC) }
+  val visibleCombos =
+    remember(allCombos, selectedDifficulty) {
+      allCombos.filter { it.difficulty == selectedDifficulty }
+    }
+
+  HextechCard(
+    accentColor = palette.primary,
+    modifier = Modifier.testTag("detail_combos_card"),
+  ) {
+    Row(
+      modifier = Modifier.fillMaxWidth(),
+      horizontalArrangement = Arrangement.SpaceBetween,
+      verticalAlignment = Alignment.CenterVertically,
+    ) {
+      Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.weight(1f),
+      ) {
+        Icon(
+          imageVector = Icons.Default.Bolt,
+          contentDescription = null,
+          tint = palette.primaryBright,
+          modifier = Modifier.size(18.dp),
+        )
+        Text(
+          text =
+            if (lang == AppLanguage.TH) "คอมโบใช้งานจริง (Basic – Hard)"
+            else "Combo Playbook (Basic – Hard)",
+          style = MaterialTheme.typography.titleMedium,
+          color = palette.textPrimary,
+        )
+      }
+      Surface(
+        shape = RoundedCornerShape(6.dp),
+        color = palette.surfaceHigh,
+        border = minimalSurfaceBorder(palette.primary.copy(alpha = 0.55f)),
+      ) {
+        Text(
+          text = if (lang == AppLanguage.TH) "5 สถานการณ์" else "5 Situations",
+          style = MaterialTheme.typography.labelSmall,
+          fontWeight = FontWeight.Bold,
+          color = palette.primaryBright,
+          modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+        )
+      }
+    }
+
+    Spacer(modifier = Modifier.height(8.dp))
+
+    SecondaryTabRow(
+      selectedTabIndex = selectedDifficulty.ordinal,
+      containerColor = MaterialTheme.colorScheme.surfaceContainerHigh,
+      contentColor = palette.primaryBright,
+      modifier = Modifier.clip(RoundedCornerShape(8.dp)),
+    ) {
+      ComboDifficulty.entries.forEach { diff ->
+        val selected = selectedDifficulty == diff
+        Tab(
+          selected = selected,
+          onClick = { selectedDifficulty = diff },
+          modifier = Modifier.minimumInteractiveComponentSize().testTag("combo_tab_${diff.name}"),
+          text = {
+            Text(
+              text = if (lang == AppLanguage.TH) diff.labelTh else diff.labelEn,
+              style = MaterialTheme.typography.labelMedium,
+              fontWeight = if (selected) FontWeight.Bold else FontWeight.Normal,
+              maxLines = 1,
+              overflow = TextOverflow.Ellipsis,
+            )
+          },
+        )
+      }
+    }
+
+    Spacer(modifier = Modifier.height(10.dp))
+
+    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
+      visibleCombos.forEach { entry ->
+        val sitColor = situationColor(entry.situation, palette)
+        Surface(
+          shape = RoundedCornerShape(12.dp),
+          color = palette.surfaceHigh,
+          border = minimalSurfaceBorder(palette.outline.copy(alpha = 0.85f)),
+          modifier = Modifier.fillMaxWidth().testTag("combo_entry_${entry.id}"),
+        ) {
+          Column(modifier = Modifier.padding(14.dp)) {
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              horizontalArrangement = Arrangement.SpaceBetween,
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              Text(
+                text = if (lang == AppLanguage.TH) entry.titleTh else entry.titleEn,
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = FontWeight.Bold,
+                color = palette.textPrimary,
+                modifier = Modifier.weight(1f).padding(end = 8.dp),
+              )
+              Surface(
+                shape = RoundedCornerShape(6.dp),
+                color = sitColor.copy(alpha = 0.14f),
+                border = minimalSurfaceBorder(sitColor.copy(alpha = 0.6f)),
+              ) {
+                Text(
+                  text =
+                    if (lang == AppLanguage.TH) entry.situation.labelTh
+                    else entry.situation.labelEn,
+                  style = MaterialTheme.typography.labelSmall,
+                  fontWeight = FontWeight.Bold,
+                  color = sitColor,
+                  modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+                )
+              }
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            // Visual Skill Keycaps Sequence (Q-W-E-R-Flash-AA)
+            FlowRow(
+              horizontalArrangement = Arrangement.spacedBy(4.dp),
+              verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
+              entry.sequence.forEachIndexed { idx, token ->
+                val badgeColor = keycapColor(token, palette)
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                  Surface(
+                    shape = RoundedCornerShape(7.dp),
+                    color = badgeColor.copy(alpha = 0.15f),
+                    border = minimalSurfaceBorder(badgeColor.copy(alpha = 0.78f)),
+                  ) {
+                    Text(
+                      text = token,
+                      style = MaterialTheme.typography.labelMedium,
+                      fontWeight = FontWeight.Bold,
+                      color = badgeColor,
+                      modifier = Modifier.padding(horizontal = 8.dp, vertical = 3.dp),
+                    )
+                  }
+                  if (idx < entry.sequence.lastIndex) {
+                    Text(
+                      text = " → ",
+                      style = MaterialTheme.typography.labelMedium,
+                      fontWeight = FontWeight.Bold,
+                      color = palette.textMuted,
+                    )
+                  }
+                }
+              }
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Text(
+              text = if (lang == AppLanguage.TH) entry.summaryTh else entry.summaryEn,
+              style = MaterialTheme.typography.bodySmall,
+              color = palette.textSecondary,
+            )
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Surface(
+              shape = RoundedCornerShape(8.dp),
+              color = palette.surfaceHighest,
+              border = minimalSurfaceBorder(palette.secondary.copy(alpha = 0.55f)),
+              modifier = Modifier.fillMaxWidth(),
+            ) {
+              Row(
+                modifier = Modifier.padding(horizontal = 9.dp, vertical = 6.dp),
+                verticalAlignment = Alignment.Top,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+              ) {
+                Icon(
+                  imageVector = Icons.Default.Timer,
+                  contentDescription = null,
+                  tint = palette.secondary,
+                  modifier = Modifier.size(15.dp).padding(top = 1.dp),
+                )
+                Text(
+                  text =
+                    if (lang == AppLanguage.TH) "ทริคจังหวะกด: ${entry.timingTipTh}"
+                    else "Timing & Practice Tip: ${entry.timingTipEn}",
+                  style = MaterialTheme.typography.labelSmall,
+                  color = palette.onSecondaryContainer,
+                  modifier = Modifier.weight(1f),
+                )
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+@Composable
+fun ChampionTeamSynergyCard(
+  champion: ChampionData,
+  allChampions: List<ChampionData>,
+  lang: AppLanguage,
+  onOpenChampionDetail: (String) -> Unit,
+) {
+  val palette = LocalRiftPalette.current
+  val partners =
+    remember(champion.id, allChampions) {
+      ChampionComboSynergyEngine.getTeamSynergies(champion, allChampions, limit = 5)
+    }
+
+  if (partners.isEmpty()) return
+
+  HextechCard(
+    accentColor = palette.secondary,
+    modifier = Modifier.testTag("detail_synergy_card"),
+  ) {
+    Row(
+      modifier = Modifier.fillMaxWidth(),
+      horizontalArrangement = Arrangement.SpaceBetween,
+      verticalAlignment = Alignment.CenterVertically,
+    ) {
+      Row(
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        modifier = Modifier.weight(1f),
+      ) {
+        Icon(
+          imageVector = Icons.Default.Groups,
+          contentDescription = null,
+          tint = palette.secondary,
+          modifier = Modifier.size(18.dp),
+        )
+        Text(
+          text =
+            if (lang == AppLanguage.TH) "คู่แชมเปี้ยนเข้าขา & คอมโบร่วมทีม"
+            else "Best Teammates & Team Combos",
+          style = MaterialTheme.typography.titleMedium,
+          color = palette.textPrimary,
+        )
+      }
+      Surface(
+        shape = RoundedCornerShape(6.dp),
+        color = palette.surfaceHigh,
+        border = minimalSurfaceBorder(palette.secondary.copy(alpha = 0.55f)),
+      ) {
+        Text(
+          text = "${partners.size} Duo",
+          style = MaterialTheme.typography.labelSmall,
+          fontWeight = FontWeight.Bold,
+          color = palette.secondary,
+          modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
+        )
+      }
+    }
+
+    Spacer(modifier = Modifier.height(4.dp))
+    Text(
+      text =
+        if (lang == AppLanguage.TH) "แตะที่ตัวละครเพื่อเปิดหน้าโปรไฟล์และดูคอมโบคู่กัน"
+        else "Tap any partner to inspect their full profile & combos.",
+      style = MaterialTheme.typography.bodySmall,
+      color = palette.textMuted,
+    )
+
+    Spacer(modifier = Modifier.height(10.dp))
+
+    Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+      partners.forEach { partner ->
+        val c = partner.champion
+        val laneText =
+          c.lanes.firstOrNull()?.let { if (lang == AppLanguage.TH) it.labelTh else it.labelEn } ?: ""
+        Surface(
+          shape = RoundedCornerShape(12.dp),
+          color = palette.surfaceHigh,
+          border = minimalSurfaceBorder(palette.outline.copy(alpha = 0.85f)),
+          modifier =
+            Modifier.fillMaxWidth()
+              .minimumInteractiveComponentSize()
+              .clip(RoundedCornerShape(12.dp))
+              .clickable { onOpenChampionDetail(c.id) }
+              .testTag("detail_synergy_${c.id}"),
+        ) {
+          Row(
+            modifier = Modifier.fillMaxWidth().padding(10.dp),
+            verticalAlignment = Alignment.CenterVertically,
+          ) {
+            ChampionCrestAvatar(champion = c, size = 42.dp)
+            Spacer(modifier = Modifier.width(10.dp))
+            Column(modifier = Modifier.weight(1f)) {
+              Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+              ) {
+                Text(
+                  text = c.displayName(lang),
+                  style = MaterialTheme.typography.titleSmall,
+                  fontWeight = FontWeight.Bold,
+                  color = palette.textPrimary,
+                )
+                if (laneText.isNotBlank()) {
+                  Surface(
+                    shape = RoundedCornerShape(5.dp),
+                    color = palette.surfaceHighest,
+                    border = minimalSurfaceBorder(palette.outline),
+                  ) {
+                    Text(
+                      text = laneText,
+                      style = MaterialTheme.typography.labelSmall,
+                      color = palette.textSecondary,
+                      modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
+                    )
+                  }
+                }
+                Surface(
+                  shape = RoundedCornerShape(5.dp),
+                  color = AdvantageEmerald.copy(alpha = 0.14f),
+                  border = minimalSurfaceBorder(AdvantageEmerald.copy(alpha = 0.55f)),
+                ) {
+                  Text(
+                    text = "${partner.synergyScore}%",
+                    style = MaterialTheme.typography.labelSmall,
+                    fontWeight = FontWeight.Bold,
+                    color = AdvantageEmerald,
+                    modifier = Modifier.padding(horizontal = 5.dp, vertical = 1.dp),
+                  )
+                }
+              }
+
+              Spacer(modifier = Modifier.height(3.dp))
+              Text(
+                text =
+                  if (lang == AppLanguage.TH) "${partner.tagTh} • ${partner.comboSequenceLabel}"
+                  else "${partner.tagEn} • ${partner.comboSequenceLabel}",
+                style = MaterialTheme.typography.labelMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = palette.primaryBright,
+              )
+              Spacer(modifier = Modifier.height(2.dp))
+              Text(
+                text = if (lang == AppLanguage.TH) partner.reasonTh else partner.reasonEn,
+                style = MaterialTheme.typography.bodySmall,
+                color = palette.textSecondary,
+              )
+            }
+            Icon(
+              imageVector = Icons.AutoMirrored.Filled.KeyboardArrowRight,
+              contentDescription = c.displayName(lang),
+              tint = palette.textMuted,
+              modifier = Modifier.size(20.dp),
+            )
+          }
+        }
+      }
+    }
+  }
+}
+
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun ChampionCountersCard(
+  champion: ChampionData,
+  champMap: Map<String, ChampionData>,
+  lang: AppLanguage,
+  onOpenChampionDetail: (String) -> Unit,
+) {
+  HextechCard {
+    Text(
+      text =
+        if (lang == AppLanguage.TH) "ตัวแก้ทางและตัวที่ชนะทาง"
+        else "Counters & Favorable Matchups",
+      style = MaterialTheme.typography.titleMedium,
+    )
+    Spacer(modifier = Modifier.height(8.dp))
+    Text(
+      text = if (lang == AppLanguage.TH) "แพ้ทาง:" else "Countered By:",
+      style = MaterialTheme.typography.labelMedium,
+      color = ThreatCrimson,
+    )
+    Spacer(modifier = Modifier.height(4.dp))
+    FlowRow(
+      horizontalArrangement = Arrangement.spacedBy(6.dp),
+      verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+      champion.counterChampionIds.mapNotNull { champMap[it] }.forEach { c ->
+        val palette = LocalRiftPalette.current
+        Surface(
+          color = palette.surfaceHigh,
+          shape = MaterialTheme.shapes.small,
+          border = minimalSurfaceBorder(ThreatCrimson.copy(alpha = 0.5f)),
+          modifier =
+            Modifier.minimumInteractiveComponentSize()
+              .clip(MaterialTheme.shapes.small)
+              .clickable { onOpenChampionDetail(c.id) }
+              .testTag("detail_counter_${c.id}"),
+        ) {
+          Row(
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
+          ) {
+            ChampionCrestAvatar(champion = c, size = 20.dp)
+            Text(
+              text = c.displayName(lang),
+              style = MaterialTheme.typography.labelSmall,
+            )
+          }
+        }
+      }
+    }
+    Spacer(modifier = Modifier.height(8.dp))
+    Text(
+      text = if (lang == AppLanguage.TH) "ชนะทาง:" else "Strong Against:",
+      style = MaterialTheme.typography.labelMedium,
+      color = AdvantageEmerald,
+    )
+    Spacer(modifier = Modifier.height(4.dp))
+    FlowRow(
+      horizontalArrangement = Arrangement.spacedBy(6.dp),
+      verticalArrangement = Arrangement.spacedBy(6.dp),
+    ) {
+      champion.favorableAgainstIds.mapNotNull { champMap[it] }.forEach { c ->
+        val palette = LocalRiftPalette.current
+        Surface(
+          color = palette.surfaceHigh,
+          shape = MaterialTheme.shapes.small,
+          border = minimalSurfaceBorder(AdvantageEmerald.copy(alpha = 0.5f)),
+          modifier =
+            Modifier.minimumInteractiveComponentSize()
+              .clip(MaterialTheme.shapes.small)
+              .clickable { onOpenChampionDetail(c.id) }
+              .testTag("detail_favorable_${c.id}"),
+        ) {
+          Row(
+            modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.spacedBy(5.dp),
+          ) {
+            ChampionCrestAvatar(champion = c, size = 20.dp)
+            Text(
+              text = c.displayName(lang),
+              style = MaterialTheme.typography.labelSmall,
+            )
+          }
+        }
+      }
+    }
+  }
+}
+

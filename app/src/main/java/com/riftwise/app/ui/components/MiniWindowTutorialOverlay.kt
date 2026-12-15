@@ -60,7 +60,6 @@ import com.riftwise.app.ui.theme.AdvantageEmerald
 import com.riftwise.app.ui.theme.LocalRiftPalette
 import com.riftwise.app.ui.theme.minimalSurfaceBorder
 
-
 private data class MiniTutorialStep(
   val icon: ImageVector,
   val titleEn: String,
@@ -73,7 +72,7 @@ private data class MiniTutorialStep(
   val tipTh: String,
 )
 
-internal val MINI_TUTORIAL_STEPS =
+private val MINI_TUTORIAL_STEPS =
   listOf(
     MiniTutorialStep(
       icon = Icons.Default.PictureInPictureAlt,
@@ -139,4 +138,344 @@ internal val MINI_TUTORIAL_STEPS =
       tipTh = "พร้อมลุย! เปิดดูคู่มือนี้ซ้ำได้เสมอจากปุ่ม '?' ด้านบน, Settings หรือในแถบปรับตั้งของการ์ด",
     ),
   )
+
+@Composable
+fun MiniWindowTutorialOverlay(
+  language: AppLanguage,
+  onComplete: () -> Unit,
+  onDismiss: () -> Unit,
+) {
+  BackHandler(onBack = onDismiss)
+
+  val palette = LocalRiftPalette.current
+  val inOverlay = LocalOverlayContainerMode.current
+  var stepIndex by remember { mutableIntStateOf(0) }
+  val steps = MINI_TUTORIAL_STEPS
+  val step = steps[stepIndex]
+  val isLastStep = stepIndex == steps.lastIndex
+
+  Box(
+    modifier =
+      Modifier.fillMaxSize()
+        .background(Color.Black.copy(alpha = 0.76f))
+        .then(if (inOverlay) Modifier else Modifier.windowInsetsPadding(WindowInsets.safeDrawing))
+        .padding(horizontal = 12.dp, vertical = 12.dp),
+    contentAlignment = Alignment.Center,
+  ) {
+    Box(
+      modifier =
+        Modifier.fillMaxSize()
+          .clickable(
+            interactionSource = remember { MutableInteractionSource() },
+            indication = null,
+            onClick = onDismiss,
+          )
+    )
+    Surface(
+      shape = RoundedCornerShape(18.dp),
+      color = palette.surface,
+      border = minimalSurfaceBorder(palette.primaryBright.copy(alpha = 0.85f), width = 1.5.dp),
+      tonalElevation = 0.dp,
+      shadowElevation = 14.dp,
+      modifier =
+        Modifier.fillMaxWidth()
+          .widthIn(max = 520.dp)
+          .pointerInput(Unit) { detectTapGestures {} }
+          .testTag("mini_tutorial_overlay"),
+    ) {
+        Column(
+          modifier = Modifier.fillMaxWidth().padding(14.dp),
+        ) {
+          // Pinned Header Row
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+          ) {
+            Row(
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.spacedBy(10.dp),
+              modifier = Modifier.weight(1f),
+            ) {
+              Surface(
+                shape = CircleShape,
+                color = palette.primary.copy(alpha = 0.16f),
+                border = minimalSurfaceBorder(palette.primary.copy(alpha = 0.7f)),
+                modifier = Modifier.size(36.dp),
+              ) {
+                Box(contentAlignment = Alignment.Center) {
+                  Icon(
+                    imageVector = step.icon,
+                    contentDescription = null,
+                    tint = palette.primaryBright,
+                    modifier = Modifier.size(20.dp),
+                  )
+                }
+              }
+              Column {
+                Text(
+                  text =
+                    if (language == AppLanguage.TH) "คู่มือ Mini-Window Mode"
+                    else "Mini-Window Mode Guide",
+                  style = MaterialTheme.typography.labelLarge,
+                  fontWeight = FontWeight.Bold,
+                  color = palette.secondary,
+                )
+                Text(
+                  text = "${stepIndex + 1} / ${steps.size}",
+                  style = MaterialTheme.typography.labelMedium,
+                  color = palette.primaryBright,
+                  modifier = Modifier.testTag("mini_tutorial_step_indicator"),
+                )
+              }
+            }
+            IconButton(
+              onClick = onDismiss,
+              modifier = Modifier.minimumInteractiveComponentSize().testTag("mini_tutorial_close"),
+            ) {
+              Icon(
+                imageVector = Icons.Default.Close,
+                contentDescription = if (language == AppLanguage.TH) "ปิดคู่มือ" else "Close tutorial",
+                tint = palette.textSecondary,
+              )
+            }
+          }
+
+          Spacer(modifier = Modifier.height(6.dp))
+
+          LinearProgressIndicator(
+            progress = { (stepIndex + 1) / steps.size.toFloat() },
+            color = palette.primary,
+            trackColor = palette.surfaceHigh,
+            modifier = Modifier.fillMaxWidth().height(5.dp).clip(RoundedCornerShape(4.dp)),
+          )
+
+          Spacer(modifier = Modifier.height(10.dp))
+
+          // Scrollable Step Content
+          Column(
+            modifier =
+              Modifier.fillMaxWidth()
+                .weight(1f, fill = false)
+                .verticalScroll(rememberScrollState()),
+          ) {
+            Text(
+              text = if (language == AppLanguage.TH) step.titleTh else step.titleEn,
+              style = MaterialTheme.typography.titleMedium,
+              fontWeight = FontWeight.Bold,
+              color = palette.textPrimary,
+            )
+            Spacer(modifier = Modifier.height(3.dp))
+            Text(
+              text = if (language == AppLanguage.TH) step.subtitleTh else step.subtitleEn,
+              style = MaterialTheme.typography.bodySmall,
+              color = palette.textSecondary,
+            )
+
+            if (stepIndex == 0) {
+              Spacer(modifier = Modifier.height(8.dp))
+              Surface(
+                shape = RoundedCornerShape(10.dp),
+                color = palette.surfaceHigh,
+                border = minimalSurfaceBorder(palette.outlineHighContrast.copy(alpha = 0.7f)),
+                modifier = Modifier.fillMaxWidth(),
+              ) {
+                Row(
+                  modifier = Modifier.fillMaxWidth().padding(8.dp),
+                  horizontalArrangement = Arrangement.spacedBy(8.dp),
+                  verticalAlignment = Alignment.CenterVertically,
+                ) {
+                  Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = palette.surface,
+                    border = minimalSurfaceBorder(palette.outline),
+                    modifier = Modifier.weight(1.35f).height(46.dp),
+                  ) {
+                    Column(
+                      modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                      verticalArrangement = Arrangement.Center,
+                    ) {
+                      Text(
+                        text = "Wild Rift (Live)",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = palette.textPrimary,
+                      )
+                      Text(
+                        text =
+                          if (language == AppLanguage.TH) "Minimap & ปุ่มสกิลโล่ง"
+                          else "Minimap & controls clear",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = AdvantageEmerald,
+                      )
+                    }
+                  }
+                  Surface(
+                    shape = RoundedCornerShape(8.dp),
+                    color = palette.surfaceHighest,
+                    border = minimalSurfaceBorder(palette.primaryBright, width = 1.25.dp),
+                    modifier = Modifier.weight(1f).height(46.dp),
+                  ) {
+                    Column(
+                      modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                      verticalArrangement = Arrangement.Center,
+                    ) {
+                      Text(
+                        text = "WR-AI Mini",
+                        style = MaterialTheme.typography.labelMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = palette.primaryBright,
+                      )
+                      Text(
+                        text =
+                          if (language == AppLanguage.TH) "ลอยมุมจอ / Split"
+                          else "Floating / Split",
+                        style = MaterialTheme.typography.labelSmall,
+                        color = palette.secondary,
+                      )
+                    }
+                  }
+                }
+              }
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            val bullets = if (language == AppLanguage.TH) step.bulletsTh else step.bulletsEn
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+              bullets.forEachIndexed { idx, line ->
+                Surface(
+                  shape = RoundedCornerShape(10.dp),
+                  color = palette.surfaceHigh,
+                  border = minimalSurfaceBorder(palette.outline.copy(alpha = 0.85f)),
+                  modifier = Modifier.fillMaxWidth(),
+                ) {
+                  Row(
+                    modifier = Modifier.padding(horizontal = 10.dp, vertical = 8.dp),
+                    verticalAlignment = Alignment.Top,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                  ) {
+                    Box(
+                      modifier =
+                        Modifier.size(18.dp)
+                          .clip(CircleShape)
+                          .background(palette.secondary.copy(alpha = 0.2f)),
+                      contentAlignment = Alignment.Center,
+                    ) {
+                      Text(
+                        text = "${idx + 1}",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = palette.secondary,
+                      )
+                    }
+                    Text(
+                      text = line,
+                      style = MaterialTheme.typography.bodySmall,
+                      color = palette.textPrimary,
+                      modifier = Modifier.weight(1f),
+                    )
+                  }
+                }
+              }
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            Surface(
+              shape = RoundedCornerShape(10.dp),
+              color = palette.surfaceHighest,
+              border = minimalSurfaceBorder(palette.secondary.copy(alpha = 0.7f)),
+              modifier = Modifier.fillMaxWidth(),
+            ) {
+              Text(
+                text = if (language == AppLanguage.TH) step.tipTh else step.tipEn,
+                style = MaterialTheme.typography.labelMedium,
+                color = palette.onSecondaryContainer,
+                modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
+              )
+            }
+          }
+
+          Spacer(modifier = Modifier.height(10.dp))
+
+          // Pinned Footer Navigation Controls
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            verticalAlignment = Alignment.CenterVertically,
+            horizontalArrangement = Arrangement.SpaceBetween,
+          ) {
+            TextButton(
+              onClick = onDismiss,
+              modifier = Modifier.minimumInteractiveComponentSize().testTag("mini_tutorial_skip"),
+            ) {
+              Text(
+                text = if (language == AppLanguage.TH) "ข้าม" else "Skip",
+                color = palette.textMuted,
+              )
+            }
+
+            Row(
+              horizontalArrangement = Arrangement.spacedBy(8.dp),
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              if (stepIndex > 0) {
+                OutlinedButton(
+                  onClick = { stepIndex -= 1 },
+                  border = minimalSurfaceBorder(palette.outlineHighContrast),
+                  modifier =
+                    Modifier.minimumInteractiveComponentSize().testTag("mini_tutorial_prev"),
+                ) {
+                  Text(
+                    text = if (language == AppLanguage.TH) "ย้อนกลับ" else "Back",
+                    color = palette.textPrimary,
+                  )
+                }
+              }
+
+              if (!isLastStep) {
+                Button(
+                  onClick = { stepIndex += 1 },
+                  colors =
+                    ButtonDefaults.buttonColors(
+                      containerColor = palette.primary,
+                      contentColor = palette.onPrimary,
+                    ),
+                  modifier =
+                    Modifier.minimumInteractiveComponentSize().testTag("mini_tutorial_next"),
+                ) {
+                  Text(
+                    text = if (language == AppLanguage.TH) "ถัดไป" else "Next",
+                    fontWeight = FontWeight.Bold,
+                  )
+                }
+              } else {
+                Button(
+                  onClick = onComplete,
+                  colors =
+                    ButtonDefaults.buttonColors(
+                      containerColor = AdvantageEmerald,
+                      contentColor = palette.onPrimary,
+                    ),
+                  modifier =
+                    Modifier.minimumInteractiveComponentSize().testTag("mini_tutorial_done"),
+                ) {
+                  Icon(
+                    imageVector = Icons.Default.Check,
+                    contentDescription = null,
+                    modifier = Modifier.size(16.dp),
+                  )
+                  Spacer(modifier = Modifier.width(6.dp))
+                  Text(
+                    text = if (language == AppLanguage.TH) "เริ่มใช้งานเลย" else "Got it",
+                    fontWeight = FontWeight.Bold,
+                  )
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
 

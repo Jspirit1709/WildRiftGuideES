@@ -51,7 +51,6 @@ import com.riftwise.app.ui.theme.HextechGoldBright
 import com.riftwise.app.ui.theme.LocalRiftPalette
 import com.riftwise.app.ui.theme.minimalSurfaceBorder
 
-
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
 fun ItemPickerBottomSheet(
@@ -338,3 +337,86 @@ fun RunePickerBottomSheet(
 }
 
 @OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun SpellPickerBottomSheet(
+  title: String,
+  spells: List<SpellData>,
+  selectedIds: Set<String> = emptySet(),
+  language: AppLanguage,
+  onSelectSpell: (SpellData) -> Unit,
+  onDismiss: () -> Unit,
+) {
+  BackHandler(onBack = onDismiss)
+  AdaptiveModalSheet(
+    onDismissRequest = onDismiss,
+    containerColor = MaterialTheme.colorScheme.surface,
+    modifier = Modifier.testTag("spell_picker_sheet"),
+  ) {
+    Column(modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp).padding(bottom = 24.dp)) {
+      Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        Text(text = title, style = MaterialTheme.typography.titleLarge)
+        IconButton(
+          onClick = onDismiss,
+          modifier = Modifier.minimumInteractiveComponentSize(),
+        ) {
+          Icon(Icons.Default.Close, contentDescription = "Close")
+        }
+      }
+      Spacer(modifier = Modifier.height(10.dp))
+      LazyColumn(
+        modifier = Modifier.fillMaxWidth().heightIn(max = 360.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+      ) {
+        items(spells, key = { it.id }) { spell ->
+          val isSelected = spell.id in selectedIds
+          val palette = LocalRiftPalette.current
+          Surface(
+            modifier =
+              Modifier.fillMaxWidth()
+                .clip(RoundedCornerShape(10.dp))
+                .clickable { onSelectSpell(spell) }
+                .testTag("pick_spell_${spell.id}"),
+            color =
+              if (isSelected) palette.surfaceHighest
+              else palette.surfaceHigh,
+            border =
+              minimalSurfaceBorder(
+                if (isSelected) ArcaneCyan else palette.outline
+              ),
+          ) {
+            Row(
+              modifier = Modifier.padding(10.dp),
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              SpellIconSlot(
+                spell = spell,
+                language = language,
+                onClick = { onSelectSpell(spell) },
+                size = 42.dp,
+                showLabel = false,
+              )
+              Spacer(modifier = Modifier.width(10.dp))
+              Column(modifier = Modifier.weight(1f)) {
+                Text(
+                  text = spell.displayName(language),
+                  style = MaterialTheme.typography.titleSmall,
+                  color = ArcaneCyan,
+                )
+                Text(
+                  text = spell.desc(language),
+                  style = MaterialTheme.typography.bodySmall,
+                  color = MaterialTheme.colorScheme.onSurfaceVariant,
+                  maxLines = 2,
+                )
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

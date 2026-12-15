@@ -56,7 +56,6 @@ import com.riftwise.app.overlay.OverlayActionBridge
 import com.riftwise.app.ui.theme.LocalRiftPalette
 import com.riftwise.app.ui.theme.minimalSurfaceBorder
 
-
 /**
  * `true` when composables are hosted inside the floating WindowManager Overlay-Hub Service rather
  * than an Activity window. Prevents spawning OS Dialog windows (`ModalBottomSheet`/`AlertDialog`
@@ -356,3 +355,92 @@ fun rememberSafePickVisualMediaLauncher(
 /**
  * ActivityResult-safe SAF OpenDocument launcher working inside both Activity and Overlay Service.
  */
+@Composable
+fun rememberSafeOpenDocumentLauncher(
+  context: Context,
+  onUriPicked: (Uri) -> Unit,
+): (Array<String>) -> Unit {
+  val registryOwner = LocalActivityResultRegistryOwner.current
+  val inOverlay = LocalOverlayContainerMode.current
+  return if (!inOverlay && registryOwner != null) {
+    val launcher =
+      rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        if (uri != null) onUriPicked(uri)
+      }
+    val launchDocPicker: (Array<String>) -> Unit = { mimeTypes -> launcher.launch(mimeTypes) }
+    launchDocPicker
+  } else {
+    val launchBridgeDocPicker: (Array<String>) -> Unit = { mimeTypes ->
+      OverlayActionBridge.launchOpenDocument(context, mimeTypes) { uri ->
+        if (uri != null) onUriPicked(uri)
+      }
+    }
+    launchBridgeDocPicker
+  }
+}
+
+/**
+ * ActivityResult-safe MediaProjection + Android 13 notification permission flow working inside both
+ * Activity and Overlay Service.
+ */
+@Composable
+fun rememberSafeScreenCaptureStarter(
+  context: Context,
+  onDeclined: () -> Unit,
+  onStarted: () -> Unit = {},
+): () -> Unit {
+  val registryOwner = LocalActivityResultRegistryOwner.current
+  val inOverlay = LocalOverlayContainerMode.current
+  return if (!inOverlay && registryOwner != null) {
+    val projectionLauncher =
+      rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        val data = result.data
+        if (result.resultCode == Activity.RESULT_OK && data != null) {
+          QuickCaptureService.startProjection(context, result.resultCode, data)
+          onStarted()
+        } else {
+          onDeclined()
+        }
+      }
+    val notificationLauncher =
+      rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {
+        launchCaptureConsent(context) { intent -> projectionLauncher.launch(intent) }
+      }
+    val startCapture: () -> Unit = {
+      if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+        ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+          PackageManager.PERMISSION_GRANTED
+      ) {
+        notificationLauncher.launch(Manifest.permission.POST_NOTIFICATIONS)
+      } else {
+        launchCaptureConsent(context) { intent -> projectionLauncher.launch(intent) }
+      }
+    }
+    startCapture
+  } else {
+    val startBridgeCapture: () -> Unit = {
+      OverlayActionBridge.launchMediaProjectionConsent(context) { resultCode, data ->
+        if (resultCode == Activity.RESULT_OK && data != null) {
+          onStarted()
+        } else {
+          onDeclined()
+        }
+      }
+    }
+    startBridgeCapture
+  }
+}
+
+private fun launchCaptureConsent(
+  context: Context,
+  onLaunch: (Intent) -> Unit,
+) {
+  val mgr = context.getSystemService(Context.MEDIA_PROJECTION_SERVICE) as MediaProjectionManager
+  val intent =
+    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
+      mgr.createScreenCaptureIntent(MediaProjectionConfig.createConfigForDefaultDisplay())
+    } else {
+      mgr.createScreenCaptureIntent()
+    }
+  onLaunch(intent)
+}

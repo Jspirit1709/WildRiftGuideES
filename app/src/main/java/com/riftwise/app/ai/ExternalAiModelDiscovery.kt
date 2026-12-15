@@ -2,6 +2,9 @@ package com.riftwise.app.ai
 
 import android.graphics.Bitmap
 import android.util.Base64
+import com.riftwise.app.data.ai.AiModelCatalog
+import com.riftwise.app.data.ai.AiModelSpec
+import com.riftwise.app.data.ai.AiProviderId
 import com.riftwise.app.data.model.AppLanguage
 import com.squareup.moshi.Moshi
 import com.squareup.moshi.Types
@@ -59,10 +62,10 @@ internal suspend fun fetchProviderModels(
         httpClient.newCall(request).execute().use { response ->
           val bodyText = response.body?.string().orEmpty()
           if (!response.isSuccessful) {
-            val detail = extractErrorMessage(bodyText, response.code, response.message)
+            val detail = ExternalAiModelDiscoveryUtils.extractErrorMessage(bodyText, response.code, response.message)
             return@withContext Result.failure(ExternalAiHttpException(response.code, provider, detail))
           }
-          val parsed = parseAvailableModels(provider, bodyText)
+          val parsed = ExternalAiModelDiscoveryUtils.parseAvailableModels(provider, bodyText)
           Result.success(parsed)
         }
       } catch (e: Exception) {
@@ -99,7 +102,7 @@ internal suspend fun fetchProviderModels(
     """
       .trimIndent()
 
-  internal companion object {
+internal object ExternalAiModelDiscoveryUtils {
     private val moshi: Moshi = Moshi.Builder().build()
     private val mapType = Types.newParameterizedType(Map::class.java, String::class.java, Any::class.java)
     private val mapAdapter = moshi.adapter<Map<String, Any?>>(mapType)
