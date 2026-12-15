@@ -67,6 +67,10 @@ class EngineModuleUnitTests {
       listOf(
         "src/main/assets/patch_7_3f_seed.json",
         "app/src/main/assets/patch_7_3f_seed.json",
+        "src/main/assets/data/patch_pack.json",
+        "app/src/main/assets/data/patch_pack.json",
+        "../data-pack/wrai/patch_pack.json",
+        "data-pack/wrai/patch_pack.json",
       )
     val file = paths.map { File(it) }.first { it.exists() }
     val moshi = Moshi.Builder().addLast(KotlinJsonAdapterFactory()).build()
@@ -1269,9 +1273,9 @@ class EngineModuleUnitTests {
   @Test
   fun `OTA raw pack source resolves wr-patch wrai files and compares packVersion`() {
     val manifestUrl = OtaPatchRepository.rawManifestUrl("yooyoo78/wr-patch")
-    assertEquals("https://raw.githubusercontent.com/yooyoo78/wr-patch/main/wrai/manifest.json", manifestUrl)
+    assertEquals("https://raw.githubusercontent.com/yooyoo78/wr-patch/main/data-pack/wrai/manifest.json", manifestUrl)
     assertEquals(
-      "https://raw.githubusercontent.com/yooyoo78/wr-patch/main/wrai/patch_pack.json",
+      "https://raw.githubusercontent.com/yooyoo78/wr-patch/main/data-pack/wrai/patch_pack.json",
       OtaPatchRepository.resolvePackUrl(manifestUrl, "patch_pack.json"),
     )
     assertEquals(null, OtaPatchRepository.resolvePackUrl(manifestUrl, "http://evil.example/p.json"))

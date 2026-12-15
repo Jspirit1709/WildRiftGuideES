@@ -198,8 +198,35 @@ object AiModelCatalog {
   fun allKnownModels(): List<AiModelSpec> =
     (ALL_MODELS + dynamicModels).distinctBy { it.id }
 
-  fun findById(id: String?): AiModelSpec =
-    allKnownModels().firstOrNull { it.id == id } ?: AUTO_SPEC
+  fun findById(id: String?): AiModelSpec {
+    if (id.isNullOrBlank()) return AUTO_SPEC
+    allKnownModels().firstOrNull { it.id == id }?.let { return it }
+    val idx = id.indexOf(':')
+    if (idx > 0 && idx < id.length - 1) {
+      val prefix = id.substring(0, idx).lowercase()
+      val remoteId = id.substring(idx + 1)
+      val provider =
+        when (prefix) {
+          "groq" -> AiProviderId.GROQ
+          "openrouter" -> AiProviderId.OPENROUTER
+          "aistudio", "google_ai_studio" -> AiProviderId.GOOGLE_AI_STUDIO
+          else -> null
+        }
+      if (provider != null) {
+        val supportsVision =
+          provider == AiProviderId.GOOGLE_AI_STUDIO ||
+            remoteId.contains("vision", ignoreCase = true) ||
+            remoteId.contains("scout", ignoreCase = true) ||
+            remoteId.contains("maverick", ignoreCase = true)
+        return buildDynamicSpec(
+          provider = provider,
+          remoteModelId = remoteId,
+          supportsVision = supportsVision,
+        )
+      }
+    }
+    return AUTO_SPEC
+  }
 
   fun buildDynamicSpec(
     provider: AiProviderId,
