@@ -5,6 +5,16 @@ on:
     tags:
       - 'v*'
   workflow_dispatch:
+    inputs:
+      tag_name:
+        description: 'Release Tag (e.g. v1.1.0, leave empty to read from build.gradle.kts)'
+        required: false
+        default: ''
+      prerelease:
+        description: 'Mark as pre-release'
+        required: false
+        type: boolean
+        default: false
 
 jobs:
   release:
@@ -53,22 +63,41 @@ jobs:
         if: always()
         run: rm -f release.jks
 
-      - name: Resolve Release Tag
+      - name: Resolve Release Tag & Prepare Assets
         id: release_meta
         run: |
+          set -euo pipefail
+          GRADLE_VER=$(grep -E 'versionName\s*=\s*"[^"]+"' app/build.gradle.kts | sed -E 's/.*"([^"]+)".*/\1/')
+          INPUT_TAG="${{ github.event.inputs.tag_name || '' }}"
+          
           if [[ "${{ github.ref }}" == refs/tags/v* ]]; then
-            echo "tag=${{ github.ref_name }}" >> $GITHUB_OUTPUT
-            echo "prerelease=false" >> $GITHUB_OUTPUT
+            TAG="${{ github.ref_name }}"
+            IS_PRERELEASE="false"
+          elif [ -n "$INPUT_TAG" ]; then
+            TAG="$INPUT_TAG"
+            IS_PRERELEASE="${{ github.event.inputs.prerelease || 'false' }}"
           else
-            echo "tag=build-${{ github.run_number }}" >> $GITHUB_OUTPUT
-            echo "prerelease=true" >> $GITHUB_OUTPUT
+            TAG="v${GRADLE_VER}"
+            IS_PRERELEASE="false"
           fi
+          
+          APK_DIR="app/build/outputs/apk/release"
+          OFFICIAL_APK="${APK_DIR}/RiftWise-${TAG}.apk"
+          if [ -f "${APK_DIR}/app-release.apk" ]; then
+            cp "${APK_DIR}/app-release.apk" "$OFFICIAL_APK"
+          fi
+          
+          echo "tag=$TAG" >> $GITHUB_OUTPUT
+          echo "prerelease=$IS_PRERELEASE" >> $GITHUB_OUTPUT
+          echo "official_apk=$OFFICIAL_APK" >> $GITHUB_OUTPUT
 
       - name: Publish GitHub Release
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.release_meta.outputs.tag }}
           name: RiftWise ${{ steps.release_meta.outputs.tag }}
-          prerelease: ${{ steps.release_meta.outputs.prerelease }}
-          files: app/build/outputs/apk/release/*.apk
+          prerelease: ${{ steps.release_meta.outputs.prerelease == 'true' }}
+          files: |
+            ${{ steps.release_meta.outputs.official_apk }}
+            app/build/outputs/apk/release/app-release.apk
           generate_release_notes: true
