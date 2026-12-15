@@ -2,21 +2,35 @@ name: Daily Stats Pack
 
 on:
   schedule:
-    - cron: '5 16 * * *'
+    - cron: '5 16 * * *' # Every day at 23:05 Asia/Bangkok
   workflow_dispatch:
     inputs:
       force_patch:
-        description: 'Force patch version string'
+        description: 'Force patch version string (optional)'
         required: false
         default: ''
+      force_update:
+        description: 'Force re-sync even if version is equal'
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+  issues: write
+
+concurrency:
+  group: riftwise-pack-publish
+  cancel-in-progress: false
 
 jobs:
-  update-pack:
+  sync-and-publish:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
 
       - name: Set up Python
         uses: actions/setup-python@v5
@@ -26,7 +40,71 @@ jobs:
       - name: Install Python dependencies
         run: pip install -r tools/requirements.txt
 
-      - name: Validate existing pack structure
+      - name: Validate local pack structure
         run: |
-          python3 -m py_compile tools/*.py
-          echo "Pack tools syntax verified. Full pipeline runs inside single Monorepo without cross-repo PAT."
+          python3 tools/validate_pack.py --wrai data-pack/wrai
+
+      - name: Sync latest verified OTA data pack
+        id: sync_pack
+        env:
+          FORCE_UPDATE: ${{ github.event.inputs.force_update || 'false' }}
+        run: |
+          set -euo pipefail
+          EXTRA_ARGS=""
+          if [ "$FORCE_UPDATE" = "true" ]; then
+            EXTRA_ARGS="--force"
+          fi
+          OUT=$(python3 tools/sync_standalone_pack.py $EXTRA_ARGS)
+          echo "sync_output=$OUT" >> $GITHUB_OUTPUT
+          echo "Sync output: $OUT"
+          UPDATED=$(python3 -c 'import json,sys; print("true" if json.loads(sys.argv[1]).get("updated") else "false")' "$OUT")
+          echo "updated=$UPDATED" >> $GITHUB_OUTPUT
+          if [ "$UPDATED" = "true" ]; then
+            NEW_VER=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1]).get("newVersion", ""))' "$OUT")
+            NEW_PATCH=$(python3 -c 'import json,sys; print(json.loads(sys.argv[1]).get("newPatch", ""))' "$OUT")
+            echo "new_version=$NEW_VER" >> $GITHUB_OUTPUT
+            echo "new_patch=$NEW_PATCH" >> $GITHUB_OUTPUT
+          fi
+
+      - name: Validate updated pack before commit
+        if: steps.sync_pack.outputs.updated == 'true'
+        run: |
+          python3 tools/validate_pack.py --wrai data-pack/wrai
+
+      - name: Commit and push updated packs
+        if: steps.sync_pack.outputs.updated == 'true'
+        env:
+          NEW_VER: ${{ steps.sync_pack.outputs.new_version }}
+          NEW_PATCH: ${{ steps.sync_pack.outputs.new_patch }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data-pack/wrai/manifest.json data-pack/wrai/patch_pack.json app/src/main/assets/data/patch_pack.json
+          git commit -m "chore(data): sync signed OTA pack #$NEW_VER (Patch $NEW_PATCH)"
+          git pull --rebase origin main
+          git push origin HEAD:main
+
+      - name: Auto-close tracking issue if open
+        if: steps.sync_pack.outputs.updated == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NEW_PATCH: ${{ steps.sync_pack.outputs.new_patch }}
+          NEW_VER: ${{ steps.sync_pack.outputs.new_version }}
+        run: |
+          set -euo pipefail
+          if [ -n "$NEW_PATCH" ]; then
+            ISSUE_TITLE="New Wild Rift patch $NEW_PATCH detected"
+            ISSUE_NUM=$(gh issue list --state open --limit 50 --json number,title | python3 -c '
+          import json, sys
+          issues = json.load(sys.stdin)
+          target = sys.argv[1]
+          match = next((str(i["number"]) for i in issues if i["title"] == target), "")
+          print(match)
+          ' "$ISSUE_TITLE")
+            if [ -n "$ISSUE_NUM" ]; then
+              gh issue comment "$ISSUE_NUM" --body "✅ Patch **$NEW_PATCH** (OTA Pack #$NEW_VER) has been verified and synced to main. Closing tracking issue."
+              gh issue close "$ISSUE_NUM"
+              echo "Closed issue #$ISSUE_NUM for patch $NEW_PATCH"
+            fi
+          fi

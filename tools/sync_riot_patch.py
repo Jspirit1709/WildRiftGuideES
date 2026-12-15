@@ -13,9 +13,20 @@ import argparse, datetime, json, os, re, subprocess, sys, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.dirname(HERE)
 
+default_dw_data = (
+    os.path.join(ROOT, "_src", "Drakewise", "app", "src", "main", "assets", "data")
+    if os.path.isdir(os.path.join(ROOT, "_src", "Drakewise", "app", "src", "main", "assets", "data"))
+    else os.path.join(ROOT, "data-pack", "core")
+)
+default_root_patches = (
+    os.path.join(ROOT, "patches.json")
+    if os.path.isfile(os.path.join(ROOT, "patches.json"))
+    else os.path.join(ROOT, "data-pack", "core", "patches.json")
+)
+
 ap = argparse.ArgumentParser()
-ap.add_argument("--drakewise-data", default=os.path.join(ROOT, "_src", "Drakewise", "app", "src", "main", "assets", "data"))
-ap.add_argument("--root-patches", default=os.path.join(ROOT, "patches.json"))
+ap.add_argument("--drakewise-data", default=default_dw_data)
+ap.add_argument("--root-patches", default=default_root_patches)
 ap.add_argument("--force-patch", default=os.environ.get("FORCE_PATCH", ""))
 args = ap.parse_args()
 

@@ -13,7 +13,16 @@ BASE = "https://wildrift.leagueoflegends.com"
 PAGES = [BASE + "/en-us/news/game-updates/", BASE + "/en-us/news/"]
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 args = sys.argv[1:]
-patches_path = args[args.index("--patches") + 1] if "--patches" in args else os.path.join(ROOT, "patches.json")
+if "--patches" in args:
+    patches_path = args[args.index("--patches") + 1]
+else:
+    candidates = [
+        os.path.join(ROOT, "patches.json"),
+        os.path.join(ROOT, "data-pack", "core", "patches.json"),
+        os.path.join(ROOT, "app", "src", "main", "assets", "data", "patches.json"),
+        os.path.join(ROOT, "data-pack", "wrai", "manifest.json"),
+    ]
+    patches_path = next((p for p in candidates if os.path.isfile(p)), candidates[0])
 SLUG = re.compile(r"/news/game-updates/(?:wild-rift-)?patch-notes-(\d+)-(\d+)([a-z]?)/?$")
 
 
@@ -66,7 +75,17 @@ if not found:
 newest = max(found, key=lambda a: key(a["patch"]))
 known = ""
 try:
-    vs = [p.get("version", "") for p in json.load(open(patches_path, encoding="utf-8")).get("patches", [])]
+    with open(patches_path, encoding="utf-8") as pf:
+        doc = json.load(pf)
+    if isinstance(doc, dict):
+        if "patches" in doc and isinstance(doc["patches"], list):
+            vs = [p.get("version", "") for p in doc["patches"] if isinstance(p, dict)]
+        elif "patchVersion" in doc:
+            vs = [str(doc["patchVersion"])]
+        else:
+            vs = []
+    else:
+        vs = []
     known = max(vs, key=key) if vs else ""
 except Exception as e:  # noqa: BLE001
     print(json.dumps({"new": False, "error": f"cannot read {patches_path}: {e}"}))
