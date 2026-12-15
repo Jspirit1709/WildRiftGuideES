@@ -184,12 +184,6 @@ internal object CoachPromptAndErrorUtils {
           } else {
             "AI Coach error: $raw"
           }
-        else ->
-          if (language == AppLanguage.TH) {
-            "เชื่อมต่อ AI Coach ไม่สำเร็จ: $raw"
-          } else {
-            "AI Coach error: $raw"
-          }
       }
     }
 
