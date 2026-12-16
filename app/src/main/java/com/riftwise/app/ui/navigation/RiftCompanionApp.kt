@@ -78,6 +78,7 @@ import com.riftwise.app.overlay.OverlayActionBridge
 import com.riftwise.app.overlay.OverlayHubService
 import com.riftwise.app.ui.components.GameHubDrawerSheet
 import com.riftwise.app.ui.components.LiveVersionCheckSheet
+import com.riftwise.app.ui.components.LocalOverlayContainerMode
 import com.riftwise.app.ui.components.MiniWindowTutorialOverlay
 import com.riftwise.app.ui.components.PostGameReviewSheet
 import com.riftwise.app.ui.components.ProvideSafeTextToolbar
@@ -369,10 +370,11 @@ fun RiftCompanionApp(appContainer: AppContainer) {
           }
         },
       ) {
+      val inOverlayContainer = LocalOverlayContainerMode.current
       Scaffold(
         modifier = Modifier.fillMaxSize(),
         contentWindowInsets =
-          if (showChrome) WindowInsets.safeDrawing
+          if (showChrome && !inOverlayContainer) WindowInsets.safeDrawing
           else WindowInsets(0, 0, 0, 0),
         topBar = {
           if (showChrome) {

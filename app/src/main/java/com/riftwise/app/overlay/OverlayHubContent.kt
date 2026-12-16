@@ -858,21 +858,12 @@ private fun OverlayQuickTuningDrawer(
         }
         OutlinedButton(
           onClick = {
-            if (confirmOpenFullApp) {
-              confirmOpenFullApp = false
-              onOpenFullApp()
-            } else {
-              confirmOpenFullApp = true
-            }
+            confirmOpenFullApp = false
+            onOpenFullApp()
           },
-          border =
-            minimalSurfaceBorder(
-              if (confirmOpenFullApp) WarningAmber else palette.primary
-            ),
+          border = minimalSurfaceBorder(palette.primary),
           colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(
-            containerColor =
-              if (confirmOpenFullApp) WarningAmber.copy(alpha = 0.14f)
-              else palette.surfaceHigh,
+            containerColor = palette.surfaceHigh,
           ),
           contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
           modifier = Modifier.weight(1f).testTag("overlay_tune_full_app_button"),
@@ -880,20 +871,14 @@ private fun OverlayQuickTuningDrawer(
           Icon(
             Icons.AutoMirrored.Filled.OpenInNew,
             contentDescription = null,
-            tint = if (confirmOpenFullApp) WarningAmber else palette.primaryBright,
+            tint = palette.primaryBright,
             modifier = Modifier.size(14.dp),
           )
           Spacer(modifier = Modifier.width(4.dp))
           Text(
-            text =
-              when {
-                confirmOpenFullApp && lang == AppLanguage.TH -> "แตะซ้ำ: หน้าต่างลอย"
-                confirmOpenFullApp -> "Tap again: Window"
-                lang == AppLanguage.TH -> "แอพเต็ม"
-                else -> "Full App"
-              },
+            text = if (lang == AppLanguage.TH) "แอพเต็ม (ลอย)" else "Full App",
             style = MaterialTheme.typography.labelSmall,
-            color = if (confirmOpenFullApp) WarningAmber else palette.primaryBright,
+            color = palette.primaryBright,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
           )

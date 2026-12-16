@@ -69,6 +69,12 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
   private var hubParams: WindowManager.LayoutParams? = null
   private var hubLifecycleOwner: OverlayLifecycleOwner? = null
 
+  private var fullAppView: HubRootFrameLayout? = null
+  private var fullAppParams: WindowManager.LayoutParams? = null
+  private var fullAppLifecycleOwner: OverlayLifecycleOwner? = null
+  private val fullAppModalController = OverlayModalHostController()
+  private var isFullAppWindowOpen = false
+
   private val modalController = OverlayModalHostController()
   private var currentRatioLabel by mutableStateOf("Auto")
   private var latestPrefs = com.riftwise.app.data.local.UserPreferences()
@@ -168,7 +174,9 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
   override fun onConfigurationChanged(newConfig: Configuration) {
     super.onConfigurationChanged(newConfig)
     updateHubLayoutBounds(justExpanded = false, cornerChanged = false)
-    if (!appContainer.overlayHubCoordinator.state.value.isExpanded) {
+    if (isFullAppWindowOpen) {
+      clampFullAppPosition()
+    } else if (!appContainer.overlayHubCoordinator.state.value.isExpanded) {
       snapBubbleInsideScreen()
     }
   }
@@ -539,20 +547,49 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
     val hideForCapture = currentHiddenForCapture || hubState.isHiddenForCleanCapture
     if (hubState.isHiddenToNotification) {
       setHubFocusable(false)
+      setFullAppFocusable(false)
       bubbleView?.visibility = View.GONE
       hubView?.visibility = View.GONE
+      fullAppView?.visibility = View.GONE
     } else if (hideForCapture) {
       setHubFocusable(false)
+      setFullAppFocusable(false)
       bubbleView?.visibility = View.INVISIBLE
-      hubView?.visibility = if (hubState.isExpanded) View.INVISIBLE else View.GONE
+      hubView?.visibility = if (hubState.isExpanded && !isFullAppWindowOpen) View.INVISIBLE else View.GONE
+      fullAppView?.visibility = if (isFullAppWindowOpen) View.INVISIBLE else View.GONE
+    } else if (isFullAppWindowOpen) {
+      setHubFocusable(false)
+      setFullAppFocusable(true)
+      bubbleView?.visibility = View.GONE
+      hubView?.visibility = View.GONE
+      fullAppView?.visibility = View.VISIBLE
     } else if (hubState.isExpanded) {
+      setFullAppFocusable(false)
       bubbleView?.visibility = View.VISIBLE
       hubView?.visibility = View.VISIBLE
+      fullAppView?.visibility = View.GONE
     } else {
       setHubFocusable(false)
+      setFullAppFocusable(false)
       bubbleView?.visibility = View.VISIBLE
       hubView?.visibility = View.GONE
+      fullAppView?.visibility = View.GONE
     }
+  }
+
+  private fun setFullAppFocusable(focusable: Boolean) {
+    val fView = fullAppView ?: return
+    val fParams = fullAppParams ?: return
+    val wasNotFocusable = (fParams.flags and WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE) != 0
+    val wantNotFocusable = !focusable
+    if (wasNotFocusable == wantNotFocusable) return
+    fParams.flags =
+      if (wantNotFocusable) {
+        fParams.flags or WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE
+      } else {
+        fParams.flags and WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE.inv()
+      }
+    runCatching { windowManager.updateViewLayout(fView, fParams) }
   }
 
   private fun setHubFocusable(focusable: Boolean) {
@@ -779,41 +816,126 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
   private fun openMainAppFromOverlay() {
     appContainer.touchSessionActivity()
     appContainer.overlayHubCoordinator.setExpanded(false)
-    val intent =
-      Intent(this, MainActivity::class.java).apply {
-        flags =
-          Intent.FLAG_ACTIVITY_NEW_TASK or
-            Intent.FLAG_ACTIVITY_MULTIPLE_TASK or
-            Intent.FLAG_ACTIVITY_SINGLE_TOP
-      }
-    val optionsBundle =
-      runCatching {
-        val (screenW, screenH, _) = readDisplayMetricsPx()
-        val winW = (screenW * 0.82f).roundToInt().coerceAtLeast(360)
-        val winH = (screenH * 0.82f).roundToInt().coerceAtLeast(360)
-        val left = ((screenW - winW) / 2).coerceAtLeast(0)
-        val top = ((screenH - winH) / 2).coerceAtLeast(0)
-        val bounds = android.graphics.Rect(left, top, left + winW, top + winH)
-        val options = android.app.ActivityOptions.makeBasic()
-        options.setLaunchBounds(bounds)
-        // WINDOWING_MODE_FREEFORM = 5 (system floating window when supported by Android/OEM)
-        runCatching {
-          val method =
-            android.app.ActivityOptions::class.java.getMethod(
-              "setLaunchWindowingMode",
-              Int::class.javaPrimitiveType,
-            )
-          method.invoke(options, 5)
-        }
-        options.toBundle()
-      }.getOrNull()
+    openFullAppFloatingWindow()
+  }
 
-    if (optionsBundle != null) {
-      runCatching { startActivity(intent, optionsBundle) }
-        .onFailure { startActivity(intent) }
+  private fun openFullAppFloatingWindow() {
+    if (!Settings.canDrawOverlays(this)) return
+    val (screenW, screenH, _) = readDisplayMetricsPx()
+    val isLandscape = screenW > screenH
+    val winW = (screenW * if (isLandscape) 0.72f else 0.92f).roundToInt().coerceIn(360, (screenW - 24).coerceAtLeast(360))
+    val winH = (screenH * if (isLandscape) 0.88f else 0.78f).roundToInt().coerceIn(420, (screenH - 36).coerceAtLeast(420))
+
+    if (fullAppView == null) {
+      val overlayType =
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+          WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY
+        } else {
+          @Suppress("DEPRECATION")
+          WindowManager.LayoutParams.TYPE_PHONE
+        }
+      val fParams =
+        WindowManager.LayoutParams(
+          winW,
+          winH,
+          overlayType,
+          WindowManager.LayoutParams.FLAG_NOT_TOUCH_MODAL or
+            WindowManager.LayoutParams.FLAG_WATCH_OUTSIDE_TOUCH or
+            WindowManager.LayoutParams.FLAG_LAYOUT_IN_SCREEN,
+          PixelFormat.TRANSLUCENT,
+        ).apply {
+          gravity = Gravity.TOP or Gravity.START
+          x = ((screenW - winW) / 2).coerceAtLeast(0)
+          y = ((screenH - winH) / 2).coerceAtLeast(0)
+          @Suppress("DEPRECATION")
+          softInputMode = WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE
+        }
+
+      lateinit var fLifecycleRef: OverlayLifecycleOwner
+      val fLifecycle =
+        OverlayLifecycleOwner(
+          onBackFallback = { closeFullAppFloatingWindow(reopenHub = false) }
+        )
+      fLifecycleRef = fLifecycle
+
+      val fContainer =
+        HubRootFrameLayout(
+          context = this,
+          onBackPressed = {
+            if (!fullAppModalController.dismissTop()) {
+              fLifecycleRef.onBackPressedDispatcher.onBackPressed()
+            }
+          },
+          onOutsideTouch = { setFullAppFocusable(false) },
+          onInsideTouch = { setFullAppFocusable(true) },
+        )
+
+      val fCompose =
+        ComposeView(this).apply {
+          setViewCompositionStrategy(ViewCompositionStrategy.DisposeOnDetachedFromWindow)
+          setContent {
+            OverlayFullAppWindowContent(
+              appContainer = appContainer,
+              modalController = fullAppModalController,
+              onDragBy = { dx, dy -> dragFullAppBy(dx, dy) },
+              onDragEnd = { clampFullAppPosition() },
+              onMinimizeToHub = { closeFullAppFloatingWindow(reopenHub = true) },
+              onCloseToBubble = { closeFullAppFloatingWindow(reopenHub = false) },
+            )
+          }
+        }
+
+      fLifecycle.attachToView(fContainer)
+      fContainer.addView(fCompose)
+      windowManager.addView(fContainer, fParams)
+      fLifecycle.onCreateAndResume()
+
+      fullAppView = fContainer
+      fullAppParams = fParams
+      fullAppLifecycleOwner = fLifecycle
     } else {
-      startActivity(intent)
+      fullAppParams?.let { p ->
+        p.width = winW
+        p.height = winH
+        p.x = p.x.coerceIn(0, (screenW - winW).coerceAtLeast(0))
+        p.y = p.y.coerceIn(0, (screenH - winH).coerceAtLeast(0))
+        fullAppView?.let { v -> runCatching { windowManager.updateViewLayout(v, p) } }
+      }
     }
+
+    isFullAppWindowOpen = true
+    syncWindowVisibilities()
+  }
+
+  private fun closeFullAppFloatingWindow(reopenHub: Boolean) {
+    isFullAppWindowOpen = false
+    if (reopenHub) {
+      appContainer.overlayHubCoordinator.setExpanded(true)
+    }
+    syncWindowVisibilities()
+  }
+
+  private fun dragFullAppBy(dx: Float, dy: Float) {
+    val fView = fullAppView ?: return
+    val fParams = fullAppParams ?: return
+    val (screenW, screenH, _) = readDisplayMetricsPx()
+    fParams.x = (fParams.x + dx).roundToInt().coerceIn(0, (screenW - fParams.width).coerceAtLeast(0))
+    fParams.y = (fParams.y + dy).roundToInt().coerceIn(0, (screenH - fParams.height).coerceAtLeast(0))
+    runCatching { windowManager.updateViewLayout(fView, fParams) }
+  }
+
+  private fun clampFullAppPosition() {
+    val fView = fullAppView ?: return
+    val fParams = fullAppParams ?: return
+    val (screenW, screenH, _) = readDisplayMetricsPx()
+    val isLandscape = screenW > screenH
+    val winW = (screenW * if (isLandscape) 0.72f else 0.92f).roundToInt().coerceIn(360, (screenW - 24).coerceAtLeast(360))
+    val winH = (screenH * if (isLandscape) 0.88f else 0.78f).roundToInt().coerceIn(420, (screenH - 36).coerceAtLeast(420))
+    fParams.width = winW
+    fParams.height = winH
+    fParams.x = fParams.x.coerceIn(0, (screenW - winW).coerceAtLeast(0))
+    fParams.y = fParams.y.coerceIn(0, (screenH - winH).coerceAtLeast(0))
+    runCatching { windowManager.updateViewLayout(fView, fParams) }
   }
 
   private fun removeOverlayWindows() {
@@ -832,6 +954,15 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
     hubParams = null
     hubLifecycleOwner?.onDestroy()
     hubLifecycleOwner = null
+
+    fullAppView?.let { v ->
+      if (v.isAttachedToWindow) runCatching { windowManager.removeViewImmediate(v) }
+    }
+    fullAppView = null
+    fullAppParams = null
+    fullAppLifecycleOwner?.onDestroy()
+    fullAppLifecycleOwner = null
+    isFullAppWindowOpen = false
   }
 
   private fun readDisplayMetricsPx(): Triple<Int, Int, Float> {
@@ -999,11 +1130,14 @@ private class HubRootFrameLayout(
   context: Context,
   private val onBackPressed: () -> Unit,
   private val onOutsideTouch: () -> Unit,
+  private val onInsideTouch: (() -> Unit)? = null,
 ) : FrameLayout(context) {
   override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
     if (ev.actionMasked == MotionEvent.ACTION_OUTSIDE) {
       clearFocus()
       onOutsideTouch()
+    } else if (ev.actionMasked == MotionEvent.ACTION_DOWN) {
+      onInsideTouch?.invoke()
     }
     return super.dispatchTouchEvent(ev)
   }
