@@ -58,7 +58,7 @@ fun OverlayFullAppWindowContent(
   onMinimizeToHub: () -> Unit,
   onCloseToBubble: () -> Unit,
 ) {
-  val prefs by appContainer.preferencesRepository.preferences.collectAsStateWithLifecycle(
+  val prefs by appContainer.preferencesRepository.preferencesFlow.collectAsStateWithLifecycle(
     initialValue = UserPreferences()
   )
 
