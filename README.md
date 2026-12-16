@@ -9,9 +9,14 @@
 
 ---
 
-## 📌 เวอร์ชันปัจจุบัน: v1.2.1 (versionCode 4)
+## 📌 เวอร์ชันปัจจุบัน: v1.2.2 (versionCode 5)
 * **เป้าหมายข้อมูลเกม:** Wild Rift Official Patch 7.3h
 * **ความต้องการระบบ:** Android 8.0 (API Level 26) ขึ้นไป, แนะนำ Android 10+
+
+### 📋 บันทึกการอัปเดตเวอร์ชัน v1.2.2 (Release Checklist)
+- [x] fix(overlay): use preferencesFlow in OverlayFullAppWindow
+- [x] feat(overlay): host Full App inside WindowManager floating window so game stays in foreground
+- [x] Update version log for v1.2.1 release
 
 ### 📋 บันทึกการอัปเดตเวอร์ชัน v1.2.1 (Release Checklist)
 - [x] fix(ui): bind meta sort and lane FilterChips to active theme palette
