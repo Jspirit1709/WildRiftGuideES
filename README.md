@@ -17,7 +17,7 @@
 - [x] fix(ui): bind meta sort and lane FilterChips to active theme palette
 - [x] ci(release): auto-update README version and checklist on release
 
-### 📋 บันทึกการอัปเดตเวอร์ชัน v1.1.0 (Release Checklist)
+### 📋 บันทึกการอัปเดตเวอร์ชัน
 - [x] **New Theme Palettes:** ออกแบบธีมใหม่ 4 สไตล์ **Earth-Tone Retro** สีน้อย เล่นความลึก เลเยอร์ และคอนทราสต์คมชัด สบายตา ไม่แสบตาเวลาเล่นเกมนานๆ (Vintage Terracotta, Sepia Espresso, Sage Olive, Basalt & Sandstone)
 - [x] **Matching Bubble Icon:** ปรับเปลี่ยนไอคอนหน้าต่างลอย Bubble ให้เป็น **Crest Logo 'R'** ตราสัญลักษณ์เดียวกับ App Icon
 - [x] **Dual AI Model Switcher:** เพิ่มการตั้งค่าและสลับโมเดล AI แยกอิสระระหว่าง **Text Coach** และ **Live Vision Scanner** รองรับทั้งจากหน้า Settings และแถบ Header ในหน้าต่างลอย
