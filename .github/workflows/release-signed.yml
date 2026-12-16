@@ -150,6 +150,56 @@ jobs:
               with open(gradle_path, "w", encoding="utf-8") as f:
                   f.write(updated)
 
+              # Update README.md current version & insert release checklist
+              readme_path = "README.md"
+              if os.path.exists(readme_path):
+                  with open(readme_path, "r", encoding="utf-8") as f:
+                      readme = f.read()
+
+                  readme = re.sub(
+                      r'^## 📌 เวอร์ชันปัจจุบัน:.*$',
+                      f'## 📌 เวอร์ชันปัจจุบัน: {tag} (versionCode {ver_code})',
+                      readme,
+                      count=1,
+                      flags=re.MULTILINE,
+                  )
+
+                  if f"### 📋 บันทึกการอัปเดตเวอร์ชัน {tag}" not in readme:
+                      log_range = f"{latest_tag}..HEAD" if tags_out else "HEAD"
+                      raw_logs = subprocess.check_output(
+                          ["git", "log", log_range, "--pretty=format:%s"],
+                          text=True,
+                      ).splitlines()
+                      changes = [
+                          line.strip()
+                          for line in raw_logs
+                          if line.strip()
+                          and "[skip ci]" not in line
+                          and not line.strip().startswith("chore(release):")
+                      ]
+                      if not changes:
+                          changes = [f"อัปเดตและปรับปรุงระบบ ({tag})"]
+
+                      checklist_lines = "\n".join(f"- [x] {c}" for c in changes[:15])
+                      new_section = (
+                          f"### 📋 บันทึกการอัปเดตเวอร์ชัน {tag} (Release Checklist)\n"
+                          f"{checklist_lines}\n\n"
+                      )
+
+                      marker = "### 📋 บันทึกการอัปเดตเวอร์ชัน "
+                      if marker in readme:
+                          readme = readme.replace(marker, new_section + marker, 1)
+                      else:
+                          readme = re.sub(
+                              r'(\* \*\*ความต้องการระบบ:\*\*[^\n]*\n)',
+                              rf'\1\n{new_section}',
+                              readme,
+                              count=1,
+                          )
+
+                  with open(readme_path, "w", encoding="utf-8") as f:
+                      f.write(readme)
+
           apk_dir = "app/build/outputs/apk/release"
           official_apk = f"{apk_dir}/RiftWise-{tag}.apk"
 
@@ -172,8 +222,8 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          if ! git diff --quiet app/build.gradle.kts; then
-            git add app/build.gradle.kts
+          if ! git diff --quiet app/build.gradle.kts README.md; then
+            git add app/build.gradle.kts README.md
             git commit -m "chore(release): bump version to ${TAG} [skip ci]"
             git pull --rebase origin "${{ github.ref_name }}"
             git push origin "HEAD:${{ github.ref_name }}"
