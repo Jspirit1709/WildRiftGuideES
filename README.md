@@ -9,9 +9,13 @@
 
 ---
 
-## 📌 เวอร์ชันปัจจุบัน: v1.1.0 (versionCode 2)
+## 📌 เวอร์ชันปัจจุบัน: v1.2.1 (versionCode 4)
 * **เป้าหมายข้อมูลเกม:** Wild Rift Official Patch 7.3h
 * **ความต้องการระบบ:** Android 8.0 (API Level 26) ขึ้นไป, แนะนำ Android 10+
+
+### 📋 บันทึกการอัปเดตเวอร์ชัน v1.2.1 (Release Checklist)
+- [x] fix(ui): bind meta sort and lane FilterChips to active theme palette
+- [x] ci(release): auto-update README version and checklist on release
 
 ### 📋 บันทึกการอัปเดตเวอร์ชัน v1.1.0 (Release Checklist)
 - [x] **New Theme Palettes:** ออกแบบธีมใหม่ 4 สไตล์ **Earth-Tone Retro** สีน้อย เล่นความลึก เลเยอร์ และคอนทราสต์คมชัด สบายตา ไม่แสบตาเวลาเล่นเกมนานๆ (Vintage Terracotta, Sepia Espresso, Sage Olive, Basalt & Sandstone)
