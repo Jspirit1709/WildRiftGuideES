@@ -356,8 +356,16 @@ fun TopPlayedMetaWidget(
             modifier = Modifier.testTag("top_meta_sort_${mode.name}"),
             colors =
               FilterChipDefaults.filterChipColors(
-                selectedContainerColor = HextechGold.copy(alpha = 0.22f),
-                selectedLabelColor = HextechGoldBright,
+                selectedContainerColor = palette.primaryContainer,
+                selectedLabelColor = palette.primaryBright,
+              ),
+            border =
+              FilterChipDefaults.filterChipBorder(
+                enabled = true,
+                selected = selected,
+                borderColor = palette.outline.copy(alpha = 0.55f),
+                selectedBorderColor = palette.primary.copy(alpha = 0.78f),
+                selectedBorderWidth = 1.dp,
               ),
             label = {
               Text(
@@ -394,10 +402,24 @@ fun TopPlayedMetaWidget(
       // Lane Filter Rail (synchronized with Home Meta Tier Lane filter)
       LazyRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
         item {
+          val allSelected = selectedLane == null
           FilterChip(
-            selected = selectedLane == null,
+            selected = allSelected,
             onClick = { onSelectLane(null) },
             modifier = Modifier.testTag("top_meta_lane_ALL"),
+            colors =
+              FilterChipDefaults.filterChipColors(
+                selectedContainerColor = palette.primaryContainer,
+                selectedLabelColor = palette.primaryBright,
+              ),
+            border =
+              FilterChipDefaults.filterChipBorder(
+                enabled = true,
+                selected = allSelected,
+                borderColor = palette.outline.copy(alpha = 0.55f),
+                selectedBorderColor = palette.primary.copy(alpha = 0.78f),
+                selectedBorderWidth = 1.dp,
+              ),
             label = {
               Text(
                 text = if (language == AppLanguage.TH) "ทุกเลน" else "All",
@@ -407,10 +429,24 @@ fun TopPlayedMetaWidget(
           )
         }
         items(Lane.entries, key = { "top_lane_${it.name}" }) { lane ->
+          val laneSelected = selectedLane == lane
           FilterChip(
-            selected = selectedLane == lane,
-            onClick = { onSelectLane(if (selectedLane == lane) null else lane) },
+            selected = laneSelected,
+            onClick = { onSelectLane(if (laneSelected) null else lane) },
             modifier = Modifier.testTag("top_meta_lane_${lane.name}"),
+            colors =
+              FilterChipDefaults.filterChipColors(
+                selectedContainerColor = palette.primaryContainer,
+                selectedLabelColor = palette.primaryBright,
+              ),
+            border =
+              FilterChipDefaults.filterChipBorder(
+                enabled = true,
+                selected = laneSelected,
+                borderColor = palette.outline.copy(alpha = 0.55f),
+                selectedBorderColor = palette.primary.copy(alpha = 0.78f),
+                selectedBorderWidth = 1.dp,
+              ),
             label = {
               Text(
                 text = if (language == AppLanguage.TH) lane.labelTh else lane.labelEn,
@@ -436,7 +472,7 @@ fun TopPlayedMetaWidget(
             Icon(
               imageVector = Icons.Default.EmojiEvents,
               contentDescription = null,
-              tint = HextechGold,
+              tint = palette.primary,
               modifier = Modifier.size(28.dp),
             )
             Text(
@@ -523,10 +559,11 @@ private fun TopMetaChampionRow(
   onOpenKit: () -> Unit,
   onOpenAnalyzer: () -> Unit,
 ) {
+  val palette = LocalRiftPalette.current
   val champ = entry.champion
   val rankColor =
     when (entry.rank) {
-      1 -> HextechGoldBright
+      1 -> palette.primaryBright
       2 -> ArcaneCyan
       3 -> SkillViolet
       else -> TextMutedLight
@@ -538,7 +575,6 @@ private fun TopMetaChampionRow(
       else -> ThreatCrimson
     }
 
-  val palette = LocalRiftPalette.current
   Surface(
     onClick = onToggleExpand,
     shape = MaterialTheme.shapes.medium,

@@ -1415,24 +1415,48 @@ fun ChampionPickerBottomSheet(
 
       Spacer(modifier = Modifier.height(8.dp))
 
+      val pickerPalette = LocalRiftPalette.current
       FlowRow(
         horizontalArrangement = Arrangement.spacedBy(8.dp),
         verticalArrangement = Arrangement.spacedBy(4.dp),
       ) {
+        val allLanesSelected = selectedLane == null
         FilterChip(
-          selected = selectedLane == null,
+          selected = allLanesSelected,
           onClick = { selectedLane = null },
           label = { Text(if (language == AppLanguage.TH) "ทุกเลน" else "All Lanes") },
+          colors =
+            FilterChipDefaults.filterChipColors(
+              selectedContainerColor = pickerPalette.primaryContainer,
+              selectedLabelColor = pickerPalette.primaryBright,
+            ),
+          border =
+            FilterChipDefaults.filterChipBorder(
+              enabled = true,
+              selected = allLanesSelected,
+              borderColor = pickerPalette.outline.copy(alpha = 0.55f),
+              selectedBorderColor = pickerPalette.primary.copy(alpha = 0.78f),
+              selectedBorderWidth = 1.dp,
+            ),
         )
         Lane.entries.forEach { lane ->
+          val laneSelected = selectedLane == lane
           FilterChip(
-            selected = selectedLane == lane,
-            onClick = { selectedLane = if (selectedLane == lane) null else lane },
+            selected = laneSelected,
+            onClick = { selectedLane = if (laneSelected) null else lane },
             label = { Text(if (language == AppLanguage.TH) lane.labelTh else lane.labelEn) },
             colors =
               FilterChipDefaults.filterChipColors(
-                selectedContainerColor = HextechGold.copy(alpha = 0.25f),
-                selectedLabelColor = HextechGoldBright,
+                selectedContainerColor = pickerPalette.primaryContainer,
+                selectedLabelColor = pickerPalette.primaryBright,
+              ),
+            border =
+              FilterChipDefaults.filterChipBorder(
+                enabled = true,
+                selected = laneSelected,
+                borderColor = pickerPalette.outline.copy(alpha = 0.55f),
+                selectedBorderColor = pickerPalette.primary.copy(alpha = 0.78f),
+                selectedBorderWidth = 1.dp,
               ),
           )
         }
