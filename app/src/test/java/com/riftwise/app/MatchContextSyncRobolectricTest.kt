@@ -97,4 +97,48 @@ class MatchContextSyncRobolectricTest {
     assertEquals(Lane.MID.name, prefs.lastSelectedLaneId)
     assertEquals(listOf("yasuo", "thresh", "lee_sin", "jinx", "ahri"), prefs.recentChampionIds)
   }
+
+  @Test
+  fun saveRecentSessionSnapshotAndRestoreIfIdle() = runBlocking {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val prefsRepo = PreferencesRepository(context)
+    val container = AppContainer(context)
+
+    prefsRepo.saveRecentSessionSnapshot(
+      myChampionId = "ahri",
+      lane = Lane.MID,
+      enemyChampionId = "zed",
+      allyIds = listOf("ahri", "lee_sin"),
+      enemyIds = listOf("zed", "lux"),
+    )
+
+    val prefs = prefsRepo.preferencesFlow.first()
+    assertEquals("ahri", prefs.lastMyChampionId)
+    assertEquals("zed", prefs.lastEnemyChampionId)
+    assertEquals(listOf("ahri", "lee_sin"), prefs.lastAllyIds)
+    assertEquals(listOf("zed", "lux"), prefs.lastEnemyIds)
+    assertTrue(prefs.lastSessionSavedAtMs > 0L)
+
+    val seq = container.restoreRecentSessionIfIdle(prefs)
+    assertEquals(1L, seq)
+    assertEquals("ahri", container.sharedMatchupContext.value.myChampionId)
+    assertEquals(Lane.MID, container.sharedMatchupContext.value.lane)
+    assertEquals(listOf("zed", "lux"), container.sharedMatchupContext.value.enemyIds)
+    assertEquals(listOf("ahri", "lee_sin"), container.sharedDraftContext.value.allyIds)
+  }
+
+  @Test
+  fun autoEndProcessMinutesPersistsAndClamps() = runBlocking {
+    val context = ApplicationProvider.getApplicationContext<Context>()
+    val prefsRepo = PreferencesRepository(context)
+
+    prefsRepo.setAutoEndProcessMinutes(10)
+    assertEquals(10, prefsRepo.preferencesFlow.first().autoEndProcessMinutes)
+
+    prefsRepo.setAutoEndProcessMinutes(0)
+    assertEquals(0, prefsRepo.preferencesFlow.first().autoEndProcessMinutes)
+
+    prefsRepo.setAutoEndProcessMinutes(30)
+    assertEquals(30, prefsRepo.preferencesFlow.first().autoEndProcessMinutes)
+  }
 }

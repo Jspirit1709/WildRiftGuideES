@@ -29,10 +29,10 @@ val ArcaneCyan = Color(0xFF84A98C) // Subdued Sage Green/Cyan
 val ArcaneCyanSoft = Color(0xFFA3C9A8)
 val RetroMagenta = VintageTerracottaClay
 
-// Clean High-Readability Warm Text Tokens (Warm Cream, Linen, Subdued Ash)
-val TextPrimaryLight = Color(0xFFF7F2E7)
-val TextSecondaryLight = Color(0xFFC7BFAF)
-val TextMutedLight = Color(0xFF918877)
+// Clean High-Readability Crisp White Text Tokens
+val TextPrimaryLight = Color(0xFFFFFFFF)
+val TextSecondaryLight = Color(0xFFECEEF2)
+val TextMutedLight = Color(0xFFC5CBD4)
 
 // Tactical Semantic Colors (Muted High-Contrast Earth Tones)
 val AdvantageEmerald = Color(0xFF52B788) // Warm Sage Emerald
@@ -99,9 +99,6 @@ fun riftPaletteFor(preset: AppDarkThemePreset): RiftThemePalette =
         outline = HextechOutline,
         outlineVariant = Color(0xFF29231D),
         outlineHighContrast = HextechOutlineHighContrast,
-        textPrimary = Color(0xFFF7F2E7),
-        textSecondary = Color(0xFFC7BFAF),
-        textMuted = Color(0xFF918877),
       )
 
     // 2. Sepia Espresso (Roasted Coffee, Antique Wheat & Cinnamon Copper)
@@ -129,9 +126,6 @@ fun riftPaletteFor(preset: AppDarkThemePreset): RiftThemePalette =
         outline = Color(0xFF3B332B),
         outlineVariant = Color(0xFF26201A),
         outlineHighContrast = Color(0xFFE9C46A),
-        textPrimary = Color(0xFFFAF5EE),
-        textSecondary = Color(0xFFC9BDB0),
-        textMuted = Color(0xFF8F8275),
       )
 
     // 3. Sage Olive (Forest Slate, Botanical Sage & Muted Khaki)
@@ -159,9 +153,6 @@ fun riftPaletteFor(preset: AppDarkThemePreset): RiftThemePalette =
         outline = Color(0xFF2F3C35),
         outlineVariant = Color(0xFF1F2924),
         outlineHighContrast = Color(0xFF84A98C),
-        textPrimary = Color(0xFFF1F5F2),
-        textSecondary = Color(0xFFB5C4B9),
-        textMuted = Color(0xFF7B8D81),
       )
 
     // 4. Basalt & Sandstone (True Basalt Charcoal, Desert Bone & Weathered Bronze)
@@ -189,8 +180,5 @@ fun riftPaletteFor(preset: AppDarkThemePreset): RiftThemePalette =
         outline = Color(0xFF2F323B),
         outlineVariant = Color(0xFF1E2026),
         outlineHighContrast = Color(0xFFD4C7B0),
-        textPrimary = Color(0xFFF5F5F7),
-        textSecondary = Color(0xFFB8B8C2),
-        textMuted = Color(0xFF787882),
       )
   }

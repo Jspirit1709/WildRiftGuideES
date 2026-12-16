@@ -258,9 +258,7 @@ class CoachViewModel(
   init {
     viewModelScope.launch {
       val prefs = preferencesRepository.preferencesFlow.first()
-      val savedChamp = prefs.lastMyChampionId.takeIf { it.isNotBlank() }
-      val savedLane = Lane.entries.firstOrNull { it.name == prefs.lastSelectedLaneId }
-      appContainer.restoreLastSelectionIfIdle(savedChamp, savedLane)
+      appContainer.restoreRecentSessionIfIdle(prefs)
     }
 
     viewModelScope.launch {

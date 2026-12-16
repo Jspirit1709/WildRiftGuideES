@@ -133,6 +133,68 @@ class AppContainer(context: Context) {
 
   private var seqCounter = 0L
 
+  private val _lastActivityAtMs = MutableStateFlow(System.currentTimeMillis())
+  val lastActivityAtMs: StateFlow<Long> = _lastActivityAtMs.asStateFlow()
+
+  fun touchSessionActivity() {
+    _lastActivityAtMs.value = System.currentTimeMillis()
+  }
+
+  suspend fun saveRecentSessionNow() {
+    val matchup = _sharedMatchupContext.value
+    val draft = _sharedDraftContext.value
+    val myChamp = matchup.myChampionId ?: draft.myChampionId
+    val enemies = matchup.enemyIds.ifEmpty { draft.enemyIds }
+    val allies = draft.allyIds
+    if (myChamp.isNullOrBlank() && allies.isEmpty() && enemies.isEmpty()) return
+    preferencesRepository.saveRecentSessionSnapshot(
+      myChampionId = myChamp,
+      lane = matchup.lane,
+      enemyChampionId = enemies.firstOrNull(),
+      allyIds = allies,
+      enemyIds = enemies,
+    )
+  }
+
+  @Synchronized
+  fun restoreRecentSessionIfIdle(prefs: com.riftwise.app.data.local.UserPreferences): Long {
+    if (seqCounter > 0L) return seqCounter
+    val cleanChamp = prefs.lastMyChampionId.takeIf { it.isNotBlank() }
+    val targetLane = Lane.entries.firstOrNull { it.name == prefs.lastSelectedLaneId } ?: _sharedMatchupContext.value.lane
+    val savedAllies = prefs.lastAllyIds.filter { it.isNotBlank() }.distinct().take(5)
+    val savedEnemies =
+      (prefs.lastEnemyIds + listOfNotNull(prefs.lastEnemyChampionId.takeIf { it.isNotBlank() }))
+        .filter { it.isNotBlank() }
+        .distinct()
+        .take(5)
+    if (cleanChamp == null && savedAllies.isEmpty() && savedEnemies.isEmpty() && prefs.lastSelectedLaneId.isBlank()) {
+      return 0L
+    }
+    val nextSeq = ++seqCounter
+    val effectiveMyChamp = cleanChamp ?: savedAllies.firstOrNull()
+    val effectiveAllies =
+      if (effectiveMyChamp != null && effectiveMyChamp !in savedAllies && savedAllies.size < 5) {
+        listOf(effectiveMyChamp) + savedAllies
+      } else savedAllies
+    _sharedMatchupContext.value =
+      ActiveMatchupContext(
+        myChampionId = effectiveMyChamp,
+        lane = targetLane,
+        enemyIds = savedEnemies,
+        externalUpdateSeq = nextSeq,
+      )
+    _sharedDraftContext.value =
+      ActiveDraftContext(
+        myChampionId = effectiveMyChamp,
+        allyIds = effectiveAllies,
+        enemyIds = savedEnemies,
+        intendedLane = targetLane,
+        preferredRole = null,
+        externalUpdateSeq = nextSeq,
+      )
+    return nextSeq
+  }
+
   @Synchronized
   fun restoreLastSelectionIfIdle(myChampionId: String?, lane: Lane?): Long {
     if (seqCounter > 0L) return seqCounter
@@ -168,6 +230,7 @@ class AppContainer(context: Context) {
     enemyIds: List<String>,
     isExternal: Boolean = true,
   ): Long {
+    touchSessionActivity()
     val nextSeq = ++seqCounter
     val cleanEnemies = enemyIds.filter { it != myChampionId }.distinct().take(5)
     _sharedMatchupContext.value =
@@ -205,6 +268,7 @@ class AppContainer(context: Context) {
     preferredRole: ChampionRole? = _sharedDraftContext.value.preferredRole,
     myChampionId: String? = _sharedDraftContext.value.myChampionId,
   ): Long {
+    touchSessionActivity()
     val nextSeq = ++seqCounter
     val cleanAllies = allyIds.distinct().take(5)
     val cleanEnemies = enemyIds.filter { it !in cleanAllies }.distinct().take(5)
@@ -240,6 +304,7 @@ class AppContainer(context: Context) {
     allyIds: List<String>,
     enemyIds: List<String>,
   ) {
+    touchSessionActivity()
     val nextSeq = ++seqCounter
     val cleanAllies = allyIds.distinct().take(5)
     val cleanEnemies = enemyIds.filter { it !in cleanAllies }.distinct().take(5)

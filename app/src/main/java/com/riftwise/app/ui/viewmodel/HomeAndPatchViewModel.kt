@@ -610,6 +610,10 @@ class HomeAndPatchViewModel(
     viewModelScope.launch { preferencesRepository.setOverlayCountdownSeconds(seconds) }
   }
 
+  fun setAutoEndProcessMinutes(minutes: Int) {
+    viewModelScope.launch { preferencesRepository.setAutoEndProcessMinutes(minutes) }
+  }
+
   fun clearCoachCache() {
     viewModelScope.launch {
       geminiCoachService?.clearPersistentCache() ?: gameDao?.clearAllCoachCache()

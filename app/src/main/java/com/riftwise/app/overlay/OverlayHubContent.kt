@@ -303,6 +303,7 @@ fun OverlayHubRootContent(
   var showMiniTutorial by remember { mutableStateOf(false) }
 
   LaunchedEffect(hubState.isExpanded, hubState.activeTab) {
+    appContainer.touchSessionActivity()
     if (hubState.isExpanded && hubState.activeTab == OverlayHubTab.COACH) {
       appContainer.overlayHubCoordinator.setLiveConsumer(LiveCaptureConsumer.OVERLAY_HUB)
     }
@@ -336,11 +337,16 @@ fun OverlayHubRootContent(
               activeLane = coachState.selectedLane,
               onDragBy = onDragBy,
               onDragEnd = onDragEnd,
-              onCycleCorner = { homePatchVm.cycleOverlayCornerAnchor() },
+              onCycleCorner = {
+                appContainer.touchSessionActivity()
+                homePatchVm.cycleOverlayCornerAnchor()
+              },
               onToggleTuning = {
+                appContainer.touchSessionActivity()
                 appContainer.overlayHubCoordinator.setTuningDrawerOpen(!hubState.isTuningDrawerOpen)
               },
               onQuickScanTap = {
+                appContainer.touchSessionActivity()
                 if (quickScanState.isQuickCaptureActive) {
                   onStartCountdownScan(CaptureTarget.QUICK_SCAN_SHEET)
                 } else {
@@ -364,6 +370,7 @@ fun OverlayHubRootContent(
                 onChangeOpacity = homePatchVm::setOverlayWindowOpacity,
                 onToggleZeroOcclusion = homePatchVm::setOverlayZeroOcclusionScan,
                 onChangeCountdown = homePatchVm::setOverlayCountdownSeconds,
+                onChangeAutoEndMinutes = homePatchVm::setAutoEndProcessMinutes,
                 onOpenTutorial = { showMiniTutorial = true },
                 onOpenFullApp = onOpenMainApp,
               )
@@ -383,6 +390,7 @@ fun OverlayHubRootContent(
                       coordinator = appContainer.quickScanCoordinator,
                       onStartCountdownScan = { onStartCountdownScan(CaptureTarget.QUICK_SCAN_SHEET) },
                       onInstantCleanScan = {
+                        appContainer.touchSessionActivity()
                         appContainer.overlayHubCoordinator.setLiveConsumer(LiveCaptureConsumer.OVERLAY_HUB)
                         appContainer.quickScanCoordinator.setCaptureTarget(CaptureTarget.QUICK_SCAN_SHEET)
                         QuickCaptureService.triggerCapture(context, delayMs = 80L)
@@ -405,7 +413,10 @@ fun OverlayHubRootContent(
                       preferences = prefs,
                       onSelectChampion = coachVm::selectChampion,
                       onSelectLane = coachVm::selectLane,
-                      onAskGemini = { q -> coachVm.askGeminiCoach(q) },
+                      onAskGemini = { q ->
+                        appContainer.touchSessionActivity()
+                        coachVm.askGeminiCoach(q)
+                      },
                       onToggleSpeak = coachVm::toggleSpeak,
                       onStartLiveCountdownScan = { onStartCountdownScan(CaptureTarget.LIVE_COACH) },
                       onInputFocusChanged = onInputFocusChanged,
@@ -457,7 +468,10 @@ fun OverlayHubRootContent(
               activeTab = hubState.activeTab,
               language = lang,
               isCaptureActive = quickScanState.isQuickCaptureActive,
-              onSelectTab = { appContainer.overlayHubCoordinator.selectTab(it) },
+              onSelectTab = {
+                appContainer.touchSessionActivity()
+                appContainer.overlayHubCoordinator.selectTab(it)
+              },
             )
           }
         }
@@ -647,11 +661,20 @@ private fun OverlayQuickTuningDrawer(
   onChangeOpacity: (Float) -> Unit,
   onToggleZeroOcclusion: (Boolean) -> Unit,
   onChangeCountdown: (Int) -> Unit,
+  onChangeAutoEndMinutes: (Int) -> Unit = {},
   onOpenTutorial: () -> Unit,
   onOpenFullApp: () -> Unit,
 ) {
   val palette = LocalRiftPalette.current
   val lang = preferences.language
+  var confirmOpenFullApp by remember { mutableStateOf(false) }
+
+  LaunchedEffect(confirmOpenFullApp) {
+    if (confirmOpenFullApp) {
+      kotlinx.coroutines.delay(3000L)
+      confirmOpenFullApp = false
+    }
+  }
 
   Surface(
     color = palette.surface,
@@ -776,6 +799,39 @@ private fun OverlayQuickTuningDrawer(
 
       Row(
         modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+      ) {
+        Text(
+          text = if (lang == AppLanguage.TH) "ปิดประหยัดแบต" else "Auto-end",
+          style = MaterialTheme.typography.labelSmall,
+          color = palette.textSecondary,
+        )
+        Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
+          listOf(0, 10, 20, 30).forEach { mins ->
+            FilterChip(
+              selected = preferences.autoEndProcessMinutes == mins,
+              onClick = { onChangeAutoEndMinutes(mins) },
+              modifier = Modifier.testTag("overlay_tune_auto_end_$mins"),
+              label = {
+                Text(
+                  text =
+                    when {
+                      mins == 0 && lang == AppLanguage.TH -> "ปิด"
+                      mins == 0 -> "Off"
+                      lang == AppLanguage.TH -> "${mins}น."
+                      else -> "${mins}m"
+                    },
+                  style = MaterialTheme.typography.labelSmall,
+                )
+              },
+            )
+          }
+        }
+      }
+
+      Row(
+        modifier = Modifier.fillMaxWidth(),
         horizontalArrangement = Arrangement.spacedBy(8.dp),
       ) {
         OutlinedButton(
@@ -801,10 +857,22 @@ private fun OverlayQuickTuningDrawer(
           )
         }
         OutlinedButton(
-          onClick = onOpenFullApp,
-          border = minimalSurfaceBorder(palette.primary),
+          onClick = {
+            if (confirmOpenFullApp) {
+              confirmOpenFullApp = false
+              onOpenFullApp()
+            } else {
+              confirmOpenFullApp = true
+            }
+          },
+          border =
+            minimalSurfaceBorder(
+              if (confirmOpenFullApp) WarningAmber else palette.primary
+            ),
           colors = androidx.compose.material3.ButtonDefaults.outlinedButtonColors(
-            containerColor = palette.surfaceHigh,
+            containerColor =
+              if (confirmOpenFullApp) WarningAmber.copy(alpha = 0.14f)
+              else palette.surfaceHigh,
           ),
           contentPadding = PaddingValues(horizontal = 8.dp, vertical = 4.dp),
           modifier = Modifier.weight(1f).testTag("overlay_tune_full_app_button"),
@@ -812,14 +880,22 @@ private fun OverlayQuickTuningDrawer(
           Icon(
             Icons.AutoMirrored.Filled.OpenInNew,
             contentDescription = null,
-            tint = palette.primaryBright,
+            tint = if (confirmOpenFullApp) WarningAmber else palette.primaryBright,
             modifier = Modifier.size(14.dp),
           )
           Spacer(modifier = Modifier.width(4.dp))
           Text(
-            text = if (lang == AppLanguage.TH) "แอพเต็ม" else "Full App",
+            text =
+              when {
+                confirmOpenFullApp && lang == AppLanguage.TH -> "แตะซ้ำ: หน้าต่างลอย"
+                confirmOpenFullApp -> "Tap again: Window"
+                lang == AppLanguage.TH -> "แอพเต็ม"
+                else -> "Full App"
+              },
             style = MaterialTheme.typography.labelSmall,
-            color = palette.primaryBright,
+            color = if (confirmOpenFullApp) WarningAmber else palette.primaryBright,
+            maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
           )
         }
       }

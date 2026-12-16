@@ -75,6 +75,11 @@ data class UserPreferences(
   val overlayCountdownSeconds: Int = 2,
   val lastMyChampionId: String = "",
   val lastSelectedLaneId: String = "",
+  val lastEnemyChampionId: String = "",
+  val lastAllyIds: List<String> = emptyList(),
+  val lastEnemyIds: List<String> = emptyList(),
+  val lastSessionSavedAtMs: Long = 0L,
+  val autoEndProcessMinutes: Int = 20,
   val recentChampionIds: List<String> = emptyList(),
   val customAiModelIds: List<String> = emptyList(),
 )
@@ -112,6 +117,11 @@ class PreferencesRepository(private val context: Context) {
     val OVERLAY_COUNTDOWN_SECONDS = intPreferencesKey("overlay_countdown_seconds")
     val LAST_MY_CHAMPION_ID = stringPreferencesKey("last_my_champion_id")
     val LAST_SELECTED_LANE_ID = stringPreferencesKey("last_selected_lane_id")
+    val LAST_ENEMY_CHAMPION_ID = stringPreferencesKey("last_enemy_champion_id")
+    val LAST_ALLY_IDS = stringPreferencesKey("last_ally_ids")
+    val LAST_ENEMY_IDS = stringPreferencesKey("last_enemy_ids")
+    val LAST_SESSION_SAVED_AT_MS = longPreferencesKey("last_session_saved_at_ms")
+    val AUTO_END_PROCESS_MINUTES = intPreferencesKey("auto_end_process_minutes")
     val RECENT_CHAMPION_IDS = stringPreferencesKey("recent_champion_ids")
     val CUSTOM_AI_MODEL_IDS = stringPreferencesKey("custom_ai_model_ids")
   }
@@ -126,6 +136,20 @@ class PreferencesRepository(private val context: Context) {
       val customModelsRaw = prefs[Keys.CUSTOM_AI_MODEL_IDS] ?: ""
       val customModels =
         customModelsRaw.split(",").map { it.trim() }.filter { it.isNotEmpty() }.distinct().take(20)
+      val lastAllies =
+        (prefs[Keys.LAST_ALLY_IDS] ?: "")
+          .split(",")
+          .map { it.trim() }
+          .filter { it.isNotEmpty() }
+          .distinct()
+          .take(5)
+      val lastEnemies =
+        (prefs[Keys.LAST_ENEMY_IDS] ?: "")
+          .split(",")
+          .map { it.trim() }
+          .filter { it.isNotEmpty() }
+          .distinct()
+          .take(5)
       UserPreferences(
         language = language,
         fontScaleMultiplier = (prefs[Keys.FONT_SCALE] ?: 1.0f).coerceIn(0.85f, 1.35f),
@@ -159,6 +183,11 @@ class PreferencesRepository(private val context: Context) {
         overlayCountdownSeconds = (prefs[Keys.OVERLAY_COUNTDOWN_SECONDS] ?: 2).coerceIn(0, 3),
         lastMyChampionId = prefs[Keys.LAST_MY_CHAMPION_ID] ?: "",
         lastSelectedLaneId = prefs[Keys.LAST_SELECTED_LANE_ID] ?: "",
+        lastEnemyChampionId = prefs[Keys.LAST_ENEMY_CHAMPION_ID] ?: "",
+        lastAllyIds = lastAllies,
+        lastEnemyIds = lastEnemies,
+        lastSessionSavedAtMs = prefs[Keys.LAST_SESSION_SAVED_AT_MS] ?: 0L,
+        autoEndProcessMinutes = (prefs[Keys.AUTO_END_PROCESS_MINUTES] ?: 20).coerceIn(0, 120),
         recentChampionIds = recentList,
         customAiModelIds = customModels,
       )
@@ -290,6 +319,33 @@ class PreferencesRepository(private val context: Context) {
 
   suspend fun setLastSelectedLane(lane: Lane) {
     context.dataStore.edit { it[Keys.LAST_SELECTED_LANE_ID] = lane.name }
+  }
+
+  suspend fun setAutoEndProcessMinutes(minutes: Int) {
+    context.dataStore.edit { it[Keys.AUTO_END_PROCESS_MINUTES] = minutes.coerceIn(0, 120) }
+  }
+
+  suspend fun saveRecentSessionSnapshot(
+    myChampionId: String?,
+    lane: Lane,
+    enemyChampionId: String?,
+    allyIds: List<String>,
+    enemyIds: List<String>,
+    savedAtMs: Long = System.currentTimeMillis(),
+  ) {
+    context.dataStore.edit { prefs ->
+      val cleanMy = myChampionId?.takeIf { it.isNotBlank() }
+      if (cleanMy != null) {
+        prefs[Keys.LAST_MY_CHAMPION_ID] = cleanMy
+      }
+      prefs[Keys.LAST_SELECTED_LANE_ID] = lane.name
+      prefs[Keys.LAST_ENEMY_CHAMPION_ID] = enemyChampionId?.trim().orEmpty()
+      prefs[Keys.LAST_ALLY_IDS] =
+        allyIds.map { it.trim() }.filter { it.isNotEmpty() }.distinct().take(5).joinToString(",")
+      prefs[Keys.LAST_ENEMY_IDS] =
+        enemyIds.map { it.trim() }.filter { it.isNotEmpty() }.distinct().take(5).joinToString(",")
+      prefs[Keys.LAST_SESSION_SAVED_AT_MS] = savedAtMs
+    }
   }
 
   suspend fun addCustomAiModelId(fullModelId: String) {

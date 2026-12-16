@@ -810,6 +810,7 @@ fun RiftCompanionApp(appContainer: AppContainer) {
                   onChangeOverlayOpacity = homePatchVm::setOverlayWindowOpacity,
                   onToggleOverlayZeroOcclusion = homePatchVm::setOverlayZeroOcclusionScan,
                   onChangeOverlayCountdown = homePatchVm::setOverlayCountdownSeconds,
+                  onChangeAutoEndProcessMinutes = homePatchVm::setAutoEndProcessMinutes,
                   onBack = { navController.popBackStack() },
                 )
               }

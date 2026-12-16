@@ -51,6 +51,7 @@ import kotlinx.coroutines.launch
 
 private const val OVERLAY_CHANNEL_ID = "overlay_hub_bubble_channel"
 private const val OVERLAY_NOTIFICATION_ID = 4188
+private const val POWER_SAVED_NOTIFICATION_ID = 4189
 
 class OverlayHubService : Service(), OverlayVisibilityDelegate {
 
@@ -78,6 +79,7 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
   private var isStopping = false
   private var lastHiddenToNotification: Boolean? = null
   private var lastNotifiedLang: com.riftwise.app.data.model.AppLanguage? = null
+  private var idleWatchdogJob: kotlinx.coroutines.Job? = null
 
   override fun onBind(intent: Intent?): IBinder? = null
 
@@ -91,11 +93,15 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
   override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
     when (intent?.action) {
       ACTION_STOP -> {
-        stopServiceAndRemoveNotification()
+        serviceScope.launch {
+          runCatching { appContainer.saveRecentSessionNow() }
+          stopServiceAndRemoveNotification()
+        }
         return START_NOT_STICKY
       }
       ACTION_RESTORE_BUBBLE -> {
         isStopping = false
+        appContainer.touchSessionActivity()
         if (Settings.canDrawOverlays(this)) {
           ensureOverlayInitialized(startExpanded = false, initialTab = null)
           appContainer.overlayHubCoordinator.restoreBubbleFromNotification(expand = false)
@@ -104,6 +110,7 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
       }
       ACTION_TOGGLE_EXPAND -> {
         isStopping = false
+        appContainer.touchSessionActivity()
         if (Settings.canDrawOverlays(this)) {
           ensureOverlayInitialized(startExpanded = false, initialTab = null)
           val state = appContainer.overlayHubCoordinator.state.value
@@ -117,6 +124,7 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
       }
       ACTION_EXPAND_TAB -> {
         isStopping = false
+        appContainer.touchSessionActivity()
         val tabName = intent.getStringExtra(EXTRA_TAB)
         val tab = OverlayHubTab.entries.firstOrNull { it.name == tabName }
         ensureOverlayInitialized(startExpanded = true, initialTab = tab)
@@ -125,6 +133,7 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
       }
       else -> {
         isStopping = false
+        appContainer.touchSessionActivity()
         val expand = intent?.getBooleanExtra(EXTRA_START_EXPANDED, false) ?: false
         val tabName = intent?.getStringExtra(EXTRA_TAB)
         val tab = OverlayHubTab.entries.firstOrNull { it.name == tabName }
@@ -137,6 +146,8 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
 
   private fun stopServiceAndRemoveNotification() {
     isStopping = true
+    idleWatchdogJob?.cancel()
+    idleWatchdogJob = null
     mainHandler.removeCallbacksAndMessages(null)
     serviceScope.cancel()
     appContainer.overlayHubCoordinator.attachServiceDelegate(null)
@@ -164,6 +175,8 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
 
   override fun onDestroy() {
     isStopping = true
+    idleWatchdogJob?.cancel()
+    idleWatchdogJob = null
     mainHandler.removeCallbacksAndMessages(null)
     appContainer.overlayHubCoordinator.attachServiceDelegate(null)
     appContainer.overlayHubCoordinator.setServiceRunning(false)
@@ -211,6 +224,7 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
     }
     startForegroundCompat()
 
+    appContainer.touchSessionActivity()
     appContainer.overlayHubCoordinator.attachServiceDelegate(this)
     appContainer.overlayHubCoordinator.setServiceRunning(true)
 
@@ -218,6 +232,7 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
       createOverlayWindows()
       observeCoordinatorAndPreferences()
     }
+    startIdleWatchdog()
 
     if (initialTab != null) {
       appContainer.overlayHubCoordinator.setExpanded(startExpanded, tab = initialTab)
@@ -226,6 +241,60 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
     }
     syncWindowVisibilities()
     updateHubLayoutBounds(justExpanded = startExpanded, cornerChanged = false)
+  }
+
+  private fun startIdleWatchdog() {
+    if (idleWatchdogJob?.isActive == true) return
+    idleWatchdogJob =
+      serviceScope.launch {
+        while (!isStopping) {
+          kotlinx.coroutines.delay(30_000L)
+          val timeoutMin = latestPrefs.autoEndProcessMinutes
+          if (timeoutMin > 0) {
+            val idleMs = System.currentTimeMillis() - appContainer.lastActivityAtMs.value
+            if (idleMs >= timeoutMin * 60_000L) {
+              runCatching { appContainer.saveRecentSessionNow() }
+              QuickCaptureService.stopProjection(applicationContext)
+              showAutoEndPowerSavedNotification(timeoutMin)
+              stopServiceAndRemoveNotification()
+              break
+            }
+          }
+        }
+      }
+  }
+
+  private fun showAutoEndPowerSavedNotification(timeoutMin: Int) {
+    val isTh = latestPrefs.language == com.riftwise.app.data.model.AppLanguage.TH
+    val openAppIntent =
+      Intent(this, MainActivity::class.java).apply {
+        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
+      }
+    val openAppPi =
+      PendingIntent.getActivity(
+        this,
+        205,
+        openAppIntent,
+        PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+      )
+    val title =
+      if (isTh) "บันทึก Session ล่าสุดและปิดโหมดลอยอัตโนมัติ"
+      else "Recent session saved & overlay auto-closed"
+    val body =
+      if (isTh) "ไม่มีการใช้งานครบ $timeoutMin นาที จึงบันทึกข้อมูลล่าสุดและปิด Overlay/Capture เพื่อประหยัดแบตเตอรี่"
+      else "Idle for $timeoutMin min — saved your recent session and stopped Overlay/Capture to save battery."
+    val notification =
+      NotificationCompat.Builder(this, OVERLAY_CHANNEL_ID)
+        .setSmallIcon(android.R.drawable.ic_menu_save)
+        .setContentTitle(title)
+        .setContentText(body)
+        .setStyle(NotificationCompat.BigTextStyle().bigText(body))
+        .setAutoCancel(true)
+        .setContentIntent(openAppPi)
+        .setPriority(NotificationCompat.PRIORITY_DEFAULT)
+        .build()
+    val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
+    nm.notify(POWER_SAVED_NOTIFICATION_ID, notification)
   }
 
   private fun createOverlayWindows() {
@@ -283,6 +352,7 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
           }
         },
         onDragFinished = {
+          appContainer.touchSessionActivity()
           if (appContainer.overlayHubCoordinator.state.value.isExpanded) {
             clampHubPosition()
           } else {
@@ -290,6 +360,7 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
           }
         },
         onSingleTap = {
+          appContainer.touchSessionActivity()
           val state = appContainer.overlayHubCoordinator.state.value
           if (state.isBubbleQuickMenuOpen) {
             appContainer.overlayHubCoordinator.setBubbleQuickMenuOpen(false)
@@ -298,6 +369,7 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
           }
         },
         onLongPress = {
+          appContainer.touchSessionActivity()
           val cur = appContainer.overlayHubCoordinator.state.value.isBubbleQuickMenuOpen
           appContainer.overlayHubCoordinator.setBubbleQuickMenuOpen(!cur)
         },
@@ -667,6 +739,7 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
   }
 
   private fun startCountdownCleanCapture(target: CaptureTarget) {
+    appContainer.touchSessionActivity()
     appContainer.overlayHubCoordinator.setBubbleQuickMenuOpen(false)
     appContainer.overlayHubCoordinator.setLiveConsumer(LiveCaptureConsumer.OVERLAY_HUB)
     appContainer.quickScanCoordinator.setCaptureTarget(target)
@@ -704,12 +777,43 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
   }
 
   private fun openMainAppFromOverlay() {
+    appContainer.touchSessionActivity()
     appContainer.overlayHubCoordinator.setExpanded(false)
     val intent =
       Intent(this, MainActivity::class.java).apply {
-        flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
+        flags =
+          Intent.FLAG_ACTIVITY_NEW_TASK or
+            Intent.FLAG_ACTIVITY_MULTIPLE_TASK or
+            Intent.FLAG_ACTIVITY_SINGLE_TOP
       }
-    startActivity(intent)
+    val optionsBundle =
+      runCatching {
+        val (screenW, screenH, _) = readDisplayMetricsPx()
+        val winW = (screenW * 0.82f).roundToInt().coerceAtLeast(360)
+        val winH = (screenH * 0.82f).roundToInt().coerceAtLeast(360)
+        val left = ((screenW - winW) / 2).coerceAtLeast(0)
+        val top = ((screenH - winH) / 2).coerceAtLeast(0)
+        val bounds = android.graphics.Rect(left, top, left + winW, top + winH)
+        val options = android.app.ActivityOptions.makeBasic()
+        options.setLaunchBounds(bounds)
+        // WINDOWING_MODE_FREEFORM = 5 (system floating window when supported by Android/OEM)
+        runCatching {
+          val method =
+            android.app.ActivityOptions::class.java.getMethod(
+              "setLaunchWindowingMode",
+              Int::class.javaPrimitiveType,
+            )
+          method.invoke(options, 5)
+        }
+        options.toBundle()
+      }.getOrNull()
+
+    if (optionsBundle != null) {
+      runCatching { startActivity(intent, optionsBundle) }
+        .onFailure { startActivity(intent) }
+    } else {
+      startActivity(intent)
+    }
   }
 
   private fun removeOverlayWindows() {

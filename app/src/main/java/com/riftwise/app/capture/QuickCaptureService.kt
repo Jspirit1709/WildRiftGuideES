@@ -82,6 +82,7 @@ class QuickCaptureService : Service() {
           stopSelf()
           return START_NOT_STICKY
         }
+        AppContainer.getInstance(applicationContext).touchSessionActivity()
         promoteToForeground(
           title = "WR-AI Quick Capture พร้อมใช้งาน",
           body = "เปิดเกม Wild Rift แล้วกด 'แคป & สแกน' เพื่อส่งเข้า 1v5, Draft, Live Coach อัตโนมัติ",
@@ -91,6 +92,7 @@ class QuickCaptureService : Service() {
       ACTION_CAPTURE_ONCE -> {
         val delayMs = intent.getLongExtra(EXTRA_DELAY_MS, 450L)
         val container = AppContainer.getInstance(applicationContext)
+        container.touchSessionActivity()
         if (mediaProjection == null || virtualDisplay == null) {
           container.overlayHubCoordinator.restoreAfterCleanCapture(null)
           container.quickScanCoordinator.reportCaptureError(
@@ -129,15 +131,18 @@ class QuickCaptureService : Service() {
         }
       }
       ACTION_STOP_PROJECTION -> {
-        teardownProjection()
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-          stopForeground(STOP_FOREGROUND_REMOVE)
-        } else {
-          @Suppress("DEPRECATION")
-          stopForeground(true)
+        serviceScope.launch {
+          runCatching { AppContainer.getInstance(applicationContext).saveRecentSessionNow() }
+          teardownProjection()
+          if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
+            stopForeground(STOP_FOREGROUND_REMOVE)
+          } else {
+            @Suppress("DEPRECATION")
+            stopForeground(true)
+          }
+          (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(NOTIFICATION_ID)
+          stopSelf()
         }
-        (getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager).cancel(NOTIFICATION_ID)
-        stopSelf()
       }
     }
     return START_NOT_STICKY

@@ -131,6 +131,7 @@ fun SettingsScreen(
   onChangeOverlayOpacity: (Float) -> Unit = {},
   onToggleOverlayZeroOcclusion: (Boolean) -> Unit = {},
   onChangeOverlayCountdown: (Int) -> Unit = {},
+  onChangeAutoEndProcessMinutes: (Int) -> Unit = {},
   onBack: () -> Unit,
 ) {
   BackHandler(onBack = onBack)
@@ -819,6 +820,49 @@ fun SettingsScreen(
               valueRange = 0.65f..1.0f,
               modifier = Modifier.fillMaxWidth().testTag("settings_overlay_opacity_slider"),
             )
+
+            Spacer(modifier = Modifier.height(10.dp))
+            Text(
+              text =
+                if (lang == AppLanguage.TH) "Auto End Process (ประหยัดพลังงาน + บันทึก Session)"
+                else "Auto End Process (Battery Saver + Save Session)",
+              style = MaterialTheme.typography.labelLarge,
+              color = palette.secondary,
+            )
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+              text =
+                if (lang == AppLanguage.TH) {
+                  "บันทึกตัวละคร/ทีมล่าสุดแล้วปิด Bubble และ Capture อัตโนมัติเมื่อไม่ได้ใช้งานตามเวลาที่เลือก"
+                } else {
+                  "Saves recent draft/matchup session and closes Overlay & Capture automatically after idle timeout."
+                },
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            FlowRow(
+              horizontalArrangement = Arrangement.spacedBy(8.dp),
+              verticalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+              listOf(0, 10, 20, 30).forEach { mins ->
+                FilterChip(
+                  selected = preferences.autoEndProcessMinutes == mins,
+                  onClick = { onChangeAutoEndProcessMinutes(mins) },
+                  modifier = Modifier.testTag("settings_auto_end_$mins"),
+                  label = {
+                    Text(
+                      when {
+                        mins == 0 && lang == AppLanguage.TH -> "ปิด"
+                        mins == 0 -> "Off"
+                        lang == AppLanguage.TH -> "$mins นาที"
+                        else -> "${mins}m"
+                      }
+                    )
+                  },
+                )
+              }
+            }
           }
         }
 
