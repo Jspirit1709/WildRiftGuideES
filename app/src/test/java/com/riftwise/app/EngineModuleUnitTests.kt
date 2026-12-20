@@ -661,6 +661,10 @@ class EngineModuleUnitTests {
     val groqLimit = ExternalAiHttpException(429, AiProviderId.GROQ, "Rate limit reached")
     assertEquals(CoachErrorKind.QUOTA_LIMIT, GeminiCoachService.classifyError(groqLimit))
     assertTrue(GeminiCoachService.shouldFallbackToSecondaryModel(groqLimit))
+
+    assertEquals(AiModelCatalog.AI_STUDIO_FLASH, AiModelCatalog.findById("aistudio:gemini-2.5-flash"))
+    assertEquals(AiModelCatalog.GROQ_LLAMA_70B, AiModelCatalog.findById("groq:llama-3.3-70b-versatile"))
+    assertEquals(AiModelCatalog.OPENROUTER_FREE, AiModelCatalog.findById("openrouter:meta-llama/llama-3.3-70b-instruct:free"))
   }
 
   @Test

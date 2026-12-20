@@ -157,6 +157,12 @@ class LiveCoachVisionService(
       if (keyStatus.hasAiStudioKey) {
         add(AiModelCatalog.AI_STUDIO_FLASH)
         add(AiModelCatalog.AI_STUDIO_FLASH_LITE)
+        add(AiModelCatalog.AI_STUDIO_FLASH_3_8)
+      }
+      if (keyStatus.hasOpenRouterKey) {
+        add(AiModelCatalog.OPENROUTER_NEMOTRON_VL_FREE)
+        add(AiModelCatalog.OPENROUTER_GEMMA_FREE)
+        add(AiModelCatalog.OPENROUTER_FREE)
       }
       if (keyStatus.hasGroqKey) {
         add(AiModelCatalog.GROQ_LLAMA4_SCOUT)

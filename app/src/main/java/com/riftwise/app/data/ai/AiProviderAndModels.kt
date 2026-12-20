@@ -95,78 +95,117 @@ object AiModelCatalog {
 
   val AI_STUDIO_FLASH =
     AiModelSpec(
-      id = "aistudio:gemini-2.5-flash",
+      id = "aistudio:gemini-3.5-flash-lite",
       provider = AiProviderId.GOOGLE_AI_STUDIO,
-      remoteModelId = "gemini-2.5-flash",
-      displayName = "Gemini 2.5 Flash (AI Studio)",
-      shortBadge = "2.5 Flash",
-      descTh = "แม่นยำทั้งข้อความและภาพ Live Vision ผ่าน Google AI Studio Key",
-      descEn = "Balanced text coaching and Live Vision via Google AI Studio API key.",
+      remoteModelId = "gemini-3.5-flash-lite",
+      displayName = "Gemini 3.5 Flash-Lite (AI Studio)",
+      shortBadge = "3.5 Lite",
+      descTh = "โมเดลหลัก Free Tier ทั้งข้อความและภาพ Live Vision ผ่าน Google AI Studio",
+      descEn = "Primary Free Tier text coaching and Live Vision via Google AI Studio.",
+      supportsText = true,
+      supportsVision = true,
+    )
+
+  val AI_STUDIO_FLASH_LITE =
+    AiModelSpec(
+      id = "aistudio:gemini-3.6-flash",
+      provider = AiProviderId.GOOGLE_AI_STUDIO,
+      remoteModelId = "gemini-3.6-flash",
+      displayName = "Gemini 3.6 Flash (AI Studio)",
+      shortBadge = "3.6 Flash",
+      descTh = "ความเร็วสูงและแม่นยำสำหรับสแกนภาพและวิเคราะห์เกมผ่าน AI Studio",
+      descEn = "Fast, balanced Gemini 3.6 Flash for vision and coaching via AI Studio.",
+      supportsText = true,
+      supportsVision = true,
+    )
+
+  val AI_STUDIO_FLASH_3_8 =
+    AiModelSpec(
+      id = "aistudio:gemini-3.8-flash",
+      provider = AiProviderId.GOOGLE_AI_STUDIO,
+      remoteModelId = "gemini-3.8-flash",
+      displayName = "Gemini 3.8 Flash (AI Studio)",
+      shortBadge = "3.8 Flash",
+      descTh = "รุ่นใหม่ล่าสุดสำหรับงานวิเคราะห์เชิงลึกและ Live Vision บน AI Studio",
+      descEn = "Latest Gemini 3.8 Flash for deep analysis and Live Vision on AI Studio.",
       supportsText = true,
       supportsVision = true,
     )
 
   val GROQ_LLAMA_70B =
     AiModelSpec(
-      id = "groq:llama-3.3-70b-versatile",
+      id = "groq:openai/gpt-oss-120b",
       provider = AiProviderId.GROQ,
-      remoteModelId = "llama-3.3-70b-versatile",
-      displayName = "Llama 3.3 70B (Groq)",
-      shortBadge = "Groq 70B",
-      descTh = "วิเคราะห์แผนไทย/อังกฤษละเอียดและเร็วมากด้วย Groq LPU",
-      descEn = "Strong tactical reasoning at ultra-fast Groq LPU speeds.",
+      remoteModelId = "openai/gpt-oss-120b",
+      displayName = "GPT OSS 120B (Groq)",
+      shortBadge = "Groq 120B",
+      descTh = "วิเคราะห์แผนไทย/อังกฤษละเอียดและเร็วมากด้วย Groq LPU (Free Plan)",
+      descEn = "Strong tactical reasoning at fast Groq LPU speeds (Free Plan).",
       supportsText = true,
       supportsVision = false,
     )
 
   val GROQ_LLAMA_8B =
     AiModelSpec(
-      id = "groq:llama-3.1-8b-instant",
+      id = "groq:openai/gpt-oss-20b",
       provider = AiProviderId.GROQ,
-      remoteModelId = "llama-3.1-8b-instant",
-      displayName = "Llama 3.1 8B Instant (Groq)",
-      shortBadge = "Groq 8B",
-      descTh = "เร็วสุดขีด โควตาต่อนาทีสูง เหมาะถามสั้น ๆ หน้าล็อบบี้",
-      descEn = "Ultra-low-latency 8B model with generous free rate limits.",
+      remoteModelId = "openai/gpt-oss-20b",
+      displayName = "GPT OSS 20B (Groq)",
+      shortBadge = "Groq 20B",
+      descTh = "เร็วสุดขีด ~1000 tps บน Groq LPU เหมาะถามสั้น ๆ หน้าล็อบบี้",
+      descEn = "Ultra-low-latency 20B model (~1000 tps) on Groq Free Plan.",
       supportsText = true,
       supportsVision = false,
-    )
-
-  val OPENROUTER_FREE =
-    AiModelSpec(
-      id = "openrouter:meta-llama/llama-3.3-70b-instruct:free",
-      provider = AiProviderId.OPENROUTER,
-      remoteModelId = "meta-llama/llama-3.3-70b-instruct:free",
-      displayName = "Llama 3.3 70B (:free)",
-      shortBadge = "OR Free",
-      descTh = "โมเดลฟรีผ่าน OpenRouter พร้อม fallback อัตโนมัติ",
-      descEn = "Free community model routed via OpenRouter.",
-      supportsText = true,
-      supportsVision = false,
-    )
-
-  val AI_STUDIO_FLASH_LITE =
-    AiModelSpec(
-      id = "aistudio:gemini-2.5-flash-lite",
-      provider = AiProviderId.GOOGLE_AI_STUDIO,
-      remoteModelId = "gemini-2.5-flash-lite",
-      displayName = "Gemini 2.5 Flash-Lite (AI Studio)",
-      shortBadge = "2.5 Lite",
-      descTh = "รุ่นประหยัดและเร็วมากสำหรับสแกนภาพและข้อความผ่าน AI Studio",
-      descEn = "Fast, lightweight Gemini 2.5 Flash-Lite via Google AI Studio.",
-      supportsText = true,
-      supportsVision = true,
     )
 
   val GROQ_LLAMA4_SCOUT =
     AiModelSpec(
-      id = "groq:meta-llama/llama-4-scout-17b-16e-instruct",
+      id = "groq:qwen/qwen3.8-27b",
       provider = AiProviderId.GROQ,
-      remoteModelId = "meta-llama/llama-4-scout-17b-16e-instruct",
-      displayName = "Llama 4 Scout Vision (Groq)",
-      shortBadge = "Scout Vision",
-      descTh = "โมเดล Vision ความเร็วสูงบน Groq LPU",
-      descEn = "High-speed multimodal Llama 4 Scout on Groq LPU.",
+      remoteModelId = "qwen/qwen3.8-27b",
+      displayName = "Qwen 3.8 27B Vision (Groq)",
+      shortBadge = "Qwen3.8 VL",
+      descTh = "โมเดล Vision ความเร็วสูงบน Groq LPU (รองรับภาพสูงสุด 20 MB)",
+      descEn = "High-speed multimodal Qwen 3.8 27B on Groq LPU (up to 20 MB images).",
+      supportsText = true,
+      supportsVision = true,
+    )
+
+  val OPENROUTER_FREE =
+    AiModelSpec(
+      id = "openrouter:openrouter/free",
+      provider = AiProviderId.OPENROUTER,
+      remoteModelId = "openrouter/free",
+      displayName = "OpenRouter Free Router (:free)",
+      shortBadge = "OR Auto",
+      descTh = "ตัวเลือกโมเดลฟรีอัตโนมัติของ OpenRouter คัดเฉพาะรุ่น $0 ที่พร้อมใช้งาน",
+      descEn = "Official OpenRouter free models router ($0 prompt & completion).",
+      supportsText = true,
+      supportsVision = true,
+    )
+
+  val OPENROUTER_GEMMA_FREE =
+    AiModelSpec(
+      id = "openrouter:google/gemma-4-31b-it:free",
+      provider = AiProviderId.OPENROUTER,
+      remoteModelId = "google/gemma-4-31b-it:free",
+      displayName = "Gemma 4 31B (:free)",
+      shortBadge = "Gemma 4",
+      descTh = "โมเดล Gemma 4 31B ฟรีผ่าน OpenRouter รองรับทั้งแชทและสแกนภาพ",
+      descEn = "Free Google Gemma 4 31B multimodal model via OpenRouter.",
+      supportsText = true,
+      supportsVision = true,
+    )
+
+  val OPENROUTER_NEMOTRON_VL_FREE =
+    AiModelSpec(
+      id = "openrouter:nvidia/nemotron-3.5-super-vl:free",
+      provider = AiProviderId.OPENROUTER,
+      remoteModelId = "nvidia/nemotron-3.5-super-vl:free",
+      displayName = "Nemotron 3.5 Super VL (:free)",
+      shortBadge = "Nemotron VL",
+      descTh = "โมเดล Vision & Reasoning ฟรีผ่าน OpenRouter เด่นด้านอ่านหน้าจอเกม",
+      descEn = "Free NVIDIA Nemotron 3.5 Super VL multimodal model on OpenRouter.",
       supportsText = true,
       supportsVision = true,
     )
@@ -179,10 +218,13 @@ object AiModelCatalog {
       AUTO_SPEC,
       AI_STUDIO_FLASH,
       AI_STUDIO_FLASH_LITE,
+      AI_STUDIO_FLASH_3_8,
       GROQ_LLAMA_70B,
       GROQ_LLAMA_8B,
       GROQ_LLAMA4_SCOUT,
       OPENROUTER_FREE,
+      OPENROUTER_GEMMA_FREE,
+      OPENROUTER_NEMOTRON_VL_FREE,
     )
 
   val externalProviders: List<AiProviderId> =
@@ -200,11 +242,21 @@ object AiModelCatalog {
 
   fun findById(id: String?): AiModelSpec {
     if (id.isNullOrBlank()) return AUTO_SPEC
-    allKnownModels().firstOrNull { it.id == id }?.let { return it }
-    val idx = id.indexOf(':')
-    if (idx > 0 && idx < id.length - 1) {
-      val prefix = id.substring(0, idx).lowercase()
-      val remoteId = id.substring(idx + 1)
+    val migratedId =
+      when (id) {
+        "aistudio:gemini-2.5-flash" -> AI_STUDIO_FLASH.id
+        "aistudio:gemini-2.5-flash-lite" -> AI_STUDIO_FLASH_LITE.id
+        "groq:llama-3.3-70b-versatile" -> GROQ_LLAMA_70B.id
+        "groq:llama-3.1-8b-instant" -> GROQ_LLAMA_8B.id
+        "groq:meta-llama/llama-4-scout-17b-16e-instruct" -> GROQ_LLAMA4_SCOUT.id
+        "openrouter:meta-llama/llama-3.3-70b-instruct:free" -> OPENROUTER_FREE.id
+        else -> id
+      }
+    allKnownModels().firstOrNull { it.id == migratedId }?.let { return it }
+    val idx = migratedId.indexOf(':')
+    if (idx > 0 && idx < migratedId.length - 1) {
+      val prefix = migratedId.substring(0, idx).lowercase()
+      val remoteId = migratedId.substring(idx + 1)
       val provider =
         when (prefix) {
           "groq" -> AiProviderId.GROQ
@@ -215,7 +267,12 @@ object AiModelCatalog {
       if (provider != null) {
         val supportsVision =
           provider == AiProviderId.GOOGLE_AI_STUDIO ||
+            remoteId == "openrouter/free" ||
             remoteId.contains("vision", ignoreCase = true) ||
+            remoteId.contains("vl", ignoreCase = true) ||
+            remoteId.contains("omni", ignoreCase = true) ||
+            remoteId.contains("gemma-4", ignoreCase = true) ||
+            remoteId.contains("qwen3.8", ignoreCase = true) ||
             remoteId.contains("scout", ignoreCase = true) ||
             remoteId.contains("maverick", ignoreCase = true)
         return buildDynamicSpec(

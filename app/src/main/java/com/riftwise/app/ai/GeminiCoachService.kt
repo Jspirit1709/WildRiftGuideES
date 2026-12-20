@@ -361,6 +361,8 @@ class GeminiCoachService(
     val pool = mutableListOf<AiModelSpec>()
     if (keyStatus.hasAiStudioKey) {
       pool += AiModelCatalog.AI_STUDIO_FLASH
+      pool += AiModelCatalog.AI_STUDIO_FLASH_LITE
+      pool += AiModelCatalog.AI_STUDIO_FLASH_3_8
     }
     if (keyStatus.hasGroqKey) {
       pool += AiModelCatalog.GROQ_LLAMA_70B
@@ -368,6 +370,8 @@ class GeminiCoachService(
     }
     if (keyStatus.hasOpenRouterKey) {
       pool += AiModelCatalog.OPENROUTER_FREE
+      pool += AiModelCatalog.OPENROUTER_GEMMA_FREE
+      pool += AiModelCatalog.OPENROUTER_NEMOTRON_VL_FREE
     }
 
     val healthy = pool.filter { (cooldownUntilByModel[it.id] ?: 0L) <= nowMs }

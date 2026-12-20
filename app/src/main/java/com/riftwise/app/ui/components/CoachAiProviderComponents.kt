@@ -446,9 +446,9 @@ fun ModelPickerBottomSheet(
                     Text(
                       text =
                         when (customProvider) {
-                          AiProviderId.GROQ -> "e.g. qwen/qwen3-32b"
-                          AiProviderId.OPENROUTER -> "e.g. deepseek/deepseek-r1:free"
-                          else -> "e.g. gemini-2.5-pro"
+                          AiProviderId.GROQ -> "e.g. openai/gpt-oss-120b"
+                          AiProviderId.OPENROUTER -> "e.g. google/gemma-4-31b-it:free"
+                          else -> "e.g. gemini-3.6-flash"
                         },
                       style = MaterialTheme.typography.bodySmall,
                     )
