@@ -1506,12 +1506,12 @@ class ExampleRobolectricTest {
 
     composeTestRule
       .onNodeWithTag("settings_lazy_column")
-      .performScrollToNode(hasTestTag("settings_theme_shadow_emerald"))
+      .performScrollToNode(hasTestTag("settings_theme_pearl"))
     composeTestRule.waitForIdle()
-    composeTestRule.onNodeWithTag("settings_theme_shadow_emerald").assertIsDisplayed().performClick()
+    composeTestRule.onNodeWithTag("settings_theme_pearl").assertIsDisplayed().performClick()
     composeTestRule.waitUntil(timeoutMillis = 5000) {
       composeTestRule
-        .onAllNodes(hasTestTag("settings_theme_shadow_emerald") and isSelected())
+        .onAllNodes(hasTestTag("settings_theme_pearl") and isSelected())
         .fetchSemanticsNodes()
         .isNotEmpty()
     }
