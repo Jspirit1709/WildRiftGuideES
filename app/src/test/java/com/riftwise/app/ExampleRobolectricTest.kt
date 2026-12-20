@@ -340,9 +340,20 @@ class ExampleRobolectricTest {
   fun `cuj champions sort by winrate and inspect smolder kit and item`() {
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("nav_champions").performClick()
-    composeTestRule.waitForIdle()
+    composeTestRule.waitUntil(timeoutMillis = 5000) {
+      composeTestRule
+        .onAllNodes(hasTestTag("sort_winrate_chip"))
+        .fetchSemanticsNodes()
+        .isNotEmpty()
+    }
 
     composeTestRule.onNodeWithTag("sort_winrate_chip").performClick()
+    composeTestRule.waitUntil(timeoutMillis = 5000) {
+      composeTestRule
+        .onAllNodes(hasTestTag("champions_lazy_column"))
+        .fetchSemanticsNodes()
+        .isNotEmpty()
+    }
     composeTestRule.waitForIdle()
 
     composeTestRule
