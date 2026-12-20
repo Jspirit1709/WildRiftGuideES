@@ -1488,7 +1488,7 @@ class ExampleRobolectricTest {
 
     // Home quick theme shortcut cycles through the 3 Drakewise themes
     composeTestRule.onNodeWithTag("home_theme_shortcut").assertIsDisplayed().performClick()
-    val expectedSlateLabel = AppDarkThemePreset.MIDNIGHT.shortLabel(AppLanguage.TH)
+    val expectedSlateLabel = AppDarkThemePreset.VINTAGE_TERRACOTTA.shortLabel(AppLanguage.TH)
     composeTestRule.waitUntil(timeoutMillis = 5000) {
       composeTestRule
         .onAllNodes(hasTestTag("home_theme_shortcut") and hasText(expectedSlateLabel, substring = true))
@@ -1506,12 +1506,12 @@ class ExampleRobolectricTest {
 
     composeTestRule
       .onNodeWithTag("settings_lazy_column")
-      .performScrollToNode(hasTestTag("settings_theme_pearl"))
+      .performScrollToNode(hasTestTag("settings_theme_basalt_sandstone"))
     composeTestRule.waitForIdle()
-    composeTestRule.onNodeWithTag("settings_theme_pearl").assertIsDisplayed().performClick()
+    composeTestRule.onNodeWithTag("settings_theme_basalt_sandstone").assertIsDisplayed().performClick()
     composeTestRule.waitUntil(timeoutMillis = 5000) {
       composeTestRule
-        .onAllNodes(hasTestTag("settings_theme_pearl") and isSelected())
+        .onAllNodes(hasTestTag("settings_theme_basalt_sandstone") and isSelected())
         .fetchSemanticsNodes()
         .isNotEmpty()
     }
@@ -1568,7 +1568,7 @@ class ExampleRobolectricTest {
     var saved = runBlocking(Dispatchers.IO) { prefsRepo.preferencesFlow.first() }
     val deadline2 = System.currentTimeMillis() + 15_000L
     while (
-      !(saved.darkThemePreset == AppDarkThemePreset.PEARL &&
+      !(saved.darkThemePreset == AppDarkThemePreset.BASALT_SANDSTONE &&
         saved.fontPreset == AppFontPreset.KANIT &&
         saved.iconSizePreset == IconSizePreset.COMPACT) &&
         System.currentTimeMillis() < deadline2
@@ -1577,7 +1577,7 @@ class ExampleRobolectricTest {
       saved = runBlocking(Dispatchers.IO) { prefsRepo.preferencesFlow.first() }
       Thread.sleep(50)
     }
-    assertEquals(AppDarkThemePreset.PEARL, saved.darkThemePreset)
+    assertEquals(AppDarkThemePreset.BASALT_SANDSTONE, saved.darkThemePreset)
     assertEquals(AppFontPreset.KANIT, saved.fontPreset)
     assertEquals(IconSizePreset.COMPACT, saved.iconSizePreset)
   }
@@ -1779,9 +1779,9 @@ class ExampleRobolectricTest {
     // Change dark theme, font, text scale, icon size, and high-contrast border inside AI Coach
     composeTestRule
       .onNodeWithTag("coach_appearance_lazy_column")
-      .performScrollToNode(hasTestTag("coach_quick_theme_midnight"))
+      .performScrollToNode(hasTestTag("coach_quick_theme_vintage_terracotta"))
     composeTestRule.waitForIdle()
-    composeTestRule.onNodeWithTag("coach_quick_theme_midnight").performClick()
+    composeTestRule.onNodeWithTag("coach_quick_theme_vintage_terracotta").performClick()
     composeTestRule.waitForIdle()
 
     composeTestRule
@@ -1821,7 +1821,7 @@ class ExampleRobolectricTest {
       composeTestRule.waitForIdle()
       val prefs = runBlocking(Dispatchers.IO) { prefsRepo.preferencesFlow.first() }
       persisted =
-        prefs.darkThemePreset == AppDarkThemePreset.MIDNIGHT &&
+        prefs.darkThemePreset == AppDarkThemePreset.VINTAGE_TERRACOTTA &&
           prefs.fontPreset == AppFontPreset.KANIT &&
           prefs.fontScaleMultiplier >= 1.1f &&
           prefs.iconSizePreset == IconSizePreset.STANDARD &&

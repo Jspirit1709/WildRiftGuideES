@@ -121,8 +121,8 @@ enum class AppDarkThemePreset(
   val shortLabelTh: String,
 ) {
   GRAPHITE("graphite", "Graphite", "กราไฟต์ (ดำ-เขียว)", "Graphite", "กราไฟต์"),
-  MIDNIGHT("midnight", "Midnight Blue", "มิดไนท์ (น้ำเงินเข้ม)", "Midnight", "มิดไนท์"),
-  PEARL("pearl", "Pearl Light", "เพิร์ล (โทนสว่าง)", "Pearl", "เพิร์ล");
+  VINTAGE_TERRACOTTA("vintage_terracotta", "Vintage Terracotta", "เรโทร ดินเผา & ทรายอุ่น", "Terracotta", "ดินเผา"),
+  BASALT_SANDSTONE("basalt_sandstone", "Basalt & Sandstone", "หินบะซอลต์ & หินทราย", "Basalt", "บะซอลต์");
 
   fun displayLabel(lang: AppLanguage): String = if (lang == AppLanguage.TH) labelTh else labelEn
 
@@ -133,9 +133,9 @@ enum class AppDarkThemePreset(
   companion object {
     fun fromId(id: String?): AppDarkThemePreset =
       when (id) {
-        "graphite", "hextech_obsidian" -> GRAPHITE
-        "midnight", "void_abyss" -> MIDNIGHT
-        "pearl", "shadow_emerald" -> PEARL
+        "graphite" -> GRAPHITE
+        "vintage_terracotta", "hextech_obsidian", "midnight", "void_abyss" -> VINTAGE_TERRACOTTA
+        "basalt_sandstone", "tactical_carbon", "pearl", "shadow_emerald" -> BASALT_SANDSTONE
         else -> entries.firstOrNull { it.id == id } ?: GRAPHITE
       }
   }
