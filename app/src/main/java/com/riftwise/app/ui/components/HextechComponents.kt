@@ -116,7 +116,14 @@ fun HextechCard(
     tonalElevation = 0.dp,
     border = borderStroke,
   ) {
-    Column(modifier = Modifier.padding(if (isMiniMode) 10.dp else 14.dp), content = content)
+    Column(
+      modifier =
+        Modifier.padding(
+          horizontal = if (isMiniMode) 10.dp else 14.dp,
+          vertical = if (isMiniMode) 9.dp else 12.dp,
+        ),
+      content = content,
+    )
   }
 }
 

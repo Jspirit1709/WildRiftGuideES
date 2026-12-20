@@ -21,14 +21,17 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowForward
+import androidx.compose.material.icons.filled.Groups
 import androidx.compose.material.icons.filled.Layers
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Psychology
 import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.FilterChip
+import androidx.compose.material3.FilterChipDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -53,12 +56,14 @@ import com.riftwise.app.data.remote.OtaCheckStatus
 import com.riftwise.app.domain.TopMetaSortMode
 import com.riftwise.app.ui.components.ChampionCrestAvatar
 import com.riftwise.app.ui.components.DamageTypeBadge
+import com.riftwise.app.ui.components.DwCard
+import com.riftwise.app.ui.components.DwQuickTile
+import com.riftwise.app.ui.components.SectionTitle
 import com.riftwise.app.ui.components.HextechCard
 import com.riftwise.app.ui.components.TierBadge
 import com.riftwise.app.ui.components.TopPlayedMetaWidget
 import com.riftwise.app.ui.components.WinRatePillsRow
 import com.riftwise.app.ui.theme.AdvantageEmerald
-import com.riftwise.app.ui.theme.HextechGold
 import com.riftwise.app.ui.theme.LocalInGameMiniMode
 import com.riftwise.app.ui.theme.LocalRiftPalette
 import com.riftwise.app.ui.theme.LocalUiStrings
@@ -176,85 +181,54 @@ fun HomeDashboardScreen(
         }
       }
 
-      // 2. Compact Primary Quick Actions (1v5 Analyzer + Floating Bubble Hub)
+      // 2. Drakewise-style Clean Quick Actions Grid (1v5 + Bubble + Draft + Coach)
       item(key = "home_quick_actions") {
-        Row(
-          modifier = Modifier.fillMaxWidth(),
-          horizontalArrangement = Arrangement.spacedBy(10.dp),
-          verticalAlignment = Alignment.CenterVertically,
-        ) {
-          Button(
-            onClick = { onOpenAnalyzer(null) },
-            shape = RoundedCornerShape(14.dp),
-            colors =
-              ButtonDefaults.buttonColors(
-                containerColor = palette.primary,
-                contentColor = palette.onPrimary,
-              ),
-            contentPadding = PaddingValues(horizontal = 14.dp, vertical = 12.dp),
-            modifier =
-              Modifier.weight(1.15f)
-                .minimumInteractiveComponentSize()
-                .testTag("home_launch_analyzer_button"),
+        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+          SectionTitle(if (lang == AppLanguage.TH) "ทางลัดด่วน" else "Quick Actions")
+          Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalAlignment = Alignment.CenterVertically,
           ) {
-            Icon(
-              imageVector = Icons.Default.Security,
-              contentDescription = null,
-              modifier = Modifier.size(17.dp),
+            DwQuickTile(
+              label = if (lang == AppLanguage.TH) "วิเคราะห์ 1v5" else "1v5",
+              icon = Icons.Default.Security,
+              accent = palette.primary,
+              onClick = { onOpenAnalyzer(null) },
+              modifier =
+                Modifier.weight(1f)
+                  .minimumInteractiveComponentSize()
+                  .testTag("home_launch_analyzer_button"),
             )
-            Spacer(modifier = Modifier.width(6.dp))
-            Text(
-              text = if (lang == AppLanguage.TH) "วิเคราะห์ 1v5" else "1v5 Analyzer",
-              style = MaterialTheme.typography.labelLarge,
-              fontWeight = FontWeight.Bold,
-              maxLines = 1,
-              overflow = TextOverflow.Ellipsis,
+            DwQuickTile(
+              label = if (lang == AppLanguage.TH) "ดราฟต์" else "Draft",
+              icon = Icons.Default.Groups,
+              accent = palette.secondary,
+              onClick = onOpenDraft,
+              modifier = Modifier.weight(1f).minimumInteractiveComponentSize(),
             )
-          }
-
-          Surface(
-            onClick = onToggleOverlayHub,
-            shape = RoundedCornerShape(14.dp),
-            color =
-              if (isOverlayHubRunning) AdvantageEmerald.copy(alpha = 0.16f)
-              else palette.surface,
-            border =
-              minimalSurfaceBorder(
-                if (isOverlayHubRunning) AdvantageEmerald else palette.primary,
-              ),
-            modifier =
-              Modifier.weight(1f)
-                .minimumInteractiveComponentSize()
-                .testTag("home_overlay_hub_button"),
-          ) {
-            Row(
-              modifier = Modifier.padding(horizontal = 12.dp, vertical = 12.dp),
-              verticalAlignment = Alignment.CenterVertically,
-              horizontalArrangement = Arrangement.Center,
-            ) {
-              Icon(
-                imageVector = Icons.Default.Layers,
-                contentDescription = null,
-                tint =
-                  if (isOverlayHubRunning) AdvantageEmerald else palette.primaryBright,
-                modifier = Modifier.size(16.dp),
-              )
-              Spacer(modifier = Modifier.width(6.dp))
-              Text(
-                text =
-                  if (isOverlayHubRunning) {
-                    if (lang == AppLanguage.TH) "ปิด Bubble" else "Stop Bubble"
-                  } else {
-                    if (lang == AppLanguage.TH) "Bubble ลอย" else "Bubble Hub"
-                  },
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.SemiBold,
-                color =
-                  if (isOverlayHubRunning) AdvantageEmerald else palette.primaryBright,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-              )
-            }
+            DwQuickTile(
+              label = if (lang == AppLanguage.TH) "โค้ช AI" else "Coach",
+              icon = Icons.Default.Psychology,
+              accent = palette.tertiary,
+              onClick = onOpenCoach,
+              modifier = Modifier.weight(1f).minimumInteractiveComponentSize(),
+            )
+            DwQuickTile(
+              label =
+                if (isOverlayHubRunning) {
+                  if (lang == AppLanguage.TH) "ปิดลอย" else "Stop"
+                } else {
+                  if (lang == AppLanguage.TH) "หน้าต่างลอย" else "Bubble"
+                },
+              icon = Icons.Default.Layers,
+              accent = if (isOverlayHubRunning) palette.win else palette.primaryBright,
+              onClick = onToggleOverlayHub,
+              modifier =
+                Modifier.weight(1f)
+                  .minimumInteractiveComponentSize()
+                  .testTag("home_overlay_hub_button"),
+            )
           }
         }
       }
@@ -262,7 +236,7 @@ fun HomeDashboardScreen(
       // 3. Compact Favorites Quick Strip (only shown when user starred champions)
       if (state.favoriteChampions.isNotEmpty()) {
         item(key = "home_favorites_strip") {
-          Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+          Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Row(
               verticalAlignment = Alignment.CenterVertically,
               horizontalArrangement = Arrangement.spacedBy(6.dp),
@@ -270,21 +244,16 @@ fun HomeDashboardScreen(
               Icon(
                 Icons.Default.Star,
                 contentDescription = null,
-                tint = HextechGold,
-                modifier = Modifier.size(16.dp),
+                tint = palette.primary,
+                modifier = Modifier.size(14.dp),
               )
-              Text(
-                text = strings.favoritesTitle,
-                style = MaterialTheme.typography.titleSmall,
-                fontWeight = FontWeight.Bold,
-                color = palette.textPrimary,
-              )
+              SectionTitle(strings.favoritesTitle)
             }
             LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
               items(state.favoriteChampions, key = { it.id }) { fav ->
-                HextechCard(
+                DwCard(
                   modifier = Modifier.width(172.dp).testTag("home_fav_${fav.id}"),
-                  accentColor = HextechGold,
+                  accent = palette.primary,
                   onClick = { onOpenChampionDetail(fav.id) },
                 ) {
                   Row(
@@ -316,7 +285,7 @@ fun HomeDashboardScreen(
                         text = "1v5",
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
-                        color = palette.primaryBright,
+                        color = palette.onPrimaryContainer,
                         modifier = Modifier.padding(horizontal = 8.dp, vertical = 6.dp),
                       )
                     }
@@ -352,19 +321,13 @@ fun HomeDashboardScreen(
 
       // 5. Tier List & Win Rate Snapshot by Lane
       item(key = "home_tier_list_header") {
-        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
           Row(
             modifier = Modifier.fillMaxWidth(),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.SpaceBetween,
           ) {
-            Text(
-              text = strings.metaHighlightsTitle,
-              style = MaterialTheme.typography.titleMedium,
-              fontWeight = FontWeight.Bold,
-              color = palette.textPrimary,
-              modifier = Modifier.weight(1f),
-            )
+            SectionTitle(strings.metaHighlightsTitle, modifier = Modifier.weight(1f))
             IconButton(
               onClick = onRefreshMeta,
               enabled = metaRefreshState !is MetaRefreshState.Refreshing,
@@ -375,25 +338,37 @@ fun HomeDashboardScreen(
                 imageVector = Icons.Default.Refresh,
                 contentDescription =
                   if (lang == AppLanguage.TH) "รีเฟรช Tier List" else "Refresh Tier List",
-                tint = palette.primaryBright,
+                tint = palette.primary,
                 modifier = Modifier.size(18.dp),
               )
             }
           }
           LazyRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             item {
+              val allSelected = state.selectedTierLane == null
               FilterChip(
-                selected = state.selectedTierLane == null,
+                selected = allSelected,
                 onClick = { onSelectTierLane(null) },
+                colors =
+                  FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = palette.primaryContainer,
+                    selectedLabelColor = palette.onPrimaryContainer,
+                  ),
                 label = { Text(if (lang == AppLanguage.TH) "ทุกเลน" else "All") },
               )
             }
             items(Lane.entries, key = { it.name }) { lane ->
+              val laneSelected = state.selectedTierLane == lane
               FilterChip(
-                selected = state.selectedTierLane == lane,
+                selected = laneSelected,
                 onClick = {
-                  onSelectTierLane(if (state.selectedTierLane == lane) null else lane)
+                  onSelectTierLane(if (laneSelected) null else lane)
                 },
+                colors =
+                  FilterChipDefaults.filterChipColors(
+                    selectedContainerColor = palette.primaryContainer,
+                    selectedLabelColor = palette.onPrimaryContainer,
+                  ),
                 label = { Text(if (lang == AppLanguage.TH) lane.labelTh else lane.labelEn) },
               )
             }

@@ -63,7 +63,7 @@ data class UserPreferences(
   val lastMetaSyncMs: Long = 0L,
   val lastKnownOfficialPatch: String = "",
   val lastOfficialCheckMs: Long = 0L,
-  val darkThemePreset: AppDarkThemePreset = AppDarkThemePreset.HEXTECH_OBSIDIAN,
+  val darkThemePreset: AppDarkThemePreset = AppDarkThemePreset.GRAPHITE,
   val fontPreset: AppFontPreset = AppFontPreset.NOTO_SANS_THAI,
   val iconSizePreset: IconSizePreset = IconSizePreset.COMPACT,
   val hasSeenMiniWindowTutorial: Boolean = false,

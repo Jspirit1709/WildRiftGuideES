@@ -3,49 +3,50 @@ package com.riftwise.app.ui.theme
 import androidx.compose.ui.graphics.Color
 import com.riftwise.app.data.model.AppDarkThemePreset
 
-// Earth-Tone Retro Core Tokens (Warm Umber, Charcoal, Terracotta, Desert Sand)
-val VintageTerracottaBg = Color(0xFF13110F)
-val VintageTerracottaSurfaceNavy = Color(0xFF1A1714)
-val VintageTerracottaSurface = Color(0xFF221F1A)
-val VintageTerracottaSurfaceHigh = Color(0xFF2C2722)
-val VintageTerracottaSurfaceHighest = Color(0xFF38322B)
+// Clean Drakewise Graphite Core Tokens (default)
+val GraphiteObsidian = Color(0xFF0B0B0C)
+val GraphiteSurfaceNav = Color(0xFF111113)
+val GraphiteScale = Color(0xFF1C1C1E)
+val GraphiteScaleHigh = Color(0xFF2C2C2E)
+val GraphiteScaleHighest = Color(0xFF343437)
+val GraphiteEmber = Color(0xFF2FBF71)
+val GraphiteEmberBright = Color(0xFF4AD88B)
+val GraphiteEmberDeep = Color(0xFF1F8F52)
+val GraphiteOcean = Color(0xFF4C9BFF)
+val GraphiteOceanSoft = Color(0xFF75B2FF)
+val GraphiteHextech = Color(0xFF8E7CFF)
 
-// Antique Vintage Amber & Warm Terracotta Clay
-val VintageAmber = Color(0xFFE09F3E)
-val VintageAmberSoft = Color(0xFFF4A261)
-val VintageTerracottaClay = Color(0xFFC85A32)
-val VintageTerracottaSoft = Color(0xFFDD7853)
+// Backward-Compatible Aliases (mapped to clean Drakewise Graphite tokens)
+val HextechObsidian = GraphiteObsidian
+val HextechNavy = GraphiteSurfaceNav
+val HextechSurface = GraphiteScale
+val HextechSurfaceHigh = GraphiteScaleHigh
+val HextechSurfaceHighest = GraphiteScaleHighest
+val HextechGold = GraphiteEmber
+val HextechGoldBright = GraphiteEmberBright
+val HextechGoldMuted = GraphiteEmberDeep
+val ArcaneCyan = GraphiteOcean
+val ArcaneCyanSoft = GraphiteOceanSoft
+val RetroMagenta = Color(0xFFFF5A4F)
 
-// Backward-Compatible Aliases (Toned Down to Earth-Tone Retro)
-val HextechObsidian = VintageTerracottaBg
-val HextechNavy = VintageTerracottaSurfaceNavy
-val HextechSurface = VintageTerracottaSurface
-val HextechSurfaceHigh = VintageTerracottaSurfaceHigh
-val HextechSurfaceHighest = VintageTerracottaSurfaceHighest
-val HextechGold = VintageAmber
-val HextechGoldBright = VintageAmberSoft
-val HextechGoldMuted = Color(0xFFA86F2D)
-val ArcaneCyan = Color(0xFF84A98C) // Subdued Sage Green/Cyan
-val ArcaneCyanSoft = Color(0xFFA3C9A8)
-val RetroMagenta = VintageTerracottaClay
+// Default Text Tokens (Graphite)
+val TextPrimaryLight = Color(0xFFF5F5F7)
+val TextSecondaryLight = Color(0xFFC7CCD6)
+val TextMutedLight = Color(0xFF9A9AA0)
 
-// Clean High-Readability Crisp White Text Tokens
-val TextPrimaryLight = Color(0xFFFFFFFF)
-val TextSecondaryLight = Color(0xFFECEEF2)
-val TextMutedLight = Color(0xFFC5CBD4)
-
-// Tactical Semantic Colors (Muted High-Contrast Earth Tones)
-val AdvantageEmerald = Color(0xFF52B788) // Warm Sage Emerald
-val ThreatCrimson = Color(0xFFD9534F)    // Terracotta Crimson
-val WarningAmber = Color(0xFFE9A825)     // Vintage Amber
-val SkillViolet = Color(0xFFB07D98)      // Dusty Mauve / Plum
+// Tactical Semantic Colors (Drakewise Clean)
+val AdvantageEmerald = Color(0xFF2FBF71)
+val ThreatCrimson = Color(0xFFFF5A4F)
+val WarningAmber = Color(0xFFE9A825)
+val SkillViolet = Color(0xFF8E7CFF)
 
 // Subtle Hairline Neutral Outline Tokens
-val HextechOutline = Color(0xFF3D352D)
-val HextechOutlineHighContrast = Color(0xFFE09F3E)
+val HextechOutline = Color(0xFF3A3A3D)
+val HextechOutlineHighContrast = Color(0xFF2FBF71)
 
 data class RiftThemePalette(
   val preset: AppDarkThemePreset,
+  val isLight: Boolean,
   val background: Color,
   val surfaceNavy: Color,
   val surface: Color,
@@ -57,6 +58,7 @@ data class RiftThemePalette(
   val primaryMuted: Color,
   val onPrimary: Color,
   val primaryContainer: Color,
+  val onPrimaryContainer: Color,
   val secondary: Color,
   val secondarySoft: Color,
   val onSecondary: Color,
@@ -70,115 +72,111 @@ data class RiftThemePalette(
   val textPrimary: Color = TextPrimaryLight,
   val textSecondary: Color = TextSecondaryLight,
   val textMuted: Color = TextMutedLight,
+  val win: Color = AdvantageEmerald,
+  val loss: Color = ThreatCrimson,
 )
 
 fun riftPaletteFor(preset: AppDarkThemePreset): RiftThemePalette =
   when (preset) {
-    // 1. Vintage Terracotta (Earth-Tone Clay, Sand & Deep Charcoal)
-    AppDarkThemePreset.HEXTECH_OBSIDIAN ->
+    // 1. Clean Graphite (Drakewise default: near-black, graphite cards, emerald accent)
+    AppDarkThemePreset.GRAPHITE ->
       RiftThemePalette(
         preset = preset,
-        background = VintageTerracottaBg,
-        surfaceNavy = VintageTerracottaSurfaceNavy,
-        surface = VintageTerracottaSurface,
-        surfaceHigh = VintageTerracottaSurfaceHigh,
-        surfaceHighest = VintageTerracottaSurfaceHighest,
-        heroTopTint = Color(0xFF28211B),
-        primary = VintageAmber,
-        primaryBright = VintageAmberSoft,
-        primaryMuted = Color(0xFFA86F2D),
-        onPrimary = Color(0xFF1C1103),
-        primaryContainer = Color(0xFF2E2012),
-        secondary = VintageTerracottaClay,
-        secondarySoft = VintageTerracottaSoft,
-        onSecondary = Color(0xFF1A0A04),
-        secondaryContainer = Color(0xFF331B12),
-        onSecondaryContainer = Color(0xFFFFDBCF),
-        tertiary = Color(0xFFD4A373),
-        onTertiary = Color(0xFF241505),
+        isLight = false,
+        background = GraphiteObsidian,
+        surfaceNavy = GraphiteSurfaceNav,
+        surface = GraphiteScale,
+        surfaceHigh = GraphiteScaleHigh,
+        surfaceHighest = GraphiteScaleHighest,
+        heroTopTint = Color(0xFF1A221E),
+        primary = GraphiteEmber,
+        primaryBright = GraphiteEmberBright,
+        primaryMuted = GraphiteEmberDeep,
+        onPrimary = Color.White,
+        primaryContainer = Color(0xFF173D2A),
+        onPrimaryContainer = Color(0xFFBFF3D4),
+        secondary = GraphiteOcean,
+        secondarySoft = GraphiteOceanSoft,
+        onSecondary = Color.White,
+        secondaryContainer = Color(0xFF172B47),
+        onSecondaryContainer = Color(0xFFCFE4FF),
+        tertiary = GraphiteHextech,
+        onTertiary = Color.White,
         outline = HextechOutline,
-        outlineVariant = Color(0xFF29231D),
+        outlineVariant = Color(0xFF2A2A2D),
         outlineHighContrast = HextechOutlineHighContrast,
+        textPrimary = Color(0xFFF5F5F7),
+        textSecondary = Color(0xFFC7CCD6),
+        textMuted = Color(0xFF9A9AA0),
+        win = Color(0xFF2FBF71),
+        loss = Color(0xFFFF5A4F),
       )
 
-    // 2. Sepia Espresso (Roasted Coffee, Antique Wheat & Cinnamon Copper)
-    AppDarkThemePreset.VOID_ABYSS ->
+    // 2. Midnight Blue (Drakewise: deep navy, blue accent, cyan for allies)
+    AppDarkThemePreset.MIDNIGHT ->
       RiftThemePalette(
         preset = preset,
-        background = Color(0xFF0F0D0B),
-        surfaceNavy = Color(0xFF171411),
-        surface = Color(0xFF201B17),
-        surfaceHigh = Color(0xFF2B2520),
-        surfaceHighest = Color(0xFF38302A),
-        heroTopTint = Color(0xFF241D17),
-        primary = Color(0xFFE9C46A),
-        primaryBright = Color(0xFFF4E2BD),
-        primaryMuted = Color(0xFFA6873B),
-        onPrimary = Color(0xFF1A1404),
-        primaryContainer = Color(0xFF2C2310),
-        secondary = Color(0xFFC47B47),
-        secondarySoft = Color(0xFFDC9666),
-        onSecondary = Color(0xFF1C0D05),
-        secondaryContainer = Color(0xFF331C10),
-        onSecondaryContainer = Color(0xFFFFDFCE),
-        tertiary = Color(0xFFBFAFA0),
-        onTertiary = Color(0xFF1E1712),
-        outline = Color(0xFF3B332B),
-        outlineVariant = Color(0xFF26201A),
-        outlineHighContrast = Color(0xFFE9C46A),
+        isLight = false,
+        background = Color(0xFF0A0E17),
+        surfaceNavy = Color(0xFF0F1522),
+        surface = Color(0xFF141B2A),
+        surfaceHigh = Color(0xFF1E2738),
+        surfaceHighest = Color(0xFF28334A),
+        heroTopTint = Color(0xFF162238),
+        primary = Color(0xFF3D8BFF),
+        primaryBright = Color(0xFF69A6FF),
+        primaryMuted = Color(0xFF2A62B8),
+        onPrimary = Color.White,
+        primaryContainer = Color(0xFF15305A),
+        onPrimaryContainer = Color(0xFFCFE1FF),
+        secondary = Color(0xFF34C6D6),
+        secondarySoft = Color(0xFF66D8E4),
+        onSecondary = Color(0xFF062126),
+        secondaryContainer = Color(0xFF12333A),
+        onSecondaryContainer = Color(0xFFC8F3F7),
+        tertiary = Color(0xFFA48BFF),
+        onTertiary = Color.White,
+        outline = Color(0xFF33405A),
+        outlineVariant = Color(0xFF222B3C),
+        outlineHighContrast = Color(0xFF3D8BFF),
+        textPrimary = Color(0xFFEEF2F8),
+        textSecondary = Color(0xFFC3CEE3),
+        textMuted = Color(0xFF8D97AB),
+        win = Color(0xFF3CCB7F),
+        loss = Color(0xFFFF5D6C),
       )
 
-    // 3. Sage Olive (Forest Slate, Botanical Sage & Muted Khaki)
-    AppDarkThemePreset.SHADOW_EMERALD ->
+    // 3. Pearl Light (Drakewise: light grey background, white cards, green accent)
+    AppDarkThemePreset.PEARL ->
       RiftThemePalette(
         preset = preset,
-        background = Color(0xFF0E1311),
-        surfaceNavy = Color(0xFF141B18),
-        surface = Color(0xFF1C2521),
-        surfaceHigh = Color(0xFF25312C),
-        surfaceHighest = Color(0xFF303E38),
-        heroTopTint = Color(0xFF1B2822),
-        primary = Color(0xFF84A98C),
-        primaryBright = Color(0xFFA3C9A8),
-        primaryMuted = Color(0xFF5A7E62),
-        onPrimary = Color(0xFF0C1710),
-        primaryContainer = Color(0xFF182A1F),
-        secondary = Color(0xFFD4A373),
-        secondarySoft = Color(0xFFE2BA8F),
-        onSecondary = Color(0xFF1E1205),
-        secondaryContainer = Color(0xFF322110),
-        onSecondaryContainer = Color(0xFFFFECCF),
-        tertiary = Color(0xFFCAD2C5),
-        onTertiary = Color(0xFF131711),
-        outline = Color(0xFF2F3C35),
-        outlineVariant = Color(0xFF1F2924),
-        outlineHighContrast = Color(0xFF84A98C),
-      )
-
-    // 4. Basalt & Sandstone (True Basalt Charcoal, Desert Bone & Weathered Bronze)
-    AppDarkThemePreset.TACTICAL_CARBON ->
-      RiftThemePalette(
-        preset = preset,
-        background = Color(0xFF0A0A0C),
-        surfaceNavy = Color(0xFF111215),
-        surface = Color(0xFF181A1F),
-        surfaceHigh = Color(0xFF22242B),
-        surfaceHighest = Color(0xFF2D3039),
-        heroTopTint = Color(0xFF191B22),
-        primary = Color(0xFFD4C7B0),
-        primaryBright = Color(0xFFEDE4D3),
-        primaryMuted = Color(0xFF9E927D),
-        onPrimary = Color(0xFF141310),
-        primaryContainer = Color(0xFF2A261F),
-        secondary = Color(0xFFA67C52),
-        secondarySoft = Color(0xFFC49669),
-        onSecondary = Color(0xFF170F06),
-        secondaryContainer = Color(0xFF2E1F11),
-        onSecondaryContainer = Color(0xFFFFDEBF),
-        tertiary = Color(0xFFCBD5E1),
-        onTertiary = Color(0xFF0D1117),
-        outline = Color(0xFF2F323B),
-        outlineVariant = Color(0xFF1E2026),
-        outlineHighContrast = Color(0xFFD4C7B0),
+        isLight = true,
+        background = Color(0xFFF2F3F5),
+        surfaceNavy = Color(0xFFFFFFFF),
+        surface = Color(0xFFFFFFFF),
+        surfaceHigh = Color(0xFFE8EAEE),
+        surfaceHighest = Color(0xFFDDE0E6),
+        heroTopTint = Color(0xFFEAF7EF),
+        primary = Color(0xFF12A150),
+        primaryBright = Color(0xFF0B7A3B),
+        primaryMuted = Color(0xFF0B7A3B),
+        onPrimary = Color.White,
+        primaryContainer = Color(0xFFD3F2DF),
+        onPrimaryContainer = Color(0xFF0B3D20),
+        secondary = Color(0xFF1A73E8),
+        secondarySoft = Color(0xFF4285F4),
+        onSecondary = Color.White,
+        secondaryContainer = Color(0xFFDCE8FC),
+        onSecondaryContainer = Color(0xFF0F3A75),
+        tertiary = Color(0xFF6A4BE0),
+        onTertiary = Color.White,
+        outline = Color(0xFFC9CDD3),
+        outlineVariant = Color(0xFFE1E3E7),
+        outlineHighContrast = Color(0xFF12A150),
+        textPrimary = Color(0xFF15171A),
+        textSecondary = Color(0xFF3C4043),
+        textMuted = Color(0xFF5F6368),
+        win = Color(0xFF12A150),
+        loss = Color(0xFFD93025),
       )
   }

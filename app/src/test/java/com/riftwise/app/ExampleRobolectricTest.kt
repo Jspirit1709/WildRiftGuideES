@@ -122,7 +122,7 @@ class ExampleRobolectricTest {
       repo.setLanguage(AppLanguage.TH)
       repo.setInGameMiniMode(false)
       repo.setHasSeenMiniWindowTutorial(false)
-      repo.setDarkThemePreset(AppDarkThemePreset.HEXTECH_OBSIDIAN)
+      repo.setDarkThemePreset(AppDarkThemePreset.GRAPHITE)
       repo.setFontPreset(AppFontPreset.NOTO_SANS_THAI)
       repo.setFontScaleMultiplier(1.0f)
       repo.setIconSizePreset(IconSizePreset.COMPACT)
@@ -1486,9 +1486,9 @@ class ExampleRobolectricTest {
   fun `cuj home theme shortcut and settings theme font and icon size customization persist`() {
     composeTestRule.waitForIdle()
 
-    // Home quick theme shortcut cycles through the 4 dark themes
+    // Home quick theme shortcut cycles through the 3 Drakewise themes
     composeTestRule.onNodeWithTag("home_theme_shortcut").assertIsDisplayed().performClick()
-    val expectedSlateLabel = AppDarkThemePreset.VOID_ABYSS.shortLabel(AppLanguage.TH)
+    val expectedSlateLabel = AppDarkThemePreset.MIDNIGHT.shortLabel(AppLanguage.TH)
     composeTestRule.waitUntil(timeoutMillis = 5000) {
       composeTestRule
         .onAllNodes(hasTestTag("home_theme_shortcut") and hasText(expectedSlateLabel, substring = true))
@@ -1568,7 +1568,7 @@ class ExampleRobolectricTest {
     var saved = runBlocking(Dispatchers.IO) { prefsRepo.preferencesFlow.first() }
     val deadline2 = System.currentTimeMillis() + 15_000L
     while (
-      !(saved.darkThemePreset == AppDarkThemePreset.SHADOW_EMERALD &&
+      !(saved.darkThemePreset == AppDarkThemePreset.PEARL &&
         saved.fontPreset == AppFontPreset.KANIT &&
         saved.iconSizePreset == IconSizePreset.COMPACT) &&
         System.currentTimeMillis() < deadline2
@@ -1577,7 +1577,7 @@ class ExampleRobolectricTest {
       saved = runBlocking(Dispatchers.IO) { prefsRepo.preferencesFlow.first() }
       Thread.sleep(50)
     }
-    assertEquals(AppDarkThemePreset.SHADOW_EMERALD, saved.darkThemePreset)
+    assertEquals(AppDarkThemePreset.PEARL, saved.darkThemePreset)
     assertEquals(AppFontPreset.KANIT, saved.fontPreset)
     assertEquals(IconSizePreset.COMPACT, saved.iconSizePreset)
   }
@@ -1821,7 +1821,7 @@ class ExampleRobolectricTest {
       composeTestRule.waitForIdle()
       val prefs = runBlocking(Dispatchers.IO) { prefsRepo.preferencesFlow.first() }
       persisted =
-        prefs.darkThemePreset == AppDarkThemePreset.VOID_ABYSS &&
+        prefs.darkThemePreset == AppDarkThemePreset.MIDNIGHT &&
           prefs.fontPreset == AppFontPreset.KANIT &&
           prefs.fontScaleMultiplier >= 1.1f &&
           prefs.iconSizePreset == IconSizePreset.STANDARD &&

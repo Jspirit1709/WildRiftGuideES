@@ -5,6 +5,7 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Shapes
 import androidx.compose.material3.darkColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.staticCompositionLocalOf
@@ -21,24 +22,24 @@ val LocalUserPrefs = staticCompositionLocalOf { UserPreferences() }
 val LocalUiStrings = staticCompositionLocalOf { AppStrings.get(AppLanguage.TH) }
 val LocalInGameMiniMode = staticCompositionLocalOf { false }
 val LocalRiftPalette =
-  staticCompositionLocalOf { riftPaletteFor(AppDarkThemePreset.HEXTECH_OBSIDIAN) }
+  staticCompositionLocalOf { riftPaletteFor(AppDarkThemePreset.GRAPHITE) }
 val LocalIconSizePreset = staticCompositionLocalOf { IconSizePreset.COMPACT }
 
 /**
- * Returns null by default for borderless layered dark-gray surfaces, or a clean accessible outline
- * when the user explicitly enables High Contrast Cards.
+ * Clean Drakewise-style subtle border: soft accent hairline by default, or stronger outline when
+ * High Contrast Cards is enabled.
  */
 @Composable
 fun minimalSurfaceBorder(
   accentColor: Color? = null,
   width: Dp = 1.dp,
-): BorderStroke? {
+): BorderStroke {
   val highContrast = LocalUserPrefs.current.highContrastCards
   val palette = LocalRiftPalette.current
   if (!highContrast) {
     return BorderStroke(
-      width = 0.8.dp,
-      color = (accentColor ?: palette.outline).copy(alpha = if (accentColor != null) 0.45f else 0.55f),
+      width = 1.dp,
+      color = (accentColor ?: palette.outline).copy(alpha = if (accentColor != null) 0.28f else 0.45f),
     )
   }
   return BorderStroke(
@@ -48,39 +49,68 @@ fun minimalSurfaceBorder(
 }
 
 private fun buildColorScheme(palette: RiftThemePalette, highContrast: Boolean) =
-  darkColorScheme(
-    primary = palette.primary,
-    onPrimary = palette.onPrimary,
-    primaryContainer = palette.primaryContainer,
-    onPrimaryContainer = palette.primaryBright,
-    secondary = palette.secondary,
-    onSecondary = palette.onSecondary,
-    secondaryContainer = palette.secondaryContainer,
-    onSecondaryContainer = palette.onSecondaryContainer,
-    tertiary = palette.tertiary,
-    onTertiary = palette.onTertiary,
-    background = palette.background,
-    onBackground = palette.textPrimary,
-    surface = palette.surfaceNavy,
-    onSurface = palette.textPrimary,
-    surfaceVariant = palette.surface,
-    onSurfaceVariant = palette.textSecondary,
-    surfaceContainerLow = palette.surfaceNavy,
-    surfaceContainer = palette.surface,
-    surfaceContainerHigh = palette.surfaceHigh,
-    surfaceContainerHighest = palette.surfaceHighest,
-    outline = if (highContrast) palette.outlineHighContrast else palette.outline,
-    outlineVariant = if (highContrast) palette.primaryMuted else palette.outlineVariant,
-    error = ThreatCrimson,
-    onError = Color.White,
-  )
+  if (palette.isLight) {
+    lightColorScheme(
+      primary = palette.primary,
+      onPrimary = palette.onPrimary,
+      primaryContainer = palette.primaryContainer,
+      onPrimaryContainer = palette.onPrimaryContainer,
+      secondary = palette.secondary,
+      onSecondary = palette.onSecondary,
+      secondaryContainer = palette.secondaryContainer,
+      onSecondaryContainer = palette.onSecondaryContainer,
+      tertiary = palette.tertiary,
+      onTertiary = palette.onTertiary,
+      background = palette.background,
+      onBackground = palette.textPrimary,
+      surface = palette.surfaceNavy,
+      onSurface = palette.textPrimary,
+      surfaceVariant = palette.surfaceHigh,
+      onSurfaceVariant = palette.textSecondary,
+      surfaceContainerLow = palette.surfaceNavy,
+      surfaceContainer = palette.surface,
+      surfaceContainerHigh = palette.surfaceHigh,
+      surfaceContainerHighest = palette.surfaceHighest,
+      outline = if (highContrast) palette.outlineHighContrast else palette.outline,
+      outlineVariant = if (highContrast) palette.primaryMuted else palette.outlineVariant,
+      error = palette.loss,
+      onError = Color.White,
+    )
+  } else {
+    darkColorScheme(
+      primary = palette.primary,
+      onPrimary = palette.onPrimary,
+      primaryContainer = palette.primaryContainer,
+      onPrimaryContainer = palette.onPrimaryContainer,
+      secondary = palette.secondary,
+      onSecondary = palette.onSecondary,
+      secondaryContainer = palette.secondaryContainer,
+      onSecondaryContainer = palette.onSecondaryContainer,
+      tertiary = palette.tertiary,
+      onTertiary = palette.onTertiary,
+      background = palette.background,
+      onBackground = palette.textPrimary,
+      surface = palette.surfaceNavy,
+      onSurface = palette.textPrimary,
+      surfaceVariant = palette.surface,
+      onSurfaceVariant = palette.textSecondary,
+      surfaceContainerLow = palette.surfaceNavy,
+      surfaceContainer = palette.surface,
+      surfaceContainerHigh = palette.surfaceHigh,
+      surfaceContainerHighest = palette.surfaceHighest,
+      outline = if (highContrast) palette.outlineHighContrast else palette.outline,
+      outlineVariant = if (highContrast) palette.primaryMuted else palette.outlineVariant,
+      error = palette.loss,
+      onError = Color.White,
+    )
+  }
 
-private val HextechShapes =
+private val DrakewiseShapes =
   Shapes(
-    small = RoundedCornerShape(8.dp),
-    medium = RoundedCornerShape(12.dp),
-    large = RoundedCornerShape(16.dp),
-    extraLarge = RoundedCornerShape(20.dp),
+    small = RoundedCornerShape(10.dp),
+    medium = RoundedCornerShape(14.dp),
+    large = RoundedCornerShape(18.dp),
+    extraLarge = RoundedCornerShape(22.dp),
   )
 
 @Composable
@@ -104,7 +134,7 @@ fun RiftCompanionTheme(
     MaterialTheme(
       colorScheme = colorScheme,
       typography = typography,
-      shapes = HextechShapes,
+      shapes = DrakewiseShapes,
       content = content,
     )
   }

@@ -316,11 +316,11 @@ fun OverlayHubRootContent(
       val windowAlpha = prefs.overlayWindowOpacity.coerceIn(0.65f, 1.0f)
 
       Surface(
-        shape = RoundedCornerShape(20.dp),
+        shape = RoundedCornerShape(16.dp),
         color = palette.background.copy(alpha = windowAlpha),
         border = minimalSurfaceBorder(palette.primary),
         tonalElevation = 0.dp,
-        shadowElevation = 12.dp,
+        shadowElevation = 10.dp,
         modifier = Modifier.fillMaxSize().testTag("overlay_hub_root"),
       ) {
         OverlayModalHostContainer(
