@@ -22,12 +22,6 @@
 - [x] test(ui): update theme preset testTags to midnight and pearl
 - [x] feat(ui): adopt Drakewise GUI style and Graphite/Midnight/Pearl themes across app and overlay
 - [x] Clean up version log and feature descriptions
-
-### 📋 บันทึกการอัปเดตเวอร์ชัน v1.2.2 (Release Checklist)
-- [x] fix(overlay): use preferencesFlow in OverlayFullAppWindow
-- [x] feat(overlay): host Full App inside WindowManager floating window so game stays in foreground
-- [x] Update version log for v1.2.1 release
-
 ---
 
 ## ⚡ ฟีเจอร์หลัก (Key Features)
@@ -77,23 +71,3 @@ RiftWise/
 ```
 
 ---
-
-## 🚀 การติดตั้งและคอมไพล์ (Build & Run)
-
-* **ความต้องการของระบบ:** JDK 21 (สำหรับ Android Target SDK 36) และ Android Studio Ladybug ขึ้นไป
-* **คอมไพล์ Debug APK:**
-  ```bash
-  ./gradlew assembleDebug
-  ```
-* **รัน Unit Tests & Lint:**
-  ```bash
-  ./gradlew testDebugUnitTest lintDebug
-  ```
-* **สร้าง Signed Release APK (Local Keystore):**
-  ```bash
-  RIFTWISE_KEYSTORE_PATH=/path/to/keystore.jks \
-  RIFTWISE_KEYSTORE_PASSWORD=your_pass \
-  RIFTWISE_KEY_ALIAS=your_alias \
-  RIFTWISE_KEY_PASSWORD=your_pass \
-  ./gradlew assembleRelease
-  ```
