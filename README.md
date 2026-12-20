@@ -9,9 +9,13 @@
 
 ---
 
-## 📌 เวอร์ชันปัจจุบัน: v1.3.1 (versionCode 7)
+## 📌 เวอร์ชันปัจจุบัน: v1.3.2 (versionCode 8)
 * **เป้าหมายข้อมูลเกม:** Wild Rift Official Patch 7.3h
 * **ความต้องการระบบ:** Android 8.0 (API Level 26) ขึ้นไป, แนะนำ Android 10+
+
+### 📋 บันทึกการอัปเดตเวอร์ชัน v1.3.2 (Release Checklist)
+- [x] Update README to remove old version log and instructions
+- [x] feat(ai): update default Free Tier AI models from official provider catalogs
 
 ### 📋 บันทึกการอัปเดตเวอร์ชัน v1.3.1 (Release Checklist)
 - [x] test(journal): wait for journal_summary_card to eliminate async timing flake
