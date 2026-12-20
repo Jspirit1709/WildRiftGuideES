@@ -9,9 +9,13 @@
 
 ---
 
-## 📌 เวอร์ชันปัจจุบัน: v1.3.0 (versionCode 6)
+## 📌 เวอร์ชันปัจจุบัน: v1.3.1 (versionCode 7)
 * **เป้าหมายข้อมูลเกม:** Wild Rift Official Patch 7.3h
 * **ความต้องการระบบ:** Android 8.0 (API Level 26) ขึ้นไป, แนะนำ Android 10+
+
+### 📋 บันทึกการอัปเดตเวอร์ชัน v1.3.1 (Release Checklist)
+- [x] test(journal): wait for journal_summary_card to eliminate async timing flake
+- [x] feat(theme): replace Midnight and Pearl with Vintage Terracotta and Basalt & Sandstone
 
 ### 📋 บันทึกการอัปเดตเวอร์ชัน v1.3.0 (Release Checklist)
 - [x] test(ui): update settings_theme testTag to pearl
