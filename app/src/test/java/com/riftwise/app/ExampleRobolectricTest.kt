@@ -1779,9 +1779,9 @@ class ExampleRobolectricTest {
     // Change dark theme, font, text scale, icon size, and high-contrast border inside AI Coach
     composeTestRule
       .onNodeWithTag("coach_appearance_lazy_column")
-      .performScrollToNode(hasTestTag("coach_quick_theme_void_abyss"))
+      .performScrollToNode(hasTestTag("coach_quick_theme_midnight"))
     composeTestRule.waitForIdle()
-    composeTestRule.onNodeWithTag("coach_quick_theme_void_abyss").performClick()
+    composeTestRule.onNodeWithTag("coach_quick_theme_midnight").performClick()
     composeTestRule.waitForIdle()
 
     composeTestRule
