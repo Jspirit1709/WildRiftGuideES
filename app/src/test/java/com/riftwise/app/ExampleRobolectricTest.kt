@@ -1242,7 +1242,12 @@ class ExampleRobolectricTest {
     composeTestRule.waitForIdle()
 
     composeTestRule.onNodeWithTag("post_game_close_button").performScrollTo().performClick()
-    composeTestRule.waitForIdle()
+    composeTestRule.waitUntil(timeoutMillis = 5000) {
+      composeTestRule
+        .onAllNodes(hasTestTag("journal_summary_card"))
+        .fetchSemanticsNodes()
+        .isNotEmpty()
+    }
     composeTestRule.onNodeWithTag("journal_summary_card").assertIsDisplayed()
   }
 
