@@ -4,6 +4,7 @@ import com.riftwise.app.data.ai.AiModelCatalog
 import com.riftwise.app.data.ai.AiProviderId
 import com.riftwise.app.ai.CoachErrorKind
 import com.riftwise.app.ai.ExternalAiHttpException
+import com.riftwise.app.ai.ExternalAiModelDiscoveryUtils
 import com.riftwise.app.ai.ExternalAiProvidersClient
 import com.riftwise.app.data.ai.ExternalApiKeyStatus
 import com.riftwise.app.ai.GeminiCoachService
