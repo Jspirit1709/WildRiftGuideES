@@ -9,9 +9,15 @@
 
 ---
 
-## 📌 เวอร์ชันปัจจุบัน: v1.3.2 (versionCode 8)
+## 📌 เวอร์ชันปัจจุบัน: v1.3.3 (versionCode 9)
 * **เป้าหมายข้อมูลเกม:** Wild Rift Official Patch 7.3h
 * **ความต้องการระบบ:** Android 8.0 (API Level 26) ขึ้นไป, แนะนำ Android 10+
+
+### 📋 บันทึกการอัปเดตเวอร์ชัน v1.3.3 (Release Checklist)
+- [x] test(ai): import ExternalAiModelDiscoveryUtils in EngineModuleUnitTests
+- [x] fix(ai): support OpenRouter vision json, handle empty responses gracefully, and clarify error messages
+- [x] test(champions): wait for champions list to settle before scrolling to smolder
+- [x] ci: upgrade GitHub Actions to Node 24 compatible versions
 
 ### 📋 บันทึกการอัปเดตเวอร์ชัน v1.3.2 (Release Checklist)
 - [x] Update README to remove old version log and instructions
