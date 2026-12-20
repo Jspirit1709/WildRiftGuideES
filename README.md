@@ -9,9 +9,15 @@
 
 ---
 
-## 📌 เวอร์ชันปัจจุบัน: v1.2.2 (versionCode 5)
+## 📌 เวอร์ชันปัจจุบัน: v1.3.0 (versionCode 6)
 * **เป้าหมายข้อมูลเกม:** Wild Rift Official Patch 7.3h
 * **ความต้องการระบบ:** Android 8.0 (API Level 26) ขึ้นไป, แนะนำ Android 10+
+
+### 📋 บันทึกการอัปเดตเวอร์ชัน v1.3.0 (Release Checklist)
+- [x] test(ui): update settings_theme testTag to pearl
+- [x] test(ui): update theme preset testTags to midnight and pearl
+- [x] feat(ui): adopt Drakewise GUI style and Graphite/Midnight/Pearl themes across app and overlay
+- [x] Clean up version log and feature descriptions
 
 ### 📋 บันทึกการอัปเดตเวอร์ชัน v1.2.2 (Release Checklist)
 - [x] fix(overlay): use preferencesFlow in OverlayFullAppWindow
