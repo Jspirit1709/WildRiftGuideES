@@ -213,8 +213,13 @@ class ExternalAiProvidersClient(
             ExternalAiModelDiscoveryUtils.stripCodeFence(ExternalAiModelDiscoveryUtils.extractAiStudioText(raw))
           }
         }
-        AiProviderId.GROQ -> {
-          val url = "https://api.groq.com/openai/v1/chat/completions"
+        AiProviderId.GROQ, AiProviderId.OPENROUTER -> {
+          val url =
+            if (spec.provider == AiProviderId.GROQ) {
+              "https://api.groq.com/openai/v1/chat/completions"
+            } else {
+              "https://openrouter.ai/api/v1/chat/completions"
+            }
           val payloadJson =
             ExternalAiModelDiscoveryUtils.toJson(
               mapOf(
@@ -239,26 +244,74 @@ class ExternalAiProvidersClient(
               )
             )
 
-          val request =
+          val reqBuilder =
             Request.Builder()
               .url(url)
               .addHeader("Authorization", "Bearer ${apiKey.trim()}")
               .addHeader("Content-Type", "application/json")
               .post(payloadJson.toRequestBody(jsonMediaType))
-              .build()
+
+          if (spec.provider == AiProviderId.OPENROUTER) {
+            reqBuilder.addHeader("HTTP-Referer", "https://wr-ai.companion.local")
+            reqBuilder.addHeader("X-Title", "WR-AI Tactical Coach")
+          }
+
+          val request = reqBuilder.build()
           httpClient.newCall(request).execute().use { response ->
             val raw = response.body?.string().orEmpty()
             if (!response.isSuccessful) {
+              // Retry without response_format if model rejects json_object format
+              if (response.code == 400 && (raw.contains("response_format", ignoreCase = true) || raw.contains("json", ignoreCase = true))) {
+                val fallbackPayload =
+                  ExternalAiModelDiscoveryUtils.toJson(
+                    mapOf(
+                      "model" to spec.remoteModelId,
+                      "messages" to
+                        listOf(
+                          mapOf(
+                            "role" to "user",
+                            "content" to
+                              listOf(
+                                mapOf("type" to "text", "text" to buildStrictJsonVisionPrompt(prompt)),
+                                mapOf(
+                                  "type" to "image_url",
+                                  "image_url" to mapOf("url" to "data:image/jpeg;base64,$jpegB64"),
+                                ),
+                              ),
+                          )
+                        ),
+                      "temperature" to 0.25,
+                      "max_tokens" to 1024,
+                    )
+                  )
+                val fallbackReq = reqBuilder.post(fallbackPayload.toRequestBody(jsonMediaType)).build()
+                httpClient.newCall(fallbackReq).execute().use { fbResp ->
+                  val fbRaw = fbResp.body?.string().orEmpty()
+                  if (!fbResp.isSuccessful) {
+                    throw ExternalAiHttpException(
+                      statusCode = fbResp.code,
+                      provider = spec.provider,
+                      message = ExternalAiModelDiscoveryUtils.extractErrorMessage(fbRaw, fbResp.code, fbResp.message),
+                    )
+                  }
+                  val text = ExternalAiModelDiscoveryUtils.extractOpenAiFullText(fbRaw)
+                  if (text.isBlank()) throw java.io.IOException("Empty response from ${spec.displayName}")
+                  return@use ExternalAiModelDiscoveryUtils.extractJsonBlock(text)
+                }
+              }
+
               throw ExternalAiHttpException(
                 statusCode = response.code,
                 provider = spec.provider,
                 message = ExternalAiModelDiscoveryUtils.extractErrorMessage(raw, response.code, response.message),
               )
             }
-            ExternalAiModelDiscoveryUtils.stripCodeFence(ExternalAiModelDiscoveryUtils.extractOpenAiFullText(raw))
+            val text = ExternalAiModelDiscoveryUtils.extractOpenAiFullText(raw)
+            if (text.isBlank()) throw java.io.IOException("Empty response from ${spec.displayName}")
+            ExternalAiModelDiscoveryUtils.extractJsonBlock(text)
           }
         }
-        else -> throw UnsupportedOperationException("${spec.displayName} does not support Vision JSON")
+        else -> throw UnsupportedOperationException("${spec.displayName} (${spec.provider.shortLabel}) does not support Vision JSON")
       }
     }
 

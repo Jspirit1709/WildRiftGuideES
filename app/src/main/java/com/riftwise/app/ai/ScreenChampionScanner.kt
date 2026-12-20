@@ -170,7 +170,8 @@ class ScreenChampionScanner(
   }
 
   private fun parseRawPayload(jsonString: String): RawChampionScanPayload {
-    val json = JSONObject(jsonString)
+    val cleanJson = ExternalAiModelDiscoveryUtils.extractJsonBlock(jsonString)
+    val json = JSONObject(cleanJson)
     val screenType = json.optString("screenType", "UNKNOWN")
     val myChamp =
       if (json.isNull("myChampionName")) null else json.optString("myChampionName").takeIf { it.isNotBlank() }

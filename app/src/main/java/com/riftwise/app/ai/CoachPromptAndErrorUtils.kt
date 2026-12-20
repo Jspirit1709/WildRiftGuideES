@@ -115,9 +115,11 @@ internal object CoachPromptAndErrorUtils {
           .lowercase()
 
       return when {
-        "403" in combined || "app check" in combined || "attestation" in combined ->
+        "app check" in combined || "attestation" in combined ->
           CoachErrorKind.APP_CHECK
-        "401" in combined || "invalid api key" in combined || "incorrect api key" in combined ->
+        "safety" in combined || "blocked" in combined || "content_filter" in combined || "content filter" in combined ->
+          CoachErrorKind.CONTENT_BLOCKED
+        "401" in combined || "403" in combined || "invalid api key" in combined || "incorrect api key" in combined || "unauthorized" in combined ->
           CoachErrorKind.INVALID_KEY
         "quota" in combined ||
           "429" in combined ||
@@ -138,27 +140,48 @@ internal object CoachPromptAndErrorUtils {
 
     fun shouldFallbackToSecondaryModel(e: Throwable): Boolean {
       if (e is ExternalAiHttpException) {
-        return e.statusCode == 429 || e.statusCode >= 500 || e.statusCode == 408
+        return e.statusCode == 429 || e.statusCode >= 500 || e.statusCode == 408 || e.statusCode == 400 || e.statusCode == 404
       }
       val kind = classifyError(e)
-      if (kind == CoachErrorKind.QUOTA_LIMIT) return true
-      val combined = "${e::class.simpleName.orEmpty()} ${e.message.orEmpty()}".lowercase()
+      if (kind == CoachErrorKind.QUOTA_LIMIT || kind == CoachErrorKind.CONTENT_BLOCKED) return true
+      val combined = "${e::class.simpleName.orEmpty()} ${e.message.orEmpty()} ${e.cause?.message.orEmpty()}".lowercase()
       return "503" in combined ||
         "500" in combined ||
         "502" in combined ||
         "504" in combined ||
+        "429" in combined ||
+        "400" in combined ||
+        "404" in combined ||
         "unavailable" in combined ||
-        "overloaded" in combined
+        "overloaded" in combined ||
+        "end of input" in combined ||
+        "empty response" in combined ||
+        "does not support" in combined ||
+        "unsupported" in combined ||
+        "jsonexception" in combined ||
+        "timeout" in combined
     }
 
     fun buildDetailedErrorMessage(e: Throwable, language: AppLanguage): String {
       val raw = e.localizedMessage ?: e.message ?: e::class.simpleName.orEmpty()
       return when (classifyError(e)) {
-        CoachErrorKind.APP_CHECK, CoachErrorKind.CONTENT_BLOCKED, CoachErrorKind.UNKNOWN, CoachErrorKind.OTHER ->
+        CoachErrorKind.APP_CHECK ->
           if (language == AppLanguage.TH) {
-            "การยืนยันสิทธิ์ BYOK App Check ไม่ผ่าน ($raw) คุณสามารถใส่ Key ฟรี (Groq / OpenRouter / AI Studio) หรือใช้ 'คู่มือโค้ชออฟไลน์' ได้ทันที"
+            "การยืนยันสิทธิ์ความปลอดภัยไม่ผ่าน ($raw) กรุณาตรวจสอบการเชื่อมต่อ หรือใช้ Key ฟรีภายนอก (Groq / OpenRouter / AI Studio)"
           } else {
-            "BYOK App Check attestation failed ($raw). You can add a free external API key (Groq/OpenRouter/AI Studio) or use Offline Playbook."
+            "Security attestation failed ($raw). Please check your connection or use an external free key (Groq/OpenRouter/AI Studio)."
+          }
+        CoachErrorKind.CONTENT_BLOCKED ->
+          if (language == AppLanguage.TH) {
+            "เนื้อหาถูกระงับโดยตัวกรองความปลอดภัยของโมเดล AI ($raw) กรุณาลองสแกนภาพที่ชัดเจนขึ้น หรือสลับไปใช้โมเดลอื่น"
+          } else {
+            "Content was filtered by AI safety guidelines ($raw). Try a clearer image or switch to another model."
+          }
+        CoachErrorKind.UNKNOWN, CoachErrorKind.OTHER ->
+          if (language == AppLanguage.TH) {
+            "โมเดล AI ไม่สามารถประมวลผลหรือส่งข้อมูลกลับมาว่างเปล่า ($raw) กรุณาลองสลับโมเดล AI (แนะนำ Gemini 3.5 Flash-Lite / Groq) หรือใช้ 'คู่มือโค้ชออฟไลน์' ได้ทันที"
+          } else {
+            "The AI model could not process or returned an empty response ($raw). Try switching models (e.g. Gemini 3.5 Flash-Lite / Groq) or use the Offline Playbook."
           }
         CoachErrorKind.INVALID_KEY ->
           if (language == AppLanguage.TH) {

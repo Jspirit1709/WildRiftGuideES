@@ -50,8 +50,8 @@ internal object PostGameVisionHelpers {
     usedModelLabel: String,
     language: AppLanguage,
   ): PostGameScanDraft {
-    val cleaned = ExternalAiModelDiscoveryUtils.stripCodeFence(jsonString)
-    val root = mapAdapter.fromJson(cleaned).orEmpty()
+    val cleaned = ExternalAiModelDiscoveryUtils.extractJsonBlock(jsonString)
+    val root = runCatching { mapAdapter.fromJson(cleaned) }.getOrNull().orEmpty()
 
     val isWin = (root["result"] as? String)?.equals("WIN", ignoreCase = true) == true
     val rawMyChamp = (root["myChampionName"] as? String).orEmpty()
@@ -176,14 +176,7 @@ internal object PostGameVisionHelpers {
     preferredModelId: String,
     keyStatus: ExternalApiKeyStatus,
   ): List<AiModelSpec> {
-    if (preferredModelId != AiModelCatalog.AUTO_MODEL_ID) {
-      val spec = AiModelCatalog.findById(preferredModelId)
-      if (spec.supportsVision && spec.id != AiModelCatalog.AUTO_MODEL_ID) {
-        if (spec.provider.requiresApiKey && keyStatus.hasKeyFor(spec.provider)) return listOf(spec)
-        return emptyList()
-      }
-    }
-    return buildList {
+    val autoPool = buildList {
       if (keyStatus.hasAiStudioKey) {
         add(AiModelCatalog.AI_STUDIO_FLASH)
         add(AiModelCatalog.AI_STUDIO_FLASH_LITE)
@@ -197,7 +190,21 @@ internal object PostGameVisionHelpers {
       if (keyStatus.hasGroqKey) {
         add(AiModelCatalog.GROQ_LLAMA4_SCOUT)
       }
+      AiModelCatalog.allKnownModels()
+        .filter { it.supportsVision && keyStatus.hasKeyFor(it.provider) }
+        .forEach { spec ->
+          if (!contains(spec)) add(spec)
+        }
     }
+
+    if (preferredModelId != AiModelCatalog.AUTO_MODEL_ID) {
+      val spec = AiModelCatalog.findById(preferredModelId)
+      if (spec.supportsVision && spec.id != AiModelCatalog.AUTO_MODEL_ID && keyStatus.hasKeyFor(spec.provider)) {
+        return listOf(spec) + autoPool.filter { it.id != spec.id }
+      }
+    }
+
+    return autoPool
   }
 
   internal fun decodeScaledBitmapFromUri(context: Context, uri: Uri): Bitmap? =

@@ -188,6 +188,16 @@ internal object ExternalAiModelDiscoveryUtils {
         .trim()
     }
 
+    fun extractJsonBlock(raw: String): String {
+      val stripped = stripCodeFence(raw)
+      val firstBrace = stripped.indexOf('{')
+      val lastBrace = stripped.lastIndexOf('}')
+      if (firstBrace >= 0 && lastBrace > firstBrace) {
+        return stripped.substring(firstBrace, lastBrace + 1).trim()
+      }
+      return stripped
+    }
+
     fun parseAvailableModels(provider: AiProviderId, jsonBody: String): List<AiModelSpec> {
       val root = parseMap(jsonBody) ?: return emptyList()
       return when (provider) {

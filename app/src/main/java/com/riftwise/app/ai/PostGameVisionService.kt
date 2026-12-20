@@ -159,14 +159,17 @@ class PostGameVisionService(
       } catch (e: CancellationException) {
         if (e is TimeoutCancellationException) {
           lastError = e
-          if (isManualLock) break
         } else {
           throw e
         }
       } catch (e: Exception) {
         Log.w(TAG, "Post-game scan failed on ${spec.displayName}: ${e.message}", e)
         lastError = e
-        if (isManualLock) break
+        if (!GeminiCoachService.shouldFallbackToSecondaryModel(e) &&
+          GeminiCoachService.classifyError(e) == CoachErrorKind.NETWORK
+        ) {
+          break
+        }
       }
     }
 

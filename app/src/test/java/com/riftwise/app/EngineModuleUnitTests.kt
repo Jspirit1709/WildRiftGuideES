@@ -548,6 +548,18 @@ class EngineModuleUnitTests {
     val appCheckEx = RuntimeException("403 App Check token rejected")
     assertEquals(CoachErrorKind.APP_CHECK, GeminiCoachService.classifyError(appCheckEx))
     assertFalse(GeminiCoachService.shouldFallbackToSecondaryModel(appCheckEx))
+
+    val endOfInputEx = org.json.JSONException("End of input at character 0 of ")
+    assertTrue(GeminiCoachService.shouldFallbackToSecondaryModel(endOfInputEx))
+    val endOfInputMsg = GeminiCoachService.buildDetailedErrorMessage(endOfInputEx, AppLanguage.TH)
+    assertFalse("Should not contain App Check: $endOfInputMsg", endOfInputMsg.contains("App Check"))
+    assertTrue("Should guide user on empty/processing: $endOfInputMsg", endOfInputMsg.contains("คู่มือโค้ชออฟไลน์"))
+
+    val unsupportedVisionEx = UnsupportedOperationException("Nemotron does not support Vision JSON")
+    assertTrue(GeminiCoachService.shouldFallbackToSecondaryModel(unsupportedVisionEx))
+
+    val noisyJson = "Sure! Here is the JSON: ```json\n{\"screenType\":\"IN_GAME\"}\n``` Thanks!"
+    assertEquals("{\"screenType\":\"IN_GAME\"}", ExternalAiModelDiscoveryUtils.extractJsonBlock(noisyJson))
   }
 
   @Test

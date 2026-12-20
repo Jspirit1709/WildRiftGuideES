@@ -191,7 +191,7 @@ class LiveCoachVisionService(
     fallbackLane: Lane,
     usedModelLabel: String = "",
   ): LiveCoachAnalysisResult {
-    val json = JSONObject(ExternalAiModelDiscoveryUtils.stripCodeFence(jsonString))
+    val json = JSONObject(ExternalAiModelDiscoveryUtils.extractJsonBlock(jsonString))
     val rawPhase = json.optString("screenPhase", "UNKNOWN")
     val phase =
       when (rawPhase.uppercase()) {
