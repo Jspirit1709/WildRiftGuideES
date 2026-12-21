@@ -9,9 +9,12 @@
 
 ---
 
-## 📌 เวอร์ชันปัจจุบัน: v1.3.4 (versionCode 10)
+## 📌 เวอร์ชันปัจจุบัน: v1.3.5 (versionCode 11)
 * **เป้าหมายข้อมูลเกม:** Wild Rift Official Patch 7.3h
 * **ความต้องการระบบ:** Android 8.0 (API Level 26) ขึ้นไป, แนะนำ Android 10+
+
+### 📋 บันทึกการอัปเดตเวอร์ชัน v1.3.5 (Release Checklist)
+- [x] chore(gradle): upgrade Gradle wrapper from 9.3.1 to 9.9.4
 
 ### 📋 บันทึกการอัปเดตเวอร์ชัน v1.3.4 (Release Checklist)
 - [x] ci(release): run unit tests and build release APK before committing version bump and pushing tag
