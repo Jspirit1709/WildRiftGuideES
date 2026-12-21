@@ -7,4 +7,4 @@
 - `ai/` — `ExternalAiProvidersClient` (BYOK), `GeminiCoachService`, `LiveCoachVisionService`, `PostGameVisionService`, `CoachSpeechController` (TTS).
 - `capture/` — User-initiated `MediaProjection` (`QuickCaptureService`, `QuickCaptureActivity`, `RiftQuickScanTileService`).
 - `overlay/` — `OverlayHubService`, `OverlayPanelController`, reactive `OverlayColors` (`StateFlow`), `OverlayDraftView`, `OverlayGameView`.
-- `ui/` — Hextech Material 3 theme, Thai fonts (`Kanit`, `Sarabun`, `Noto Sans Thai`), Compose screens & components (all `<= 400` lines).
+- `ui/` — Hextech Material 3 theme, Spanish fonts (`Kanit`, `Sarabun`, `System Default`), Compose screens & components (all `<= 400` lines).

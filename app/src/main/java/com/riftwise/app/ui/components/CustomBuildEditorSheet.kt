@@ -182,9 +182,9 @@ fun CustomBuildEditorSheet(
         Text(
           text =
             if (initialBuild.id == 0L) {
-              if (language == AppLanguage.TH) "สร้างเซ็ตไอเทมเอง" else "Create Custom Build"
+              if (language == AppLanguage.ES) "สร้างเซ็ตไอเทมเอง" else "Create Custom Build"
             } else {
-              if (language == AppLanguage.TH) "แก้ไขเซ็ตไอเทม" else "Edit Custom Build"
+              if (language == AppLanguage.ES) "แก้ไขเซ็ตไอเทม" else "Edit Custom Build"
             },
           style = MaterialTheme.typography.titleLarge,
           color = HextechGoldBright,
@@ -223,7 +223,7 @@ fun CustomBuildEditorSheet(
                 color = HextechGoldBright,
               )
               Text(
-                text = if (language == AppLanguage.TH) "แตะเพื่อเปลี่ยนแชมเปี้ยน" else "Tap to change champion",
+                text = if (language == AppLanguage.ES) "แตะเพื่อเปลี่ยนแชมเปี้ยน" else "Tap to change champion",
                 style = MaterialTheme.typography.labelSmall,
                 color = ArcaneCyan,
               )
@@ -239,7 +239,7 @@ fun CustomBuildEditorSheet(
         onValueChange = { buildName = it },
         modifier = Modifier.fillMaxWidth().testTag("custom_build_name_input"),
         label = {
-          Text(if (language == AppLanguage.TH) "ชื่อเซ็ต (เช่น Jinx เจาะแทงค์)" else "Build Name")
+          Text(if (language == AppLanguage.ES) "ชื่อเซ็ต (เช่น Jinx เจาะแทงค์)" else "Build Name")
         },
         singleLine = true,
       )
@@ -254,7 +254,7 @@ fun CustomBuildEditorSheet(
             selected = selectedLane == lane,
             onClick = { selectedLane = lane },
             modifier = Modifier.testTag("custom_build_lane_${lane.name}"),
-            label = { Text(if (language == AppLanguage.TH) lane.labelTh else lane.labelEn) },
+            label = { Text(if (language == AppLanguage.ES) lane.labelES else lane.labelEn) },
           )
         }
       }
@@ -273,7 +273,7 @@ fun CustomBuildEditorSheet(
             verticalAlignment = Alignment.CenterVertically,
           ) {
             Text(
-              text = if (language == AppLanguage.TH) "ราคารวมทั้งเซ็ต" else "Total Build Gold",
+              text = if (language == AppLanguage.ES) "ราคารวมทั้งเซ็ต" else "Total Build Gold",
               style = MaterialTheme.typography.labelMedium,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -313,7 +313,7 @@ fun CustomBuildEditorSheet(
       // Starter, Boots, Active Row
       Text(
         text =
-          if (language == AppLanguage.TH) "เริ่มต้น • รองเท้า • ไอเทมกดใช้ (แตะเพื่อเปลี่ยน)"
+          if (language == AppLanguage.ES) "เริ่มต้น • รองเท้า • ไอเทมกดใช้ (แตะเพื่อเปลี่ยน)"
           else "Starter • Boots • Active Item (Tap to change)",
         style = MaterialTheme.typography.labelMedium,
         color = ArcaneCyan,
@@ -341,7 +341,7 @@ fun CustomBuildEditorSheet(
             language = language,
             onClick = { activeSlotTarget = EditorSlotTarget.Boots },
             accentColor = HextechGold,
-            badgeText = if (language == AppLanguage.TH) "รองเท้า" else "Boots",
+            badgeText = if (language == AppLanguage.ES) "รองเท้า" else "Boots",
             badgeColor = HextechGold,
             showCost = true,
             showName = true,
@@ -371,7 +371,7 @@ fun CustomBuildEditorSheet(
       ) {
         Text(
           text =
-            if (language == AppLanguage.TH) "ไอเทมหลัก (${coreIds.size}/5 ชิ้น)"
+            if (language == AppLanguage.ES) "ไอเทมหลัก (${coreIds.size}/5 ชิ้น)"
             else "Core Items (${coreIds.size}/5)",
           style = MaterialTheme.typography.labelMedium,
           color = HextechGoldBright,
@@ -383,7 +383,7 @@ fun CustomBuildEditorSheet(
           ) {
             Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
             Spacer(modifier = Modifier.width(4.dp))
-            Text(if (language == AppLanguage.TH) "เพิ่มไอเทม" else "Add Item")
+            Text(if (language == AppLanguage.ES) "เพิ่มไอเทม" else "Add Item")
           }
         }
       }
@@ -487,7 +487,7 @@ fun CustomBuildEditorSheet(
       // Runes (1 Keystone + 3 Primary Minor + 1 Secondary Minor) & Spells
       Text(
         text =
-          if (language == AppLanguage.TH) "รูน: หลัก (1) • รอง 1 (3 ช่อง) • รอง 2 (1 ช่อง) และ Spells"
+          if (language == AppLanguage.ES) "รูน: หลัก (1) • รอง 1 (3 ช่อง) • รอง 2 (1 ช่อง) และ Spells"
           else "Runes: Keystone (1) • Primary (3) • Secondary (1) & Spells",
         style = MaterialTheme.typography.labelMedium,
         color = SkillViolet,
@@ -525,7 +525,7 @@ fun CustomBuildEditorSheet(
               language = language,
               onClick = { activeSlotTarget = EditorSlotTarget.MinorRune(3) },
               size = 38.dp,
-              badgeOverride = if (language == AppLanguage.TH) "รอง2" else "2nd",
+              badgeOverride = if (language == AppLanguage.ES) "รอง2" else "2nd",
               modifier = Modifier.testTag("editor_slot_minor_3"),
             )
           }
@@ -548,7 +548,7 @@ fun CustomBuildEditorSheet(
         onValueChange = { notes = it },
         modifier = Modifier.fillMaxWidth().testTag("custom_build_notes_input"),
         label = {
-          Text(if (language == AppLanguage.TH) "โน้ตแทคติคส่วนตัว (ไม่บังคับ)" else "Tactical Notes (Optional)")
+          Text(if (language == AppLanguage.ES) "โน้ตแทคติคส่วนตัว (ไม่บังคับ)" else "Tactical Notes (Optional)")
         },
         maxLines = 2,
       )
@@ -562,7 +562,7 @@ fun CustomBuildEditorSheet(
           modifier =
             Modifier.weight(1f).minimumInteractiveComponentSize().testTag("custom_build_cancel_button"),
         ) {
-          Text(if (language == AppLanguage.TH) "ยกเลิก" else "Cancel")
+          Text(if (language == AppLanguage.ES) "ยกเลิก" else "Cancel")
         }
         Button(
           onClick = {
@@ -597,7 +597,7 @@ fun CustomBuildEditorSheet(
           Icon(Icons.Default.Save, contentDescription = null)
           Spacer(modifier = Modifier.width(6.dp))
           Text(
-            text = if (language == AppLanguage.TH) "บันทึกเซ็ต" else "Save Build",
+            text = if (language == AppLanguage.ES) "บันทึกเซ็ต" else "Save Build",
             fontWeight = FontWeight.Bold,
           )
         }
@@ -608,7 +608,7 @@ fun CustomBuildEditorSheet(
 
   if (showChampPicker) {
     ChampionPickerBottomSheet(
-      title = if (language == AppLanguage.TH) "เลือกแชมเปี้ยนสำหรับเซ็ตนี้" else "Select Champion",
+      title = if (language == AppLanguage.ES) "เลือกแชมเปี้ยนสำหรับเซ็ตนี้" else "Select Champion",
       champions = allChampions,
       selectedIds = setOf(selectedChampionId),
       language = language,
@@ -624,7 +624,7 @@ fun CustomBuildEditorSheet(
   when (val target = activeSlotTarget) {
     EditorSlotTarget.Starter -> {
       ItemPickerBottomSheet(
-        title = if (language == AppLanguage.TH) "เลือกไอเทมเริ่มต้น" else "Select Starter Item",
+        title = if (language == AppLanguage.ES) "เลือกไอเทมเริ่มต้น" else "Select Starter Item",
         items = allItemsList,
         initialCategory = ItemCategory.STARTER,
         selectedIds = setOf(starterId),
@@ -639,7 +639,7 @@ fun CustomBuildEditorSheet(
 
     is EditorSlotTarget.CoreSlot -> {
       ItemPickerBottomSheet(
-        title = if (language == AppLanguage.TH) "เลือกไอเทมหลัก (Core / Counter)" else "Select Core Item",
+        title = if (language == AppLanguage.ES) "เลือกไอเทมหลัก (Core / Counter)" else "Select Core Item",
         items = allItemsList.filter { it.category != ItemCategory.BOOTS && it.category != ItemCategory.STARTER },
         initialCategory = null,
         selectedIds = coreIds.toSet(),
@@ -659,7 +659,7 @@ fun CustomBuildEditorSheet(
 
     EditorSlotTarget.Boots -> {
       ItemPickerBottomSheet(
-        title = if (language == AppLanguage.TH) "เลือกรองเท้า" else "Select Boots",
+        title = if (language == AppLanguage.ES) "เลือกรองเท้า" else "Select Boots",
         items = allItemsList.filter { it.category == ItemCategory.BOOTS },
         initialCategory = ItemCategory.BOOTS,
         selectedIds = setOf(bootsId),
@@ -674,7 +674,7 @@ fun CustomBuildEditorSheet(
 
     EditorSlotTarget.Enchant -> {
       ItemPickerBottomSheet(
-        title = if (language == AppLanguage.TH) "เลือกไอเทมกดใช้ (Active)" else "Select Active Item",
+        title = if (language == AppLanguage.ES) "เลือกไอเทมกดใช้ (Active)" else "Select Active Item",
         items = allItemsList.filter { it.category == ItemCategory.ENCHANTMENT },
         initialCategory = ItemCategory.ENCHANTMENT,
         selectedIds = setOf(enchantId),
@@ -689,7 +689,7 @@ fun CustomBuildEditorSheet(
 
     EditorSlotTarget.Keystone -> {
       RunePickerBottomSheet(
-        title = if (language == AppLanguage.TH) "เลือก Keystone รูนหลัก" else "Select Keystone",
+        title = if (language == AppLanguage.ES) "เลือก Keystone รูนหลัก" else "Select Keystone",
         runes = allRunesList,
         keystonesOnly = true,
         selectedIds = setOf(keystoneId),
@@ -710,9 +710,9 @@ fun CustomBuildEditorSheet(
         if (!isSecondarySlot) "MINOR_${(target.index + 1).coerceIn(1, 3)}" else null
       val pickerTitle =
         if (isSecondarySlot) {
-          if (language == AppLanguage.TH) "เลือกรูนรอง 2 (1 ช่อง ต่างสาย)" else "Select Secondary Rune (1 Slot)"
+          if (language == AppLanguage.ES) "เลือกรูนรอง 2 (1 ช่อง ต่างสาย)" else "Select Secondary Rune (1 Slot)"
         } else {
-          if (language == AppLanguage.TH) "เลือกรูนรอง 1 ช่อง ${target.index + 1}" else "Select Primary Minor Slot ${target.index + 1}"
+          if (language == AppLanguage.ES) "เลือกรูนรอง 1 ช่อง ${target.index + 1}" else "Select Primary Minor Slot ${target.index + 1}"
         }
       RunePickerBottomSheet(
         title = pickerTitle,
@@ -763,7 +763,7 @@ fun CustomBuildEditorSheet(
 
     is EditorSlotTarget.SpellSlot -> {
       SpellPickerBottomSheet(
-        title = if (language == AppLanguage.TH) "เลือก Summoner Spell" else "Select Summoner Spell",
+        title = if (language == AppLanguage.ES) "เลือก Summoner Spell" else "Select Summoner Spell",
         spells = allSpellsList,
         selectedIds = spellIds.toSet(),
         language = language,

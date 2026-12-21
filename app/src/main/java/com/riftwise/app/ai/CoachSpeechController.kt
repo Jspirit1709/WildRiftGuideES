@@ -130,7 +130,7 @@ class CoachSpeechController(private val context: Context) {
                         activeMessageId = null,
                         isSpeaking = false,
                         errorMessage =
-                          if (initialLanguage == AppLanguage.TH) {
+                          if (initialLanguage == AppLanguage.ES) {
                             "ไม่สามารถเล่นเสียงอ่านบนอุปกรณ์ได้ (รหัส $errorCode)"
                           } else {
                             "Device speech playback error ($errorCode)"
@@ -155,7 +155,7 @@ class CoachSpeechController(private val context: Context) {
                 isSpeaking = false,
                 activeMessageId = null,
                 errorMessage =
-                  if (initialLanguage == AppLanguage.TH) {
+                  if (initialLanguage == AppLanguage.ES) {
                     "อุปกรณ์นี้ยังไม่พร้อมใช้งานเสียงอ่าน (Text-to-Speech)"
                   } else {
                     "Text-to-Speech engine is unavailable on this device."
@@ -186,14 +186,14 @@ class CoachSpeechController(private val context: Context) {
     language: AppLanguage,
   ) {
     val targetLocale =
-      if (language == AppLanguage.TH) Locale.Builder().setLanguage("th").setRegion("TH").build()
+      if (language == AppLanguage.ES) Locale.Builder().setLanguage("es").setRegion("ES").build()
       else Locale.US
     val langResult = engine.setLanguage(targetLocale)
     if (langResult == TextToSpeech.LANG_MISSING_DATA || langResult == TextToSpeech.LANG_NOT_SUPPORTED) {
-      // Fall back to default locale or US English if Thai voice pack is absent on emulator
+      // Fall back to default locale or US English if Spanish voice pack is absent on emulator
       engine.setLanguage(Locale.US)
     }
-    engine.setSpeechRate(if (language == AppLanguage.TH) 1.05f else 1.0f)
+    engine.setSpeechRate(if (language == AppLanguage.ES) 1.0f else 1.0f)
     _state.update {
       it.copy(activeMessageId = messageId, isSpeaking = true, errorMessage = null)
     }

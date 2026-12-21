@@ -215,7 +215,7 @@ fun MiniWindowTutorialOverlay(
               Column {
                 Text(
                   text =
-                    if (language == AppLanguage.TH) "คู่มือ Mini-Window Mode"
+                    if (language == AppLanguage.ES) "คู่มือ Mini-Window Mode"
                     else "Mini-Window Mode Guide",
                   style = MaterialTheme.typography.labelLarge,
                   fontWeight = FontWeight.Bold,
@@ -235,7 +235,7 @@ fun MiniWindowTutorialOverlay(
             ) {
               Icon(
                 imageVector = Icons.Default.Close,
-                contentDescription = if (language == AppLanguage.TH) "ปิดคู่มือ" else "Close tutorial",
+                contentDescription = if (language == AppLanguage.ES) "ปิดคู่มือ" else "Close tutorial",
                 tint = palette.textSecondary,
               )
             }
@@ -260,14 +260,14 @@ fun MiniWindowTutorialOverlay(
                 .verticalScroll(rememberScrollState()),
           ) {
             Text(
-              text = if (language == AppLanguage.TH) step.titleTh else step.titleEn,
+              text = if (language == AppLanguage.ES) step.titleTh else step.titleEn,
               style = MaterialTheme.typography.titleMedium,
               fontWeight = FontWeight.Bold,
               color = palette.textPrimary,
             )
             Spacer(modifier = Modifier.height(3.dp))
             Text(
-              text = if (language == AppLanguage.TH) step.subtitleTh else step.subtitleEn,
+              text = if (language == AppLanguage.ES) step.subtitleTh else step.subtitleEn,
               style = MaterialTheme.typography.bodySmall,
               color = palette.textSecondary,
             )
@@ -303,7 +303,7 @@ fun MiniWindowTutorialOverlay(
                       )
                       Text(
                         text =
-                          if (language == AppLanguage.TH) "Minimap & ปุ่มสกิลโล่ง"
+                          if (language == AppLanguage.ES) "Minimap & ปุ่มสกิลโล่ง"
                           else "Minimap & controls clear",
                         style = MaterialTheme.typography.labelSmall,
                         color = AdvantageEmerald,
@@ -328,7 +328,7 @@ fun MiniWindowTutorialOverlay(
                       )
                       Text(
                         text =
-                          if (language == AppLanguage.TH) "ลอยมุมจอ / Split"
+                          if (language == AppLanguage.ES) "ลอยมุมจอ / Split"
                           else "Floating / Split",
                         style = MaterialTheme.typography.labelSmall,
                         color = palette.secondary,
@@ -341,7 +341,7 @@ fun MiniWindowTutorialOverlay(
 
             Spacer(modifier = Modifier.height(8.dp))
 
-            val bullets = if (language == AppLanguage.TH) step.bulletsTh else step.bulletsEn
+            val bullets = if (language == AppLanguage.ES) step.bulletsTh else step.bulletsEn
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
               bullets.forEachIndexed { idx, line ->
                 Surface(
@@ -389,7 +389,7 @@ fun MiniWindowTutorialOverlay(
               modifier = Modifier.fillMaxWidth(),
             ) {
               Text(
-                text = if (language == AppLanguage.TH) step.tipTh else step.tipEn,
+                text = if (language == AppLanguage.ES) step.tipTh else step.tipEn,
                 style = MaterialTheme.typography.labelMedium,
                 color = palette.onSecondaryContainer,
                 modifier = Modifier.padding(horizontal = 10.dp, vertical = 7.dp),
@@ -410,7 +410,7 @@ fun MiniWindowTutorialOverlay(
               modifier = Modifier.minimumInteractiveComponentSize().testTag("mini_tutorial_skip"),
             ) {
               Text(
-                text = if (language == AppLanguage.TH) "ข้าม" else "Skip",
+                text = if (language == AppLanguage.ES) "ข้าม" else "Skip",
                 color = palette.textMuted,
               )
             }
@@ -427,7 +427,7 @@ fun MiniWindowTutorialOverlay(
                     Modifier.minimumInteractiveComponentSize().testTag("mini_tutorial_prev"),
                 ) {
                   Text(
-                    text = if (language == AppLanguage.TH) "ย้อนกลับ" else "Back",
+                    text = if (language == AppLanguage.ES) "ย้อนกลับ" else "Back",
                     color = palette.textPrimary,
                   )
                 }
@@ -445,7 +445,7 @@ fun MiniWindowTutorialOverlay(
                     Modifier.minimumInteractiveComponentSize().testTag("mini_tutorial_next"),
                 ) {
                   Text(
-                    text = if (language == AppLanguage.TH) "ถัดไป" else "Next",
+                    text = if (language == AppLanguage.ES) "ถัดไป" else "Next",
                     fontWeight = FontWeight.Bold,
                   )
                 }
@@ -467,7 +467,7 @@ fun MiniWindowTutorialOverlay(
                   )
                   Spacer(modifier = Modifier.width(6.dp))
                   Text(
-                    text = if (language == AppLanguage.TH) "เริ่มใช้งานเลย" else "Got it",
+                    text = if (language == AppLanguage.ES) "เริ่มใช้งานเลย" else "Got it",
                     fontWeight = FontWeight.Bold,
                   )
                 }

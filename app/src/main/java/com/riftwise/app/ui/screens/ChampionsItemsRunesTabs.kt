@@ -67,7 +67,7 @@ fun ChampionsItemsCatalogTab(
         onValueChange = onSearchChange,
         modifier = Modifier.fillMaxWidth().testTag("items_search_input"),
         placeholder = {
-          Text(if (language == AppLanguage.TH) "ค้นหาไอเทม Wild Rift..." else "Search Wild Rift items...")
+          Text(if (language == AppLanguage.ES) "Buscar objetos de Wild Rift..." else "Search Wild Rift items...")
         },
         leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
         singleLine = true,
@@ -79,14 +79,14 @@ fun ChampionsItemsCatalogTab(
           FilterChip(
             selected = selectedCategory == null,
             onClick = { onSelectCategory(null) },
-            label = { Text(if (language == AppLanguage.TH) "ทั้งหมด" else "All") },
+            label = { Text(if (language == AppLanguage.ES) "ทั้งหมด" else "All") },
           )
         }
         items(ItemCategory.entries, key = { it.name }) { cat ->
           FilterChip(
             selected = selectedCategory == cat,
             onClick = { onSelectCategory(if (selectedCategory == cat) null else cat) },
-            label = { Text(if (language == AppLanguage.TH) cat.labelTh else cat.labelEn) },
+            label = { Text(if (language == AppLanguage.ES) cat.labelES else cat.labelEn) },
           )
         }
       }
@@ -188,7 +188,7 @@ fun ChampionsRunesCatalogTab(
         onValueChange = onSearchChange,
         modifier = Modifier.fillMaxWidth().testTag("runes_search_input"),
         placeholder = {
-          Text(if (language == AppLanguage.TH) "ค้นหารูน Wild Rift..." else "Search Wild Rift runes...")
+          Text(if (language == AppLanguage.ES) "ค้นหารูน Wild Rift..." else "Search Wild Rift runes...")
         },
         leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
         singleLine = true,
@@ -201,7 +201,7 @@ fun ChampionsRunesCatalogTab(
           FilterChip(
             selected = selectedTree == null,
             onClick = { onSelectTree(null) },
-            label = { Text(if (language == AppLanguage.TH) "ทุกสาย" else "All Trees") },
+            label = { Text(if (language == AppLanguage.ES) "ทุกสาย" else "All Trees") },
           )
         }
         items(trees, key = { it }) { tree ->

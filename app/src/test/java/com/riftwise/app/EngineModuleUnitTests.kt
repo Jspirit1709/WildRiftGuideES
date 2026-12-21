@@ -474,7 +474,7 @@ class EngineModuleUnitTests {
         nameEn = "Ambessa",
         nameTh = "Ambessa",
         titleEn = "Matriarch of War",
-        titleTh = "แม่ทัพแห่งสงคราม",
+        titleTh = "Matriarca de la guerra",
         roles = listOf(ChampionRole.FIGHTER),
         lanes = listOf(Lane.BARON),
         damageType = DamageType.AD,
@@ -489,11 +489,11 @@ class EngineModuleUnitTests {
         ccRating = 6,
         mobilityRating = 9,
         sustainRating = 6,
-        abilities = listOf(AbilityInfo("R", "Public Execution", "Public Execution", "Dive slam", "พุ่งทุ่ม", "75s")),
+        abilities = listOf(AbilityInfo("R", "Public Execution", "Public Execution", "Dive slam", "Golpe de inmersión", "75s")),
         strengthsEn = listOf("High dash mobility"),
-        strengthsTh = listOf("พุ่งต่อเนื่อง"),
+        strengthsTh = listOf("Movilidad de salto constante"),
         weaknessesEn = listOf("Weak to hard CC"),
-        weaknessesTh = listOf("แพ้ CC ล็อก"),
+        weaknessesTh = listOf("Débil contra CC en cadena"),
         threatTags = listOf(ThreatTag.ASSASSIN_DIVE, ThreatTag.HIGH_AD_DPS),
         starterItemId = "long_sword",
         coreItemIds = listOf("eclipse", "black_cleaver", "deaths_dance"),
@@ -506,11 +506,11 @@ class EngineModuleUnitTests {
         counterChampionIds = listOf("rammus"),
         favorableAgainstIds = listOf("lux"),
         earlyPlanEn = "Dash in on cooldowns.",
-        earlyPlanTh = "พุ่งเทรดช่วงสกิลพร้อม",
+        earlyPlanTh = "Inicia saltos cuando los skills están listos",
         midPlanEn = "Flank carries.",
-        midPlanTh = "อ้อมหลังล้วงแครี่",
+        midPlanTh = "Rodea por atrás y asesina a los carries",
         latePlanEn = "Wait for CC.",
-        latePlanTh = "รอศัตรูใช้ CC",
+        latePlanTh = "Espera a que el enemigo use su CC",
         patchVersion = "7.4a",
         lastUpdated = "2026-12-01",
         sourceType = DataSourceType.CUSTOM_USER_PACK,
@@ -538,13 +538,13 @@ class EngineModuleUnitTests {
   }
 
   @Test
-  fun `GeminiCoachService classifies quota limits for model fallback and Thai guidance`() {
+  fun `GeminiCoachService classifies quota limits for model fallback and Spanish guidance`() {
     val quotaEx = RuntimeException("429 RESOURCE_EXHAUSTED: Quota exceeded for metric limit")
     assertEquals(CoachErrorKind.QUOTA_LIMIT, GeminiCoachService.classifyError(quotaEx))
     assertTrue(GeminiCoachService.shouldFallbackToSecondaryModel(quotaEx))
 
-    val thMsg = GeminiCoachService.buildDetailedErrorMessage(quotaEx, AppLanguage.TH)
-    assertTrue("Expected Thai quota message, got: $thMsg", thMsg.contains("โควตา") && thMsg.contains("คู่มือโค้ชออฟไลน์"))
+    val thMsg = GeminiCoachService.buildDetailedErrorMessage(quotaEx, AppLanguage.ES)
+    assertTrue("Expected Spanish quota message, got: $thMsg", thMsg.contains("cuota") && thMsg.contains("guía del coach offline"))
 
     val appCheckEx = RuntimeException("403 App Check token rejected")
     assertEquals(CoachErrorKind.APP_CHECK, GeminiCoachService.classifyError(appCheckEx))
@@ -552,9 +552,9 @@ class EngineModuleUnitTests {
 
     val endOfInputEx = org.json.JSONException("End of input at character 0 of ")
     assertTrue(GeminiCoachService.shouldFallbackToSecondaryModel(endOfInputEx))
-    val endOfInputMsg = GeminiCoachService.buildDetailedErrorMessage(endOfInputEx, AppLanguage.TH)
+    val endOfInputMsg = GeminiCoachService.buildDetailedErrorMessage(endOfInputEx, AppLanguage.ES)
     assertFalse("Should not contain App Check: $endOfInputMsg", endOfInputMsg.contains("App Check"))
-    assertTrue("Should guide user on empty/processing: $endOfInputMsg", endOfInputMsg.contains("คู่มือโค้ชออฟไลน์"))
+    assertTrue("Should guide user on empty/processing: $endOfInputMsg", endOfInputMsg.contains("guía del coach offline"))
 
     val unsupportedVisionEx = UnsupportedOperationException("Nemotron does not support Vision JSON")
     assertTrue(GeminiCoachService.shouldFallbackToSecondaryModel(unsupportedVisionEx))
@@ -682,14 +682,14 @@ class EngineModuleUnitTests {
 
   @Test
   fun `ExternalAiProvidersClient parses OpenAI SSE deltas AI Studio JSON and code fences`() {
-    val openAiChunk = """{"choices":[{"delta":{"content":"ออก Stasis ก่อน"}}]}"""
+    val openAiChunk = """{"choices":[{"delta":{"content":"Usa Stasis primero"}}]}"""
     assertEquals(
-      "ออก Stasis ก่อน",
+      "Usa Stasis primero",
       ExternalAiProvidersClient.extractOpenAiDeltaText(openAiChunk, AiProviderId.GROQ, 200),
     )
 
-    val aiStudioChunk = """{"candidates":[{"content":{"parts":[{"text":"คุมเวฟ Lv 1–3"}]}}]}"""
-    assertEquals("คุมเวฟ Lv 1–3", ExternalAiProvidersClient.extractAiStudioText(aiStudioChunk))
+    val aiStudioChunk = """{"candidates":[{"content":{"parts":[{"text":"Controla la oleada Lv 1–3"}]}}]}"""
+    assertEquals("Controla la oleada Lv 1–3", ExternalAiProvidersClient.extractAiStudioText(aiStudioChunk))
 
     val fenced = "```json\n{\"screenPhase\":\"CHAMP_SELECT\"}\n```"
     assertEquals("{\"screenPhase\":\"CHAMP_SELECT\"}", ExternalAiProvidersClient.stripCodeFence(fenced))
@@ -810,7 +810,7 @@ class EngineModuleUnitTests {
           lane = Lane.DRAGON,
           enemies = listOf(champMap.getValue("soraka")),
           patchVersion = "7.3f",
-          language = AppLanguage.TH,
+          language = AppLanguage.ES,
           playerMemorySummary = memory,
         )
     assertTrue(prompt.contains("Player History & Habits"))
@@ -1084,14 +1084,14 @@ class EngineModuleUnitTests {
             "version": "7.3g",
             "releaseDate": "2026-11-26",
             "headlineEn": "Update",
-            "headlineTh": "อัปเดต",
+            "headlineTh": "Actualización",
             "summaryEn": "Summary",
-            "summaryTh": "สรุป",
+            "summaryTh": "Resumen",
             "sourceLabel": "OTA",
             "isActive": true,
             "changes": [
-              {"targetName": "Ahri", "changeType": "CHANGE", "detailEn": "Adjusted", "detailTh": "ปรับ"},
-              {"targetName": "Lux", "changeType": "buff", "detailEn": "Buffed", "detailTh": "บัฟ"}
+              {"targetName": "Ahri", "changeType": "CHANGE", "detailEn": "Adjusted", "detailTh": "Ajustado"},
+              {"targetName": "Lux", "changeType": "buff", "detailEn": "Buffed", "detailTh": "Potenciado"}
             ]
           }
         ]
@@ -1127,7 +1127,7 @@ class EngineModuleUnitTests {
               {
                 "slot": "Q",
                 "cooldownNote": "5.5s",
-                "summaryTh": "ลดคูลดาวน์ Q ลง 1 วินาที"
+                "summaryTh": "Cooldown de Q reducido en 1 segundo"
               }
             ]
           }
@@ -1158,7 +1158,7 @@ class EngineModuleUnitTests {
     assertEquals("7.3g", updatedAhri.patchVersion)
     val qSkill = updatedAhri.abilities.first { it.slot.equals("Q", ignoreCase = true) }
     assertEquals("5.5s", qSkill.cooldownNote)
-    assertEquals("ลดคูลดาวน์ Q ลง 1 วินาที", qSkill.summaryTh)
+    assertEquals("Cooldown de Q reducido en 1 segundo", qSkill.summaryTh)
     assertEquals(5, updatedAhri.abilities.size)
 
     val updatedItem = merged.payload.items.single { it.id == "statikk_shiv" }
@@ -1365,7 +1365,7 @@ class EngineModuleUnitTests {
       )
 
     assertTrue(report.teamNeedPicks.isNotEmpty())
-    assertTrue(report.teamNeedPicks.any { it.reasonTh.contains("เติมจุดขาด") })
+    assertTrue(report.teamNeedPicks.any { it.reasonTh.contains("rellena el hueco") })
     assertTrue(report.laneCounterPicks.isNotEmpty())
     assertTrue(report.laneCounterPicks.all { it.counters.isNotEmpty() })
   }
@@ -1434,7 +1434,7 @@ class EngineModuleUnitTests {
         lane = Lane.DRAGON,
         enemies = listOf(zed),
         patchVersion = "7.3f",
-        language = AppLanguage.TH,
+        language = AppLanguage.ES,
       )
     assertTrue(prompt.contains("Grounded Champion Fact Sheet"))
     assertTrue(prompt.contains("Watch Out (Hard Counters)"))

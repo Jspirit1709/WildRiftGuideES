@@ -21,10 +21,10 @@ import kotlinx.coroutines.flow.flow
 import kotlinx.coroutines.withTimeout
 
 private const val TAG = "GeminiCoachService"
-private const val MAX_MEMORY_CACHE_ENTRIES = 25
-private const val MAX_DB_CACHE_ENTRIES = 250
-private const val CACHE_TTL_MS = 14L * 24L * 60L * 60L * 1000L
-private const val MODEL_COOLDOWN_MS = 60_000L
+private const val MAX_MEMORY_CACHE_ENTRIES = 1000
+private const val MAX_DB_CACHE_ENTRIES = 10000
+private const val CACHE_TTL_MS = 30L * 24L * 60L * 60L * 1000L
+private const val MODEL_COOLDOWN_MS = 30_000L
 
 
 sealed class CoachStreamEvent {
@@ -166,44 +166,44 @@ internal object CoachPromptAndErrorUtils {
       val raw = e.localizedMessage ?: e.message ?: e::class.simpleName.orEmpty()
       return when (classifyError(e)) {
         CoachErrorKind.APP_CHECK ->
-          if (language == AppLanguage.TH) {
-            "การยืนยันสิทธิ์ความปลอดภัยไม่ผ่าน ($raw) กรุณาตรวจสอบการเชื่อมต่อ หรือใช้ Key ฟรีภายนอก (Groq / OpenRouter / AI Studio)"
+          if (language == AppLanguage.ES) {
+            "Falló la verificación de seguridad ($raw). Comprueba tu conexión o usa una clave gratuita externa (Groq / OpenRouter / AI Studio)"
           } else {
             "Security attestation failed ($raw). Please check your connection or use an external free key (Groq/OpenRouter/AI Studio)."
           }
         CoachErrorKind.CONTENT_BLOCKED ->
-          if (language == AppLanguage.TH) {
-            "เนื้อหาถูกระงับโดยตัวกรองความปลอดภัยของโมเดล AI ($raw) กรุณาลองสแกนภาพที่ชัดเจนขึ้น หรือสลับไปใช้โมเดลอื่น"
+          if (language == AppLanguage.ES) {
+            "El contenido fue bloqueado por el filtro de seguridad del modelo de IA ($raw). Prueba con una imagen más clara o cambia a otro modelo"
           } else {
             "Content was filtered by AI safety guidelines ($raw). Try a clearer image or switch to another model."
           }
         CoachErrorKind.UNKNOWN, CoachErrorKind.OTHER ->
-          if (language == AppLanguage.TH) {
-            "โมเดล AI ไม่สามารถประมวลผลหรือส่งข้อมูลกลับมาว่างเปล่า ($raw) กรุณาลองสลับโมเดล AI (แนะนำ Gemini 3.5 Flash-Lite / Groq) หรือใช้ 'คู่มือโค้ชออฟไลน์' ได้ทันที"
+          if (language == AppLanguage.ES) {
+            "El modelo de IA no pudo procesar o devolvió una respuesta vacía ($raw). Prueba a cambiar de modelo de IA (se recomienda Gemini 3.5 Flash-Lite / Groq) o usa la 'Guía de coach offline' de inmediato"
           } else {
             "The AI model could not process or returned an empty response ($raw). Try switching models (e.g. Gemini 3.5 Flash-Lite / Groq) or use the Offline Playbook."
           }
         CoachErrorKind.INVALID_KEY ->
-          if (language == AppLanguage.TH) {
-            "API Key ที่บันทึกไว้ไม่ถูกต้องหรือหมดสิทธิ์ใช้งาน ($raw) กรุณาตรวจสอบ Key ในหน้าตั้งค่า Key ฟรี"
+          if (language == AppLanguage.ES) {
+            "La API Key guardada no es válida o ha caducado ($raw). Verifica la clave en la página de ajustes de clave gratuita"
           } else {
             "The saved external API key was rejected ($raw). Please verify or replace your key."
           }
         CoachErrorKind.QUOTA_LIMIT ->
-          if (language == AppLanguage.TH) {
-            "โควตาโมเดลนี้เต็มชั่วคราว (ช่วงพีค / Rate Limit) กดสลับไปโมเดลอื่นด้านล่าง, ใส่ Key ฟรีเพิ่มเติม, หรือใช้ 'คู่มือโค้ชออฟไลน์' ได้ทันที ($raw)"
+          if (language == AppLanguage.ES) {
+            "La cuota de este modelo está llena temporalmente (hora punta / límite de velocidad). Pulsa para cambiar a otro modelo abajo, añade una clave gratuita adicional o usa la 'Guía de coach offline' de inmediato ($raw)"
           } else {
             "This model hit a temporary rate/quota limit. Switch to another free model below, add a free API key, or open the Offline Playbook. ($raw)"
           }
         CoachErrorKind.NETWORK ->
-          if (language == AppLanguage.TH) {
-            "ไม่สามารถเชื่อมต่อเครือข่ายได้ ($raw) กรุณาตรวจสอบอินเทอร์เน็ต หรือใช้ 'คู่มือโค้ชออฟไลน์'"
+          if (language == AppLanguage.ES) {
+            "No se pudo conectar a la red ($raw). Comprueba tu conexión a internet o usa la 'Guía de coach offline'"
           } else {
             "Network connection error ($raw). Check your internet connection or use Offline Playbook."
           }
         CoachErrorKind.UNKNOWN, CoachErrorKind.OTHER ->
-          if (language == AppLanguage.TH) {
-            "เชื่อมต่อ AI Coach ไม่สำเร็จ: $raw"
+          if (language == AppLanguage.ES) {
+            "Error al conectar con AI Coach: $raw"
           } else {
             "AI Coach error: $raw"
           }
@@ -221,8 +221,8 @@ internal object CoachPromptAndErrorUtils {
     playerMemorySummary: String = "",
   ): String {
     val langInstruction =
-      if (language == AppLanguage.TH) {
-        "Respond strictly in clear, concise, practical Thai gaming language (use English champion/item names like Stasis, QSS, Anti-Heal where Thai players naturally use them)."
+      if (language == AppLanguage.ES) {
+        "Respond strictly in clear, concise, practical Spanish gaming language (use English champion/item names like Stasis, QSS, Anti-Heal as players naturally do)."
       } else {
         "Respond strictly in clear, concise, practical English."
       }

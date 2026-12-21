@@ -39,7 +39,7 @@ internal object TeamSynergyEngine {
 
           var score = 70
           var tagEn = "Balanced Comp"
-          var tagTh = "คอมโบสมดุลทีม"
+          var tagTh = "Composición equilibrada"
           var seqLabel = "${cand.nameEn} CC → ${champion.nameEn} Burst"
           var reasonEn = ""
           var reasonTh = ""
@@ -63,10 +63,10 @@ internal object TeamSynergyEngine {
               score += 18
               if (cand.ccRating >= 7) {
                 tagEn = "CC Peel & Setup"
-                tagTh = "แทงค์ล็อกให้ยิงฟรี"
+                tagTh = "Tank con CC para fijar objetivos"
                 seqLabel = "${cand.nameEn} CC → ${champion.nameEn} DPS"
                 reasonEn = "${cand.nameEn} absorbs frontline threat and locks targets in place so ${champion.nameEn} deals safe sustained DPS."
-                reasonTh = "${cand.nameTh} รับดาเมจและล็อกเป้าให้อยู่กับที่ เปิดทางให้ ${champion.nameTh} ยืนยิงต่อเนื่องสบาย"
+                reasonTh = "${cand.nameTh} absorbe la amenaza del frente y fija los objetivos para que ${champion.nameTh} inflija DPS sostenido con seguridad."
               } else {
                 tagEn = "Enchanter Peel & Buff"
                 tagTh = "ซัพพอร์ตบัฟ+กันล้วง"

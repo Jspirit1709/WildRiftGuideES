@@ -84,17 +84,17 @@ class SmartItemEngine {
           ItemRecommendationEntry(
             item = antiTankItem,
             priorityLabelEn = "Anti-Tank Core",
-            priorityLabelTh = "เจาะเกราะ/ละลายแทงค์",
+            priorityLabelTh = "Perforar armadura/Fundir tanques",
             isAdapted = antiTankItem.id !in laneLoadout.coreItemIds,
             replacedStandardItemName = null,
             reasonEn = "Enemy frontline ($names) stacks high HP and resistances. Percentage-HP or penetration prevents your damage from stalling.",
-            reasonTh = "แนวหน้าศัตรู ($names) เลือดและเกราะหนา ต้องใช้ดาเมจ % เลือดหรือเจาะเกราะเพื่อไม่ให้ดาเมจตันกลางเกม",
+            reasonTh = "El frente enemigo ($names) acumula mucha vida y resistencias. El daño porcentual de vida o la penetración evitan que tu daño se estanque a mitad de partida.",
             targetThreatEn = "Tank Frontline: $names",
-            targetThreatTh = "ละลายแทงค์: $names",
+            targetThreatTh = "Fundir tanques: $names",
             buyTimingEn = "2nd or 3rd Item before major Dragon/Baron fights",
-            buyTimingTh = "ออกเป็นชิ้นที่ 2-3 ก่อนไฟต์ชิงมังกร/บารอนใหญ่",
+            buyTimingTh = "Compra como 2º o 3er objeto antes de las peleas grandes de Dragón/Barón",
             tacticalBenefitEn = "Breaks through Heartsteel/Amaranth stacking so you win front-to-back fights.",
-            tacticalBenefitTh = "เจาะทะลุ Heartsteel และ Amaranth ช่วยให้ทีมชนะไฟต์ปะทะตรงหน้า",
+            tacticalBenefitTh = "Atraviesa la acumulación de Heartsteel y Amaranth para que ganes las peleas de frente a fondo.",
           )
         )
       }
@@ -120,17 +120,17 @@ class SmartItemEngine {
           ItemRecommendationEntry(
             item = antiApItem,
             priorityLabelEn = "Anti-AP Defense",
-            priorityLabelTh = "กันเบิร์สเวท",
+            priorityLabelTh = "Defensa anti-burst AP",
             isAdapted = antiApItem.id !in laneLoadout.coreItemIds,
             replacedStandardItemName = null,
             reasonEn = "High enemy AP burst ($names) threatens one-shot combos without Magic Resist or spell-shield protection.",
-            reasonTh = "ฝั่งศัตรูมีเบิร์สเวทแรง ($names) เสี่ยงโดนคอมโบชุดเดียวหายหากไม่มีต้านเวทหรือโล่กันสกิล",
+            reasonTh = "El burst AP enemigo ($names) amenaza combos de un solo golpe si no tienes resistencia mágica o escudo contra hechizos.",
             targetThreatEn = "AP Burst: $names",
-            targetThreatTh = "กันเบิร์สเวท: $names",
+            targetThreatTh = "Anti-burst AP: $names",
             buyTimingEn = "2nd or 3rd Item as AP carries hit 2-item spike",
-            buyTimingTh = "ออกช่วงชิ้นที่ 2-3 เมื่อเมจศัตรูเริ่มมีดาเมจ",
+            buyTimingTh = "Compra como 2º o 3er objeto cuando los magos enemigos alcanzan su pico de 2 objetos",
             tacticalBenefitEn = "Absorbs magic burst and preserves uptime to counter-attack.",
-            tacticalBenefitTh = "รอดจากชุดเบิร์สเวทและมีโอกาสรอดกลับมาทำดาเมจต่อ",
+            tacticalBenefitTh = "Absorbe el burst mágico y conserva tu presencia para contraatacar.",
           )
         )
       }
@@ -157,17 +157,17 @@ class SmartItemEngine {
           ItemRecommendationEntry(
             item = antiAdItem,
             priorityLabelEn = "Anti-AD / AS",
-            priorityLabelTh = "กัน AD / ตีไว / คริ",
+            priorityLabelTh = "Anti-AD / Velocidad de ataque / Crítico",
             isAdapted = antiAdItem.id !in laneLoadout.coreItemIds,
             replacedStandardItemName = null,
             reasonEn = "Enemy physical DPS/Crit/AS ($names) will shred unarmored targets in sustained fights.",
-            reasonTh = "ศัตรูมีดาเมจกายภาพ/ตีไว/คริสูง ($names) ต้องลดความเร็วโจมตีหรือหน่วงดาเมจกายภาพ",
+            reasonTh = "El DPS físico/Crítico/Velocidad de ataque enemigo ($names) destroza objetivos sin armadura en peleas prolongadas.",
             targetThreatEn = "Physical DPS: $names",
-            targetThreatTh = "แก้ทางกายภาพ/คริ: $names",
+            targetThreatTh = "Contra físico/Crítico: $names",
             buyTimingEn = "3rd or 4th Item before late-game teamfights",
-            buyTimingTh = "ออกเป็นชิ้นที่ 3-4 ก่อนเข้าสู่ทีมไฟต์ท้ายเกม",
+            buyTimingTh = "Compra como 3er o 4to objeto antes de las peleas de equipo de fin de partida",
             tacticalBenefitEn = "Cuts enemy DPS output and prevents instant physical resets.",
-            tacticalBenefitTh = "ลดดาเมจต่อเนื่องของแครี่และไฟต์เตอร์ฝั่งศัตรูอย่างชัดเจน",
+            tacticalBenefitTh = "Reduce el daño continuo de los carries y luchadores enemigos de forma notable.",
           )
         )
       }
@@ -197,24 +197,24 @@ class SmartItemEngine {
       if (rushIsAdapted && urgentFirst != null) {
         urgentFirst.copy(
           priorityLabelEn = "Buy 1st (Adapted)",
-          priorityLabelTh = "ออกชิ้นแรก (ปรับแก้ทาง)",
+          priorityLabelTh = "Comprar 1º (Adaptado)",
           replacedStandardItemName = firstStandard?.nameEn,
           buyTimingEn = "First Full Item (Minute 3–6)",
-          buyTimingTh = "ออกเป็นไอเทมใหญ่ชิ้นแรก (นาที 3–6)",
+          buyTimingTh = "Primer objeto completo (Minutos 3–6)",
         )
       } else {
         ItemRecommendationEntry(
           item = rushItem,
           priorityLabelEn = "Buy 1st (Power Spike)",
-          priorityLabelTh = "ออกชิ้นแรก (Core Spike)",
+          priorityLabelTh = "Comprar 1º (Pico de poder)",
           isAdapted = false,
           replacedStandardItemName = null,
           reasonEn = "${rushItem.nameEn} unlocks ${myChampion.nameEn}'s primary laning and skirmish spike.",
-          reasonTh = "${rushItem.nameTh} คือแกนหลักที่ปลดล็อกเพาเวอร์สไปก์ช่วงต้น-กลางเกมของ ${myChampion.nameTh}",
+          reasonTh = "${rushItem.nameTh} es el núcleo que desbloquea el pico de ${myChampion.nameTh} en la fase de línea y escaramuzas tempranas-medias.",
           targetThreatEn = "General Lane & Mid-Game Tempo",
-          targetThreatTh = "คุมจังหวะเลนและกลางเกม",
+          targetThreatTh = "Control de tempo de línea y fase media",
           buyTimingEn = "First Full Item (Minute 3–6)",
-          buyTimingTh = "ออกเป็นไอเทมใหญ่ชิ้นแรก (นาที 3–6)",
+          buyTimingTh = "Primer objeto completo (Minutos 3–6)",
           tacticalBenefitEn = rushItem.passiveDescEn,
           tacticalBenefitTh = rushItem.passiveDescTh,
         )
@@ -238,15 +238,15 @@ class SmartItemEngine {
           ItemRecommendationEntry(
             item = stdItem,
             priorityLabelEn = "Core #$slotNum",
-            priorityLabelTh = "ไอเทมหลัก #$slotNum",
+            priorityLabelTh = "Objeto principal #$slotNum",
             isAdapted = false,
             replacedStandardItemName = null,
             reasonEn = "Synergizes directly with ${myChampion.nameEn}'s kit and 1st item spike.",
-            reasonTh = "เสริมคอมโบสกิลและพลังต่อเนื่องจากไอเทมชิ้นแรกของ ${myChampion.nameTh}",
+            reasonTh = "Potencia la sinergia del kit y el pico del 1er objeto de ${myChampion.nameTh}.",
             targetThreatEn = "Core Kit Synergy",
-            targetThreatTh = "เสริมพลังหลักของแชมเปี้ยน",
+            targetThreatTh = "Sinergia del kit principal del campeón",
             buyTimingEn = "2nd Full Item (Minute 7–10)",
-            buyTimingTh = "ไอเทมชิ้นที่ 2 (นาที 7–10)",
+            buyTimingTh = "2º objeto completo (Minutos 7–10)",
             tacticalBenefitEn = stdItem.passiveDescEn,
             tacticalBenefitTh = stdItem.passiveDescTh,
           )
@@ -266,7 +266,7 @@ class SmartItemEngine {
         entries.add(
           counterEntry.copy(
             priorityLabelEn = "Adapted #$slotNum",
-            priorityLabelTh = "ปรับแก้ทาง #$slotNum",
+            priorityLabelTh = "Adaptado #$slotNum",
             replacedStandardItemName = replaced?.nameEn,
           )
         )
@@ -282,15 +282,15 @@ class SmartItemEngine {
           ItemRecommendationEntry(
             item = stdItem,
             priorityLabelEn = "Core #$slotNum",
-            priorityLabelTh = "ไอเทมหลัก #$slotNum",
+            priorityLabelTh = "Objeto principal #$slotNum",
             isAdapted = false,
             replacedStandardItemName = null,
             reasonEn = "Completes your late-game scaling profile.",
-            reasonTh = "เติมเต็มพลังช่วงกลาง-ท้ายเกมตามจุดเด่นของแชมเปี้ยน",
+            reasonTh = "Completa tu perfil de escalado de fase media-tardía según las fortalezas del campeón.",
             targetThreatEn = "Late-Game Scaling",
-            targetThreatTh = "เสริมพลังท้ายเกม",
+            targetThreatTh = "Potencia de fase tardía",
             buyTimingEn = "Late-Game Slot #$slotNum",
-            buyTimingTh = "ช่วงท้ายเกม (ชิ้นที่ $slotNum)",
+            buyTimingTh = "Fase tardía (Objeto #$slotNum)",
             tacticalBenefitEn = stdItem.passiveDescEn,
             tacticalBenefitTh = stdItem.passiveDescTh,
           )
@@ -312,9 +312,9 @@ class SmartItemEngine {
       }
     val headlineTh =
       if (swappedIn.isEmpty()) {
-        "บิลด์มาตรฐานเหมาะสมแล้ว เน้นปรับรองเท้าเป็น ${recommendedBoots.item.nameTh} และ ${recommendedEnchant.item.nameTh}"
+        "El build estándar sigue siendo óptimo — enfócate en el momento de ${recommendedBoots.item.nameTh} + ${recommendedEnchant.item.nameTh}."
       } else {
-        "ปรับเพิ่ม ${swappedIn.joinToString { it.nameTh }} จากบิลด์มาตรฐานเพื่อแก้ทางภัยคุกคามศัตรู"
+        "Se incorporaron ${swappedIn.joinToString { it.nameTh }} para contrarrestar las amenazas enemigas."
       }
 
     // 4. Adaptive Runes & Summoner Spells
@@ -329,7 +329,7 @@ class SmartItemEngine {
       } else ""
     val earlyExtraTh =
       if (enemies.any { it.earlyPower >= 9 }) {
-        " ระวังแรงกดดันต้นเกมจาก ${enemies.filter { it.earlyPower >= 9 }.joinToString { it.nameTh }} ช่วงเลเวล 1–5"
+        " Cuidado con los picos tempranos de ${enemies.filter { it.earlyPower >= 9 }.joinToString { it.nameTh }} entre niveles 1–5"
       } else ""
 
     val midExtraEn =
@@ -340,9 +340,9 @@ class SmartItemEngine {
       } else ""
     val midExtraTh =
       if (profile.healingScore >= 34) {
-        " รีบทำไอเทมตัดฮีลให้พร้อมก่อนไฟต์มังกรตัวที่ 2"
+        " Consigue pronto el objeto anti-curación antes de pelear por el 2º Dragón."
       } else if (profile.diveScore >= 35) {
-        " เกาะกลุ่มคุมวิชั่นและขึ้น ${recommendedEnchant.item.nameTh} ก่อนไฟต์กลางเกม"
+        " Agrupa alrededor de la visión y completa ${recommendedEnchant.item.nameTh} antes de las escaramuzas de media partida."
       } else ""
 
     val lateExtraEn =
@@ -351,7 +351,7 @@ class SmartItemEngine {
       } else ""
     val lateExtraTh =
       if (topThreat != null) {
-        " จับตาคูลดาวน์ของ ${topThreat.nameTh} (ภัยคุกคามอันดับ 1) ก่อนตัดสินใจเปิดไฟต์"
+        " Vigila los enfriamientos de ${topThreat.nameTh} (amenaza nº 1) antes de comprometerte."
       } else ""
 
     return SmartBuildRecommendation(

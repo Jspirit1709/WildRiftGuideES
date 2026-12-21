@@ -5,15 +5,15 @@ plugins {
 }
 
 android {
-  namespace = "com.riftwise.app"
+  namespace = "com.wildrift.guide.es"
   compileSdk = 36
 
   defaultConfig {
-    applicationId = "com.riftwise.app"
+    applicationId = "com.wildrift.guide.es"
     minSdk = 26
     targetSdk = 36
-    versionCode = providers.gradleProperty("versionCode").orNull?.toIntOrNull() ?: 11
-    versionName = providers.gradleProperty("versionName").orNull ?: "1.3.5"
+    versionCode = 1
+    versionName = "1.0.0"
   }
 
   signingConfigs {

@@ -150,7 +150,7 @@ fun AiEngineControlStrip(
           )
           if (isInCooldown) {
             Text(
-              text = if (language == AppLanguage.TH) "พักลิมิต" else "Cooldown",
+              text = if (language == AppLanguage.ES) "พักลิมิต" else "Cooldown",
               style = MaterialTheme.typography.labelSmall,
               color = WarningAmber,
               maxLines = 1,
@@ -159,7 +159,7 @@ fun AiEngineControlStrip(
           Icon(
             imageVector = Icons.Default.ArrowDropDown,
             contentDescription =
-              if (language == AppLanguage.TH) "เปลี่ยนโมเดล AI" else "Switch AI Model",
+              if (language == AppLanguage.ES) "เปลี่ยนโมเดล AI" else "Switch AI Model",
             tint = palette.secondary,
             modifier = Modifier.size(arrowIconSize),
           )
@@ -191,7 +191,7 @@ fun AiEngineControlStrip(
           ) {
             Icon(
               imageVector = Icons.Default.Bolt,
-              contentDescription = if (language == AppLanguage.TH) "แคชประหยัดโทเคน" else "Cached responses",
+              contentDescription = if (language == AppLanguage.ES) "แคชประหยัดโทเคน" else "Cached responses",
               tint = if (cacheStats.entryCount > 0) AdvantageEmerald else palette.textSecondary,
               modifier = Modifier.size(pillIconSize),
             )
@@ -235,14 +235,14 @@ fun AiEngineControlStrip(
         ) {
           Icon(
             imageVector = Icons.Default.Key,
-            contentDescription = if (language == AppLanguage.TH) "ตั้งค่า Free API Key" else "Manage Free API Keys",
+            contentDescription = if (language == AppLanguage.ES) "ตั้งค่า Free API Key" else "Manage Free API Keys",
             tint = if (extCount > 0) palette.primaryBright else palette.secondary,
             modifier = Modifier.size(pillIconSize),
           )
           Text(
             text =
               if (extCount > 0) "Key ($extCount)"
-              else if (language == AppLanguage.TH) "+ Key ฟรี"
+              else if (language == AppLanguage.ES) "+ Key ฟรี"
               else "+ Key",
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.Bold,
@@ -301,10 +301,10 @@ fun ModelPickerBottomSheet(
             Text(
               text =
                 if (forVision) {
-                  if (language == AppLanguage.TH) "เลือกโมเดลสำหรับ Live Coach (สแกนภาพ)"
+                  if (language == AppLanguage.ES) "เลือกโมเดลสำหรับ Live Coach (สแกนภาพ)"
                   else "Select Live Coach Vision Model"
                 } else {
-                  if (language == AppLanguage.TH) "เลือกโมเดล AI Coach (สลับได้ทันที)"
+                  if (language == AppLanguage.ES) "เลือกโมเดล AI Coach (สลับได้ทันที)"
                   else "Select AI Coach Model"
                 },
               style = MaterialTheme.typography.titleMedium,
@@ -313,7 +313,7 @@ fun ModelPickerBottomSheet(
             )
             Text(
               text =
-                if (language == AppLanguage.TH) {
+                if (language == AppLanguage.ES) {
                   "เลือก Auto เพื่อสลับโมเดลฟรีอัตโนมัติ หรือดึง/เพิ่มโมเดลจาก API Key ได้อิสระ"
                 } else {
                   "Use Auto for smart fallback, or refresh/add any model ID from your API keys."
@@ -349,7 +349,7 @@ fun ModelPickerBottomSheet(
               Spacer(modifier = Modifier.width(6.dp))
               Text(
                 text =
-                  if (language == AppLanguage.TH) "Keys (${keyStatus.configuredExternalCount}/3)"
+                  if (language == AppLanguage.ES) "Keys (${keyStatus.configuredExternalCount}/3)"
                   else "Keys (${keyStatus.configuredExternalCount}/3)",
                 color = palette.primaryBright,
                 style = MaterialTheme.typography.labelLarge,
@@ -374,7 +374,7 @@ fun ModelPickerBottomSheet(
               Spacer(modifier = Modifier.width(6.dp))
               Text(
                 text =
-                  if (language == AppLanguage.TH) "รีเฟรชโมเดล"
+                  if (language == AppLanguage.ES) "รีเฟรชโมเดล"
                   else "Refresh Models",
                 color = palette.secondary,
                 style = MaterialTheme.typography.labelLarge,
@@ -404,7 +404,7 @@ fun ModelPickerBottomSheet(
             ) {
               Text(
                 text =
-                  if (language == AppLanguage.TH) "เพิ่มชื่อโมเดลเอง (Custom Model ID)"
+                  if (language == AppLanguage.ES) "เพิ่มชื่อโมเดลเอง (Custom Model ID)"
                   else "Add Custom Model ID",
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
@@ -476,7 +476,7 @@ fun ModelPickerBottomSheet(
                 ) {
                   Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                   Spacer(modifier = Modifier.width(4.dp))
-                  Text(if (language == AppLanguage.TH) "เพิ่ม" else "Add")
+                  Text(if (language == AppLanguage.ES) "เพิ่ม" else "Add")
                 }
               }
             }
@@ -500,7 +500,7 @@ fun ModelPickerBottomSheet(
         if (models.isNotEmpty()) {
           item(key = "header_${provider.name}") {
             Text(
-              text = if (language == AppLanguage.TH) provider.labelTh else provider.labelEn,
+              text = if (language == AppLanguage.ES) provider.labelES else provider.labelEn,
               style = MaterialTheme.typography.labelLarge,
               fontWeight = FontWeight.Bold,
               color = if (provider.requiresApiKey) palette.primaryBright else palette.secondary,
@@ -627,12 +627,12 @@ private fun ModelOptionRow(
             }
             if (!hasKey) {
               StatusTagPill(
-                text = if (language == AppLanguage.TH) "ใส่ Key ฟรี" else "Add Key",
+                text = if (language == AppLanguage.ES) "ใส่ Key ฟรี" else "Add Key",
                 color = palette.primaryBright,
               )
             } else if (isCooldown) {
               StatusTagPill(
-                text = if (language == AppLanguage.TH) "พักลิมิต" else "Cooldown",
+                text = if (language == AppLanguage.ES) "พักลิมิต" else "Cooldown",
                 color = WarningAmber,
               )
             }
@@ -653,7 +653,7 @@ private fun ModelOptionRow(
         }
       }
       Text(
-        text = if (language == AppLanguage.TH) spec.descTh else spec.descEn,
+        text = if (language == AppLanguage.ES) spec.descTh else spec.descEn,
         style = MaterialTheme.typography.bodySmall,
         color = palette.textSecondary,
       )
@@ -709,7 +709,7 @@ fun FreeApiKeysBottomSheet(
           Column(modifier = Modifier.weight(1f)) {
             Text(
               text =
-                if (language == AppLanguage.TH) "เพิ่ม Free API Key สำรองช่วงพีค"
+                if (language == AppLanguage.ES) "เพิ่ม Free API Key สำรองช่วงพีค"
                 else "Add Optional Free API Keys",
               style = MaterialTheme.typography.titleMedium,
               fontWeight = FontWeight.Bold,
@@ -717,7 +717,7 @@ fun FreeApiKeysBottomSheet(
             )
             Text(
               text =
-                if (language == AppLanguage.TH) {
+                if (language == AppLanguage.ES) {
                   "เข้ารหัสเก็บเฉพาะบนเครื่องของคุณด้วย Android Keystore • ใช้ร่วมกับ BYOK ฟรีได้ทันที"
                 } else {
                   "Encrypted on-device via Android Keystore. Expands your free quota pool alongside BYOK AI."
@@ -774,19 +774,19 @@ private fun ProviderKeyCard(
   val guideHint =
     when (provider) {
       AiProviderId.GROQ ->
-        if (language == AppLanguage.TH) {
+        if (language == AppLanguage.ES) {
           "สมัครฟรีที่ console.groq.com -> API Keys (ขึ้นต้นด้วย gsk_...) โควตาเร็วมาก"
         } else {
           "Free at console.groq.com -> API Keys (starts with gsk_...). Ultra-fast LPU inference."
         }
       AiProviderId.OPENROUTER ->
-        if (language == AppLanguage.TH) {
+        if (language == AppLanguage.ES) {
           "สมัครฟรีที่ openrouter.ai/keys (ขึ้นต้นด้วย sk-or-...) ใช้กับโมเดล :free ได้ฟรี"
         } else {
           "Free at openrouter.ai/keys (starts with sk-or-...). Works with $0 :free models."
         }
       AiProviderId.GOOGLE_AI_STUDIO ->
-        if (language == AppLanguage.TH) {
+        if (language == AppLanguage.ES) {
           "สร้าง Key ฟรีที่ aistudio.google.com/apikey (ขึ้นต้นด้วย AIza...) รองรับทั้งแชทและ Live Vision"
         } else {
           "Free at aistudio.google.com/apikey (starts with AIza...). Supports Chat + Live Vision."
@@ -813,7 +813,7 @@ private fun ProviderKeyCard(
         horizontalArrangement = Arrangement.SpaceBetween,
       ) {
         Text(
-          text = if (language == AppLanguage.TH) provider.labelTh else provider.labelEn,
+          text = if (language == AppLanguage.ES) provider.labelES else provider.labelEn,
           style = MaterialTheme.typography.titleSmall,
           fontWeight = FontWeight.Bold,
           color = palette.primaryBright,
@@ -822,9 +822,9 @@ private fun ProviderKeyCard(
         StatusTagPill(
           text =
             if (hasSavedKey) {
-              if (language == AppLanguage.TH) "บันทึกแล้ว ($maskedPreview)" else "Saved ($maskedPreview)"
+              if (language == AppLanguage.ES) "บันทึกแล้ว ($maskedPreview)" else "Saved ($maskedPreview)"
             } else {
-              if (language == AppLanguage.TH) "ยังไม่ใส่ Key" else "Not set"
+              if (language == AppLanguage.ES) "ยังไม่ใส่ Key" else "Not set"
             },
           color = if (hasSavedKey) AdvantageEmerald else palette.textSecondary,
         )
@@ -846,9 +846,9 @@ private fun ProviderKeyCard(
           Text(
             text =
               if (hasSavedKey) {
-                if (language == AppLanguage.TH) "วาง Key ใหม่เพื่อเปลี่ยน..." else "Paste new key to replace..."
+                if (language == AppLanguage.ES) "วาง Key ใหม่เพื่อเปลี่ยน..." else "Paste new key to replace..."
               } else {
-                if (language == AppLanguage.TH) "วาง API Key ที่นี่..." else "Paste API Key here..."
+                if (language == AppLanguage.ES) "วาง API Key ที่นี่..." else "Paste API Key here..."
               },
             maxLines = 1,
           )
@@ -894,10 +894,10 @@ private fun ProviderKeyCard(
               strokeWidth = 2.dp,
             )
             Spacer(modifier = Modifier.width(6.dp))
-            Text(if (language == AppLanguage.TH) "กำลังทดสอบ..." else "Testing...")
+            Text(if (language == AppLanguage.ES) "กำลังทดสอบ..." else "Testing...")
           } else {
             Text(
-              text = if (language == AppLanguage.TH) "ทดสอบ & บันทึก Key" else "Test & Save Key",
+              text = if (language == AppLanguage.ES) "ทดสอบ & บันทึก Key" else "Test & Save Key",
               fontWeight = FontWeight.Bold,
             )
           }
@@ -916,12 +916,12 @@ private fun ProviderKeyCard(
           ) {
             Icon(
               imageVector = Icons.Default.DeleteOutline,
-              contentDescription = if (language == AppLanguage.TH) "ลบ Key" else "Clear key",
+              contentDescription = if (language == AppLanguage.ES) "ลบ Key" else "Clear key",
               tint = ThreatCrimson,
               modifier = Modifier.size(btnIconSize),
             )
             Spacer(modifier = Modifier.width(4.dp))
-            Text(if (language == AppLanguage.TH) "ลบ" else "Clear", color = ThreatCrimson)
+            Text(if (language == AppLanguage.ES) "ลบ" else "Clear", color = ThreatCrimson)
           }
         }
       }

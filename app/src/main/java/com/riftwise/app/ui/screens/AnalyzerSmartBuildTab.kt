@@ -121,14 +121,14 @@ fun BuildDiffCard(
     Spacer(modifier = Modifier.height(4.dp))
     Text(
       text =
-        if (lang == AppLanguage.TH) diff.adaptationHeadlineTh else diff.adaptationHeadlineEn,
+        if (lang == AppLanguage.ES) diff.adaptationHeadlineTh else diff.adaptationHeadlineEn,
       style = MaterialTheme.typography.bodyMedium,
       color = ArcaneCyan,
     )
     Spacer(modifier = Modifier.height(2.dp))
     Text(
       text =
-        if (lang == AppLanguage.TH) "แตะที่รูปไอเทมเพื่อดูกล่องข้อมูลย่อและค่าพลัง"
+        if (lang == AppLanguage.ES) "Toca un objeto para ver su resumen y estadísticas"
         else "Tap any item icon for quick stats box",
       style = MaterialTheme.typography.labelSmall,
       color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -136,7 +136,7 @@ fun BuildDiffCard(
     Spacer(modifier = Modifier.height(8.dp))
 
     Text(
-      text = if (lang == AppLanguage.TH) "บิลด์มาตรฐาน:" else "Standard Core:",
+      text = if (lang == AppLanguage.ES) "บิลด์มาตรฐาน:" else "Standard Core:",
       style = MaterialTheme.typography.labelMedium,
       color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -165,7 +165,7 @@ fun BuildDiffCard(
 
     Spacer(modifier = Modifier.height(10.dp))
     Text(
-      text = if (lang == AppLanguage.TH) "บิลด์ที่ปรับสำหรับไฟต์นี้:" else "Adapted Core:",
+      text = if (lang == AppLanguage.ES) "บิลด์ที่ปรับสำหรับไฟต์นี้:" else "Adapted Core:",
       style = MaterialTheme.typography.labelMedium,
       color = AdvantageEmerald,
     )
@@ -195,7 +195,7 @@ fun BuildDiffCard(
     Spacer(modifier = Modifier.height(10.dp))
     Text(
       text =
-        if (lang == AppLanguage.TH) "รองเท้า (ขั้น 2 → อัปเกรด 10:00+) & ไอเทมกดใช้:"
+        if (lang == AppLanguage.ES) "รองเท้า (ขั้น 2 → อัปเกรด 10:00+) & ไอเทมกดใช้:"
         else "Boots (Tier 2 → 10:00+ Tier 3) & Active:",
       style = MaterialTheme.typography.labelMedium,
       color = HextechGoldBright,
@@ -211,7 +211,7 @@ fun BuildDiffCard(
         onClick = { onInspectItem(build.recommendedBoots.item) },
         size = 44.dp,
         accentColor = AdvantageEmerald,
-        badgeText = if (lang == AppLanguage.TH) "ขั้น 2" else "Tier 2",
+        badgeText = if (lang == AppLanguage.ES) "ขั้น 2" else "Tier 2",
         badgeColor = AdvantageEmerald,
         showCost = true,
         showName = true,
@@ -230,7 +230,7 @@ fun BuildDiffCard(
           onClick = { onInspectItem(t3Boot) },
           size = 44.dp,
           accentColor = HextechGoldBright,
-          badgeText = if (lang == AppLanguage.TH) "10น.+ T3" else "10m+ T3",
+          badgeText = if (lang == AppLanguage.ES) "10น.+ T3" else "10m+ T3",
           badgeColor = HextechGold,
           showCost = true,
           showName = true,
@@ -325,7 +325,7 @@ fun SmartItemDetailCard(
 
     Spacer(modifier = Modifier.height(6.dp))
     Text(
-      text = "${if (lang == AppLanguage.TH) "แก้ทาง:" else "Targets:"} ${entry.targetThreat(lang)}",
+      text = "${if (lang == AppLanguage.ES) "แก้ทาง:" else "Targets:"} ${entry.targetThreat(lang)}",
       style = MaterialTheme.typography.labelMedium,
       color = WarningAmber,
     )
@@ -333,18 +333,18 @@ fun SmartItemDetailCard(
     if (expanded) {
       Spacer(modifier = Modifier.height(8.dp))
       Text(
-        text = "• ${if (lang == AppLanguage.TH) "เหตุผล:" else "Why:"} ${entry.reason(lang)}",
+        text = "• ${if (lang == AppLanguage.ES) "เหตุผล:" else "Why:"} ${entry.reason(lang)}",
         style = MaterialTheme.typography.bodySmall,
       )
       Spacer(modifier = Modifier.height(4.dp))
       Text(
-        text = "• ${if (lang == AppLanguage.TH) "จังหวะซื้อ:" else "Timing:"} ${entry.buyTiming(lang)}",
+        text = "• ${if (lang == AppLanguage.ES) "จังหวะซื้อ:" else "Timing:"} ${entry.buyTiming(lang)}",
         style = MaterialTheme.typography.bodySmall,
         color = ArcaneCyan,
       )
       Spacer(modifier = Modifier.height(4.dp))
       Text(
-        text = "• ${if (lang == AppLanguage.TH) "ข้อได้เปรียบ:" else "Advantage:"} ${entry.tacticalBenefit(lang)}",
+        text = "• ${if (lang == AppLanguage.ES) "ข้อได้เปรียบ:" else "Advantage:"} ${entry.tacticalBenefit(lang)}",
         style = MaterialTheme.typography.bodySmall,
         color = AdvantageEmerald,
       )

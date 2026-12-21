@@ -105,7 +105,7 @@ fun DraftScreen(
               ) {
                 Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp), tint = ArcaneCyan)
                 Spacer(modifier = Modifier.width(2.dp))
-                Text(if (lang == AppLanguage.TH) "เลือก" else "Pick", color = ArcaneCyan)
+                Text(if (lang == AppLanguage.ES) "Seleccionar" else "Pick", color = ArcaneCyan)
               }
               if (state.allies.isNotEmpty() || state.enemies.isNotEmpty()) {
                 TextButton(onClick = onClearDraft, modifier = Modifier.testTag("draft_clear_button")) {
@@ -129,7 +129,7 @@ fun DraftScreen(
             Spacer(modifier = Modifier.height(4.dp))
             Text(
               text =
-                if (lang == AppLanguage.TH) "แตะ ★ เพื่อตั้งเป็นตัวฉัน (ซิงค์กับ Coach / Analyzer / Overlay)"
+                if (lang == AppLanguage.ES) "Toca ★ para establecer Mi Campeón (sincroniza con Coach / Analyzer / Overlay)"
                 else "Tap ★ to set My Champion (syncs to Coach / Analyzer / Overlay)",
               style = MaterialTheme.typography.labelSmall,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -153,7 +153,7 @@ fun DraftScreen(
             ) {
               Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp), tint = ThreatCrimson)
               Spacer(modifier = Modifier.width(2.dp))
-              Text(if (lang == AppLanguage.TH) "เลือก" else "Pick", color = ThreatCrimson)
+              Text(if (lang == AppLanguage.ES) "Seleccionar" else "Pick", color = ThreatCrimson)
             }
           }
           Spacer(modifier = Modifier.height(4.dp))
@@ -173,7 +173,7 @@ fun DraftScreen(
         HextechCard {
           Text(
             text =
-              if (lang == AppLanguage.TH) "ตำแหน่งและบทบาทที่ต้องการเลือก"
+              if (lang == AppLanguage.ES) "ตำแหน่งและบทบาทที่ต้องการเลือก"
               else "Intended Lane & Role",
             style = MaterialTheme.typography.titleSmall,
           )
@@ -183,7 +183,7 @@ fun DraftScreen(
               FilterChip(
                 selected = state.intendedLane == lane,
                 onClick = { onSelectLane(lane) },
-                label = { Text(if (lang == AppLanguage.TH) lane.labelTh else lane.labelEn) },
+                label = { Text(if (lang == AppLanguage.ES) lane.labelES else lane.labelEn) },
               )
             }
           }
@@ -193,7 +193,7 @@ fun DraftScreen(
               FilterChip(
                 selected = state.preferredRole == null,
                 onClick = { onSelectRole(null) },
-                label = { Text(if (lang == AppLanguage.TH) "ทุกบทบาท" else "Any Role") },
+                label = { Text(if (lang == AppLanguage.ES) "ทุกบทบาท" else "Any Role") },
               )
             }
             items(ChampionRole.entries, key = { it.name }) { role ->
@@ -202,7 +202,7 @@ fun DraftScreen(
                 onClick = {
                   onSelectRole(if (state.preferredRole == role) null else role)
                 },
-                label = { Text(if (lang == AppLanguage.TH) role.labelTh else role.labelEn) },
+                label = { Text(if (lang == AppLanguage.ES) role.labelES else role.labelEn) },
               )
             }
           }
@@ -256,13 +256,13 @@ fun DraftScreen(
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
               Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 TacticalMeterBar(
-                  label = if (lang == AppLanguage.TH) "แนวหน้า (Frontline)" else "Frontline",
+                  label = if (lang == AppLanguage.ES) "แนวหน้า (Frontline)" else "Frontline",
                   valuePercent = report.frontlineScore,
                   barColor = HextechGold,
                   modifier = Modifier.weight(1f),
                 )
                 TacticalMeterBar(
-                  label = if (lang == AppLanguage.TH) "หยุดศัตรู (CC)" else "Crowd Control",
+                  label = if (lang == AppLanguage.ES) "หยุดศัตรู (CC)" else "Crowd Control",
                   valuePercent = report.ccScore,
                   barColor = SkillViolet,
                   modifier = Modifier.weight(1f),
@@ -270,13 +270,13 @@ fun DraftScreen(
               }
               Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 TacticalMeterBar(
-                  label = if (lang == AppLanguage.TH) "เปิดไฟต์ (Engage)" else "Engage",
+                  label = if (lang == AppLanguage.ES) "เปิดไฟต์ (Engage)" else "Engage",
                   valuePercent = report.engageScore,
                   barColor = ThreatCrimson,
                   modifier = Modifier.weight(1f),
                 )
                 TacticalMeterBar(
-                  label = if (lang == AppLanguage.TH) "กันล้วง (Peel)" else "Disengage",
+                  label = if (lang == AppLanguage.ES) "กันล้วง (Peel)" else "Disengage",
                   valuePercent = report.disengageScore,
                   barColor = ArcaneCyan,
                   modifier = Modifier.weight(1f),
@@ -284,13 +284,13 @@ fun DraftScreen(
               }
               Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                 TacticalMeterBar(
-                  label = if (lang == AppLanguage.TH) "ทีมไฟต์ 5v5" else "Teamfight",
+                  label = if (lang == AppLanguage.ES) "ทีมไฟต์ 5v5" else "Teamfight",
                   valuePercent = report.teamfightScore,
                   barColor = AdvantageEmerald,
                   modifier = Modifier.weight(1f),
                 )
                 TacticalMeterBar(
-                  label = if (lang == AppLanguage.TH) "ดันแยก (Split)" else "Split-Push",
+                  label = if (lang == AppLanguage.ES) "ดันแยก (Split)" else "Split-Push",
                   valuePercent = report.splitPushScore,
                   barColor = WarningAmber,
                   modifier = Modifier.weight(1f),
@@ -349,7 +349,7 @@ fun DraftScreen(
             Spacer(modifier = Modifier.height(4.dp))
             Text(
               text =
-                if (lang == AppLanguage.TH) "ตัวที่ควรเลือกเพื่อทีมไฟต์ / สิ่งที่ทีมขาด"
+                if (lang == AppLanguage.ES) "ตัวที่ควรเลือกเพื่อทีมไฟต์ / สิ่งที่ทีมขาด"
                 else "Teamfight & Missing-Role Picks",
               style = MaterialTheme.typography.titleMedium,
               color = SkillViolet,
@@ -401,7 +401,7 @@ fun DraftScreen(
             Spacer(modifier = Modifier.height(4.dp))
             Text(
               text =
-                if (lang == AppLanguage.TH) "ตัวแก้ทางศัตรูฝั่งตรงข้าม (แยกตามเลน)"
+                if (lang == AppLanguage.ES) "ตัวแก้ทางศัตรูฝั่งตรงข้าม (แยกตามเลน)"
                 else "Enemy Lane Counters (By Lane)",
               style = MaterialTheme.typography.titleMedium,
               color = ThreatCrimson,
@@ -418,7 +418,7 @@ fun DraftScreen(
                 horizontalArrangement = Arrangement.SpaceBetween,
               ) {
                 Text(
-                  text = if (lang == AppLanguage.TH) group.lane.labelTh else group.lane.labelEn,
+                  text = if (lang == AppLanguage.ES) group.lane.labelES else group.lane.labelEn,
                   style = MaterialTheme.typography.titleSmall,
                   color = HextechGold,
                 )
@@ -427,7 +427,7 @@ fun DraftScreen(
                   horizontalArrangement = Arrangement.spacedBy(6.dp),
                 ) {
                   Text(
-                    text = if (lang == AppLanguage.TH) "แก้ทาง:" else "vs",
+                    text = if (lang == AppLanguage.ES) "แก้ทาง:" else "vs",
                     style = MaterialTheme.typography.labelSmall,
                     color = ThreatCrimson,
                   )

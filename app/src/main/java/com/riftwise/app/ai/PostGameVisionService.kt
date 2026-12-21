@@ -60,7 +60,7 @@ class PostGameVisionService(
     val bitmap =
       withContext(Dispatchers.IO) { decodeScaledBitmapFromUri(uri) }
         ?: return PostGameScanOutcome.Failure(
-          if (language == AppLanguage.TH) "ไม่สามารถเปิดไฟล์ภาพสกอร์บอร์ดได้" else "Unable to decode scoreboard screenshot."
+          if (language == AppLanguage.ES) "ไม่สามารถเปิดไฟล์ภาพสกอร์บอร์ดได้" else "Unable to decode scoreboard screenshot."
         )
     return scanScoreboardBitmap(
       sourceBitmap = bitmap,
@@ -94,7 +94,7 @@ class PostGameVisionService(
     val candidates = buildVisionCandidates(preferredModelId, keyStatus)
     if (candidates.isEmpty()) {
       return PostGameScanOutcome.Failure(
-        if (language == AppLanguage.TH) {
+        if (language == AppLanguage.ES) {
           "ไม่พบโมเดล Vision ที่พร้อมใช้งาน กรุณาใส่ Key (AI Studio / Groq) หรือสลับกลับ Auto"
         } else {
           "No vision-capable model available. Add an AI Studio / Groq key or switch to Auto."
@@ -175,7 +175,7 @@ class PostGameVisionService(
 
     val msg =
       lastError?.let { GeminiCoachService.buildDetailedErrorMessage(it, language) }
-        ?: if (language == AppLanguage.TH) {
+        ?: if (language == AppLanguage.ES) {
           "ไม่สามารถอ่านผลสกอร์บอร์ดได้ ลองเลือกภาพที่เห็นไอเทมและ KDA ชัดเจน"
         } else {
           "Could not extract scoreboard details. Try a clearer post-game screenshot."

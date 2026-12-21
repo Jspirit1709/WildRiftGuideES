@@ -57,7 +57,7 @@ class OtaPatchRepository(
   suspend fun checkAndVerifyLatestRelease(
     repoSlugOverride: String? = null,
     publicKeyOverride: String? = null,
-    language: AppLanguage = AppLanguage.TH,
+    language: AppLanguage = AppLanguage.ES,
   ): OtaCheckStatus =
     withContext(Dispatchers.IO) {
       val prefs = preferencesRepository.preferencesFlow.first()
@@ -66,13 +66,13 @@ class OtaPatchRepository(
 
       if (!isValidRepoSlug(slug)) {
         return@withContext OtaCheckStatus.Error(
-          if (language == AppLanguage.TH) "กรุณาระบุ GitHub Repo รูปแบบ owner/repo ก่อนตรวจ OTA"
+          if (language == AppLanguage.ES) "กรุณาระบุ GitHub Repo รูปแบบ owner/repo ก่อนตรวจ OTA"
           else "Enter a GitHub repository in owner/repo format first."
         )
       }
       if (pubKey.isBlank()) {
         return@withContext OtaCheckStatus.Error(
-          if (language == AppLanguage.TH) "กรุณาระบุ ECDSA Public Key (Base64 / PEM) เพื่อตรวจลายเซ็นดิจิทัลก่อนอัปเดต"
+          if (language == AppLanguage.ES) "กรุณาระบุ ECDSA Public Key (Base64 / PEM) เพื่อตรวจลายเซ็นดิจิทัลก่อนอัปเดต"
           else "Configure an ECDSA Public Key (Base64 / PEM) to verify OTA signatures."
         )
       }
@@ -103,7 +103,7 @@ class OtaPatchRepository(
         if (sigCheck.isFailure) {
           val reason = sigCheck.exceptionOrNull()?.message ?: "Invalid signature"
           return@withContext OtaCheckStatus.Error(
-            if (language == AppLanguage.TH) "ปฏิเสธแพ็ก OTA: การตรวจลายเซ็นดิจิทัลไม่ผ่าน ($reason)"
+            if (language == AppLanguage.ES) "ปฏิเสธแพ็ก OTA: การตรวจลายเซ็นดิจิทัลไม่ผ่าน ($reason)"
             else "Rejected OTA pack: digital signature verification failed ($reason)."
           )
         }
@@ -130,7 +130,7 @@ class OtaPatchRepository(
           )
         if (merged.unknownDeltaErrors.isNotEmpty()) {
           return@withContext OtaCheckStatus.Error(
-            if (language == AppLanguage.TH) "ข้อมูล OTA ระบุ ID ไม่ถูกต้อง:\n${merged.unknownDeltaErrors.joinToString("\n")}"
+            if (language == AppLanguage.ES) "ข้อมูล OTA ระบุ ID ไม่ถูกต้อง:\n${merged.unknownDeltaErrors.joinToString("\n")}"
             else "OTA pack references unknown IDs:\n${merged.unknownDeltaErrors.joinToString("\n")}"
           )
         }
@@ -147,7 +147,7 @@ class OtaPatchRepository(
           )
         if (!validation.isValid) {
           return@withContext OtaCheckStatus.Error(
-            if (language == AppLanguage.TH) "ข้อมูล OTA ไม่ผ่าน PatchDataValidator:\n${validation.errors.joinToString("\n")}"
+            if (language == AppLanguage.ES) "ข้อมูล OTA ไม่ผ่าน PatchDataValidator:\n${validation.errors.joinToString("\n")}"
             else "OTA pack failed PatchDataValidator:\n${validation.errors.joinToString("\n")}"
           )
         }
@@ -176,7 +176,7 @@ class OtaPatchRepository(
         )
       } catch (e: Exception) {
         OtaCheckStatus.Error(
-          if (language == AppLanguage.TH) "เช็ค OTA ไม่สำเร็จ: ${e.localizedMessage ?: e::class.simpleName}"
+          if (language == AppLanguage.ES) "เช็ค OTA ไม่สำเร็จ: ${e.localizedMessage ?: e::class.simpleName}"
           else "OTA check failed: ${e.localizedMessage ?: e::class.simpleName}"
         )
       }
@@ -195,7 +195,7 @@ class OtaPatchRepository(
         }
         is ImportResult.Invalid ->
           OtaCheckStatus.Error(
-            if (language == AppLanguage.TH) "นำเข้า OTA ไม่สำเร็จ: ${res.message}"
+            if (language == AppLanguage.ES) "นำเข้า OTA ไม่สำเร็จ: ${res.message}"
             else "OTA apply failed: ${res.message}"
           )
       }
@@ -240,7 +240,7 @@ class OtaPatchRepository(
           it.name.endsWith("manifest.json", ignoreCase = true)
       }
         ?: return ReleaseLookup.Failed(
-          if (language == AppLanguage.TH) "ไม่พบไฟล์ $OTA_MANIFEST_FILE_DEFAULT ใน Release ${release.tagName}"
+          if (language == AppLanguage.ES) "ไม่พบไฟล์ $OTA_MANIFEST_FILE_DEFAULT ใน Release ${release.tagName}"
           else "Missing $OTA_MANIFEST_FILE_DEFAULT asset in release ${release.tagName}."
         )
     val manifest =

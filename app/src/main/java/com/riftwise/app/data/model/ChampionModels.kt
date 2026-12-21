@@ -97,21 +97,21 @@ data class ChampionData(
   val sourceType: DataSourceType,
   val laneOverrides: List<LaneBuildOverride> = emptyList(),
 ) {
-  fun displayName(lang: AppLanguage): String = if (lang == AppLanguage.TH) nameTh else nameEn
+  fun displayName(lang: AppLanguage): String = if (lang == AppLanguage.ES) nameTh else nameEn
 
-  fun displayTitle(lang: AppLanguage): String = if (lang == AppLanguage.TH) titleTh else titleEn
+  fun displayTitle(lang: AppLanguage): String = if (lang == AppLanguage.ES) titleTh else titleEn
 
   fun strengths(lang: AppLanguage): List<String> =
-    if (lang == AppLanguage.TH) strengthsTh else strengthsEn
+    if (lang == AppLanguage.ES) strengthsTh else strengthsEn
 
   fun weaknesses(lang: AppLanguage): List<String> =
-    if (lang == AppLanguage.TH) weaknessesTh else weaknessesEn
+    if (lang == AppLanguage.ES) weaknessesTh else weaknessesEn
 
-  fun earlyPlan(lang: AppLanguage): String = if (lang == AppLanguage.TH) earlyPlanTh else earlyPlanEn
+  fun earlyPlan(lang: AppLanguage): String = if (lang == AppLanguage.ES) earlyPlanTh else earlyPlanEn
 
-  fun midPlan(lang: AppLanguage): String = if (lang == AppLanguage.TH) midPlanTh else midPlanEn
+  fun midPlan(lang: AppLanguage): String = if (lang == AppLanguage.ES) midPlanTh else midPlanEn
 
-  fun latePlan(lang: AppLanguage): String = if (lang == AppLanguage.TH) latePlanTh else latePlanEn
+  fun latePlan(lang: AppLanguage): String = if (lang == AppLanguage.ES) latePlanTh else latePlanEn
 
   val primaryRole: ChampionRole
     get() = roles.firstOrNull() ?: ChampionRole.FIGHTER

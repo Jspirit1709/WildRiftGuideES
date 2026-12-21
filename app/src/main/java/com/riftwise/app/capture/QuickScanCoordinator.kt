@@ -250,8 +250,8 @@ class QuickScanCoordinator(
               scanResult = res,
               autoAppliedToAllModes = false,
               errorMessage =
-                if (language == AppLanguage.TH) {
-                  "ยังไม่พบแชมเปี้ยนที่เลือกแล้วในภาพนี้ (ข้ามช่องที่ยังไม่เลือก ${res.skippedUnpickedCount} ช่อง) ลองแคปใหม่เมื่อมีคนเลือกตัวแล้ว"
+                if (language == AppLanguage.ES) {
+                  "No se encontró ningún campeón elegido en esta imagen (se omitieron ${res.skippedUnpickedCount} huecos sin elegir). Vuelve a capturar cuando alguien haya elegido campeón"
                 } else {
                   "No locked/picked champions detected yet (skipped ${res.skippedUnpickedCount} empty slots). Capture again once champions are picked."
                 },
@@ -275,7 +275,7 @@ class QuickScanCoordinator(
 
   private fun applyAndStore(
     result: ChampionScanMatchResult,
-    language: AppLanguage = AppLanguage.TH,
+    language: AppLanguage = AppLanguage.ES,
   ) {
     val allyIds = result.allies.map { it.id }
     val enemyIds = result.enemies.map { it.id }
@@ -286,9 +286,9 @@ class QuickScanCoordinator(
       enemyIds,
     )
     val summary =
-      if (language == AppLanguage.TH) {
-        "ฝั่งเรา ${result.allies.size} • ฝั่งตรงข้าม ${result.enemies.size}" +
-          if (result.skippedUnpickedCount > 0) " (ข้ามช่องว่าง ${result.skippedUnpickedCount})" else ""
+      if (language == AppLanguage.ES) {
+        "Equipo: ${result.allies.size} • Enemigo: ${result.enemies.size}" +
+          if (result.skippedUnpickedCount > 0) " (${result.skippedUnpickedCount} huecos omitidos)" else ""
       } else {
         "Allies ${result.allies.size} • Enemies ${result.enemies.size}" +
           if (result.skippedUnpickedCount > 0) " (skipped ${result.skippedUnpickedCount} empty)" else ""

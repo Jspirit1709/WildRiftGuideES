@@ -149,7 +149,7 @@ fun OverlayBubbleBadgeContent(
             else -> {
               Image(
                 painter = painterResource(id = R.drawable.ic_launcher_foreground),
-                contentDescription = if (lang == AppLanguage.TH) "เปิดหน้าต่างลอย RiftWise" else "Open RiftWise Overlay",
+                contentDescription = if (lang == AppLanguage.ES) "เปิดหน้าต่างลอย RiftWise" else "Open RiftWise Overlay",
                 modifier = Modifier.size(46.dp),
               )
             }
@@ -186,7 +186,7 @@ fun OverlayBubbleBadgeContent(
           ) {
             Icon(
               Icons.Default.AutoAwesome,
-              contentDescription = if (lang == AppLanguage.TH) "เปิดการ์ด" else "Open Card",
+              contentDescription = if (lang == AppLanguage.ES) "เปิดการ์ด" else "Open Card",
               tint = palette.primaryBright,
             )
           }
@@ -196,7 +196,7 @@ fun OverlayBubbleBadgeContent(
           ) {
             Icon(
               Icons.Default.CameraAlt,
-              contentDescription = if (lang == AppLanguage.TH) "นับถอยหลังสแกน" else "Countdown Scan",
+              contentDescription = if (lang == AppLanguage.ES) "นับถอยหลังสแกน" else "Countdown Scan",
               tint = AdvantageEmerald,
             )
           }
@@ -206,7 +206,7 @@ fun OverlayBubbleBadgeContent(
           ) {
             Icon(
               Icons.Default.Close,
-              contentDescription = if (lang == AppLanguage.TH) "ปิด Bubble" else "Close Bubble",
+              contentDescription = if (lang == AppLanguage.ES) "ปิด Bubble" else "Close Bubble",
               tint = ThreatCrimson,
             )
           }
@@ -525,7 +525,7 @@ private fun OverlayCompactHeaderBar(
     ) {
       Icon(
         imageVector = Icons.Default.DragIndicator,
-        contentDescription = if (lang == AppLanguage.TH) "ลากการ์ด" else "Drag card",
+        contentDescription = if (lang == AppLanguage.ES) "ลากการ์ด" else "Drag card",
         tint = palette.textMuted,
         modifier = Modifier.size(15.dp),
       )
@@ -544,7 +544,7 @@ private fun OverlayCompactHeaderBar(
         ) {
           Text(
             text =
-              "$activeChampLabel•${if (lang == AppLanguage.TH) activeLane.labelTh else activeLane.labelEn}",
+              "$activeChampLabel•${if (lang == AppLanguage.ES) activeLane.labelES else activeLane.labelEn}",
             style = MaterialTheme.typography.labelSmall,
             color = palette.textSecondary,
             maxLines = 1,
@@ -587,7 +587,7 @@ private fun OverlayCompactHeaderBar(
         Box(contentAlignment = Alignment.Center) {
           Icon(
             Icons.Default.Settings,
-            contentDescription = if (lang == AppLanguage.TH) "ปรับมุม/ขนาด" else "Card settings",
+            contentDescription = if (lang == AppLanguage.ES) "ปรับมุม/ขนาด" else "Card settings",
             tint = if (isTuningOpen) palette.secondary else palette.textSecondary,
             modifier = Modifier.size(14.dp),
           )
@@ -606,7 +606,7 @@ private fun OverlayCompactHeaderBar(
         Box(contentAlignment = Alignment.Center) {
           Icon(
             Icons.Default.CameraAlt,
-            contentDescription = if (lang == AppLanguage.TH) "สแกนไร้การบัง" else "Clean scan",
+            contentDescription = if (lang == AppLanguage.ES) "สแกนไร้การบัง" else "Clean scan",
             tint = if (isQuickCaptureActive) AdvantageEmerald else palette.secondary,
             modifier = Modifier.size(14.dp),
           )
@@ -623,7 +623,7 @@ private fun OverlayCompactHeaderBar(
         Box(contentAlignment = Alignment.Center) {
           Icon(
             Icons.Default.CloseFullscreen,
-            contentDescription = if (lang == AppLanguage.TH) "ย่อเป็น Bubble" else "Minimize to bubble",
+            contentDescription = if (lang == AppLanguage.ES) "ย่อเป็น Bubble" else "Minimize to bubble",
             tint = palette.textPrimary,
             modifier = Modifier.size(14.dp),
           )
@@ -640,7 +640,7 @@ private fun OverlayCompactHeaderBar(
         Box(contentAlignment = Alignment.Center) {
           Icon(
             Icons.Default.Close,
-            contentDescription = if (lang == AppLanguage.TH) "ปิด Bubble" else "Close Bubble",
+            contentDescription = if (lang == AppLanguage.ES) "ปิด Bubble" else "Close Bubble",
             tint = ThreatCrimson,
             modifier = Modifier.size(14.dp),
           )
@@ -693,7 +693,7 @@ private fun OverlayQuickTuningDrawer(
       ) {
         Text(
           text =
-            if (lang == AppLanguage.TH) "มุมวางการ์ด & ขนาด ($ratioLabel)"
+            if (lang == AppLanguage.ES) "มุมวางการ์ด & ขนาด ($ratioLabel)"
             else "Corner Anchor & Size ($ratioLabel)",
           style = MaterialTheme.typography.labelMedium,
           fontWeight = FontWeight.Bold,
@@ -746,7 +746,7 @@ private fun OverlayQuickTuningDrawer(
       ) {
         Text(
           text =
-            if (lang == AppLanguage.TH) "ทึบ ${(preferences.overlayWindowOpacity * 100).roundToInt()}%"
+            if (lang == AppLanguage.ES) "ทึบ ${(preferences.overlayWindowOpacity * 100).roundToInt()}%"
             else "Opacity ${(preferences.overlayWindowOpacity * 100).roundToInt()}%",
           style = MaterialTheme.typography.labelSmall,
           color = palette.textSecondary,
@@ -769,7 +769,7 @@ private fun OverlayQuickTuningDrawer(
           horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
           Text(
-            text = if (lang == AppLanguage.TH) "ซ่อนตัวก่อนสแกน" else "Auto-hide scan",
+            text = if (lang == AppLanguage.ES) "ซ่อนตัวก่อนสแกน" else "Auto-hide scan",
             style = MaterialTheme.typography.labelSmall,
             color = palette.textPrimary,
           )
@@ -787,7 +787,7 @@ private fun OverlayQuickTuningDrawer(
               label = {
                 Text(
                   text =
-                    if (sec == 0) (if (lang == AppLanguage.TH) "ทันที" else "0s")
+                    if (sec == 0) (if (lang == AppLanguage.ES) "ทันที" else "0s")
                     else "${sec}s",
                   style = MaterialTheme.typography.labelSmall,
                 )
@@ -803,7 +803,7 @@ private fun OverlayQuickTuningDrawer(
         verticalAlignment = Alignment.CenterVertically,
       ) {
         Text(
-          text = if (lang == AppLanguage.TH) "ปิดประหยัดแบต" else "Auto-end",
+          text = if (lang == AppLanguage.ES) "ปิดประหยัดแบต" else "Auto-end",
           style = MaterialTheme.typography.labelSmall,
           color = palette.textSecondary,
         )
@@ -817,9 +817,9 @@ private fun OverlayQuickTuningDrawer(
                 Text(
                   text =
                     when {
-                      mins == 0 && lang == AppLanguage.TH -> "ปิด"
+                      mins == 0 && lang == AppLanguage.ES -> "ปิด"
                       mins == 0 -> "Off"
-                      lang == AppLanguage.TH -> "${mins}น."
+                      lang == AppLanguage.ES -> "${mins}น."
                       else -> "${mins}m"
                     },
                   style = MaterialTheme.typography.labelSmall,
@@ -851,7 +851,7 @@ private fun OverlayQuickTuningDrawer(
           )
           Spacer(modifier = Modifier.width(4.dp))
           Text(
-            text = if (lang == AppLanguage.TH) "คู่มือ" else "Guide",
+            text = if (lang == AppLanguage.ES) "คู่มือ" else "Guide",
             style = MaterialTheme.typography.labelSmall,
             color = palette.secondary,
           )
@@ -876,7 +876,7 @@ private fun OverlayQuickTuningDrawer(
           )
           Spacer(modifier = Modifier.width(4.dp))
           Text(
-            text = if (lang == AppLanguage.TH) "แอพเต็ม (ลอย)" else "Full App",
+            text = if (lang == AppLanguage.ES) "แอพเต็ม (ลอย)" else "Full App",
             style = MaterialTheme.typography.labelSmall,
             color = palette.primaryBright,
             maxLines = 1,
@@ -901,17 +901,17 @@ private fun OverlayCuratedBottomBar(
       Triple(
         OverlayHubTab.SCAN,
         Icons.Default.CameraAlt,
-        if (language == AppLanguage.TH) "สแกน" else "Scan",
+        if (language == AppLanguage.ES) "สแกน" else "Scan",
       ),
       Triple(
         OverlayHubTab.COACH,
         Icons.Default.AutoAwesome,
-        if (language == AppLanguage.TH) "AI โค้ช" else "AI Coach",
+        if (language == AppLanguage.ES) "AI โค้ช" else "AI Coach",
       ),
       Triple(
         OverlayHubTab.COUNTER_BUILD,
         Icons.Default.Security,
-        if (language == AppLanguage.TH) "แก้ทาง/ของ" else "Counter",
+        if (language == AppLanguage.ES) "แก้ทาง/ของ" else "Counter",
       ),
     )
 

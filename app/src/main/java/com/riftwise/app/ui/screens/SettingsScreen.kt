@@ -107,7 +107,6 @@ fun SettingsScreen(
   customModelIds: Set<String> = emptySet(),
   isRefreshingModels: Boolean = false,
   modelRefreshMessage: String? = null,
-  onSelectLanguage: (AppLanguage) -> Unit,
   onChangeFontScale: (Float) -> Unit,
   onSelectThemePreset: (AppDarkThemePreset) -> Unit = {},
   onSelectFontPreset: (AppFontPreset) -> Unit = {},
@@ -165,7 +164,7 @@ fun SettingsScreen(
             onClick = onBack,
             modifier = Modifier.minimumInteractiveComponentSize().testTag("settings_back_button"),
           ) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Atrás")
           }
         },
       )
@@ -180,26 +179,6 @@ fun SettingsScreen(
         contentPadding = PaddingValues(if (isMiniMode) 10.dp else 16.dp),
         verticalArrangement = Arrangement.spacedBy(if (isMiniMode) 10.dp else 14.dp),
       ) {
-        // Language Selector (Thai default + English)
-        item(key = "settings_lang_section") {
-          HextechCard(accentColor = palette.primary) {
-            Text(text = strings.languageSectionTitle, style = MaterialTheme.typography.titleMedium)
-            Spacer(modifier = Modifier.height(10.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-              AppLanguage.entries.forEach { option ->
-                FilterChip(
-                  selected = preferences.language == option,
-                  onClick = { onSelectLanguage(option) },
-                  modifier =
-                    Modifier.minimumInteractiveComponentSize()
-                      .testTag("settings_lang_${option.code}"),
-                  label = { Text(option.displayLabel) },
-                )
-              }
-            }
-          }
-        }
-
         // 4 Dark GUI Theme Modes
         item(key = "settings_theme_section") {
           HextechCard(
@@ -225,8 +204,8 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.height(4.dp))
             Text(
               text =
-                if (lang == AppLanguage.TH) {
-                  "เลือกโทนมืดได้ 4 รูปแบบตามสภาพแสง และสลับด่วนจากแถบทางลัดบนหน้าหลักได้"
+                if (lang == AppLanguage.ES) {
+                  "Elige entre 4 temas oscuros según la iluminación y cambia rápido desde la barra de accesos de la pantalla principal"
                 } else {
                   "Pick from 4 dark palettes or cycle quickly via the Home shortcut tile."
                 },
@@ -273,7 +252,7 @@ fun SettingsScreen(
                           .background(p.secondary)
                     )
                     Text(
-                      text = preset.displayLabel(lang),
+                      text = preset.displayLabel(),
                       style = MaterialTheme.typography.labelLarge,
                       fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                       color = if (selected) p.primaryBright else p.textPrimary,
@@ -303,7 +282,7 @@ fun SettingsScreen(
           ) {
             Text(
               text =
-                if (lang == AppLanguage.TH) "AI Coach & Vision: โมเดลฟรี, Key เสริม & แคชประหยัดโทเคน"
+                if (lang == AppLanguage.ES) "AI Coach & Visión: modelos gratis, claves extra y caché que ahorra tokens"
                 else "AI Coach & Vision: Free Models, Keys & Cache",
               style = MaterialTheme.typography.titleMedium,
               color = palette.secondary,
@@ -311,11 +290,11 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.height(6.dp))
             Text(
               text =
-                if (lang == AppLanguage.TH) {
-                  "• โมเดลวิเคราะห์ (Text Coach): ${activeSpec.displayName}\n" +
-                    "• โมเดลสแกนภาพสด (Live Vision): ${activeLiveSpec.displayName}\n" +
-                    "• Free API Key ที่ใส่แล้ว: ${keyStatus.configuredExternalCount}/3 (Groq / OpenRouter / AI Studio)\n" +
-                    "• คำตอบที่แคชลงเครื่อง: ${cacheStats.entryCount} รายการ • ประหยัดซ้ำแล้ว ${cacheStats.totalHitsSaved} ครั้ง (0 โทเคน)"
+                if (lang == AppLanguage.ES) {
+                  "• Modelo de análisis (Text Coach): ${activeSpec.displayName}\n" +
+                    "• Modelo de escaneo de imagen en vivo (Live Vision): ${activeLiveSpec.displayName}\n" +
+                    "• Claves API gratuitas configuradas: ${keyStatus.configuredExternalCount}/3 (Groq / OpenRouter / AI Studio)\n" +
+                    "• Respuestas guardadas en caché local: ${cacheStats.entryCount} • repeticiones ahorradas: ${cacheStats.totalHitsSaved} (0 tokens)"
                 } else {
                   "• Text Coach Model: ${activeSpec.displayName}\n" +
                     "• Live Vision Model: ${activeLiveSpec.displayName}\n" +
@@ -348,7 +327,7 @@ fun SettingsScreen(
                   Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(16.dp))
                   Spacer(modifier = Modifier.width(6.dp))
                   Text(
-                    text = if (lang == AppLanguage.TH) "โมเดลวิเคราะห์ (${activeSpec.displayName.take(12)})" else "Text Model (${activeSpec.displayName.take(12)})",
+                    text = if (lang == AppLanguage.ES) "Modelo de análisis (${activeSpec.displayName.take(12)})" else "Text Model (${activeSpec.displayName.take(12)})",
                     style = MaterialTheme.typography.labelLarge,
                     color = palette.secondary,
                   )
@@ -372,7 +351,7 @@ fun SettingsScreen(
                   Icon(Icons.Default.CameraAlt, contentDescription = null, tint = AdvantageEmerald, modifier = Modifier.size(16.dp))
                   Spacer(modifier = Modifier.width(6.dp))
                   Text(
-                    text = if (lang == AppLanguage.TH) "โมเดลสแกนภาพ (${activeLiveSpec.displayName.take(12)})" else "Vision Model (${activeLiveSpec.displayName.take(12)})",
+                    text = if (lang == AppLanguage.ES) "Modelo de visión (${activeLiveSpec.displayName.take(12)})" else "Vision Model (${activeLiveSpec.displayName.take(12)})",
                     style = MaterialTheme.typography.labelLarge,
                     color = AdvantageEmerald,
                   )
@@ -393,7 +372,7 @@ fun SettingsScreen(
                   Icon(Icons.Default.Key, contentDescription = null, tint = palette.primaryBright, modifier = Modifier.size(16.dp))
                   Spacer(modifier = Modifier.width(6.dp))
                   Text(
-                    text = if (lang == AppLanguage.TH) "จัดการ Free Keys" else "Manage Free Keys",
+                    text = if (lang == AppLanguage.ES) "Gestionar claves gratuitas" else "Manage Free Keys",
                     style = MaterialTheme.typography.labelLarge,
                     color = palette.primaryBright,
                     fontWeight = FontWeight.SemiBold,
@@ -423,7 +402,7 @@ fun SettingsScreen(
                   )
                   Spacer(modifier = Modifier.width(6.dp))
                   Text(
-                    text = if (lang == AppLanguage.TH) "ล้างแคช AI" else "Clear AI Cache",
+                    text = if (lang == AppLanguage.ES) "Borrar caché de IA" else "Clear AI Cache",
                     style = MaterialTheme.typography.labelLarge,
                     color = if (cacheStats.entryCount > 0) ThreatCrimson else MaterialTheme.colorScheme.onSurfaceVariant,
                   )
@@ -482,7 +461,7 @@ fun SettingsScreen(
                       .testTag("settings_font_${fontOption.id}"),
                   label = {
                     Text(
-                      text = fontOption.displayLabel(lang),
+                      text = fontOption.displayLabel(),
                       fontFamily = fontFamilyFor(fontOption),
                     )
                   },
@@ -511,7 +490,7 @@ fun SettingsScreen(
                     Modifier.minimumInteractiveComponentSize()
                       .testTag("settings_scale_${preset.id}"),
                   label = {
-                    Text(if (lang == AppLanguage.TH) preset.labelTh else preset.labelEn)
+                    Text(if (lang == AppLanguage.ES) preset.labelES else preset.labelEn)
                   },
                 )
               }
@@ -534,10 +513,10 @@ fun SettingsScreen(
             ) {
               Text(
                 text =
-                  if (lang == AppLanguage.TH) {
-                    "ตัวอย่างข้อความ (${preferences.fontPreset.displayLabel(lang)}): ออก Stasis Enchant ก่อนไฟต์มังกรที่ 2 เพื่อกันอัลติของ Zed และเก็บสกิล E ไว้หนี"
+                  if (lang == AppLanguage.ES) {
+                    "Vista previa (${preferences.fontPreset.displayLabel()}): usa Stasis Enchant antes de la 2.ª pelea de dragón para anular la R de Zed y guarda la E para escapar"
                   } else {
-                    "Preview (${preferences.fontPreset.displayLabel(lang)}): Prioritize Stasis Enchant before 2nd Dragon to nullify Zed's Death Mark combo."
+                    "Preview (${preferences.fontPreset.displayLabel()}): Prioritize Stasis Enchant before 2nd Dragon to nullify Zed's Death Mark combo."
                   },
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurface,
@@ -571,8 +550,8 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.height(4.dp))
             Text(
               text =
-                if (lang == AppLanguage.TH) {
-                  "ย่อขนาดไอคอนสกิล ไอเทม สเปล และรูนให้กระชับขึ้น เพื่อเพิ่มพื้นที่อ่านชื่อและค่าพลังชัดเจน"
+                if (lang == AppLanguage.ES) {
+                  "Reduce el tamaño de los iconos de habilidades, objetos, hechizos y runas para dar más espacio a nombres y valores de poder"
                 } else {
                   "Reduces skill, item, spell, and rune icon frames so stat descriptions stay clean and readable."
                 },
@@ -591,7 +570,7 @@ fun SettingsScreen(
                   modifier =
                     Modifier.minimumInteractiveComponentSize()
                       .testTag("settings_icon_size_${preset.id}"),
-                  label = { Text(preset.displayLabel(lang)) },
+                  label = { Text(preset.displayLabel()) },
                 )
               }
             }
@@ -615,14 +594,14 @@ fun SettingsScreen(
               Column(modifier = Modifier.weight(1f)) {
                 Text(
                   text =
-                    if (lang == AppLanguage.TH) "สัดส่วนไอคอนปัจจุบัน (${preferences.iconSizePreset.displayLabel(lang)})"
-                    else "Live icon preview (${preferences.iconSizePreset.displayLabel(lang)})",
+                    if (lang == AppLanguage.ES) "Proporción de iconos actual (${preferences.iconSizePreset.displayLabel()})"
+                    else "Live icon preview (${preferences.iconSizePreset.displayLabel()})",
                   style = MaterialTheme.typography.labelMedium,
                   color = palette.primaryBright,
                 )
                 Text(
                   text =
-                    if (lang == AppLanguage.TH) "มีผลทันทีกับหน้าวิเคราะห์ 1v5, สกิลแชมเปี้ยน, ไอเทม, สเปล และรูน"
+                    if (lang == AppLanguage.ES) "Se aplica al instante en Analizador 1v5, Habilidades de campeón, Objetos, Hechizos y Runas"
                     else "Applies across 1v5 Analyzer, Champion Skills, Items, Spells, and Runes.",
                   style = MaterialTheme.typography.bodySmall,
                   color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -646,7 +625,7 @@ fun SettingsScreen(
               Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
                 Text(
                   text =
-                    if (lang == AppLanguage.TH) "โหมด Bubble Card (การ์ดมุมจอ 3 แท็บ)"
+                    if (lang == AppLanguage.ES) "Modo Bubble Card (tarjeta de 3 pestañas en la esquina)"
                     else "Corner Bubble Card (Curated 3 Tabs)",
                   style = MaterialTheme.typography.titleMedium,
                   color = palette.primaryBright,
@@ -654,8 +633,8 @@ fun SettingsScreen(
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                   text =
-                    if (lang == AppLanguage.TH) {
-                      "เปิดปุ่ม Bubble ลอยมุมจอ คัดเฉพาะ 3 แท็บจำเป็น: สแกน • AI โค้ช • แก้ทาง/ของ พร้อมการ์ดสรุป 3 บรรทัดไม่บังแมพ"
+                    if (lang == AppLanguage.ES) {
+                      "Abre un botón Bubble flotante en la esquina con solo las 3 pestañas esenciales: Escanear • AI Coach • Counter/Buil, con tarjeta resumen de 3 líneas sin tapar el mapa"
                     } else {
                       "Floating corner Bubble with 3 essential cards: Scan • AI Coach • Counter & Build, tuned for 3-line readability."
                     },
@@ -673,7 +652,7 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.height(8.dp))
             Text(
               text =
-                if (lang == AppLanguage.TH) "สัดส่วนหน้าต่าง Bubble Card (Window Ratio)"
+                if (lang == AppLanguage.ES) "Proporción de la ventana Bubble Card (Window Ratio)"
                 else "Overlay Window Ratio Preset",
               style = MaterialTheme.typography.labelLarge,
               color = palette.secondary,
@@ -688,7 +667,7 @@ fun SettingsScreen(
                   selected = preferences.overlayRatioPreset == preset,
                   onClick = { onSelectOverlayRatio(preset) },
                   modifier = Modifier.testTag("settings_overlay_ratio_${preset.id}"),
-                  label = { Text(preset.displayLabel(lang)) },
+                  label = { Text(preset.displayLabel()) },
                 )
               }
             }
@@ -696,7 +675,7 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.height(8.dp))
             Text(
               text =
-                if (lang == AppLanguage.TH) "ขนาดความกะทัดรัดของหน้าต่าง"
+                if (lang == AppLanguage.ES) "Tamaño compacto de la ventana"
                 else "Overlay Compact Size",
               style = MaterialTheme.typography.labelLarge,
               color = palette.secondary,
@@ -708,7 +687,7 @@ fun SettingsScreen(
                   selected = preferences.overlaySizePreset == size,
                   onClick = { onSelectOverlaySize(size) },
                   modifier = Modifier.testTag("settings_overlay_size_${size.id}"),
-                  label = { Text(size.displayLabel(lang)) },
+                  label = { Text(size.displayLabel()) },
                 )
               }
             }
@@ -722,14 +701,14 @@ fun SettingsScreen(
               Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
                 Text(
                   text =
-                    if (lang == AppLanguage.TH) "สแกนไร้การบดบัง (ซ่อนทั้ง Bubble และการ์ด)"
+                    if (lang == AppLanguage.ES) "Escaneo sin oclusión (oculta Bubble y tarjeta)"
                     else "Zero-Occlusion Scan (Hide Bubble & Card)",
                   style = MaterialTheme.typography.labelLarge,
                 )
                 Text(
                   text =
-                    if (lang == AppLanguage.TH) {
-                      "ซ่อนทั้งปุ่ม Bubble และแผงการ์ดชั่วคราว ~0.2 วิ หลังนับถอยหลัง เพื่อไม่ให้ภาพแอพติดในสกรีนช็อต"
+                    if (lang == AppLanguage.ES) {
+                      "Oculta el botón Bubble y el panel de la tarjeta temporalmente ~0,2 s tras la cuenta atrás para que la app no salga en las capturas"
                     } else {
                       "Temporarily hides both Bubble & Card right before capture so the overlay never occludes Wild Rift."
                     },
@@ -747,7 +726,7 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.height(10.dp))
             Text(
               text =
-                if (lang == AppLanguage.TH) "มุมยึดการ์ดลอยบนจอ (Corner Anchor)"
+                if (lang == AppLanguage.ES) "Esquina donde se ancla la tarjeta flotante (Corner Anchor)"
                 else "Corner Dock Anchor",
               style = MaterialTheme.typography.labelLarge,
               color = palette.secondary,
@@ -762,7 +741,7 @@ fun SettingsScreen(
                   selected = preferences.overlayCornerAnchor == anchor,
                   onClick = { onSelectOverlayCorner(anchor) },
                   modifier = Modifier.testTag("settings_overlay_corner_${anchor.id}"),
-                  label = { Text(anchor.displayLabel(lang)) },
+                  label = { Text(anchor.displayLabel()) },
                 )
               }
             }
@@ -770,7 +749,7 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.height(8.dp))
             Text(
               text =
-                if (lang == AppLanguage.TH) "นับถอยหลังซ่อนแอพก่อนสแกน (Countdown)"
+                if (lang == AppLanguage.ES) "Cuenta atrás para ocultar la app antes de escanear (Countdown)"
                 else "Pre-Scan Countdown Hide",
               style = MaterialTheme.typography.labelLarge,
               color = palette.secondary,
@@ -785,9 +764,9 @@ fun SettingsScreen(
                   label = {
                     Text(
                       when {
-                        sec == 0 && lang == AppLanguage.TH -> "ซ่อนทันที (0 วิ)"
+                        sec == 0 && lang == AppLanguage.ES -> "Ocultar al instante (0 s)"
                         sec == 0 -> "Instant (0s)"
-                        lang == AppLanguage.TH -> "นับถอยหลัง $sec วิ (แนะนำ)"
+                        lang == AppLanguage.ES -> "Cuenta atrás de $sec s (recomendado)"
                         else -> "${sec}s Countdown"
                       }
                     )
@@ -804,7 +783,7 @@ fun SettingsScreen(
             ) {
               Text(
                 text =
-                  if (lang == AppLanguage.TH) "ความทึบหน้าต่าง Bubble Card"
+                  if (lang == AppLanguage.ES) "Opacidad de la ventana Bubble Card"
                   else "Overlay Window Opacity",
                 style = MaterialTheme.typography.labelLarge,
               )
@@ -824,7 +803,7 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.height(10.dp))
             Text(
               text =
-                if (lang == AppLanguage.TH) "Auto End Process (ประหยัดพลังงาน + บันทึก Session)"
+                if (lang == AppLanguage.ES) "Auto End Process (ahorra batería + guarda la sesión)"
                 else "Auto End Process (Battery Saver + Save Session)",
               style = MaterialTheme.typography.labelLarge,
               color = palette.secondary,
@@ -832,8 +811,8 @@ fun SettingsScreen(
             Spacer(modifier = Modifier.height(4.dp))
             Text(
               text =
-                if (lang == AppLanguage.TH) {
-                  "บันทึกตัวละคร/ทีมล่าสุดแล้วปิด Bubble และ Capture อัตโนมัติเมื่อไม่ได้ใช้งานตามเวลาที่เลือก"
+                if (lang == AppLanguage.ES) {
+                  "Guarda el último personaje/equipo y cierra Bubble y captura automáticamente tras el tiempo de inactividad elegido"
                 } else {
                   "Saves recent draft/matchup session and closes Overlay & Capture automatically after idle timeout."
                 },
@@ -853,9 +832,9 @@ fun SettingsScreen(
                   label = {
                     Text(
                       when {
-                        mins == 0 && lang == AppLanguage.TH -> "ปิด"
+                        mins == 0 && lang == AppLanguage.ES -> "ปิด"
                         mins == 0 -> "Off"
-                        lang == AppLanguage.TH -> "$mins นาที"
+                        lang == AppLanguage.ES -> "$mins นาที"
                         else -> "${mins}m"
                       }
                     )
@@ -917,7 +896,7 @@ fun SettingsScreen(
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                   text =
-                    if (lang == AppLanguage.TH) "ดูคู่มือวิธีใช้ Mini-Window & Bubble Mode"
+                    if (lang == AppLanguage.ES) "ดูคู่มือวิธีใช้ Mini-Window & Bubble Mode"
                     else "View Mini-Window & Bubble Mode Guide",
                   style = MaterialTheme.typography.labelLarge,
                   color = palette.secondary,
@@ -944,7 +923,7 @@ fun SettingsScreen(
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                   text =
-                    if (lang == AppLanguage.TH) {
+                    if (lang == AppLanguage.ES) {
                       "เพิ่มความชัดของเส้นขอบการ์ดและคอนทราสต์ตัวอักษรเพื่อให้อ่านไวขณะเลือกตัวละคร"
                     } else {
                       "Boosts card rim borders and separation for fast scanning under draft timers."

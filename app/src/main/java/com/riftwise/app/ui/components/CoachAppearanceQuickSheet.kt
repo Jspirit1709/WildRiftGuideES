@@ -99,7 +99,7 @@ fun CoachAppearanceQuickSheet(
             Column {
               Text(
                 text =
-                  if (lang == AppLanguage.TH) "ปรับลุค AI Coach ด่วน"
+                  if (lang == AppLanguage.ES) "ปรับลุค AI Coach ด่วน"
                   else "AI Coach Quick Appearance",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
@@ -107,7 +107,7 @@ fun CoachAppearanceQuickSheet(
               )
               Text(
                 text =
-                  if (lang == AppLanguage.TH) "ซิงค์ตรงกับการตั้งค่า Settings ทันที"
+                  if (lang == AppLanguage.ES) "ซิงค์ตรงกับการตั้งค่า Settings ทันที"
                   else "Syncs live with global Settings",
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.textSecondary,
@@ -148,7 +148,7 @@ fun CoachAppearanceQuickSheet(
             ) {
               Text(
                 text =
-                  if (lang == AppLanguage.TH) "ตัวอย่างการ์ด AI Coach (${(preferences.fontScaleMultiplier * 100).toInt()}%)"
+                  if (lang == AppLanguage.ES) "ตัวอย่างการ์ด AI Coach (${(preferences.fontScaleMultiplier * 100).toInt()}%)"
                   else "Live AI Card Preview (${(preferences.fontScaleMultiplier * 100).toInt()}%)",
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
@@ -161,7 +161,7 @@ fun CoachAppearanceQuickSheet(
                 AbilityIconBadge(
                   slot = "Q",
                   iconUrl = "",
-                  contentDescription = if (lang == AppLanguage.TH) "สกิล Q" else "Skill Q",
+                  contentDescription = if (lang == AppLanguage.ES) "สกิล Q" else "Skill Q",
                   size = 32.dp,
                 )
                 Icon(
@@ -174,7 +174,7 @@ fun CoachAppearanceQuickSheet(
             }
             Text(
               text =
-                if (lang == AppLanguage.TH) {
+                if (lang == AppLanguage.ES) {
                   "กดคอมโบ 1-2 เพื่อคุมเลนต้นเกม และรีบออก Stasis ก่อนไฟต์มังกร"
                 } else {
                   "Use Q-E poke early and rush Stasis before first Dragon skirmish."
@@ -190,7 +190,7 @@ fun CoachAppearanceQuickSheet(
       item {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
           Text(
-            text = if (lang == AppLanguage.TH) "โทนสีมืด (4 รูปแบบ)" else "Dark Theme Palette",
+            text = if (lang == AppLanguage.ES) "โทนสีมืด (4 รูปแบบ)" else "Dark Theme Palette",
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold,
             color = palette.primaryBright,
@@ -230,7 +230,7 @@ fun CoachAppearanceQuickSheet(
                     modifier = Modifier.size(11.dp).clip(CircleShape).background(p.secondary)
                   )
                   Text(
-                    text = preset.displayLabel(lang),
+                    text = preset.displayLabel(),
                     style = MaterialTheme.typography.labelLarge,
                     fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                     color = if (selected) p.primaryBright else p.textPrimary,
@@ -264,7 +264,7 @@ fun CoachAppearanceQuickSheet(
               modifier = Modifier.size(17.dp),
             )
             Text(
-              text = if (lang == AppLanguage.TH) "รูปแบบฟอนต์ (อ่านชัด)" else "Typography Font",
+              text = if (lang == AppLanguage.ES) "รูปแบบฟอนต์ (อ่านชัด)" else "Typography Font",
               style = MaterialTheme.typography.titleSmall,
               fontWeight = FontWeight.Bold,
               color = palette.secondary,
@@ -283,7 +283,7 @@ fun CoachAppearanceQuickSheet(
                     .testTag("coach_quick_font_${preset.id}"),
                 label = {
                   Text(
-                    text = preset.displayLabel(lang),
+                    text = preset.displayLabel(),
                     fontFamily = fontFamilyFor(preset),
                   )
                 },
@@ -302,7 +302,7 @@ fun CoachAppearanceQuickSheet(
             verticalAlignment = Alignment.CenterVertically,
           ) {
             Text(
-              text = if (lang == AppLanguage.TH) "ขนาดตัวอักษร AI Coach" else "Text Size Scale",
+              text = if (lang == AppLanguage.ES) "ขนาดตัวอักษร AI Coach" else "Text Size Scale",
               style = MaterialTheme.typography.titleSmall,
               fontWeight = FontWeight.Bold,
               color = palette.textPrimary,
@@ -338,7 +338,7 @@ fun CoachAppearanceQuickSheet(
                   Modifier.minimumInteractiveComponentSize()
                     .testTag("coach_quick_scale_${preset.id}"),
                 label = {
-                  Text(if (lang == AppLanguage.TH) preset.labelTh else preset.labelEn)
+                  Text(if (lang == AppLanguage.ES) preset.labelES else preset.labelEn)
                 },
               )
             }
@@ -350,7 +350,7 @@ fun CoachAppearanceQuickSheet(
       item {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
           Text(
-            text = if (lang == AppLanguage.TH) "ขนาดไอคอน & เส้นขอบ" else "Icon Size & Contrast",
+            text = if (lang == AppLanguage.ES) "ขนาดไอคอน & เส้นขอบ" else "Icon Size & Contrast",
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold,
             color = palette.textPrimary,
@@ -363,7 +363,7 @@ fun CoachAppearanceQuickSheet(
                 modifier =
                   Modifier.minimumInteractiveComponentSize()
                     .testTag("coach_quick_icon_${preset.id}"),
-                label = { Text(preset.displayLabel(lang)) },
+                label = { Text(preset.displayLabel()) },
               )
             }
           }
@@ -374,7 +374,7 @@ fun CoachAppearanceQuickSheet(
           ) {
             Text(
               text =
-                if (lang == AppLanguage.TH) "เส้นขอบการ์ดคอนทราสต์สูง"
+                if (lang == AppLanguage.ES) "เส้นขอบการ์ดคอนทราสต์สูง"
                 else "High-Contrast Card Borders",
               style = MaterialTheme.typography.bodyMedium,
               color = palette.textPrimary,

@@ -43,8 +43,8 @@ class LiveCoachVisionService(
     val bitmap =
       withContext(Dispatchers.IO) { decodeScaledBitmapFromUri(uri) }
         ?: return LiveCoachOutcome.Failure(
-          if (language == AppLanguage.TH) {
-            "ไม่สามารถอ่านภาพหน้าจอได้ กรุณาลองแคปหรือเลือกภาพใหม่อีกครั้ง"
+          if (language == AppLanguage.ES) {
+            "No se pudo leer la imagen de la captura. Inténtalo de nuevo o elige otra imagen"
           } else {
             "Could not decode screenshot image. Please try capturing or picking again."
           }
@@ -74,8 +74,8 @@ class LiveCoachVisionService(
     val candidates = buildVisionCandidates(preferredModelId, keyStatus)
     if (candidates.isEmpty()) {
       return LiveCoachOutcome.Failure(
-        if (language == AppLanguage.TH) {
-          "โมเดลที่เลือกไม่รองรับการสแกนภาพ หรือยังไม่ได้ตั้งค่า Key ฟรี (AI Studio / Groq Vision)"
+        if (language == AppLanguage.ES) {
+          "No hay ningún modelo de IA con visión disponible. Añade una clave gratuita de AI Studio o Groq (BYOK) en Ajustes"
         } else {
           "No vision-capable AI model available. Add an AI Studio or Groq free key (BYOK) in Settings."
         }
@@ -130,8 +130,8 @@ class LiveCoachVisionService(
     val err = lastError
     return if (err is TimeoutCancellationException) {
       LiveCoachOutcome.Failure(
-        if (language == AppLanguage.TH) {
-          "หมดเวลาเชื่อมต่อ Live Coach กรุณาลองเปลี่ยนโมเดลหรือสแกนใหม่อีกครั้ง"
+        if (language == AppLanguage.ES) {
+          "El análisis de Live Coach agotó el tiempo de espera. Prueba a cambiar de modelo o reintenta"
         } else {
           "Live Coach analysis timed out. Try switching models or retry."
         }
@@ -140,8 +140,8 @@ class LiveCoachVisionService(
       LiveCoachOutcome.Failure(GeminiCoachService.buildDetailedErrorMessage(err, language))
     } else {
       LiveCoachOutcome.Failure(
-        if (language == AppLanguage.TH) {
-          "Live Coach ไม่ได้รับข้อมูลจากภาพนี้ ลองแคปหน้าเลือกตัวหรือหน้าโหลดใหม่อีกครั้ง"
+        if (language == AppLanguage.ES) {
+          "Live Coach no recibió datos de esta imagen. Captura de nuevo la pantalla de selección de campeón o de carga"
         } else {
           "Live Coach returned empty analysis. Capture a clearer Draft or Loading screen."
         }
@@ -341,8 +341,8 @@ class LiveCoachVisionService(
     language: AppLanguage,
   ): String {
     val langRule =
-      if (language == AppLanguage.TH) {
-        "Write headline, reasons, earlyLanePlan, threatAlert, and spokenBriefing in concise, practical Thai (keep Wild Rift champion & item names in English such as Stasis, QSS, Anti-Heal, Steelcaps)."
+      if (language == AppLanguage.ES) {
+        "Write headline, reasons, earlyLanePlan, threatAlert, and spokenBriefing in concise, practical Spanish (keep Wild Rift champion & item names in English such as Stasis, QSS, Anti-Heal, Steelcaps)."
       } else {
         "Write headline, reasons, earlyLanePlan, threatAlert, and spokenBriefing in concise, practical English."
       }

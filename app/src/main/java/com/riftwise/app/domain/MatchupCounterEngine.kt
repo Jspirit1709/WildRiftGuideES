@@ -276,7 +276,7 @@ class MatchupCounterEngine {
   }
 
   private fun buildDefaultDangerTh(enemy: ChampionData): String {
-    val firstTag = enemy.threatTags.firstOrNull()?.labelTh ?: enemy.damageType.labelTh
+    val firstTag = enemy.threatTags.firstOrNull()?.labelES ?: enemy.damageType.labelES
     val ult = enemy.abilities.lastOrNull()?.nameTh ?: "อัลติเมท"
     return "$firstTag • ระวังสกิล $ult"
   }

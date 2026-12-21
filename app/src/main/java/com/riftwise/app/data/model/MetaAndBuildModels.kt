@@ -21,13 +21,13 @@ data class ItemData(
   val sourceType: DataSourceType,
   val iconUrl: String = "",
 ) {
-  fun displayName(lang: AppLanguage): String = if (lang == AppLanguage.TH) nameTh else nameEn
+  fun displayName(lang: AppLanguage): String = if (lang == AppLanguage.ES) nameTh else nameEn
 
   fun statsSummary(lang: AppLanguage): String =
-    if (lang == AppLanguage.TH) statsSummaryTh else statsSummaryEn
+    if (lang == AppLanguage.ES) statsSummaryTh else statsSummaryEn
 
   fun passiveDesc(lang: AppLanguage): String =
-    if (lang == AppLanguage.TH) passiveDescTh else passiveDescEn
+    if (lang == AppLanguage.ES) passiveDescTh else passiveDescEn
 }
 
 @JsonClass(generateAdapter = true)
@@ -43,9 +43,9 @@ data class RuneData(
   val iconUrl: String = "",
   val tree: String = "",
 ) {
-  fun displayName(lang: AppLanguage): String = if (lang == AppLanguage.TH) nameTh else nameEn
+  fun displayName(lang: AppLanguage): String = if (lang == AppLanguage.ES) nameTh else nameEn
 
-  fun desc(lang: AppLanguage): String = if (lang == AppLanguage.TH) descTh else descEn
+  fun desc(lang: AppLanguage): String = if (lang == AppLanguage.ES) descTh else descEn
 }
 
 @JsonClass(generateAdapter = true)
@@ -60,9 +60,9 @@ data class SpellData(
   val iconUrl: String = "",
   val cooldownNote: String = "",
 ) {
-  fun displayName(lang: AppLanguage): String = if (lang == AppLanguage.TH) nameTh else nameEn
+  fun displayName(lang: AppLanguage): String = if (lang == AppLanguage.ES) nameTh else nameEn
 
-  fun desc(lang: AppLanguage): String = if (lang == AppLanguage.TH) descTh else descEn
+  fun desc(lang: AppLanguage): String = if (lang == AppLanguage.ES) descTh else descEn
 }
 
 @JsonClass(generateAdapter = true)

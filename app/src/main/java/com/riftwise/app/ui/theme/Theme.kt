@@ -15,11 +15,10 @@ import androidx.compose.ui.unit.dp
 import com.riftwise.app.core.AppStrings
 import com.riftwise.app.data.local.UserPreferences
 import com.riftwise.app.data.model.AppDarkThemePreset
-import com.riftwise.app.data.model.AppLanguage
 import com.riftwise.app.data.model.IconSizePreset
 
 val LocalUserPrefs = staticCompositionLocalOf { UserPreferences() }
-val LocalUiStrings = staticCompositionLocalOf { AppStrings.get(AppLanguage.TH) }
+val LocalUiStrings = staticCompositionLocalOf { AppStrings.strings }
 val LocalInGameMiniMode = staticCompositionLocalOf { false }
 val LocalRiftPalette =
   staticCompositionLocalOf { riftPaletteFor(AppDarkThemePreset.GRAPHITE) }
@@ -119,7 +118,7 @@ fun RiftCompanionTheme(
   inGameMiniMode: Boolean = preferences.inGameMiniMode,
   content: @Composable () -> Unit,
 ) {
-  val strings = AppStrings.get(preferences.language)
+  val strings = AppStrings.strings
   val palette = riftPaletteFor(preferences.darkThemePreset)
   val colorScheme = buildColorScheme(palette, preferences.highContrastCards)
   val typography = createScaledTypography(preferences.fontScaleMultiplier, preferences.fontPreset)

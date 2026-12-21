@@ -80,9 +80,9 @@ STAT_LABEL = {"ad": "AD", "ap": "AP", "hp": "HP", "armor": "Armor", "mr": "MR", 
               "physicalPen": "Armor Pen", "physicalPenFlat": "Armor Pen", "magicPen": "Magic Pen",
               "magicPenFlat": "Magic Pen", "healShieldPower": "Heal/Shield Power", "tenacity": "Tenacity",
               "hpRegen": "HP Regen"}
-STAT_LABEL_TH = dict(STAT_LABEL, attackSpeed="ความเร็วโจมตี", abilityHaste="เร่งสกิล", moveSpeed="ความเร็วเคลื่อนที่",
-                     mana="มานา", lifesteal="ดูดเลือด", armor="เกราะ", mr="ต้านเวท", crit="คริ",
-                     healShieldPower="พลังฮีลและโล่", tenacity="ต้านทาน CC", manaRegen="ฟื้นมานา")
+STAT_LABEL_TH = dict(STAT_LABEL, attackSpeed="Velocidad de ataque", abilityHaste="Aceleración de habilidades", moveSpeed="Velocidad de movimiento",
+                     mana="Maná", lifesteal="Drenaje de vida", armor="Armadura", mr="Resistencia mágica", crit="Crit",
+                     healShieldPower="Poder de curación y escudo", tenacity="Tenacidad", manaRegen="Regeneración de maná")
 COUNTER_ENUM = {"ANTI_AP_BURST","ANTI_AD_ARMOR","ANTI_HEAL","ANTI_TANK_PCT_HP","ARMOR_PEN","MAGIC_PEN",
                 "ANTI_ATTACK_SPEED","ANTI_CRIT","ANTI_CC_QSS","STASIS_SURVIVAL","TENACITY","BURST_SHIELD","ENGAGE_MOBILITY"}
 
@@ -149,10 +149,10 @@ for raw in sorted(needed):
 
 # ---------- 7.3g official item text patches (exact old-value replacements only) ----------
 TEXT_PATCH = {
-    "berserkers_greaves": [("+35% Attack Speed", "+30% Attack Speed"), ("+35% ความเร็วโจมตี", "+30% ความเร็วโจมตี"),
-                           ("+10 HP On-Hit", "+5 HP On-Hit"), ("restore 10 Health", "restore 5 Health"), ("+10 HP", "+5 HP"), ("+10 หน่วย", "+5 หน่วย")],
-    "gunmetal_greaves": [("+50% AS", "+45% AS"), ("+50% ตีไว", "+45% ตีไว"), ("restore 12 HP", "restore 5 HP"), ("+12 HP", "+5 HP")],
-    "guinsoos_rageblade": [("+30% AS", "+25% AS"), ("+30% ความเร็วโจมตี", "+25% ความเร็วโจมตี")],
+    "berserkers_greaves": [("+35% Attack Speed", "+30% Attack Speed"), ("+35% Velocidad de ataque", "+30% Velocidad de ataque"),
+                           ("+10 HP On-Hit", "+5 HP On-Hit"), ("restore 10 Health", "restore 5 Health"), ("+10 HP", "+5 HP"), ("+10 unidades", "+5 unidades")],
+    "gunmetal_greaves": [("+50% AS", "+45% AS"), ("+50% Vel. ataque", "+45% Vel. ataque"), ("restore 12 HP", "restore 5 HP"), ("+12 HP", "+5 HP")],
+    "guinsoos_rageblade": [("+30% AS", "+25% AS"), ("+30% Velocidad de ataque", "+25% Velocidad de ataque")],
 }
 for iid, reps in TEXT_PATCH.items():
     it = item_by_id.get(iid)
@@ -301,7 +301,7 @@ src = dwpatches["patches"][0]
 assert src["version"] == P, "Drakewise patches.json is not for this patch"
 note = {"version": P, "releaseDate": a.patch_release_date, "headlineEn": src["headlineEn"], "headlineTh": src["headlineTh"],
         "summaryEn": src["summaryEn"] + " Tiers, builds, counters and portraits from WrTrueMeta (wrtruemeta.com); win/pick/ban from lolm.qq.com CN Diamond+.",
-        "summaryTh": src["summaryTh"] + " ข้อมูลเทียร์ บิลด์ เคาน์เตอร์ และไอคอนจาก WrTrueMeta (wrtruemeta.com) อัตราชนะ/เลือก/แบนจาก lolm.qq.com (เซิร์ฟเวอร์จีน Diamond+)",
+        "summaryTh": src["summaryTh"] + " Datos de tier, builds, counters e iconos de WrTrueMeta (wrtruemeta.com); win/pick/ban de lolm.qq.com (servidor chino Diamond+)",
         "sourceLabel": f"Official Wild Rift Patch {P} Notes ({a.patch_url_th}) + WrTrueMeta",
         "isActive": True,
         "changes": [{k: ch[k] for k in ("targetName", "changeType", "detailEn", "detailTh")} for ch in src["changes"]]}
@@ -388,7 +388,7 @@ for v in report["champions"].values():
     for f in v: upd_counts[f] = upd_counts.get(f, 0) + 1
 manifest = {"schemaVersion": 1, "patchVersion": P, "packVersion": a.pack_version, "releaseDate": a.date,
             "notesEn": f"Wild Rift {P}: official patch changes, WrTrueMeta tiers/builds/counters/portraits, {len(report['items_added'])} new items, CN win/pick/ban rates" + (f", official Riot portraits/ability icons for {len(riot_portraits)} champions" if riot_portraits else "") + ". Data credit: WrTrueMeta (wrtruemeta.com).",
-            "notesTh": f"Wild Rift {P}: การเปลี่ยนแปลงแพตช์ทางการ เทียร์/บิลด์/เคาน์เตอร์/ไอคอนจาก WrTrueMeta เพิ่มไอเทมใหม่ {len(report['items_added'])} ชิ้น และอัตราชนะ/เลือก/แบนเซิร์ฟจีน" + (f" ไอคอนทางการจาก Riot {len(riot_portraits)} แชมเปียน" if riot_portraits else "") + " เครดิตข้อมูล: WrTrueMeta (wrtruemeta.com)",
+            "notesTh": f"Wild Rift {P}: cambios oficiales del parche, tiers/builds/counters/íconos de WrTrueMeta, {len(report['items_added'])} items nuevos, tasas win/pick/ban del servidor chino" + (f" íconos oficiales de Riot para {len(riot_portraits)} campeones" if riot_portraits else "") + ". Crédito de datos: WrTrueMeta (wrtruemeta.com)",
             "packFileName": "patch_pack.json", "packSha256": sha, "packSignatureBase64": sig_b64}
 open(os.path.join(a.out, "manifest.json"), "w", encoding="utf-8").write(json.dumps(manifest, ensure_ascii=False, indent=2))
 report.update({"packSha256": sha, "publicKeyBase64": pub_b64, "opensslVerify": ver.stdout.strip() or ver.stderr.strip(),

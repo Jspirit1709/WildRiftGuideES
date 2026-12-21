@@ -3,32 +3,31 @@ package com.riftwise.app.data.model
 import com.squareup.moshi.JsonClass
 
 enum class AppLanguage(val code: String, val displayLabel: String) {
-  TH("th", "ไทย"),
-  EN("en", "English"),
+  ES("es", "Español"),
 }
 
-enum class Lane(val labelEn: String, val labelTh: String) {
-  BARON("Baron Lane", "เลนบารอน"),
-  JUNGLE("Jungle", "ป่า (Jungle)"),
-  MID("Mid Lane", "เลนกลาง"),
-  DRAGON("Dragon Lane", "เลนมังกร (ADC)"),
-  SUPPORT("Support", "ซัพพอร์ต"),
+enum class Lane(val labelEn: String, val labelES: String) {
+  BARON("Baron Lane", "Carril del Baron"),
+  JUNGLE("Jungle", "Jungla (Jungle)"),
+  MID("Mid Lane", "Carril central"),
+  DRAGON("Dragon Lane", "Carril del Dragón (ADC)"),
+  SUPPORT("Support", "Soporte"),
 }
 
-enum class ChampionRole(val labelEn: String, val labelTh: String) {
-  FIGHTER("Fighter", "ไฟต์เตอร์"),
-  ASSASSIN("Assassin", "แอสซาซิน"),
-  MAGE("Mage", "เมจ"),
-  MARKSMAN("Marksman", "แครี่"),
-  TANK("Tank", "แทงค์"),
-  SUPPORT("Support", "ซัพพอร์ต"),
+enum class ChampionRole(val labelEn: String, val labelES: String) {
+  FIGHTER("Fighter", "Luchador"),
+  ASSASSIN("Assassin", "Asesino"),
+  MAGE("Mage", "Mago"),
+  MARKSMAN("Marksman", "ADC"),
+  TANK("Tank", "Tanque"),
+  SUPPORT("Support", "Soporte"),
 }
 
-enum class DamageType(val labelEn: String, val labelTh: String) {
-  AD("Physical (AD)", "กายภาพ (AD)"),
-  AP("Magic (AP)", "เวท (AP)"),
-  HYBRID("Hybrid", "ผสม (AD/AP)"),
-  TRUE("True Damage", "ทรูดาเมจ"),
+enum class DamageType(val labelEn: String, val labelES: String) {
+  AD("Physical (AD)", "Físico (AD)"),
+  AP("Magic (AP)", "Mágico (AP)"),
+  HYBRID("Hybrid", "Mixto (AD/AP)"),
+  TRUE("True Damage", "Daño verdadero"),
 }
 
 enum class TierRank(val label: String, val sortOrder: Int) {
@@ -38,25 +37,25 @@ enum class TierRank(val label: String, val sortOrder: Int) {
   B("B", 3),
 }
 
-enum class ItemCategory(val labelEn: String, val labelTh: String) {
-  STARTER("Starter", "ไอเทมเริ่มต้น"),
-  CORE("Core", "ไอเทมหลัก"),
-  BOOTS("Boots", "รองเท้า"),
-  ENCHANTMENT("Active Item", "ไอเทมกดใช้ (Active)"),
-  DEFENSIVE("Defensive", "ป้องกัน"),
-  OFFENSIVE("Offensive", "โจมตี / เจาะเกราะ"),
+enum class ItemCategory(val labelEn: String, val labelES: String) {
+  STARTER("Starter", "Objeto inicial"),
+  CORE("Core", "Objeto principal"),
+  BOOTS("Boots", "Botas"),
+  ENCHANTMENT("Active Item", "Objeto activo (Active)"),
+  DEFENSIVE("Defensive", "Defensivo"),
+  OFFENSIVE("Offensive", "Ofensivo / Penetración de armadura"),
 }
 
-enum class ThreatTag(val labelEn: String, val labelTh: String) {
-  HIGH_AP_BURST("High AP Burst", "เบิร์สเวทแรง"),
-  HIGH_AD_DPS("High AD DPS", "ดาเมจกายภาพต่อเนื่อง"),
-  HEAVY_HEALING("Heavy Healing", "ฮีล / ดูดเลือดหนัก"),
-  HIGH_HP_TANK("High-HP Tank", "แทงค์เลือดและเกราะหนา"),
-  HIGH_ATTACK_SPEED("High Attack Speed", "โจมตีไวต่อเนื่อง"),
-  HEAVY_CC("Heavy CC", "CC ล็อกหนัก"),
-  CRIT_HYPERCARRY("Crit Hypercarry", "แครี่คริท้ายเกม"),
-  ASSASSIN_DIVE("Assassin Dive", "ตัวพุ่งล้วงแนวหลัง"),
-  POKE_SIEGE("Long-Range Poke", "ตอดระยะไกล"),
+enum class ThreatTag(val labelEn: String, val labelES: String) {
+  HIGH_AP_BURST("High AP Burst", "Alto burst mágico"),
+  HIGH_AD_DPS("High AD DPS", "DPS físico alto"),
+  HEAVY_HEALING("Heavy Healing", "Curación / robo de vida intensos"),
+  HIGH_HP_TANK("High-HP Tank", "Tanque con mucha vida y armadura"),
+  HIGH_ATTACK_SPEED("High Attack Speed", "Alta velocidad de ataque"),
+  HEAVY_CC("Heavy CC", "CC intenso"),
+  CRIT_HYPERCARRY("Crit Hypercarry", "Carry de críticos en late"),
+  ASSASSIN_DIVE("Assassin Dive", "Asesino que salta a la retaguardia"),
+  POKE_SIEGE("Long-Range Poke", "Acoso de larga distancia"),
 }
 
 enum class ItemCounterTag {
@@ -75,24 +74,24 @@ enum class ItemCounterTag {
   ENGAGE_MOBILITY,
 }
 
-enum class DataSourceType(val labelEn: String, val labelTh: String) {
-  OFFICIAL_PATCH_NOTES("Official Patch Notes", "อ้างอิงแพตช์โน้ตทางการ"),
-  CURATED_META_ESTIMATE("Curated Tactical Estimate", "การวิเคราะห์แทคติคเชิงระบบ"),
-  CUSTOM_USER_PACK("Imported Patch Pack", "ข้อมูลจากแพ็กแพตช์ที่นำเข้า"),
+enum class DataSourceType(val labelEn: String, val labelES: String) {
+  OFFICIAL_PATCH_NOTES("Official Patch Notes", "Notas de parche oficiales"),
+  CURATED_META_ESTIMATE("Curated Tactical Estimate", "Estimación táctica curada"),
+  CUSTOM_USER_PACK("Imported Patch Pack", "Datos de paquete de parche importado"),
 }
 
-enum class LaneDifficulty(val labelEn: String, val labelTh: String) {
-  EASY("Favorable", "ได้เปรียบ"),
-  EVEN("Even", "สูสี"),
-  SKILL("Skill Matchup", "วัดฝีมือ"),
-  HARD("Disadvantage", "เสียเปรียบ"),
+enum class LaneDifficulty(val labelEn: String, val labelES: String) {
+  EASY("Favorable", "Ventajoso"),
+  EVEN("Even", "Parejo"),
+  SKILL("Skill Matchup", "Depende de la habilidad"),
+  HARD("Disadvantage", "Desventaja"),
 }
 
-enum class PatchChangeType(val labelEn: String, val labelTh: String) {
-  NEW("NEW", "มาใหม่"),
-  BUFF("BUFF", "บัฟ"),
-  NERF("NERF", "เนิร์ฟ"),
-  ADJUST("ADJUST", "ปรับสมดุล"),
+enum class PatchChangeType(val labelEn: String, val labelES: String) {
+  NEW("NEW", "Nuevo"),
+  BUFF("BUFF", "Buff"),
+  NERF("NERF", "Nerf"),
+  ADJUST("ADJUST", "Ajuste de equilibrio"),
 }
 
 @JsonClass(generateAdapter = true)
@@ -100,15 +99,15 @@ data class TextScalePreset(
   val id: String,
   val multiplier: Float,
   val labelEn: String,
-  val labelTh: String,
+  val labelES: String,
 ) {
   companion object {
     val PRESETS =
       listOf(
-        TextScalePreset("compact", 0.92f, "Compact", "กะทัดรัด"),
-        TextScalePreset("standard", 1.0f, "Standard", "มาตรฐาน"),
-        TextScalePreset("large", 1.12f, "Large", "ใหญ่ชัดเจน"),
-        TextScalePreset("xlarge", 1.24f, "Extra Large", "ใหญ่พิเศษ"),
+        TextScalePreset("compact", 0.92f, "Compact", "Compacto"),
+        TextScalePreset("standard", 1.0f, "Standard", "Estándar"),
+        TextScalePreset("large", 1.12f, "Large", "Grande, legible"),
+        TextScalePreset("xlarge", 1.24f, "Extra Large", "Extra grande"),
       )
   }
 }
@@ -116,17 +115,17 @@ data class TextScalePreset(
 enum class AppDarkThemePreset(
   val id: String,
   val labelEn: String,
-  val labelTh: String,
+  val labelES: String,
   val shortLabelEn: String,
-  val shortLabelTh: String,
+  val shortLabelES: String,
 ) {
-  GRAPHITE("graphite", "Graphite", "กราไฟต์ (ดำ-เขียว)", "Graphite", "กราไฟต์"),
-  VINTAGE_TERRACOTTA("vintage_terracotta", "Vintage Terracotta", "เรโทร ดินเผา & ทรายอุ่น", "Terracotta", "ดินเผา"),
-  BASALT_SANDSTONE("basalt_sandstone", "Basalt & Sandstone", "หินบะซอลต์ & หินทราย", "Basalt", "บะซอลต์");
+  GRAPHITE("graphite", "Graphite", "Grafito (negro-verde)", "Graphite", "Grafito"),
+  VINTAGE_TERRACOTTA("vintage_terracotta", "Vintage Terracotta", "Retro terracota y arena cálida", "Terracotta", "Terracota"),
+  BASALT_SANDSTONE("basalt_sandstone", "Basalt & Sandstone", "Basalto y arenisca", "Basalt", "Basalto");
 
-  fun displayLabel(lang: AppLanguage): String = if (lang == AppLanguage.TH) labelTh else labelEn
+  fun displayLabel(): String = labelES
 
-  fun shortLabel(lang: AppLanguage): String = if (lang == AppLanguage.TH) shortLabelTh else shortLabelEn
+  fun shortLabel(): String = shortLabelES
 
   fun next(): AppDarkThemePreset = entries[(ordinal + 1) % entries.size]
 
@@ -141,17 +140,17 @@ enum class AppDarkThemePreset(
   }
 }
 
-enum class AppFontPreset(val id: String, val labelEn: String, val labelTh: String) {
-  NOTO_SANS_THAI("noto_sans_thai", "Noto Sans Thai", "Noto Sans Thai"),
-  KANIT("kanit", "Kanit", "Kanit (คมชัดทันสมัย)"),
-  SARABUN("sarabun", "Sarabun", "Sarabun (อ่านสบายตา)"),
-  SYSTEM("system", "System Default", "ฟอนต์ระบบ");
+enum class AppFontPreset(val id: String, val labelEn: String, val labelES: String) {
+  SYSTEM("system", "System Default", "Fuente del sistema"),
+  KANIT("kanit", "Kanit", "Kanit (nítida y moderna)"),
+  SARABUN("sarabun", "Sarabun", "Sarabun (cómoda de leer)"),
+  NOTO_SANS_THAI("noto_sans_thai", "Noto Sans Thai", "Noto Sans Thai");
 
-  fun displayLabel(lang: AppLanguage): String = if (lang == AppLanguage.TH) labelTh else labelEn
+  fun displayLabel(): String = labelES
 
   companion object {
     fun fromId(id: String?): AppFontPreset =
-      entries.firstOrNull { it.id == id } ?: NOTO_SANS_THAI
+      entries.firstOrNull { it.id == id } ?: SYSTEM
   }
 }
 
@@ -159,12 +158,12 @@ enum class IconSizePreset(
   val id: String,
   val scale: Float,
   val labelEn: String,
-  val labelTh: String,
+  val labelES: String,
 ) {
-  COMPACT("compact", 0.78f, "Compact (Recommended)", "กะทัดรัด (แนะนำ)"),
-  STANDARD("standard", 1.0f, "Standard", "ปกติ");
+  COMPACT("compact", 0.78f, "Compact (Recommended)", "Compacto (recomendado)"),
+  STANDARD("standard", 1.0f, "Standard", "Normal");
 
-  fun displayLabel(lang: AppLanguage): String = if (lang == AppLanguage.TH) labelTh else labelEn
+  fun displayLabel(): String = labelES
 
   companion object {
     fun fromId(id: String?): IconSizePreset =
@@ -177,15 +176,15 @@ enum class OverlayWindowRatioPreset(
   val aspectWidth: Float,
   val aspectHeight: Float,
   val labelEn: String,
-  val labelTh: String,
+  val labelES: String,
   val shortLabel: String,
 ) {
-  AUTO("auto", 0f, 0f, "Auto (Per Mode)", "อัตโนมัติ (ตามโหมด)", "Auto"),
-  COMPACT_WIDE("compact_wide", 16f, 10f, "Compact 16:10", "กะทัดรัด 16:10", "16:10"),
-  BALANCED("balanced", 4f, 3f, "Balanced 4:3", "สมดุล 4:3", "4:3"),
-  READER_TALL("reader_tall", 3f, 4f, "Reader 3:4", "อ่านยาว 3:4", "3:4");
+  AUTO("auto", 0f, 0f, "Auto (Per Mode)", "Automático (según modo)", "Auto"),
+  COMPACT_WIDE("compact_wide", 16f, 10f, "Compact 16:10", "Compacto 16:10", "16:10"),
+  BALANCED("balanced", 4f, 3f, "Balanced 4:3", "Equilibrado 4:3", "4:3"),
+  READER_TALL("reader_tall", 3f, 4f, "Reader 3:4", "Lectura larga 3:4", "3:4");
 
-  fun displayLabel(lang: AppLanguage): String = if (lang == AppLanguage.TH) labelTh else labelEn
+  fun displayLabel(): String = labelES
 
   fun next(): OverlayWindowRatioPreset = entries[(ordinal + 1) % entries.size]
 
@@ -199,14 +198,14 @@ enum class OverlaySizePreset(
   val id: String,
   val scaleFactor: Float,
   val labelEn: String,
-  val labelTh: String,
+  val labelES: String,
   val shortLabel: String,
 ) {
-  SMALL("small", 0.86f, "Compact (S)", "เล็ก (S)", "S"),
-  MEDIUM("medium", 1.0f, "Balanced (M)", "กลาง (M)", "M"),
-  LARGE("large", 1.15f, "Spacious (L)", "ใหญ่ (L)", "L");
+  SMALL("small", 0.86f, "Compact (S)", "Pequeño (S)", "S"),
+  MEDIUM("medium", 1.0f, "Balanced (M)", "Mediano (M)", "M"),
+  LARGE("large", 1.15f, "Spacious (L)", "Grande (L)", "L");
 
-  fun displayLabel(lang: AppLanguage): String = if (lang == AppLanguage.TH) labelTh else labelEn
+  fun displayLabel(): String = labelES
 
   fun next(): OverlaySizePreset = entries[(ordinal + 1) % entries.size]
 
@@ -219,18 +218,18 @@ enum class OverlaySizePreset(
 enum class OverlayCornerAnchor(
   val id: String,
   val labelEn: String,
-  val labelTh: String,
-  val shortTh: String,
+  val labelES: String,
+  val shortES: String,
   val shortEn: String,
 ) {
-  TOP_RIGHT("top_right", "Top-Right", "ขวาบน (แนะนำ)", "ขวาบน", "TR"),
-  TOP_LEFT("top_left", "Top-Left", "ซ้ายบน", "ซ้ายบน", "TL"),
-  BOTTOM_RIGHT("bottom_right", "Bottom-Right", "ขวาล่าง", "ขวาล่าง", "BR"),
-  BOTTOM_LEFT("bottom_left", "Bottom-Left", "ซ้ายล่าง", "ซ้ายล่าง", "BL");
+  TOP_RIGHT("top_right", "Top-Right", "Arriba a la derecha (recomendado)", "Sup. der.", "TR"),
+  TOP_LEFT("top_left", "Top-Left", "Arriba a la izquierda", "Sup. izq.", "TL"),
+  BOTTOM_RIGHT("bottom_right", "Bottom-Right", "Abajo a la derecha", "Inf. der.", "BR"),
+  BOTTOM_LEFT("bottom_left", "Bottom-Left", "Abajo a la izquierda", "Inf. izq.", "BL");
 
-  fun displayLabel(lang: AppLanguage): String = if (lang == AppLanguage.TH) labelTh else labelEn
+  fun displayLabel(): String = labelES
 
-  fun shortLabel(lang: AppLanguage): String = if (lang == AppLanguage.TH) shortTh else shortEn
+  fun shortLabel(): String = shortES
 
   fun next(): OverlayCornerAnchor = entries[(ordinal + 1) % entries.size]
 
@@ -240,10 +239,10 @@ enum class OverlayCornerAnchor(
   }
 }
 
-enum class OverlayHubTab(val id: String, val labelEn: String, val labelTh: String) {
-  SCAN("scan", "Scan", "สแกน"),
-  COACH("coach", "AI Coach", "AI โค้ช"),
-  COUNTER_BUILD("counter_build", "Counter", "แก้ทาง/ของ");
+enum class OverlayHubTab(val id: String, val labelEn: String, val labelES: String) {
+  SCAN("scan", "Scan", "Escanear"),
+  COACH("coach", "AI Coach", "Coach IA"),
+  COUNTER_BUILD("counter_build", "Counter", "Counter/objetos");
 
-  fun displayLabel(lang: AppLanguage): String = if (lang == AppLanguage.TH) labelTh else labelEn
+  fun displayLabel(lang: AppLanguage): String = if (lang == AppLanguage.ES) labelES else labelEn
 }

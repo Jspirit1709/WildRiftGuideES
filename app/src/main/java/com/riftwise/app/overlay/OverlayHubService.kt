@@ -273,7 +273,7 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
   }
 
   private fun showAutoEndPowerSavedNotification(timeoutMin: Int) {
-    val isTh = latestPrefs.language == com.riftwise.app.data.model.AppLanguage.TH
+    val isTh = latestPrefs.language == com.riftwise.app.data.model.AppLanguage.ES
     val openAppIntent =
       Intent(this, MainActivity::class.java).apply {
         flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_SINGLE_TOP
@@ -1040,7 +1040,7 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
       )
 
-    val isTh = latestPrefs.language == com.riftwise.app.data.model.AppLanguage.TH
+    val isTh = latestPrefs.language == com.riftwise.app.data.model.AppLanguage.ES
     val title =
       if (isHidden) {
         if (isTh) "WR-AI Bubble (ซ่อนอยู่เบื้องหลัง)" else "WR-AI Bubble (Hidden in background)"

@@ -124,7 +124,7 @@ fun CustomBuildsTab(
         Spacer(modifier = Modifier.width(8.dp))
         Text(
           text =
-            if (language == AppLanguage.TH) "สร้างเซ็ตไอเทมเอง (+ New Custom Build)"
+            if (language == AppLanguage.ES) "สร้างเซ็ตไอเทมเอง (+ New Custom Build)"
             else "Create Custom Build (+ New Set)",
           fontWeight = FontWeight.Bold,
         )
@@ -139,7 +139,7 @@ fun CustomBuildsTab(
           modifier = Modifier.fillMaxWidth().testTag("custom_builds_search_input"),
           placeholder = {
             Text(
-              if (language == AppLanguage.TH) "ค้นหาเซ็ตหรือแชมเปี้ยน..."
+              if (language == AppLanguage.ES) "ค้นหาเซ็ตหรือแชมเปี้ยน..."
               else "Search custom builds..."
             )
           },
@@ -165,7 +165,7 @@ fun CustomBuildsTab(
             Spacer(modifier = Modifier.height(8.dp))
             Text(
               text =
-                if (language == AppLanguage.TH) "ยังไม่มีเซ็ตไอเทมที่คุณสร้างเอง"
+                if (language == AppLanguage.ES) "ยังไม่มีเซ็ตไอเทมที่คุณสร้างเอง"
                 else "No Custom Builds Yet",
               style = MaterialTheme.typography.titleMedium,
               color = HextechGoldBright,
@@ -173,7 +173,7 @@ fun CustomBuildsTab(
             Spacer(modifier = Modifier.height(4.dp))
             Text(
               text =
-                if (language == AppLanguage.TH)
+                if (language == AppLanguage.ES)
                   "กดปุ่มด้านบนเพื่อเลือกแชมเปี้ยน จัดไอเทม รองเท้า ไอเทมกดใช้ และรูนด้วยตัวเอง หรือบันทึกมาจากผลวิเคราะห์ 1v5"
                 else
                   "Tap above to pick a champion and customize items, boots, active item, runes, and spells—or save directly from 1v5 Analyzer.",
@@ -277,7 +277,7 @@ fun CustomBuildCard(
             border = minimalSurfaceBorder(ArcaneCyan.copy(alpha = 0.4f)),
           ) {
             Text(
-              text = if (language == AppLanguage.TH) build.lane.labelTh else build.lane.labelEn,
+              text = if (language == AppLanguage.ES) build.lane.labelES else build.lane.labelEn,
               style = MaterialTheme.typography.labelSmall,
               color = ArcaneCyan,
               modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
@@ -359,7 +359,7 @@ fun CustomBuildCard(
             onClick = { onInspectItem(item) },
             size = 42.dp,
             accentColor = AdvantageEmerald,
-            badgeText = if (language == AppLanguage.TH) "รองเท้า" else "Boots",
+            badgeText = if (language == AppLanguage.ES) "รองเท้า" else "Boots",
             badgeColor = AdvantageEmerald,
             showCost = true,
             showName = true,
@@ -389,7 +389,7 @@ fun CustomBuildCard(
             onClick = { onInspectItem(t3Item) },
             size = 42.dp,
             accentColor = HextechGoldBright,
-            badgeText = if (language == AppLanguage.TH) "10น.+ T3" else "10m+ T3",
+            badgeText = if (language == AppLanguage.ES) "10น.+ T3" else "10m+ T3",
             badgeColor = HextechGold,
             showCost = true,
             showName = true,

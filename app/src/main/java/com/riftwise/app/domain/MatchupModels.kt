@@ -19,11 +19,11 @@ data class EnemyMatchupAnalysis(
   val isVerifiedRule: Boolean = false,
 ) {
   fun dangerAbilities(lang: AppLanguage) =
-    if (lang == AppLanguage.TH) dangerAbilitiesTh else dangerAbilitiesEn
+    if (lang == AppLanguage.ES) dangerAbilitiesTh else dangerAbilitiesEn
 
-  fun tacticalTip(lang: AppLanguage) = if (lang == AppLanguage.TH) tacticalTipTh else tacticalTipEn
+  fun tacticalTip(lang: AppLanguage) = if (lang == AppLanguage.ES) tacticalTipTh else tacticalTipEn
 
-  fun keySpike(lang: AppLanguage) = if (lang == AppLanguage.TH) keySpikeTh else keySpikeEn
+  fun keySpike(lang: AppLanguage) = if (lang == AppLanguage.ES) keySpikeTh else keySpikeEn
 }
 
 data class EnemyTeamThreatProfile(

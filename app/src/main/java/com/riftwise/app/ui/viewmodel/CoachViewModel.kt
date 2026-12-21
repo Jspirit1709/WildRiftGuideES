@@ -81,12 +81,12 @@ data class CoachChatMessage(
   val questionText: String = "",
 )
 
-enum class CoachPromptCategory(val labelTh: String, val labelEn: String) {
-  ALL("ทั้งหมด", "All"),
-  LANING("เทรดเลน", "Laning"),
-  BUILD_COUNTER("ออกของ/แก้ทาง", "Build & Counter"),
-  OBJECTIVES("ไฟต์/มังกร", "Fights & Obj"),
-  COMEBACK("คัมแบ็ก", "Comeback"),
+enum class CoachPromptCategory(val labelES: String, val labelEn: String) {
+  ALL("Todos", "All"),
+  LANING("Línea", "Laning"),
+  BUILD_COUNTER("Items/Contrarrestar", "Build & Counter"),
+  OBJECTIVES("Peleas/Objetivos", "Fights & Obj"),
+  COMEBACK("Remontada", "Comeback"),
 }
 
 data class CoachQuickPrompt(
@@ -113,7 +113,7 @@ data class CoachUiState(
   val offlinePlaybook: List<CoachPlaybookSection> = emptyList(),
   val quickPrompts: List<CoachQuickPrompt> = emptyList(),
   val activePatchVersion: String = "7.3f",
-  val language: AppLanguage = AppLanguage.TH,
+  val language: AppLanguage = AppLanguage.ES,
   val selectedCoachModelId: String = AiModelCatalog.AUTO_MODEL_ID,
   val selectedLiveModelId: String = AiModelCatalog.AUTO_MODEL_ID,
   val availableModels: List<AiModelSpec> = AiModelCatalog.allKnownModels(),
@@ -352,22 +352,22 @@ class CoachViewModel(
       if (discovered.isNotEmpty()) {
         _fetchedDynamicModels.value = discovered.distinctBy { it.id }
         _modelRefreshMessage.value =
-          if (lang == AppLanguage.TH) {
-            "โหลดโมเดลสำเร็จ ${discovered.distinctBy { it.id }.size} รายการ จาก $activeProviders Key"
+          if (lang == AppLanguage.ES) {
+            "Se cargaron ${discovered.distinctBy { it.id }.size} modelos desde $activeProviders clave(s)"
           } else {
             "Loaded ${discovered.distinctBy { it.id }.size} models from $activeProviders key(s)"
           }
       } else if (activeProviders == 0) {
         _modelRefreshMessage.value =
-          if (lang == AppLanguage.TH) {
-            "ยังไม่ได้ใส่ API Key ภายนอก กรุณาเพิ่ม Key (Groq / OpenRouter / AI Studio) ก่อนรีเฟรช"
+          if (lang == AppLanguage.ES) {
+            "Aún no se ha guardado ninguna clave de API externa. Añade una clave (Groq / OpenRouter / AI Studio) antes de actualizar"
           } else {
             "No external API keys saved yet. Add a Groq/OpenRouter/AI Studio key first."
           }
       } else {
         _modelRefreshMessage.value =
-          if (lang == AppLanguage.TH) {
-            "ไม่สามารถดึงรายการโมเดลเพิ่มได้ (${lastError ?: "ลองใหม่อีกครั้ง"})"
+          if (lang == AppLanguage.ES) {
+            "No se pudieron obtener más modelos (${lastError ?: "inténtalo de nuevo"})"
           } else {
             "Could not fetch models (${lastError ?: "try again"})"
           }
@@ -388,8 +388,8 @@ class CoachViewModel(
         preferencesRepository.setSelectedCoachModelId(spec.id)
       }
       _modelRefreshMessage.value =
-        if (uiState.value.language == AppLanguage.TH) {
-          "เพิ่มและเลือกใช้ ${spec.displayName} แล้ว"
+        if (uiState.value.language == AppLanguage.ES) {
+          "Añadido y seleccionado ${spec.displayName}"
         } else {
           "Added and selected ${spec.displayName}"
         }
@@ -666,10 +666,10 @@ class CoachViewModel(
       state.allChampions.firstOrNull { it.id == entry.championId }?.displayName(state.language)
         ?: entry.championId
     val prompt =
-      if (state.language == AppLanguage.TH) {
-        val resTag = if (entry.isWin) "ชนะ" else "แพ้"
-        "เพิ่งจบเกม $champName ($resTag ${entry.kills}/${entry.deaths}/${entry.assists}, Build Accuracy ${entry.buildAccuracyPct}%) " +
-          "อยากให้ช่วยวางแผนแก้จุดพลาดเกมหน้า โดยเฉพาะช่วงต้นเกมและลำดับไอเทมครับ"
+      if (state.language == AppLanguage.ES) {
+        val resTag = if (entry.isWin) "victoria" else "derrota"
+        "Acabo de terminar una partida de $champName ($resTag ${entry.kills}/${entry.deaths}/${entry.assists}, Precisión de build ${entry.buildAccuracyPct}%). " +
+          "Quiero que me ayudes a planificar las correcciones para la próxima partida, especialmente en la fase de carril y el orden de los objetos."
       } else {
         val resTag = if (entry.isWin) "WIN" else "LOSS"
         "Review my recent $champName match ($resTag ${entry.kills}/${entry.deaths}/${entry.assists}, Build Accuracy ${entry.buildAccuracyPct}%). " +
@@ -694,8 +694,8 @@ class CoachViewModel(
     _geminiState.value =
       if (!instantLocalBrief.isNullOrBlank()) {
         val statusFooter =
-          if (current.language == AppLanguage.TH) {
-            "\n\n⏳ กำลังให้ $loadingLabel วิเคราะห์เชิงลึก..."
+          if (current.language == AppLanguage.ES) {
+            "\n\n⏳ $loadingLabel está generando un análisis más profundo..."
           } else {
             "\n\n⏳ Streaming deeper analysis from $loadingLabel..."
           }
@@ -776,12 +776,12 @@ class CoachViewModel(
     val loadout = champion.resolveForLane(lane)
     val sections = offlineCoachEngine.buildPlaybook(champion, lane, enemies)
     val earlySummary = sections.firstOrNull()?.body(language)?.lineSequence()?.firstOrNull().orEmpty()
-    return if (language == AppLanguage.TH) {
+    return if (language == AppLanguage.ES) {
       buildString {
-        appendLine("⚡ สรุปด่วน (Local Coach — ${champion.displayName(language)} ${lane.labelTh}):")
-        appendLine("• อัปสกิล: ${loadout.skillOrder} | Spells: ${loadout.spellIds.joinToString(" + ")}")
-        appendLine("• ไอเทมหลัก: ${loadout.coreItemIds.take(3).joinToString(" → ")} | Enchant: ${loadout.enchantId}")
-        if (earlySummary.isNotBlank()) append("• แผนต้นเกม: $earlySummary")
+        appendLine("⚡ Resumen rápido (Local Coach — ${champion.displayName(language)} ${lane.labelES}):")
+        appendLine("• Habilidades: ${loadout.skillOrder} | Hechizos: ${loadout.spellIds.joinToString(" + ")}")
+        appendLine("• Objetos principales: ${loadout.coreItemIds.take(3).joinToString(" → ")} | Encantamiento: ${loadout.enchantId}")
+        if (earlySummary.isNotBlank()) append("• Plan de inicio: $earlySummary")
       }.trim()
     } else {
       buildString {
@@ -836,61 +836,61 @@ class CoachViewModel(
       val champName = champion?.displayName(language)
       val topEnemy = enemies.firstOrNull()?.displayName(language)
 
-      return if (language == AppLanguage.TH) {
-        val champTag = champName ?: "ตัวเรา"
-        val laneTag = lane.labelTh
+      return if (language == AppLanguage.ES) {
+        val champTag = champName ?: "mi campeón"
+        val laneTag = lane.labelES
         listOf(
           CoachQuickPrompt(
             id = "trade_lv1_3",
-            shortLabel = "เทรด Lv 1–3 & คุมเวฟ",
+            shortLabel = "Trade Lv 1–3 y oleada",
             fullQuestion =
-              "เล่น $champTag เลน$laneTag ช่วง Lv 1–3 ควรอัพสกิล คุมเวฟ และหาจังหวะเทรดยังไงให้ได้เปรียบ?",
+              "Jugando $champTag en la línea $laneTag durante los niveles 1–3, ¿cómo debo mejorar habilidades, controlar la oleada y buscar momentos de intercambio para sacar ventaja?",
             category = CoachPromptCategory.LANING,
           ),
           CoachQuickPrompt(
             id = "power_spike",
-            shortLabel = "จังหวะ All-In & Power Spike",
+            shortLabel = "Momento de All-In y Power Spike",
             fullQuestion =
-              "$champTag เก่งสุดช่วงเลเวลไหนหรือตอนได้ไอเทมชิ้นไหน และคอมโบสั้นสำหรับคิลในเลน$laneTag ควรกดยังไง?",
+              "¿En qué nivel o con qué objeto $champTag alcanza su mayor pico de poder en la línea $laneTag, y qué combo corto para conseguir kills debería buscar?",
             category = CoachPromptCategory.LANING,
           ),
           CoachQuickPrompt(
             id = "rush_item_enchant",
-            shortLabel = "ไอเทมแรก & Enchant",
+            shortLabel = "Primer objeto y encantamiento",
             fullQuestion =
-              "เกมนี้ $champTag ควรออกชิ้นแรก รองเท้า และ Boot Enchant (เช่น Stasis/QSS) ชิ้นไหนก่อนเพราะอะไร?",
+              "En esta partida, ¿qué primer objeto, botas y encantamiento de botas (como Stasis/QSS) debería comprar $champTag primero y por qué?",
             category = CoachPromptCategory.BUILD_COUNTER,
           ),
           CoachQuickPrompt(
             id = "counter_threat",
-            shortLabel = if (topEnemy != null) "แก้ทาง $topEnemy" else "แก้ทางศัตรูตัวหลัก",
+            shortLabel = if (topEnemy != null) "Contrarrestar a $topEnemy" else "Contrarrestar la mayor amenaza",
             fullQuestion =
               if (topEnemy != null) {
-                "วิธีรับมือ $topEnemy และทีมศัตรูเมื่อเล่น $champTag ต้องระวังสกิลไหนและออกไอเทมแก้ทางอะไร?"
+                "¿Cómo contrarrestar a $topEnemy y al equipo enemigo jugando $champTag? ¿Qué habilidades debo vigilar y qué objetos defensivos comprar?"
               } else {
-                "เวลาเจอตัวเบิร์สหรือฮีลแรงในเลน$laneTag $champTag ควรปรับบิลด์และจังหวะเข้าไฟต์ยังไง?"
+                "Contra burst fuerte o mucha curación en la línea $laneTag, ¿cómo debe $champTag ajustar su build y el momento de entrar en peleas?"
               },
             category = CoachPromptCategory.BUILD_COUNTER,
           ),
           CoachQuickPrompt(
             id = "objective_setup",
-            shortLabel = "ไฟต์มังกร / บารอน",
+            shortLabel = "Pelea de dragón / Barón",
             fullQuestion =
-              "จังหวะชิงมังกร/Herald นาที 5:00 และบารอน $champTag ควรยืนตำแหน่งตรงไหนและเปิดไฟต์เมื่อไหร่?",
+              "¿En qué posición debe colocarse $champTag y cuándo iniciar peleas alrededor del dragón/Herald de las 5:00 y del Barón tardío?",
             category = CoachPromptCategory.OBJECTIVES,
           ),
           CoachQuickPrompt(
             id = "teamfight_target",
-            shortLabel = "ยืนตำแหน่งทีมไฟต์",
+            shortLabel = "Posicionamiento en peleas de equipo",
             fullQuestion =
-              "ในทีมไฟต์ 5v5 $champTag ควรโฟกัสตัวไหนก่อน ระหว่างล้วงแครี่หรือกันหลังบ้านให้ทีม?",
+              "En peleas de equipo 5v5 como $champTag, ¿debo enfocarme primero en el carry enemigo o proteger a los míos?",
             category = CoachPromptCategory.OBJECTIVES,
           ),
           CoachQuickPrompt(
             id = "play_behind",
-            shortLabel = "คัมแบ็กตอนเสียเปรียบ",
+            shortLabel = "Remontada cuando vas perdiendo",
             fullQuestion =
-              "ถ้าช่วงต้นเกม $champTag เสียเปรียบหรือโดนกดเลน ต้องปรับวิธีฟาร์ม ออกของ และเดินเกมยังไงให้กลับมาชนะไฟต์ได้?",
+              "Si $champTag va perdiendo a inicio de partida o le dominan la línea, ¿cómo ajustar el farmeo, la build y el juego para remontar y ganar peleas?",
             category = CoachPromptCategory.COMEBACK,
           ),
         )

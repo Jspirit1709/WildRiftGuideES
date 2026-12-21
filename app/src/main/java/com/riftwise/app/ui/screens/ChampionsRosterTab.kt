@@ -116,7 +116,7 @@ fun ChampionsRosterTab(
               selected = state.sortMode == ChampionSortMode.TIER,
               onClick = { onSortModeChange(ChampionSortMode.TIER) },
               modifier = Modifier.testTag("sort_tier_chip"),
-              label = { Text(if (language == AppLanguage.TH) "Tier" else "Sort: Tier") },
+              label = { Text(if (language == AppLanguage.ES) "Tier" else "Sort: Tier") },
             )
           }
           item {
@@ -124,7 +124,7 @@ fun ChampionsRosterTab(
               selected = state.sortMode == ChampionSortMode.WIN_RATE,
               onClick = { onSortModeChange(ChampionSortMode.WIN_RATE) },
               modifier = Modifier.testTag("sort_winrate_chip"),
-              label = { Text(if (language == AppLanguage.TH) "Winrate" else "Sort: WR") },
+              label = { Text(if (language == AppLanguage.ES) "Winrate" else "Sort: WR") },
             )
           }
           item {
@@ -140,7 +140,7 @@ fun ChampionsRosterTab(
                 )
               },
               label = {
-                val labelBase = if (language == AppLanguage.TH) "ตัวกรอง" else "Filter"
+                val labelBase = if (language == AppLanguage.ES) "Filtro" else "Filter"
                 Text(if (activeFilterCount > 0) "$labelBase ($activeFilterCount)" else labelBase)
               },
             )
@@ -168,7 +168,7 @@ fun ChampionsRosterTab(
         HextechCard {
           Text(
             text =
-              if (language == AppLanguage.TH) "ไม่พบแชมเปี้ยนที่ตรงกับเงื่อนไข"
+              if (language == AppLanguage.ES) "ไม่พบแชมเปี้ยนที่ตรงกับเงื่อนไข"
               else "No champions match the selected filters.",
             style = MaterialTheme.typography.bodyMedium,
           )
@@ -206,7 +206,7 @@ fun ChampionsRosterTab(
                 Text(
                   text =
                     champ.lanes.joinToString(" • ") {
-                      if (language == AppLanguage.TH) it.labelTh else it.labelEn
+                      if (language == AppLanguage.ES) it.labelES else it.labelEn
                     },
                   style = MaterialTheme.typography.labelSmall,
                   color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -251,7 +251,7 @@ fun ChampionsRosterTab(
           verticalAlignment = Alignment.CenterVertically,
         ) {
           Text(
-            text = if (language == AppLanguage.TH) "กรองแชมเปี้ยน" else "Filter Champions",
+            text = if (language == AppLanguage.ES) "กรองแชมเปี้ยน" else "Filter Champions",
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
             color = HextechGoldBright,
@@ -264,7 +264,7 @@ fun ChampionsRosterTab(
                 onToggleOnlyFavorites(false)
               },
             ) {
-              Text(if (language == AppLanguage.TH) "ล้างทั้งหมด" else "Reset", color = ArcaneCyan)
+              Text(if (language == AppLanguage.ES) "ล้างทั้งหมด" else "Reset", color = ArcaneCyan)
             }
           }
         }
@@ -273,11 +273,11 @@ fun ChampionsRosterTab(
           selected = state.onlyFavorites,
           onClick = { onToggleOnlyFavorites(!state.onlyFavorites) },
           leadingIcon = { Icon(Icons.Default.Star, contentDescription = null, modifier = Modifier.size(16.dp)) },
-          label = { Text(if (language == AppLanguage.TH) "เฉพาะตัวโปรด (Favorites)" else "Favorites Only") },
+          label = { Text(if (language == AppLanguage.ES) "เฉพาะตัวโปรด (Favorites)" else "Favorites Only") },
         )
 
         Text(
-          text = if (language == AppLanguage.TH) "ตำแหน่งเลน (Lane)" else "Lane",
+          text = if (language == AppLanguage.ES) "ตำแหน่งเลน (Lane)" else "Lane",
           style = MaterialTheme.typography.labelLarge,
           color = HextechGold,
         )
@@ -289,13 +289,13 @@ fun ChampionsRosterTab(
             FilterChip(
               selected = state.selectedLane == lane,
               onClick = { onSelectLane(if (state.selectedLane == lane) null else lane) },
-              label = { Text(if (language == AppLanguage.TH) lane.labelTh else lane.labelEn) },
+              label = { Text(if (language == AppLanguage.ES) lane.labelES else lane.labelEn) },
             )
           }
         }
 
         Text(
-          text = if (language == AppLanguage.TH) "บทบาท (Role)" else "Role",
+          text = if (language == AppLanguage.ES) "บทบาท (Role)" else "Role",
           style = MaterialTheme.typography.labelLarge,
           color = ArcaneCyan,
         )
@@ -307,7 +307,7 @@ fun ChampionsRosterTab(
             FilterChip(
               selected = state.selectedRole == role,
               onClick = { onSelectRole(if (state.selectedRole == role) null else role) },
-              label = { Text(if (language == AppLanguage.TH) role.labelTh else role.labelEn) },
+              label = { Text(if (language == AppLanguage.ES) role.labelES else role.labelEn) },
             )
           }
         }
@@ -316,7 +316,7 @@ fun ChampionsRosterTab(
           onClick = { showFilterSheet = false },
           modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize(),
         ) {
-          Text(if (language == AppLanguage.TH) "ตกลง (${state.filteredChampions.size} ตัว)" else "Apply (${state.filteredChampions.size})")
+          Text(if (language == AppLanguage.ES) "ตกลง (${state.filteredChampions.size} ตัว)" else "Apply (${state.filteredChampions.size})")
         }
         Spacer(modifier = Modifier.height(10.dp))
       }

@@ -11,9 +11,9 @@ enum class MetaServerRegion(
   val id: String,
   val shortLabel: String,
   val labelEn: String,
-  val labelTh: String,
+  val labelES: String,
 ) {
-  CN_DIAMOND_PLUS("cn_diamond", "CN", "CN Official (Diamond+)", "เซิร์ฟจีน (CN Diamond+)"),
+  CN_DIAMOND_PLUS("cn_diamond", "CN", "CN Official (Diamond+)", "Servidor chino (CN Diamond+)"),
   GLOBAL_SEA("global_sea", "Global/SEA", "Global / SEA (OTA)", "Global / SEA (OTA)");
 
   companion object {

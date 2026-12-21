@@ -108,7 +108,7 @@ fun ItemPickerBottomSheet(
         onValueChange = { query = it },
         modifier = Modifier.fillMaxWidth().testTag("item_picker_search"),
         placeholder = {
-          Text(if (language == AppLanguage.TH) "ค้นหาไอเทม..." else "Search item...")
+          Text(if (language == AppLanguage.ES) "ค้นหาไอเทม..." else "Search item...")
         },
         leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
         singleLine = true,
@@ -121,13 +121,13 @@ fun ItemPickerBottomSheet(
         FilterChip(
           selected = selectedCategory == null,
           onClick = { selectedCategory = null },
-          label = { Text(if (language == AppLanguage.TH) "ทั้งหมด" else "All") },
+          label = { Text(if (language == AppLanguage.ES) "ทั้งหมด" else "All") },
         )
         ItemCategory.entries.forEach { cat ->
           FilterChip(
             selected = selectedCategory == cat,
             onClick = { selectedCategory = if (selectedCategory == cat) null else cat },
-            label = { Text(if (language == AppLanguage.TH) cat.labelTh else cat.labelEn) },
+            label = { Text(if (language == AppLanguage.ES) cat.labelES else cat.labelEn) },
           )
         }
       }
@@ -271,7 +271,7 @@ fun RunePickerBottomSheet(
         FilterChip(
           selected = selectedTree == null,
           onClick = { selectedTree = null },
-          label = { Text(if (language == AppLanguage.TH) "ทุกสาย" else "All Trees") },
+          label = { Text(if (language == AppLanguage.ES) "ทุกสาย" else "All Trees") },
         )
         availableTrees.forEach { tree ->
           FilterChip(

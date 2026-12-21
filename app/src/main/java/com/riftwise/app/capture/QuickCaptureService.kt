@@ -84,8 +84,8 @@ class QuickCaptureService : Service() {
         }
         AppContainer.getInstance(applicationContext).touchSessionActivity()
         promoteToForeground(
-          title = "WR-AI Quick Capture พร้อมใช้งาน",
-          body = "เปิดเกม Wild Rift แล้วกด 'แคป & สแกน' เพื่อส่งเข้า 1v5, Draft, Live Coach อัตโนมัติ",
+          title = "WR-AI Captura rápida lista",
+          body = "Abre Wild Rift y pulsa 'Capturar y Escanear' para enviar a 1v5, Draft y Live Coach automáticamente",
         )
         startMediaProjection(resultCode, resultData)
       }
@@ -96,7 +96,7 @@ class QuickCaptureService : Service() {
         if (mediaProjection == null || virtualDisplay == null) {
           container.overlayHubCoordinator.restoreAfterCleanCapture(null)
           container.quickScanCoordinator.reportCaptureError(
-            "กรุณาเปิด Quick Capture (อนุญาตจับภาพหน้าจอ) ก่อนทำการแคปเร็ว"
+            "Activa Quick Capture (permiso de captura de pantalla) antes de hacer una captura rápida"
           )
           return START_NOT_STICKY
         }

@@ -21,7 +21,7 @@ data class BuildAccuracyReport(
   val feedbackEn: List<String>,
   val feedbackTh: List<String>,
 ) {
-  fun feedback(lang: AppLanguage): List<String> = if (lang == AppLanguage.TH) feedbackTh else feedbackEn
+  fun feedback(lang: AppLanguage): List<String> = if (lang == AppLanguage.ES) feedbackTh else feedbackEn
 }
 
 class BuildAccuracyEngine(

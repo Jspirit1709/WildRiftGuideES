@@ -115,7 +115,7 @@ class GeminiCoachService(
     if (candidates.isEmpty()) {
       val requestedSpec = AiModelCatalog.findById(preferredModelId)
       val errMsg =
-        if (language == AppLanguage.TH) {
+        if (language == AppLanguage.ES) {
           "ยังไม่ได้ใส่ API Key ฟรีสำหรับ ${requestedSpec.provider.shortLabel} กรุณากดปุ่มกุญแจเพื่อใส่ Key (BYOK) หรือใช้คู่มือโค้ชออฟไลน์"
         } else {
           "No API key saved for ${requestedSpec.provider.shortLabel}. Tap the key icon to add one (BYOK) or use Offline Playbook."
@@ -252,7 +252,7 @@ class GeminiCoachService(
       )
     val msg =
       if (finalThrowable is TimeoutCancellationException) {
-        if (language == AppLanguage.TH) {
+        if (language == AppLanguage.ES) {
           "หมดเวลาเชื่อมต่อโมเดล ${AiModelCatalog.findById(lastFailedModelId).displayName} กรุณาลองเปลี่ยนโมเดลหรือลองใหม่อีกครั้ง"
         } else {
           "Timed out waiting for ${AiModelCatalog.findById(lastFailedModelId).displayName}. Try switching models or retry."
@@ -418,7 +418,7 @@ class GeminiCoachService(
     private const val TAG = "RiftCoachService"
     const val MODEL_COOLDOWN_MS = 120_000L
     const val CACHE_TTL_MS = 86_400_000L * 7
-    const val MAX_DB_CACHE_ENTRIES = 200
+    const val MAX_DB_CACHE_ENTRIES = 10000
 
     fun normalizeQuestion(question: String): String =
       CoachPromptAndErrorUtils.normalizeQuestion(question)

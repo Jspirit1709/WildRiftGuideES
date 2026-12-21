@@ -144,7 +144,7 @@ fun ChampionDetailScreen(
             onClick = onBack,
             modifier = Modifier.minimumInteractiveComponentSize().testTag("detail_back_button"),
           ) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Atrás")
           }
         },
         actions = {
@@ -205,7 +205,7 @@ fun ChampionDetailScreen(
                   Text(
                     text =
                       champion.lanes.joinToString("/") {
-                        if (lang == AppLanguage.TH) it.labelTh else it.labelEn
+                        if (lang == AppLanguage.ES) it.labelES else it.labelEn
                       },
                     style = MaterialTheme.typography.labelSmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -219,7 +219,7 @@ fun ChampionDetailScreen(
             PatchBadgePill(
               patchVersion = champion.patchVersion,
               sourceLabel =
-                if (lang == AppLanguage.TH) champion.sourceType.labelTh
+                if (lang == AppLanguage.ES) champion.sourceType.labelES
                 else champion.sourceType.labelEn,
             )
             Spacer(modifier = Modifier.height(10.dp))
@@ -239,8 +239,8 @@ fun ChampionDetailScreen(
               Spacer(modifier = Modifier.width(8.dp))
               Text(
                 text =
-                  if (lang == AppLanguage.TH) {
-                    "วิเคราะห์ 1v5 (${selectedLane.labelTh}) • ${champion.nameTh}"
+                  if (lang == AppLanguage.ES) {
+                    "Analizar 1v5 (${selectedLane.labelES}) • ${champion.nameTh}"
                   } else {
                     "Analyze 1v5 (${selectedLane.labelEn}) • ${champion.nameEn}"
                   },
@@ -262,13 +262,13 @@ fun ChampionDetailScreen(
             ) {
               Text(
                 text =
-                  if (lang == AppLanguage.TH) "Skill • ลำดับอัป ${laneLoadout.skillOrder}"
+                  if (lang == AppLanguage.ES) "Skill • ลำดับอัป ${laneLoadout.skillOrder}"
                   else "Skill • Order ${laneLoadout.skillOrder}",
                 style = MaterialTheme.typography.titleMedium,
                 modifier = Modifier.testTag("detail_skill_title"),
               )
               Text(
-                text = if (lang == AppLanguage.TH) "กดไอคอนดูข้อมูล" else "Tap icon",
+                text = if (lang == AppLanguage.ES) "กดไอคอนดูข้อมูล" else "Tap icon",
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.secondary,
               )
@@ -280,7 +280,7 @@ fun ChampionDetailScreen(
             ) {
               items(champion.abilities, key = { it.slot }) { ab ->
                 val iconUrl = ab.iconUrl.ifBlank { resolvedAbilityIcons[ab.slot].orEmpty() }
-                val abilityName = if (lang == AppLanguage.TH) ab.nameTh else ab.nameEn
+                val abilityName = if (lang == AppLanguage.ES) ab.nameTh else ab.nameEn
                 val isCompactIcons = LocalIconSizePreset.current == IconSizePreset.COMPACT
                 Column(
                   modifier =
@@ -336,12 +336,12 @@ fun ChampionDetailScreen(
             ) {
               Text(
                 text =
-                  if (lang == AppLanguage.TH) "ไอเทม รูน และ Spell ตามเลน"
+                  if (lang == AppLanguage.ES) "ไอเทม รูน และ Spell ตามเลน"
                   else "Lane Build, Runes & Spells",
                 style = MaterialTheme.typography.titleMedium,
               )
               Text(
-                text = if (lang == AppLanguage.TH) "แตะไอคอนดูย่อ" else "Tap for quick box",
+                text = if (lang == AppLanguage.ES) "แตะไอคอนดูย่อ" else "Tap for quick box",
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.secondary,
               )
@@ -355,12 +355,12 @@ fun ChampionDetailScreen(
               items(Lane.entries, key = { it.name }) { lane ->
                 val isListed = lane in champion.lanes
                 val isPrimary = champion.lanes.firstOrNull() == lane
-                val laneTitle = if (lang == AppLanguage.TH) lane.labelTh else lane.labelEn
+                val laneTitle = if (lang == AppLanguage.ES) lane.labelES else lane.labelEn
                 val chipLabel =
                   when {
                     isPrimary -> "$laneTitle ★"
                     isListed -> laneTitle
-                    else -> if (lang == AppLanguage.TH) "$laneTitle (ปรับ)" else "$laneTitle (Alt)"
+                    else -> if (lang == AppLanguage.ES) "$laneTitle (ปรับ)" else "$laneTitle (Alt)"
                   }
                 FilterChip(
                   selected = selectedLane == lane,
@@ -390,7 +390,7 @@ fun ChampionDetailScreen(
             ) {
               Text(
                 text =
-                  if (lang == AppLanguage.TH) laneLoadout.conditionNoteTh
+                  if (lang == AppLanguage.ES) laneLoadout.conditionNoteTh
                   else laneLoadout.conditionNoteEn,
                 style = MaterialTheme.typography.bodySmall,
                 color = if (laneLoadout.isOffMetaLane) palette.secondary else palette.primaryBright,
@@ -412,7 +412,7 @@ fun ChampionDetailScreen(
 
             Text(
               text =
-                if (lang == AppLanguage.TH) "เริ่มต้น & ไอเทมหลัก (${selectedLane.labelTh}):"
+                if (lang == AppLanguage.ES) "เริ่มต้น & ไอเทมหลัก (${selectedLane.labelES}):"
                 else "Starter & Core Build (${selectedLane.labelEn}):",
               style = MaterialTheme.typography.labelMedium,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -461,7 +461,7 @@ fun ChampionDetailScreen(
                     language = lang,
                     onClick = { miniInspectTarget = MiniInspectTarget.Item(item) },
                     accentColor = AdvantageEmerald,
-                    badgeText = if (lang == AppLanguage.TH) "รองเท้า" else "Boots",
+                    badgeText = if (lang == AppLanguage.ES) "รองเท้า" else "Boots",
                     badgeColor = AdvantageEmerald,
                     showCost = true,
                     showName = true,
@@ -491,7 +491,7 @@ fun ChampionDetailScreen(
                     language = lang,
                     onClick = { miniInspectTarget = MiniInspectTarget.Item(t3Item) },
                     accentColor = palette.primaryBright,
-                    badgeText = if (lang == AppLanguage.TH) "10น.+ T3" else "10m+ T3",
+                    badgeText = if (lang == AppLanguage.ES) "10น.+ T3" else "10m+ T3",
                     badgeColor = palette.primary,
                     showCost = true,
                     showName = true,
@@ -504,7 +504,7 @@ fun ChampionDetailScreen(
             Spacer(modifier = Modifier.height(10.dp))
             Text(
               text =
-                if (lang == AppLanguage.TH) "รูน (รูนหลัก 1 + รูนรอง1 3 + รูนรอง2 1):"
+                if (lang == AppLanguage.ES) "รูน (รูนหลัก 1 + รูนรอง1 3 + รูนรอง2 1):"
                 else "Runes (1 Keystone + 3 Primary + 1 Secondary):",
               style = MaterialTheme.typography.labelMedium,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -550,7 +550,7 @@ fun ChampionDetailScreen(
               Spacer(modifier = Modifier.width(8.dp))
               Text(
                 text =
-                  if (lang == AppLanguage.TH) "จัดเซ็ตไอเทมเอง (${selectedLane.labelTh})"
+                  if (lang == AppLanguage.ES) "จัดเซ็ตไอเทมเอง (${selectedLane.labelES})"
                   else "Customize ${selectedLane.labelEn} Build",
                 color = palette.primaryBright,
                 fontWeight = FontWeight.SemiBold,
@@ -576,7 +576,7 @@ fun ChampionDetailScreen(
         item {
           HextechCard {
             Text(
-              text = if (lang == AppLanguage.TH) "จุดแข็ง & จุดอ่อน" else "Strengths & Weaknesses",
+              text = if (lang == AppLanguage.ES) "จุดแข็ง & จุดอ่อน" else "Strengths & Weaknesses",
               style = MaterialTheme.typography.titleMedium,
             )
             Spacer(modifier = Modifier.height(6.dp))
@@ -604,7 +604,7 @@ fun ChampionDetailScreen(
           item {
             Text(
               text =
-                if (lang == AppLanguage.TH) "เซ็ตไอเทมของฉัน (${champCustomBuilds.size})"
+                if (lang == AppLanguage.ES) "เซ็ตไอเทมของฉัน (${champCustomBuilds.size})"
                 else "My Custom Builds (${champCustomBuilds.size})",
               style = MaterialTheme.typography.titleMedium,
               color = palette.primaryBright,

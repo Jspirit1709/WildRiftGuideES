@@ -125,7 +125,7 @@ fun ChampionsScreen(
           modifier = Modifier.testTag("catalog_tab_champions"),
           text = {
             Text(
-              text = if (lang == AppLanguage.TH) "ตัวละคร" else "Champs",
+              text = if (lang == AppLanguage.ES) "Campeones" else "Champs",
               style = MaterialTheme.typography.labelMedium,
               fontWeight = if (selectedCatalogTab == 0) FontWeight.Bold else FontWeight.Normal,
               maxLines = 1,
@@ -139,7 +139,7 @@ fun ChampionsScreen(
           modifier = Modifier.testTag("catalog_tab_items"),
           text = {
             Text(
-              text = if (lang == AppLanguage.TH) "ไอเทม" else "Items",
+              text = if (lang == AppLanguage.ES) "ไอเทม" else "Items",
               style = MaterialTheme.typography.labelMedium,
               fontWeight = if (selectedCatalogTab == 1) FontWeight.Bold else FontWeight.Normal,
               maxLines = 1,
@@ -153,7 +153,7 @@ fun ChampionsScreen(
           modifier = Modifier.testTag("catalog_tab_runes"),
           text = {
             Text(
-              text = if (lang == AppLanguage.TH) "รูน" else "Runes",
+              text = if (lang == AppLanguage.ES) "รูน" else "Runes",
               style = MaterialTheme.typography.labelMedium,
               fontWeight = if (selectedCatalogTab == 2) FontWeight.Bold else FontWeight.Normal,
               maxLines = 1,
@@ -167,7 +167,7 @@ fun ChampionsScreen(
           modifier = Modifier.testTag("catalog_tab_custom_builds"),
           text = {
             Text(
-              text = if (lang == AppLanguage.TH) "เซ็ตฉัน" else "Custom",
+              text = if (lang == AppLanguage.ES) "เซ็ตฉัน" else "Custom",
               style = MaterialTheme.typography.labelMedium,
               fontWeight = if (selectedCatalogTab == 3) FontWeight.Bold else FontWeight.Normal,
               maxLines = 1,
@@ -182,7 +182,7 @@ fun ChampionsScreen(
           text = {
             Text(
               text =
-                if (lang == AppLanguage.TH) "บันทึก"
+                if (lang == AppLanguage.ES) "บันทึก"
                 else "Journal",
               style = MaterialTheme.typography.labelMedium,
               fontWeight = if (selectedCatalogTab == 4) FontWeight.Bold else FontWeight.Normal,

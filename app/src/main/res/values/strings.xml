@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">RiftWise</string>
-    <string name="quick_capture_channel_name">RiftWise Quick Scan</string>
-    <string name="quick_capture_channel_desc">Active screen capture and analysis notifications</string>
-    <string name="overlay_hub_channel_name">RiftWise Overlay Hub</string>
-    <string name="overlay_hub_channel_desc">Floating bubble overlay for in-game assistance</string>
-    <string name="quick_scan_tile_label">Rift Quick Scan</string>
+    <string name="app_name">WildRift Guide ES</string>
+    <string name="quick_capture_channel_name">WildRift Guide Escaneo Rápido</string>
+    <string name="quick_capture_channel_desc">Notificaciones de captura y análisis de pantalla activo</string>
+    <string name="overlay_hub_channel_name">WildRift Guide Centro de Overlay</string>
+    <string name="overlay_hub_channel_desc">Burbuja flotante de overlay para asistencia en partida</string>
+    <string name="quick_scan_tile_label">WildRift Guide Escaneo Rápido</string>
 </resources>

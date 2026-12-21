@@ -115,7 +115,7 @@ fun CoachLivePanel(
       context = context,
       onDeclined = {
         onCapturePermissionDeclined(
-          if (language == AppLanguage.TH) {
+          if (language == AppLanguage.ES) {
             "ไม่ได้รับอนุญาตจับภาพหน้าจอ สามารถใช้ปุ่ม 'เลือกรูป' แทนได้ทันที"
           } else {
             "Screen capture permission declined. You can pick a screenshot instead."
@@ -175,13 +175,13 @@ fun CoachLivePanel(
             Text(
               text =
                 liveState.countdownSeconds?.let { sec ->
-                  if (language == AppLanguage.TH) "แคปใน ${sec}s (แตะยกเลิก)"
+                  if (language == AppLanguage.ES) "แคปใน ${sec}s (แตะยกเลิก)"
                   else "Capturing ${sec}s (Cancel)"
                 }
                   ?: if (isQuickCaptureActive) {
-                    if (language == AppLanguage.TH) "แคปวิเคราะห์สด (3s)" else "Live Scan (3s)"
+                    if (language == AppLanguage.ES) "แคปวิเคราะห์สด (3s)" else "Live Scan (3s)"
                   } else {
-                    if (language == AppLanguage.TH) "เปิดดูหน้าจอสด" else "Enable Live Screen"
+                    if (language == AppLanguage.ES) "เปิดดูหน้าจอสด" else "Enable Live Screen"
                   },
               style = MaterialTheme.typography.labelLarge,
               fontWeight = FontWeight.Bold,
@@ -200,13 +200,13 @@ fun CoachLivePanel(
           ) {
             Icon(
               Icons.Default.PhotoLibrary,
-              contentDescription = if (language == AppLanguage.TH) "เลือกรูป" else "Pick Image",
+              contentDescription = if (language == AppLanguage.ES) "เลือกรูป" else "Pick Image",
               tint = palette.primaryBright,
               modifier = Modifier.size(btnIconSize),
             )
             Spacer(modifier = Modifier.width(4.dp))
             Text(
-              text = if (language == AppLanguage.TH) "รูปภาพ" else "Image",
+              text = if (language == AppLanguage.ES) "รูปภาพ" else "Image",
               style = MaterialTheme.typography.labelMedium,
               color = palette.primaryBright,
               maxLines = 1,
@@ -236,14 +236,14 @@ fun CoachLivePanel(
               Icon(
                 imageVector = Icons.AutoMirrored.Filled.VolumeUp,
                 contentDescription =
-                  if (language == AppLanguage.TH) "อ่านผล Live อัตโนมัติ" else "Auto-speak live advice",
+                  if (language == AppLanguage.ES) "อ่านผล Live อัตโนมัติ" else "Auto-speak live advice",
                 tint =
                   if (liveState.autoSpeakLive) AdvantageEmerald
                   else palette.textSecondary,
                 modifier = Modifier.size(btnIconSize),
               )
               Text(
-                text = if (language == AppLanguage.TH) "พูดสด" else "Voice",
+                text = if (language == AppLanguage.ES) "พูดสด" else "Voice",
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = if (liveState.autoSpeakLive) FontWeight.Bold else FontWeight.Medium,
                 color =
@@ -286,7 +286,7 @@ fun CoachLivePanel(
               )
               Text(
                 text =
-                  if (language == AppLanguage.TH) {
+                  if (language == AppLanguage.ES) {
                     "Live Coach กำลังตรวจจับหน้าจอและวิเคราะห์คำแนะนำสด..."
                   } else {
                     "Live Coach is analyzing your game screen..."
@@ -335,7 +335,7 @@ fun CoachLivePanel(
           ) {
             Text(
               text =
-                if (language == AppLanguage.TH) "โหมด Live Coach (ประหยัดโควตา)"
+                if (language == AppLanguage.ES) "โหมด Live Coach (ประหยัดโควตา)"
                 else "Live Coach (On-Demand)",
               style = MaterialTheme.typography.titleSmall,
               fontWeight = FontWeight.Bold,
@@ -344,7 +344,7 @@ fun CoachLivePanel(
             val emptyStyle = MaterialTheme.typography.bodySmall
             Text(
               text =
-                if (language == AppLanguage.TH) {
+                if (language == AppLanguage.ES) {
                   "กด 'เปิดดูหน้าจอสด' หรือ 'รูปภาพ' เพื่อสแกนหน้าดราฟต์/โหลดเกมและรับคำแนะนำทันที"
                 } else {
                   "Tap 'Enable Live Screen' or 'Image' to scan Draft or Loading Screen on demand."
@@ -388,7 +388,7 @@ fun CoachLivePanel(
                 border = minimalSurfaceBorder(phaseColor.copy(alpha = 0.55f)),
               ) {
                 Text(
-                  text = if (language == AppLanguage.TH) analysis.phase.labelTh else analysis.phase.labelEn,
+                  text = if (language == AppLanguage.ES) analysis.phase.labelES else analysis.phase.labelEn,
                   style = MaterialTheme.typography.labelSmall,
                   fontWeight = FontWeight.Bold,
                   color = phaseColor,
@@ -423,7 +423,7 @@ fun CoachLivePanel(
                   ) {
                     Text(
                       text =
-                        if (language == AppLanguage.TH) "ข้ามว่าง ${analysis.skippedUnpickedCount}"
+                        if (language == AppLanguage.ES) "ข้ามว่าง ${analysis.skippedUnpickedCount}"
                         else "Skip ${analysis.skippedUnpickedCount}",
                       style = MaterialTheme.typography.labelSmall,
                       color = WarningAmber,
@@ -442,9 +442,9 @@ fun CoachLivePanel(
                       else Icons.AutoMirrored.Filled.VolumeUp,
                     contentDescription =
                       if (isSpeakingLive) {
-                        if (language == AppLanguage.TH) "หยุดอ่าน" else "Stop speaking"
+                        if (language == AppLanguage.ES) "หยุดอ่าน" else "Stop speaking"
                       } else {
-                        if (language == AppLanguage.TH) "ฟังคำแนะนำสด" else "Speak live briefing"
+                        if (language == AppLanguage.ES) "ฟังคำแนะนำสด" else "Speak live briefing"
                       },
                     tint = if (isSpeakingLive) palette.primaryBright else palette.secondary,
                     modifier = Modifier.size(btnIconSize),
@@ -541,7 +541,7 @@ fun CoachLivePanel(
             ) {
               Text(
                 text =
-                  if (language == AppLanguage.TH) "ตัวละครแนะนำให้เลือก (Draft Picks)"
+                  if (language == AppLanguage.ES) "ตัวละครแนะนำให้เลือก (Draft Picks)"
                   else "Recommended Draft Picks",
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
@@ -597,7 +597,7 @@ fun CoachLivePanel(
             ) {
               Text(
                 text =
-                  if (language == AppLanguage.TH) "ไอเทม & Enchant ที่ควรออก"
+                  if (language == AppLanguage.ES) "ไอเทม & Enchant ที่ควรออก"
                   else "Recommended Items & Enchants",
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.Bold,
@@ -643,7 +643,7 @@ fun CoachLivePanel(
               if (analysis.earlyLanePlan.isNotBlank()) {
                 Text(
                   text =
-                    if (language == AppLanguage.TH) "แผนยืนเลนต้นเกมกับคู่ต่อสู้"
+                    if (language == AppLanguage.ES) "แผนยืนเลนต้นเกมกับคู่ต่อสู้"
                     else "Early Laning Plan",
                   style = MaterialTheme.typography.titleSmall,
                   fontWeight = FontWeight.Bold,
@@ -696,7 +696,7 @@ fun CoachLivePanel(
                   Icon(Icons.Default.Security, contentDescription = null, modifier = Modifier.size(btnIconSize))
                   Spacer(modifier = Modifier.width(6.dp))
                   Text(
-                    text = if (language == AppLanguage.TH) "เปิด 1v5" else "Open 1v5",
+                    text = if (language == AppLanguage.ES) "เปิด 1v5" else "Open 1v5",
                     style = MaterialTheme.typography.labelMedium,
                   )
                 }
@@ -707,7 +707,7 @@ fun CoachLivePanel(
                   Icon(Icons.Default.Groups, contentDescription = null, modifier = Modifier.size(btnIconSize))
                   Spacer(modifier = Modifier.width(6.dp))
                   Text(
-                    text = if (language == AppLanguage.TH) "เปิด Draft" else "Open Draft",
+                    text = if (language == AppLanguage.ES) "เปิด Draft" else "Open Draft",
                     style = MaterialTheme.typography.labelMedium,
                   )
                 }

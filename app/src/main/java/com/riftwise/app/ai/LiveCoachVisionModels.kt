@@ -3,7 +3,7 @@ package com.riftwise.app.ai
 import com.riftwise.app.data.model.ChampionData
 import com.riftwise.app.data.model.Lane
 
-enum class LiveScreenPhase(val labelTh: String, val labelEn: String) {
+enum class LiveScreenPhase(val labelES: String, val labelEn: String) {
   CHAMP_SELECT("หน้าดราฟต์ / เลือกตัว", "Champ Select / Draft"),
   LOADING_SCREEN("หน้าโหลดก่อนเริ่มเกม", "Loading Screen"),
   IN_GAME("ระหว่างเกม / สกอร์บอร์ด", "In-Game / Scoreboard"),

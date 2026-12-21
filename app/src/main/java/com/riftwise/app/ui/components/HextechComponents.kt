@@ -549,7 +549,7 @@ fun WinRatePillsRow(
       border = minimalSurfaceBorder(wrColor),
     ) {
       Text(
-        text = if (language == AppLanguage.TH) "ชนะ $wrText" else "WR $wrText",
+        text = if (language == AppLanguage.ES) "Victoria $wrText" else "WR $wrText",
         style = MaterialTheme.typography.labelSmall,
         fontWeight = FontWeight.SemiBold,
         color = wrColor,
@@ -562,7 +562,7 @@ fun WinRatePillsRow(
       border = minimalSurfaceBorder(),
     ) {
       Text(
-        text = if (language == AppLanguage.TH) "หยิบ $prText" else "PR $prText",
+        text = if (language == AppLanguage.ES) "Elección $prText" else "PR $prText",
         style = MaterialTheme.typography.labelSmall,
         color = palette.textMuted,
         modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
@@ -575,7 +575,7 @@ fun WinRatePillsRow(
         border = minimalSurfaceBorder(ThreatCrimson),
       ) {
         Text(
-          text = if (language == AppLanguage.TH) "แบน $brText" else "BR $brText",
+          text = if (language == AppLanguage.ES) "Baneos $brText" else "BR $brText",
           style = MaterialTheme.typography.labelSmall,
           color = ThreatCrimson,
           modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
@@ -671,7 +671,7 @@ fun ItemDetailBottomSheet(
       ) {
         Column(modifier = Modifier.padding(14.dp)) {
           Text(
-            text = if (language == AppLanguage.TH) "ค่าพลังพื้นฐาน (Stats)" else "Item Stats",
+            text = if (language == AppLanguage.ES) "Estadísticas del objeto" else "Item Stats",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )
@@ -695,10 +695,10 @@ fun ItemDetailBottomSheet(
       ) {
         Column(modifier = Modifier.padding(14.dp)) {
           val passiveTitle =
-            if (language == AppLanguage.TH) item.passiveNameTh else item.passiveNameEn
+            if (language == AppLanguage.ES) item.passiveNameTh else item.passiveNameEn
           Text(
             text =
-              if (language == AppLanguage.TH) "สกิลติดตัว / กดใช้: $passiveTitle"
+              if (language == AppLanguage.ES) "Pasiva / activa: $passiveTitle"
               else "Passive / Active: $passiveTitle",
             style = MaterialTheme.typography.titleSmall,
             color = HextechGoldBright,
@@ -747,10 +747,10 @@ fun ItemDetailBottomSheet(
               Text(
                 text =
                   if (isT3) {
-                    if (language == AppLanguage.TH) "อัปเกรดจากรองเท้าขั้น 2 (นาที 10:00+ • +1000g)"
+                    if (language == AppLanguage.ES) "Mejora desde botas nivel 2 (minuto 10:00+ • +1000g)"
                     else "Upgrades from Tier 2 at 10:00+ (+1000g)"
                   } else {
-                    if (language == AppLanguage.TH) "อัปเกรดขั้น 3 (ปลดล็อกนาที 10:00+ • +1000g)"
+                    if (language == AppLanguage.ES) "อัปเกรดขั้น 3 (ปลดล็อกนาที 10:00+ • +1000g)"
                     else "10:00+ Tier 3 Upgrade (+1000g)"
                   },
                 style = MaterialTheme.typography.labelSmall,
@@ -777,7 +777,7 @@ fun ItemDetailBottomSheet(
       if (item.counterTags.isNotEmpty()) {
         Spacer(modifier = Modifier.height(12.dp))
         Text(
-          text = if (language == AppLanguage.TH) "จุดเด่นแก้ทาง:" else "Tactical Counter Tags:",
+          text = if (language == AppLanguage.ES) "จุดเด่นแก้ทาง:" else "Tactical Counter Tags:",
           style = MaterialTheme.typography.labelMedium,
           color = AdvantageEmerald,
         )
@@ -849,7 +849,7 @@ fun SpellDetailBottomSheet(
             ) {
               Text(
                 text =
-                  if (language == AppLanguage.TH) "คูลดาวน์ ${spell.cooldownNote}"
+                  if (language == AppLanguage.ES) "คูลดาวน์ ${spell.cooldownNote}"
                   else "Cooldown ${spell.cooldownNote}",
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
@@ -877,7 +877,7 @@ fun SpellDetailBottomSheet(
       ) {
         Column(modifier = Modifier.padding(14.dp)) {
           Text(
-            text = if (language == AppLanguage.TH) "ความสามารถและการใช้งาน" else "Effect & Usage",
+            text = if (language == AppLanguage.ES) "ความสามารถและการใช้งาน" else "Effect & Usage",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )
@@ -904,11 +904,11 @@ private fun runeAccentColor(rune: RuneData): Color =
 
 fun runeSlotLabel(slotType: String, language: AppLanguage): String =
   when (slotType.uppercase()) {
-    "KEYSTONE" -> if (language == AppLanguage.TH) "รูนหลัก (Keystone)" else "Keystone"
-    "MINOR_1" -> if (language == AppLanguage.TH) "รูนรอง • ช่อง 1" else "Minor • Slot 1"
-    "MINOR_2" -> if (language == AppLanguage.TH) "รูนรอง • ช่อง 2" else "Minor • Slot 2"
-    "MINOR_3" -> if (language == AppLanguage.TH) "รูนรอง • ช่อง 3" else "Minor • Slot 3"
-    else -> if (language == AppLanguage.TH) "รูนรอง" else "Minor Rune"
+    "KEYSTONE" -> if (language == AppLanguage.ES) "รูนหลัก (Keystone)" else "Keystone"
+    "MINOR_1" -> if (language == AppLanguage.ES) "รูนรอง • ช่อง 1" else "Minor • Slot 1"
+    "MINOR_2" -> if (language == AppLanguage.ES) "รูนรอง • ช่อง 2" else "Minor • Slot 2"
+    "MINOR_3" -> if (language == AppLanguage.ES) "รูนรอง • ช่อง 3" else "Minor • Slot 3"
+    else -> if (language == AppLanguage.ES) "รูนรอง" else "Minor Rune"
   }
 
 @Composable
@@ -1049,7 +1049,7 @@ fun WildRiftRuneLoadoutStrip(
   ) {
     keystone?.let { ks ->
       RuneGroupBox(
-        title = if (language == AppLanguage.TH) "รูนหลัก (1)" else "Keystone (1)",
+        title = if (language == AppLanguage.ES) "รูนหลัก (1)" else "Keystone (1)",
         accent = runeAccentColor(ks),
       ) {
         RuneIconSlot(
@@ -1066,7 +1066,7 @@ fun WildRiftRuneLoadoutStrip(
 
     if (primaryMinors.isNotEmpty()) {
       val primaryTitle =
-        if (language == AppLanguage.TH) {
+        if (language == AppLanguage.ES) {
           if (primaryTreeLabel.isNotBlank()) "รูนรอง 1 • $primaryTreeLabel (3)" else "รูนรอง 1 (3)"
         } else {
           if (primaryTreeLabel.isNotBlank()) "Minor 1 • $primaryTreeLabel (3)" else "Minor 1 (3)"
@@ -1093,7 +1093,7 @@ fun WildRiftRuneLoadoutStrip(
 
     if (secondaryMinors.isNotEmpty()) {
       val secTitle =
-        if (language == AppLanguage.TH) {
+        if (language == AppLanguage.ES) {
           if (secondaryTreeLabel.isNotBlank()) "รูนรอง 2 • $secondaryTreeLabel (1)" else "รูนรอง 2 (1)"
         } else {
           if (secondaryTreeLabel.isNotBlank()) "Minor 2 • $secondaryTreeLabel (1)" else "Minor 2 (1)"
@@ -1109,7 +1109,7 @@ fun WildRiftRuneLoadoutStrip(
             onClick = { onInspectRune(rune) },
             size = if (compact) 32.dp else 38.dp,
             showLabel = !compact,
-            badgeOverride = if (language == AppLanguage.TH) "รอง2" else "2nd",
+            badgeOverride = if (language == AppLanguage.ES) "รอง2" else "2nd",
             modifier = Modifier.testTag("${tagPrefix}${rune.id}"),
           )
         }
@@ -1231,7 +1231,7 @@ fun RuneDetailBottomSheet(
       ) {
         Column(modifier = Modifier.padding(14.dp)) {
           Text(
-            text = if (language == AppLanguage.TH) "เอฟเฟกต์รูน (Wild Rift)" else "Rune Effect (Wild Rift)",
+            text = if (language == AppLanguage.ES) "เอฟเฟกต์รูน (Wild Rift)" else "Rune Effect (Wild Rift)",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )
@@ -1289,7 +1289,7 @@ fun DamageTypeBadge(damageType: DamageType, language: AppLanguage) {
     border = minimalSurfaceBorder(color),
   ) {
     Text(
-      text = if (language == AppLanguage.TH) damageType.labelTh else damageType.labelEn,
+      text = if (language == AppLanguage.ES) damageType.labelES else damageType.labelEn,
       style = MaterialTheme.typography.labelSmall,
       color = color,
       modifier = Modifier.padding(horizontal = 7.dp, vertical = 2.dp),
@@ -1431,7 +1431,7 @@ fun ChampionPickerBottomSheet(
         FilterChip(
           selected = allLanesSelected,
           onClick = { selectedLane = null },
-          label = { Text(if (language == AppLanguage.TH) "ทุกเลน" else "All Lanes") },
+          label = { Text(if (language == AppLanguage.ES) "ทุกเลน" else "All Lanes") },
           colors =
             FilterChipDefaults.filterChipColors(
               selectedContainerColor = pickerPalette.primaryContainer,
@@ -1451,7 +1451,7 @@ fun ChampionPickerBottomSheet(
           FilterChip(
             selected = laneSelected,
             onClick = { selectedLane = if (laneSelected) null else lane },
-            label = { Text(if (language == AppLanguage.TH) lane.labelTh else lane.labelEn) },
+            label = { Text(if (language == AppLanguage.ES) lane.labelES else lane.labelEn) },
             colors =
               FilterChipDefaults.filterChipColors(
                 selectedContainerColor = pickerPalette.primaryContainer,
@@ -1515,7 +1515,7 @@ fun ChampionPickerBottomSheet(
                 Text(
                   text =
                     champ.lanes.joinToString(" • ") {
-                      if (language == AppLanguage.TH) it.labelTh else it.labelEn
+                      if (language == AppLanguage.ES) it.labelES else it.labelEn
                     },
                   style = MaterialTheme.typography.bodySmall,
                   color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -1523,13 +1523,13 @@ fun ChampionPickerBottomSheet(
               }
               if (isSelected) {
                 Text(
-                  text = if (language == AppLanguage.TH) "เลือกแล้ว" else "Selected",
+                  text = if (language == AppLanguage.ES) "เลือกแล้ว" else "Selected",
                   style = MaterialTheme.typography.labelMedium,
                   color = HextechGoldBright,
                 )
               } else if (isDisabled) {
                 Text(
-                  text = if (language == AppLanguage.TH) "ฝั่งตรงข้าม" else "Taken",
+                  text = if (language == AppLanguage.ES) "ฝั่งตรงข้าม" else "Taken",
                   style = MaterialTheme.typography.labelSmall,
                   color = ThreatCrimson,
                 )

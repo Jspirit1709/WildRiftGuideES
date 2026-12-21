@@ -58,9 +58,9 @@ def detect_riot_patch(known_patches_file):
 def fetch_article_details(url, patch_ver):
     details = {
         "summaryEn": f"Official Wild Rift patch {patch_ver} notes and balance updates.",
-        "summaryTh": f"อัปเดตสมดุลแชมเปียน ไอเทม และระบบเกมในแพตช์ {patch_ver} ตามประกาศทางการของ Riot Games",
+        "summaryTh": f"Actualización de equilibrio de campeones, items y sistemas del juego en el parche {patch_ver} según el anuncio oficial de Riot Games",
         "headlineEn": f"Patch {patch_ver}: Official balance update",
-        "headlineTh": f"แพตช์ {patch_ver}: อัปเดตสมดุลทางการจาก Riot Games",
+        "headlineTh": f"Parche {patch_ver}: actualización oficial de equilibrio de Riot Games",
         "changes": []
     }
     if not url:
@@ -90,7 +90,7 @@ def fetch_article_details(url, patch_ver):
                     "targetName": c,
                     "changeType": "ADJUST",
                     "detailEn": f"{c} balance adjustments in patch {patch_ver}.",
-                    "detailTh": f"ปรับสมดุล {c} ในแพตช์ {patch_ver}"
+                    "detailTh": f"Ajustes de equilibrio de {c} en el parche {patch_ver}"
                 }
                 for c in champs_found
             ]

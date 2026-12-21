@@ -15,9 +15,9 @@ data class DraftWarning(
   val detailEn: String,
   val detailTh: String,
 ) {
-  fun title(lang: AppLanguage) = if (lang == AppLanguage.TH) titleTh else titleEn
+  fun title(lang: AppLanguage) = if (lang == AppLanguage.ES) titleTh else titleEn
 
-  fun detail(lang: AppLanguage) = if (lang == AppLanguage.TH) detailTh else detailEn
+  fun detail(lang: AppLanguage) = if (lang == AppLanguage.ES) detailTh else detailEn
 }
 
 data class DraftPickSuggestion(
@@ -26,7 +26,7 @@ data class DraftPickSuggestion(
   val reasonEn: String,
   val reasonTh: String,
 ) {
-  fun reason(lang: AppLanguage) = if (lang == AppLanguage.TH) reasonTh else reasonEn
+  fun reason(lang: AppLanguage) = if (lang == AppLanguage.ES) reasonTh else reasonEn
 }
 
 data class LaneCounterPickGroup(
@@ -223,7 +223,7 @@ class DraftAssistantEngine {
               },
             reasonTh =
               reasonsTh.joinToString(" ").ifBlank {
-                "ตัวเลือก Tier ${cand.tierRank.label} ที่แข็งแกร่งใน ${intendedLane.labelTh}"
+                "ตัวเลือก Tier ${cand.tierRank.label} ที่แข็งแกร่งใน ${intendedLane.labelES}"
               },
           )
         }
@@ -263,7 +263,7 @@ class DraftAssistantEngine {
                   champion = cand,
                   totalScore = counterScore.coerceIn(10, 99),
                   reasonEn = "Counters ${target.nameEn} in ${lane.labelEn}",
-                  reasonTh = "แก้ทาง ${target.nameTh} ใน${lane.labelTh}",
+                  reasonTh = "แก้ทาง ${target.nameTh} ใน${lane.labelES}",
                 )
               }
               .sortedByDescending { it.totalScore }

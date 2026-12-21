@@ -119,11 +119,11 @@ class ExampleRobolectricTest {
     val repo = container.preferencesRepository
     runBlocking {
       container.gameDataRepository.ensureSeeded()
-      repo.setLanguage(AppLanguage.TH)
+      repo.setLanguage(AppLanguage.ES)
       repo.setInGameMiniMode(false)
       repo.setHasSeenMiniWindowTutorial(false)
       repo.setDarkThemePreset(AppDarkThemePreset.GRAPHITE)
-      repo.setFontPreset(AppFontPreset.NOTO_SANS_THAI)
+      repo.setFontPreset(AppFontPreset.SYSTEM)
       repo.setFontScaleMultiplier(1.0f)
       repo.setIconSizePreset(IconSizePreset.COMPACT)
       repo.setHighContrastCards(false)
@@ -200,11 +200,11 @@ class ExampleRobolectricTest {
               "category": "OFFENSIVE",
               "cost": 2900,
               "statsSummaryEn": "+80 AP, +15 AH",
-              "statsSummaryTh": "+80 AP, +15 เร่งสกิล",
+              "statsSummaryTh": "+80 AP, +15 AH",
               "passiveNameEn": "Hypershot",
-              "passiveNameTh": "เปิดวิชั่นและเพิ่มแรงสกิลระยะไกล",
+              "passiveNameTh": "Abre visión y aumenta el poder de habilidades a distancia",
               "passiveDescEn": "Amplifies long-range ability damage.",
-              "passiveDescTh": "เพิ่มดาเมจสกิลระยะไกลและเปิดเผยตำแหน่งศัตรู",
+              "passiveDescTh": "Aumenta el daño de habilidades a distancia y revela la posición de los enemigos",
               "counterTags": ["MAGIC_PEN"],
               "damageAffinity": "AP",
               "patchVersion": "7.4a",
@@ -253,7 +253,7 @@ class ExampleRobolectricTest {
   }
 
   @Test
-  fun `cuj settings switches Thai default to English cleanly`() {
+  fun `cuj settings switches Spanish default to English cleanly`() {
     composeTestRule.waitForIdle()
     composeTestRule.onNodeWithTag("topbar_settings_button").assertIsDisplayed().performClick()
     composeTestRule.waitForIdle()
@@ -609,7 +609,7 @@ class ExampleRobolectricTest {
             myChampionName = "Kai'Sa",
             detectedLane = "DRAGON",
             allies = listOf("Kai'Sa", "Picking...", "Lee Sin", ""),
-            enemies = listOf("Dr. Mundo", "empty", "Ahri", "กำลังเลือก..."),
+            enemies = listOf("Dr. Mundo", "empty", "Ahri", "Eligiendo..."),
             skippedEmptySlots = 4,
             confidenceNote = "Partial draft captured",
           ),
@@ -666,9 +666,9 @@ class ExampleRobolectricTest {
   fun `coach speech sanitizer strips markdown and cleans bullets`() {
     val raw =
       """
-      ### แผนต้นเกม **Ahri**
-      - เก็บสกิล 1 เคลียร์เวฟ
-      • ระวัง *Zed* เลเวล 5 `Shadow`
+      ### Plan de inicio **Ahri**
+      - Guarda el skill 1 para limpiar la oleada
+      • Cuidado con *Zed* nivel 5 `Shadow`
       """.trimIndent()
     val cleaned = CoachSpeechController.sanitizeForSpeech(raw)
     assertTrue(!cleaned.contains("**"))
@@ -690,7 +690,7 @@ class ExampleRobolectricTest {
       val ahri = champs.first { it.id == "ahri" }
       val zed = champs.first { it.id == "zed" }
 
-      val thPrompts = CoachViewModel.buildQuickPrompts(ahri, Lane.MID, listOf(zed), AppLanguage.TH)
+      val thPrompts = CoachViewModel.buildQuickPrompts(ahri, Lane.MID, listOf(zed), AppLanguage.ES)
       assertEquals(7, thPrompts.size)
       assertTrue(thPrompts.any { it.shortLabel.contains("Zed", ignoreCase = true) })
       assertTrue(thPrompts.all { it.fullQuestion.contains("Ahri", ignoreCase = true) })
@@ -723,15 +723,15 @@ class ExampleRobolectricTest {
           "allies": ["Lee Sin", "Picking..."],
           "enemies": ["Zed", "Dr. Mundo", "empty"],
           "skippedEmptySlots": 2,
-          "headline": "ควรหยิบเมจมีกันเบิร์สและแก้ทางฮีล",
+          "headline": "Elige un mago anti-burst y planea contra el healing",
           "recommendedPicks": [
-            {"championName": "Lissandra", "reason": "ล็อก Zed ในไฟต์และคุมโซนง่าย"},
-            {"championName": "Ahri", "reason": "หนีคอมโบ Zed ด้วยอัลติ"}
+            {"championName": "Lissandra", "reason": "Bloquea a Zed en las peleas y controla zonas con facilidad"},
+            {"championName": "Ahri", "reason": "Escapa del combo de Zed con la definitiva"}
           ],
           "recommendedItems": ["Plated Steelcaps + Stasis", "Oblivion Orb"],
-          "earlyLanePlan": "คุมเวฟใกล้ป้อมก่อน Lv 5 แล้วเก็บ Stasis",
-          "threatAlert": "ระวัง Zed Lv 5 all-in",
-          "spokenBriefing": "แนะนำ Lissandra หรือ Ahri เพื่อคุม Zed และออก Stasis กับตัดฮีล"
+          "earlyLanePlan": "Controla la oleada cerca de la torre antes del Lv 5 y luego usa Stasis",
+          "threatAlert": "Cuidado con el all-in de Zed en Lv 5",
+          "spokenBriefing": "Se recomienda Lissandra o Ahri para controlar a Zed y usar Stasis contra el healing"
         }
         """.trimIndent()
 
@@ -1183,7 +1183,7 @@ class ExampleRobolectricTest {
             lane = Lane.MID,
             enemies = listOf(zed),
             patchVersion = "7.3f",
-            language = AppLanguage.TH,
+            language = AppLanguage.ES,
           )
 
         val now = System.currentTimeMillis()
@@ -1195,7 +1195,7 @@ class ExampleRobolectricTest {
               championId = ahri.id,
               lane = Lane.MID.name,
               patchVersion = "7.3f",
-              languageCode = AppLanguage.TH.code,
+              languageCode = AppLanguage.ES.code,
               responseText = "• เก็บ Charm ไว้สวนตอน Zed พุ่ง R\n• ออก Stasis Enchant ชิ้นแรก",
               modelId = AiModelCatalog.GROQ_LLAMA_70B.id,
               modelLabel = AiModelCatalog.GROQ_LLAMA_70B.displayName,
@@ -1215,7 +1215,7 @@ class ExampleRobolectricTest {
             lane = Lane.MID,
             enemies = listOf(zed),
             patchVersion = "7.3f",
-            language = AppLanguage.TH,
+            language = AppLanguage.ES,
           )
           .collect { events += it }
 
@@ -1504,7 +1504,7 @@ class ExampleRobolectricTest {
 
     // Home quick theme shortcut cycles through the 3 Drakewise themes
     composeTestRule.onNodeWithTag("home_theme_shortcut").assertIsDisplayed().performClick()
-    val expectedSlateLabel = AppDarkThemePreset.VINTAGE_TERRACOTTA.shortLabel(AppLanguage.TH)
+    val expectedSlateLabel = AppDarkThemePreset.VINTAGE_TERRACOTTA.shortLabel(AppLanguage.ES)
     composeTestRule.waitUntil(timeoutMillis = 5000) {
       composeTestRule
         .onAllNodes(hasTestTag("home_theme_shortcut") and hasText(expectedSlateLabel, substring = true))
@@ -1748,7 +1748,7 @@ class ExampleRobolectricTest {
           champion = ahri,
           lane = Lane.MID,
           enemies = listOf(zed),
-          language = AppLanguage.TH,
+          language = AppLanguage.ES,
         )
       val enPrompts =
         CoachViewModel.buildQuickPrompts(

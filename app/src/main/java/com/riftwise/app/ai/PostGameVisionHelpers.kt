@@ -107,7 +107,7 @@ internal object PostGameVisionHelpers {
       spokenBriefing =
         spoken.ifBlank {
           lessonsRaw.take(3).joinToString(". ").ifBlank {
-            if (language == AppLanguage.TH) "สรุปบทเรียนหลังจบเกมพร้อมแล้ว" else "Post-game review is ready."
+            if (language == AppLanguage.ES) "El repaso de la partida está listo" else "Post-game review is ready."
           }
         },
       usedModelLabel = usedModelLabel,
@@ -127,25 +127,25 @@ internal object PostGameVisionHelpers {
     val firstFeedback = report?.feedback(language)?.firstOrNull()
     val missedCore = report?.missedCoreItems?.firstOrNull()?.displayName(language)
 
-    return if (language == AppLanguage.TH) {
+    return if (language == AppLanguage.ES) {
       val l1 =
         firstFeedback
           ?: if (missedCore != null) {
-            "ไอเทม ($acc% ตรงแผน): ควรเสริม $missedCore เพื่อให้สไปก์ไวและแก้ทางทีมศัตรูได้คมขึ้น"
+            "Objetos ($acc% según plan): Prioriza $missedCore para que tu pico de poder llegue antes y deshagas mejor al equipo enemigo"
           } else {
-            "ไอเทม ($acc% ตรงแผน): การออกของหลักของ $champName สอดคล้องกับรูปเกมแล้ว"
+            "Objetos ($acc% según plan): La construcción principal de $champName encaja bien con las amenazas enemigas."
           }
       val l2 =
         if (draft.deaths >= 6) {
-          "การยืนตำแหน่ง & การตาย: ตาย ${draft.deaths} ครั้งมากเกินไป ควรเช็คจุดป่าศัตรูก่อนดันเวฟและเก็บรองเท้า Stasis/QSS ให้ทันไฟต์"
+          "Posicionamiento y muertes: ${draft.deaths} muertes retrasaron tu pico de objetos; revisa la jungla enemiga antes de empujar oleadas y guarda Stasis/QSS para las peleas"
         } else {
-          "จังหวะเกม & ทรัพยากร: สถิติ ${draft.kills}/${draft.deaths}/${draft.assists} ค่อนข้างนิ่ง เน้นคุมเวฟข้างก่อนเกิดมังกร/บารอน 30 วิ"
+          "Ritmo de partida y recursos: un ${draft.kills}/${draft.deaths}/${draft.assists} estable — controla las oleadas laterales 30 s antes de que spawnen el Dragón/Barón"
         }
       val l3 =
         if (draft.enemyChampions.isNotEmpty()) {
-          "รับมือศัตรู: รักษาสกิลหนี/CC ไว้ตอบโต้ ${draft.enemyChampions.first().nameTh} และรอคูลดาวน์หลักก่อนเข้าซ้ำ"
+          "Matchup: guarda tus habilidades de escape/CC para responder a ${draft.enemyChampions.first().nameTh} y espera sus enfriamientos clave antes de volver a entrar"
         } else {
-          "สรุปไฟต์ทีม: เปิด-ปิดไฟต์ตามจังหวะพาวเวอร์สไปก์ 2 ชิ้นของ $champName ในเลน ${draft.detectedLane.labelTh}"
+          "Peleas de equipo: juega alrededor de la ventana de pico de 2 objetos de $champName en ${draft.detectedLane.labelES}"
         }
       listOf(l1, l2, l3)
     } else {
@@ -248,8 +248,8 @@ internal object PostGameVisionHelpers {
     language: AppLanguage,
   ): String {
     val langRule =
-      if (language == AppLanguage.TH) {
-        "Write the 3 lessons and spokenBriefing in concise, practical Thai (keep Wild Rift item & champion names in English like Stasis, QSS, Anti-Heal)."
+      if (language == AppLanguage.ES) {
+        "Write the 3 lessons and spokenBriefing in concise, practical Spanish (keep Wild Rift item & champion names in English like Stasis, QSS, Anti-Heal)."
       } else {
         "Write the 3 lessons and spokenBriefing in concise, practical English."
       }

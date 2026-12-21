@@ -43,7 +43,7 @@ internal object OffLaneLoadoutResolver {
         spellIds = spells,
         skillOrder = champ.skillOrder,
         conditionNoteEn = "Primary ${lane.labelEn} setup for ${champ.nameEn}.",
-        conditionNoteTh = "เซ็ตมาตรฐานประจำ${lane.labelTh}ของ ${champ.nameTh}",
+        conditionNoteTh = "Set estándar para ${lane.labelES} de ${champ.nameTh}",
       )
     }
 
@@ -103,8 +103,8 @@ internal object OffLaneLoadoutResolver {
         },
       conditionNoteTh =
         explicit.laneNoteTh.ifBlank {
-          if (isPrimary) "เซ็ตมาตรฐานประจำ${lane.labelTh}ของ ${champ.nameTh}"
-          else "ปรับเซ็ตสำหรับเล่น${lane.labelTh}ของ ${champ.nameTh}"
+          if (isPrimary) "Set estándar para ${lane.labelES} de ${champ.nameTh}"
+          else "Set ajustado para jugar ${lane.labelES} con ${champ.nameTh}"
         },
     )
   }
@@ -178,8 +178,8 @@ internal object OffLaneLoadoutResolver {
         if (isListed) "Jungle condition: Bring Smite, Relentless Hunter for map tempo, and clear toward CC lanes."
         else "Off-meta Jungle condition: Smite + clear speed itemization and Relentless Hunter for gank tempo.",
       conditionNoteTh =
-        if (isListed) "เงื่อนไขเลนป่า: พก Smite + รูน Relentless Hunter เร่งความเร็วเดินแก๊งและคุมมังกร/ปูแม่น้ำ"
-        else "เงื่อนไขปรับเล่นป่า: บังคับพก Smite + เสริมไอเทมเคลียร์ป่าและรูน Relentless Hunter สำหรับเดินแก๊ง",
+        if (isListed) "Condición jungla: lleva Smite + runa Relentless Hunter para acelerar al equipo y controlar dragón/cangrejo del río"
+        else "Condición jungla alternativa: Smite obligatorio + objetos de clears de jungla y runa Relentless Hunter para moverse en grupo",
     )
   }
 
@@ -240,8 +240,8 @@ internal object OffLaneLoadoutResolver {
         if (isListed) "Support condition: Start with a Support Quest item, Exhaust/Ignite, and Locket/Mikael's utility."
         else "Off-meta Support condition: Switch to Support Quest gold item, budget utility items, and Exhaust to peel ADC.",
       conditionNoteTh =
-        if (isListed) "เงื่อนไขซัพพอร์ต: ออกไอเทมซัพพอร์ต (500g) พก Exhaust/Ignite และเน้นไอเทมช่วยทีม/Locket"
-        else "เงื่อนไขปรับเล่นซัพพอร์ต: เปลี่ยนไปออกไอเทมซัพพอร์ต 500g พก Exhaust และเน้นไอเทมราคาประหยัดช่วยแครี่",
+        if (isListed) "Condición soporte: build de soporte (500g), lleva Exhaust/Ignite y prioriza objetos de equipo/Locket"
+        else "Condición soporte alternativa: cambia a build de soporte 500g, lleva Exhaust y prioriza objetos baratos que ayuden al carry",
     )
   }
 
@@ -294,8 +294,8 @@ internal object OffLaneLoadoutResolver {
         if (isListed) "Mid condition: Prioritize waveclear + burst boots and roam to side lanes after cannon waves."
         else "Off-meta Mid condition: Swap to solo-lane burst/waveclear items and Flash + Ignite/Barrier.",
       conditionNoteTh =
-        if (isListed) "เงื่อนไขเลนกลาง: เน้นเคลียร์เวฟไว ออกไอเทมเบิร์ส/Mana Boots และเดินแก๊งหลังเคลียร์เวฟรถถัง"
-        else "เงื่อนไขปรับเล่นเลนกลาง: ปรับเป็นไอเทมเคลียร์เวฟ/เบิร์สเดี่ยว พก Ignite หรือ Barrier สู้ 1v1",
+        if (isListed) "Condición mid: prioriza limpiar oleadas rápido, objetos de burst/Mana Boots y gankear tras limpiar la oleada de tanque"
+        else "Condición mid alternativa: ajusta a objetos de clear/burst en solitario, lleva Ignite o Barrier para el 1v1",
     )
   }
 
@@ -338,8 +338,8 @@ internal object OffLaneLoadoutResolver {
         if (isListed) "Baron Lane condition: Build 1v1 sustain/durability with Grasp/Conqueror and Bone Plating."
         else "Off-meta Baron condition: Focus on sustain, Bone Plating for short trades, and side-lane durability.",
       conditionNoteTh =
-        if (isListed) "เงื่อนไขเลนบารอน: เสริมความถึก/ดูดเลือด 1v1 ด้วย Grasp หรือ Conqueror + Bone Plating"
-        else "เงื่อนไขปรับเล่นบารอน: ปรับรูน/ของให้ยืน 1v1 ไหว ใส่ Bone Plating ลดดาเมจเทรดในเลนยาว",
+        if (isListed) "Condición barón: refuerza tanques/robo de vida en 1v1 con Grasp o Conqueror + Bone Plating"
+        else "Condición barón alternativa: ajusta runas/objetos para aguantar el 1v1, pon Bone Plating para reducir el daño de los trades de línea",
     )
   }
 
@@ -386,8 +386,8 @@ internal object OffLaneLoadoutResolver {
         if (isListed) "Dragon Lane condition: Take Flash + Barrier/Exhaust and scale around 2v2 skirmishes & QSS/Stasis."
         else "Off-meta Dragon carry condition: Prioritize sustained DPS/waveclear with Flash + Barrier for 2v2 survival.",
       conditionNoteTh =
-        if (isListed) "เงื่อนไขเลนดราก้อน: พก Flash + Barrier เล่น 2v2 คู่ซัพพอร์ตและเร่ง DPS ช่วงมังกร"
-        else "เงื่อนไขปรับเล่นเลนดราก้อน: ปรับของเป็นสาย DPS/ฟาร์มเวฟ พก Flash + Barrier เอาตัวรอดในเลน 2v2",
+        if (isListed) "Condición dragón: lleva Flash + Barrier, juega 2v2 con el soporte y maximiza el DPS en dragón"
+        else "Condición dragón alternativa: ajusta los objetos a DPS/farm de oleada, lleva Flash + Barrier para sobrevivir en el 2v2 de línea",
     )
   }
 }

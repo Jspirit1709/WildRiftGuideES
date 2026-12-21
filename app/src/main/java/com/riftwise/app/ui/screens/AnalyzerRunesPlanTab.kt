@@ -47,7 +47,7 @@ fun RunesRecommendationCard(
     Text(text = strings.runesAndSpellsTitle, style = MaterialTheme.typography.titleMedium)
     Spacer(modifier = Modifier.height(6.dp))
     Text(
-      text = if (lang == AppLanguage.TH) build.runeSpellReasonTh else build.runeSpellReasonEn,
+      text = if (lang == AppLanguage.ES) build.runeSpellReasonTh else build.runeSpellReasonEn,
       style = MaterialTheme.typography.bodySmall,
       color = ArcaneCyan,
     )
@@ -55,7 +55,7 @@ fun RunesRecommendationCard(
 
     Text(
       text =
-        if (lang == AppLanguage.TH) "แตะที่รูปรูนเพื่อดูกล่องข้อมูลย่อ"
+        if (lang == AppLanguage.ES) "Toca una runa para ver su resumen"
         else "Tap any rune icon for quick info",
       style = MaterialTheme.typography.labelSmall,
       color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -91,19 +91,19 @@ fun SpellsAndSkillOrderCard(
   HextechCard(accentColor = ArcaneCyan) {
     Text(
       text =
-        if (lang == AppLanguage.TH) "Summoner Spells & อัปสกิล ($skillOrder):"
+        if (lang == AppLanguage.ES) "Summoner Spells & อัปสกิล ($skillOrder):"
         else "Summoner Spells & Skill Order ($skillOrder):",
       style = MaterialTheme.typography.titleSmall,
     )
     Spacer(modifier = Modifier.height(2.dp))
     Text(
       text =
-        if (lang == AppLanguage.TH) "แตะที่รูป Spell เพื่อดูกล่องข้อมูลย่อ"
+        if (lang == AppLanguage.ES) "แตะที่รูป Spell เพื่อดูกล่องข้อมูลย่อ"
         else "Tap a spell icon for quick info",
       style = MaterialTheme.typography.labelSmall,
       color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
-    val laneNote = if (lang == AppLanguage.TH) build.laneConditionNoteTh else build.laneConditionNoteEn
+    val laneNote = if (lang == AppLanguage.ES) build.laneConditionNoteTh else build.laneConditionNoteEn
     if (laneNote.isNotBlank()) {
       Spacer(modifier = Modifier.height(6.dp))
       Text(
@@ -140,19 +140,19 @@ fun GamePlanPhaseCard(
     PhaseBlock(
       label = strings.earlyPhase,
       color = ArcaneCyan,
-      body = if (lang == AppLanguage.TH) build.earlyGamePlanTh else build.earlyGamePlanEn,
+      body = if (lang == AppLanguage.ES) build.earlyGamePlanTh else build.earlyGamePlanEn,
     )
     Spacer(modifier = Modifier.height(8.dp))
     PhaseBlock(
       label = strings.midPhase,
       color = HextechGold,
-      body = if (lang == AppLanguage.TH) build.midGamePlanTh else build.midGamePlanEn,
+      body = if (lang == AppLanguage.ES) build.midGamePlanTh else build.midGamePlanEn,
     )
     Spacer(modifier = Modifier.height(8.dp))
     PhaseBlock(
       label = strings.latePhase,
       color = AdvantageEmerald,
-      body = if (lang == AppLanguage.TH) build.lateGamePlanTh else build.lateGamePlanEn,
+      body = if (lang == AppLanguage.ES) build.lateGamePlanTh else build.lateGamePlanEn,
     )
 
     Spacer(modifier = Modifier.height(12.dp))

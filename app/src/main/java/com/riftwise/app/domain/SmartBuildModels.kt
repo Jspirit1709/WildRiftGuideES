@@ -29,17 +29,17 @@ data class ItemRecommendationEntry(
   val tacticalBenefitTh: String,
 ) {
   fun priorityLabel(lang: AppLanguage) =
-    if (lang == AppLanguage.TH) priorityLabelTh else priorityLabelEn
+    if (lang == AppLanguage.ES) priorityLabelTh else priorityLabelEn
 
-  fun reason(lang: AppLanguage) = if (lang == AppLanguage.TH) reasonTh else reasonEn
+  fun reason(lang: AppLanguage) = if (lang == AppLanguage.ES) reasonTh else reasonEn
 
   fun targetThreat(lang: AppLanguage) =
-    if (lang == AppLanguage.TH) targetThreatTh else targetThreatEn
+    if (lang == AppLanguage.ES) targetThreatTh else targetThreatEn
 
-  fun buyTiming(lang: AppLanguage) = if (lang == AppLanguage.TH) buyTimingTh else buyTimingEn
+  fun buyTiming(lang: AppLanguage) = if (lang == AppLanguage.ES) buyTimingTh else buyTimingEn
 
   fun tacticalBenefit(lang: AppLanguage) =
-    if (lang == AppLanguage.TH) tacticalBenefitTh else tacticalBenefitEn
+    if (lang == AppLanguage.ES) tacticalBenefitTh else tacticalBenefitEn
 }
 
 data class BuildDiffSummary(

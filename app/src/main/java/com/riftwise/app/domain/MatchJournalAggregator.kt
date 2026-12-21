@@ -28,13 +28,13 @@ data class RecurringMistakeStat(
   val tag: String,
   val count: Int,
   val labelEn: String,
-  val labelTh: String,
+  val labelES: String,
   val fixTipEn: String,
   val fixTipTh: String,
 ) {
-  fun label(lang: AppLanguage) = if (lang == AppLanguage.TH) labelTh else labelEn
+  fun label(lang: AppLanguage) = if (lang == AppLanguage.ES) labelES else labelEn
 
-  fun fixTip(lang: AppLanguage) = if (lang == AppLanguage.TH) fixTipTh else fixTipEn
+  fun fixTip(lang: AppLanguage) = if (lang == AppLanguage.ES) fixTipTh else fixTipEn
 }
 
 data class MatchJournalSummary(
@@ -127,7 +127,7 @@ object MatchJournalAggregator {
   ): String {
     if (entries.isEmpty()) return ""
     val recent = entries.take(20)
-    val summary = summarize(recent, championsById, AppLanguage.EN)
+    val summary = summarize(recent, championsById, AppLanguage.ES)
     val topChamps =
       summary.perChampionStats.take(3).joinToString(", ") {
         "${it.championName} (${it.wins}W-${it.games - it.wins}L, ${it.avgBuildAccuracyPct}% build)"
@@ -161,7 +161,7 @@ object MatchJournalAggregator {
           tag = tag,
           count = count,
           labelEn = "Missed Anti-Heal",
-          labelTh = "ลืมออกไอเทมตัดฮีล",
+          labelES = "ลืมออกไอเทมตัดฮีล",
           fixTipEn = "Grab Oblivion Orb / Executioner's / Bramble Vest (800g) before Dragon 2.",
           fixTipTh = "แวะซื้อชิ้นส่วนตัดฮีล 800g ก่อนไฟต์มังกร 2 เมื่อเจอตัวดูดเลือด/ฮีล",
         )
@@ -170,7 +170,7 @@ object MatchJournalAggregator {
           tag = tag,
           count = count,
           labelEn = "Missed Anti-Shield",
-          labelTh = "ลืมออกไอเทมเจาะเกราะขาว",
+          labelES = "ลืมออกไอเทมเจาะเกราะขาว",
           fixTipEn = "Build Serpent's Fang or Oceanid's Trident vs Lulu/Janna/Lux comps.",
           fixTipTh = "ออก Serpent's Fang หรือ Oceanid's Trident ตัดโล่ซัพพอร์ต/แชมป์เกราะขาว",
         )
@@ -179,7 +179,7 @@ object MatchJournalAggregator {
           tag = tag,
           count = count,
           labelEn = "Delayed Stasis / QSS",
-          labelTh = "ออก Stasis / QSS ช้าหรือผิดชิ้น",
+          labelES = "ออก Stasis / QSS ช้าหรือผิดชิ้น",
           fixTipEn = "Prioritize Stasis vs burst/dive or Quicksilver vs unavoidable lockdown.",
           fixTipTh = "อัป Boot Enchant เป็น Stasis กันเบิร์สต์ หรือ Quicksilver แก้สตัน",
         )
@@ -188,7 +188,7 @@ object MatchJournalAggregator {
           tag = tag,
           count = count,
           labelEn = "Missing Boot Enchant",
-          labelTh = "ไม่ได้อัปเกรด Boot Enchant",
+          labelES = "ไม่ได้อัปเกรด Boot Enchant",
           fixTipEn = "Finish your active Boot Enchant by 2nd item / objective fight.",
           fixTipTh = "อย่าปล่อยรองเท้าว่าง รีบอัป Active Enchant ช่วงไอเทมชิ้นที่ 2",
         )
@@ -197,7 +197,7 @@ object MatchJournalAggregator {
           tag = tag,
           count = count,
           labelEn = "Lacked Tank Penetration",
-          labelTh = "ขาดเจาะเกราะ / %HP ตีแทงก์",
+          labelES = "ขาดเจาะเกราะ / %HP ตีแทงก์",
           fixTipEn = "Add Mortal Reminder, Serylda's, Liandry's, or Infinity Orb vs tanks.",
           fixTipTh = "เจอแนวหน้าหนาต้องเสริมเจาะเกราะ/เจาะเวทเป็นชิ้นที่ 3–4",
         )
@@ -206,7 +206,7 @@ object MatchJournalAggregator {
           tag = tag,
           count = count,
           labelEn = "Over-Trading / High Deaths",
-          labelTh = "ตายบ่อยเกิน (เสียจังหวะสไปก์)",
+          labelES = "ตายบ่อยเกิน (เสียจังหวะสไปก์)",
           fixTipEn = "Track enemy jungler on minimap before pushing past river.",
           fixTipTh = "เช็คป่าฝั่งตรงข้ามก่อนดันเวฟเกินกลางเลน และรอคูลดาวน์ก่อนเข้าซ้ำ",
         )
@@ -215,7 +215,7 @@ object MatchJournalAggregator {
           tag = tag,
           count = count,
           labelEn = "Low Gold Per Minute",
-          labelTh = "GPM ต่ำกว่ามาตรฐาน",
+          labelES = "GPM ต่ำกว่ามาตรฐาน",
           fixTipEn = "Catch side waves between skirmishes instead of mid-lane ARAMing.",
           fixTipTh = "สลับเก็บครีปเลนข้างระหว่างรอไฟต์แทนการยืนรุมกลางเลนเปล่าๆ",
         )
@@ -224,7 +224,7 @@ object MatchJournalAggregator {
           tag = tag,
           count = count,
           labelEn = "Off-Plan Core Build",
-          labelTh = "บิลด์หลักหลุดแผนแก้ทาง",
+          labelES = "บิลด์หลักหลุดแผนแก้ทาง",
           fixTipEn = "Review 1v5 Smart Build right in Loading Screen.",
           fixTipTh = "เช็คบิลด์แก้ทางใน 1v5 Analyzer ช่วงหน้าโหลดก่อนซื้อของ",
         )

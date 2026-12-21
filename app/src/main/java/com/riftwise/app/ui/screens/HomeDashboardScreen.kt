@@ -154,7 +154,7 @@ fun HomeDashboardScreen(
                     when {
                       hasOtaUpdate ->
                         "OTA ${(otaStatus as OtaCheckStatus.UpdateReady).download.diff.incomingPatchVersion}"
-                      lang == AppLanguage.TH -> "สถานะแพตช์ล่าสุด"
+                      lang == AppLanguage.ES -> "Último parche"
                       else -> "Latest Patch"
                     },
                   style = MaterialTheme.typography.labelSmall,
@@ -184,14 +184,14 @@ fun HomeDashboardScreen(
       // 2. Drakewise-style Clean Quick Actions Grid (1v5 + Bubble + Draft + Coach)
       item(key = "home_quick_actions") {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-          SectionTitle(if (lang == AppLanguage.TH) "ทางลัดด่วน" else "Quick Actions")
+          SectionTitle(if (lang == AppLanguage.ES) "ทางลัดด่วน" else "Quick Actions")
           Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
           ) {
             DwQuickTile(
-              label = if (lang == AppLanguage.TH) "วิเคราะห์ 1v5" else "1v5",
+              label = if (lang == AppLanguage.ES) "วิเคราะห์ 1v5" else "1v5",
               icon = Icons.Default.Security,
               accent = palette.primary,
               onClick = { onOpenAnalyzer(null) },
@@ -201,14 +201,14 @@ fun HomeDashboardScreen(
                   .testTag("home_launch_analyzer_button"),
             )
             DwQuickTile(
-              label = if (lang == AppLanguage.TH) "ดราฟต์" else "Draft",
+              label = if (lang == AppLanguage.ES) "ดราฟต์" else "Draft",
               icon = Icons.Default.Groups,
               accent = palette.secondary,
               onClick = onOpenDraft,
               modifier = Modifier.weight(1f).minimumInteractiveComponentSize(),
             )
             DwQuickTile(
-              label = if (lang == AppLanguage.TH) "โค้ช AI" else "Coach",
+              label = if (lang == AppLanguage.ES) "โค้ช AI" else "Coach",
               icon = Icons.Default.Psychology,
               accent = palette.tertiary,
               onClick = onOpenCoach,
@@ -217,9 +217,9 @@ fun HomeDashboardScreen(
             DwQuickTile(
               label =
                 if (isOverlayHubRunning) {
-                  if (lang == AppLanguage.TH) "ปิดลอย" else "Stop"
+                  if (lang == AppLanguage.ES) "ปิดลอย" else "Stop"
                 } else {
-                  if (lang == AppLanguage.TH) "หน้าต่างลอย" else "Bubble"
+                  if (lang == AppLanguage.ES) "หน้าต่างลอย" else "Bubble"
                 },
               icon = Icons.Default.Layers,
               accent = if (isOverlayHubRunning) palette.win else palette.primaryBright,
@@ -337,7 +337,7 @@ fun HomeDashboardScreen(
               Icon(
                 imageVector = Icons.Default.Refresh,
                 contentDescription =
-                  if (lang == AppLanguage.TH) "รีเฟรช Tier List" else "Refresh Tier List",
+                  if (lang == AppLanguage.ES) "รีเฟรช Tier List" else "Refresh Tier List",
                 tint = palette.primary,
                 modifier = Modifier.size(18.dp),
               )
@@ -354,7 +354,7 @@ fun HomeDashboardScreen(
                     selectedContainerColor = palette.primaryContainer,
                     selectedLabelColor = palette.onPrimaryContainer,
                   ),
-                label = { Text(if (lang == AppLanguage.TH) "ทุกเลน" else "All") },
+                label = { Text(if (lang == AppLanguage.ES) "ทุกเลน" else "All") },
               )
             }
             items(Lane.entries, key = { it.name }) { lane ->
@@ -369,7 +369,7 @@ fun HomeDashboardScreen(
                     selectedContainerColor = palette.primaryContainer,
                     selectedLabelColor = palette.onPrimaryContainer,
                   ),
-                label = { Text(if (lang == AppLanguage.TH) lane.labelTh else lane.labelEn) },
+                label = { Text(if (lang == AppLanguage.ES) lane.labelES else lane.labelEn) },
               )
             }
           }
@@ -410,7 +410,7 @@ private fun QuickThemeCycleShortcutTile(
     ) {
       Icon(
         imageVector = Icons.Default.Palette,
-        contentDescription = if (language == AppLanguage.TH) "สลับธีมมืด" else "Switch dark theme",
+        contentDescription = if (language == AppLanguage.ES) "สลับธีมมืด" else "Switch dark theme",
         tint = palette.primaryBright,
         modifier = Modifier.size(16.dp),
       )
@@ -478,7 +478,7 @@ private fun MetaChampionRowCard(
           Text(
             text =
               champion.lanes.joinToString("/") {
-                if (language == AppLanguage.TH) it.labelTh else it.labelEn
+                if (language == AppLanguage.ES) it.labelES else it.labelEn
               },
             style = MaterialTheme.typography.bodySmall,
             color = palette.textMuted,

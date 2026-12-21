@@ -7,13 +7,13 @@ import com.riftwise.app.data.model.DamageType
 import com.riftwise.app.data.model.Lane
 import com.riftwise.app.data.model.ThreatTag
 
-enum class ComboDifficulty(val labelEn: String, val labelTh: String) {
+enum class ComboDifficulty(val labelEn: String, val labelES: String) {
   BASIC("Basic", "Basic • พื้นฐาน"),
   MEDIUM("Medium", "Medium • ระดับกลาง"),
   HARD("Hard", "Hard • ขั้นสูง"),
 }
 
-enum class ComboSituation(val labelEn: String, val labelTh: String) {
+enum class ComboSituation(val labelEn: String, val labelES: String) {
   WAVE_CLEAR("Wave Clear", "เคลียร์เวฟ"),
   LANE_TRADE("Lane Trade", "เทรดเลน"),
   SOLO_KILL("Solo Kill", "โซโล่คิล"),

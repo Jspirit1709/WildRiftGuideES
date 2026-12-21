@@ -11,9 +11,9 @@ data class CoachPlaybookSection(
   val bodyEn: String,
   val bodyTh: String,
 ) {
-  fun title(lang: AppLanguage) = if (lang == AppLanguage.TH) titleTh else titleEn
+  fun title(lang: AppLanguage) = if (lang == AppLanguage.ES) titleTh else titleEn
 
-  fun body(lang: AppLanguage) = if (lang == AppLanguage.TH) bodyTh else bodyEn
+  fun body(lang: AppLanguage) = if (lang == AppLanguage.ES) bodyTh else bodyEn
 }
 
 class OfflineCoachEngine {
@@ -38,15 +38,15 @@ class OfflineCoachEngine {
     val waveTipTh =
       when (lane) {
         Lane.BARON ->
-          "การคุมเวฟ: ดึงเวฟค้างหน้าป้อมเมื่อเจอตัวดวลต้นเกมแรง และดันเวฟใหญ่ 2 ชุดก่อน Herald เกิดนาที 5:00 เพื่อชิงจังหวะเดินเกม"
+          "Gestión de oleadas: arrastra la oleada hacia tu torre contra duelistas fuertes de niveles 1–3; haz doble empuje de 2 oleadas antes de que aparezca Herald al minuto 5:00 para ganar prioridad de roaming."
         Lane.MID ->
-          "การคุมเวฟ: เคลียร์เวฟรถถังให้ไวก่อนเดินช่วยป่าชิงปูหรือมังกร คุมเลนกลางให้ฝั่งตรงข้ามขยับตามไม่ทัน"
+          "Gestión de oleadas: despeja rápido las oleadas de cañón antes de rotar a Dragón/Ribera; mantén la oleada congelada solo cuando el jungla enemigo no tenga amenaza de dive."
         Lane.DRAGON ->
-          "การคุมเวฟ: แย่งเลเวล 2 จากเวฟแรก + ครีปประชิด 1 ตัวของเวฟสอง เพื่อคุมพุ่มและเปิดจังหวะกดดันก่อน"
+          "Gestión de oleadas: consigue nivel 2 con las primeras 2 oleadas (primera oleada + 1 súbdito de melee) para establecer control del arbusto y prioridad de poke temprano."
         Lane.SUPPORT ->
-          "คุมเลนและวิชั่น: ยึดพุ่มข้างให้ได้ เดินแวะเลนกลางจังหวะแครี่รีคอล และปักวาร์ดรอบมังกรล่วงหน้า 45 วินาที"
+          "Línea y visión: asegura el control del arbusto lateral temprano, haz roam por mid en los resets de cañón y coloca wards 45s antes de que aparezca el Dragón."
         Lane.JUNGLE ->
-          "เส้นทางฟาร์ม: เลือกฝั่งเคลียร์ป่าเข้าหาเลนที่มี CC ช่วยแก๊ง และชิงปูแม่น้ำนาที 1:25 เฉพาะตอนเลนข้างดันนำ"
+          "Ruta y tempo: planifica tu primer clear hacia la línea con mejor setup de CC para el gank; disputa la Ribera al minuto 1:25 solo con prioridad de línea."
       }
 
     val positioningEn =
@@ -63,13 +63,13 @@ class OfflineCoachEngine {
     val positioningTh =
       when {
         ChampionRole.MARKSMAN in champion.roles || ChampionRole.MAGE in champion.roles ->
-          "ตำแหน่งในทีมไฟต์: ยืนหลังแทงค์แล้วยิงตัวที่ใกล้และปลอดภัยที่สุด เก็บ Flash/สกิลหนีไว้หลบอัลติตัวล้วงเท่านั้น"
+          "Posicionamiento en peleas: ataca al objetivo seguro más cercano detrás de tu frontline; guarda Flash/movilidad solo para las ultis de dive enemigas."
         ChampionRole.ASSASSIN in champion.roles ->
-          "ตำแหน่งในทีมไฟต์: ซุ่มอ้อมข้างในจุดอับสายตา รอให้ศัตรูใช้สกิล CC และ Stasis ไปก่อนค่อยพุ่งปิดตัวบาง"
+          "Posicionamiento en peleas: barre los flancos desde la niebla de guerra; espera a que el CC duro y la Stasis enemigos se hayan gastado antes de comprometerte."
         ChampionRole.TANK in champion.roles ->
-          "ตำแหน่งในทีมไฟต์: ประเมินว่าทีมต้องการ 'เปิดวง' หรือ 'ยืนกันแครี่' หากแครี่ทีมเราเกิดให้เก็บ CC กันตัวล้วงเป็นหลัก"
+          "Posicionamiento en peleas: decide si hacer dive a los carries enemigos o proteger a tu propio ADC alimentado según quién sea más fuerte."
         else ->
-          "ตำแหน่งในทีมไฟต์: เล่นมุมข้างหรือลุยพร้อมตัวเปิดไฟต์ ระวังระยะสกิลตัดฮีลและอย่าหลุดระยะซัพพอร์ต"
+          "Posicionamiento en peleas: mantente en ángulos laterales o pelea junto a tu tanque iniciador; vigila el Grievous Wounds enemigo antes de adentrarte."
       }
 
     val matchupNoteEn =
@@ -80,33 +80,33 @@ class OfflineCoachEngine {
       }
     val matchupNoteTh =
       if (enemies.isEmpty()) {
-        "จุดแข็งหลัก: ${champion.strengthsTh.joinToString(" • ")}"
+        "Puntos fuertes clave: ${champion.strengthsTh.joinToString(" • ")}"
       } else {
-        "โฟกัสการเจอ ${enemies.joinToString(", ") { it.nameTh }}: นับคูลดาวน์สกิล CC และเบิร์สของศัตรูก่อนดันสูงหรือเปิดไฟต์"
+        "Enfoque del enfrentamiento vs ${enemies.joinToString(", ") { it.nameTh }}: cuenta los enfriamientos de CC y las ventanas de burst enemigas antes de sobreextenderte."
       }
 
     val laneLoadout = champion.resolveForLane(lane)
     val laneSetupEn =
       "${laneLoadout.conditionNoteEn} (Skill Order: ${laneLoadout.skillOrder} • Spells: ${laneLoadout.spellIds.joinToString(" + ")} • Core: ${laneLoadout.coreItemIds.take(3).joinToString(" -> ")})"
     val laneSetupTh =
-      "${laneLoadout.conditionNoteTh} (อัปสกิล ${laneLoadout.skillOrder} • Spells: ${laneLoadout.spellIds.joinToString(" + ")})"
+      "${laneLoadout.conditionNoteTh} (Orden de habilidades: ${laneLoadout.skillOrder} • Hechizos: ${laneLoadout.spellIds.joinToString(" + ")})"
 
     return listOf(
       CoachPlaybookSection(
         titleEn = "Early Game & Laning",
-        titleTh = "แผนการเล่นช่วงต้นเกม (Early)",
+        titleTh = "Plan de juego de la fase temprana (Early)",
         bodyEn = "${champion.earlyPlanEn}\n\n$laneSetupEn\n\n$waveTipEn",
         bodyTh = "${champion.earlyPlanTh}\n\n$laneSetupTh\n\n$waveTipTh",
       ),
       CoachPlaybookSection(
         titleEn = "Mid Game & Objectives",
-        titleTh = "แผนกลางเกมและคุมอ็อบเจกต์ (Mid)",
+        titleTh = "Plan de juego de la fase media y objetivos (Mid)",
         bodyEn = "${champion.midPlanEn}\n\n$matchupNoteEn",
         bodyTh = "${champion.midPlanTh}\n\n$matchupNoteTh",
       ),
       CoachPlaybookSection(
         titleEn = "Late Game & Teamfights",
-        titleTh = "แผนท้ายเกมและทีมไฟต์ (Late)",
+        titleTh = "Plan de juego de la fase tardía y peleas de equipo (Late)",
         bodyEn = "${champion.latePlanEn}\n\n$positioningEn",
         bodyTh = "${champion.latePlanTh}\n\n$positioningTh",
       ),

@@ -49,7 +49,7 @@ class ScreenChampionScanner(
     val bitmap =
       withContext(Dispatchers.IO) { decodeScaledBitmapFromUri(uri) }
         ?: return ScreenScanOutcome.Failure(
-          if (language == AppLanguage.TH) {
+          if (language == AppLanguage.ES) {
             "ไม่สามารถอ่านรูปภาพหน้าจอได้ กรุณาลองแคปหรือเลือกภาพใหม่อีกครั้ง"
           } else {
             "Could not decode screenshot image. Please capture or pick the image again."
@@ -70,7 +70,7 @@ class ScreenChampionScanner(
     val candidates = buildVisionCandidates(preferredModelId, keyStatus)
     if (candidates.isEmpty()) {
       return ScreenScanOutcome.Failure(
-        if (language == AppLanguage.TH) {
+        if (language == AppLanguage.ES) {
           "ยังไม่ได้ตั้งค่า Free API Key ที่รองรับการสแกนภาพ (AI Studio, Groq Vision หรือ OpenRouter) กรุณาใส่ Key ในหน้า Settings"
         } else {
           "No vision-capable AI model available. Add an AI Studio, Groq, or OpenRouter key in Settings."
@@ -125,7 +125,7 @@ class ScreenChampionScanner(
       ScreenScanOutcome.Failure(GeminiCoachService.buildDetailedErrorMessage(err, language))
     } else {
       ScreenScanOutcome.Failure(
-        if (language == AppLanguage.TH) {
+        if (language == AppLanguage.ES) {
           "ไม่พบข้อมูลแชมเปี้ยนในภาพหน้าจอ กรุณาลองแคปให้เห็นหน้าต่างเลือกตัวชัดเจนขึ้น"
         } else {
           "No champion data returned from screenshot. Capture a clearer view of champion select or loading screen."
@@ -239,7 +239,7 @@ class ScreenChampionScanner(
   }
 
   private fun buildVisionPrompt(language: AppLanguage): String {
-    val noteLang = if (language == AppLanguage.TH) "Thai" else "English"
+    val noteLang = if (language == AppLanguage.ES) "Spanish" else "English"
     return """
       Analyze this League of Legends: Wild Rift screenshot (Champion Select, Loading Screen, or Scoreboard).
       Rules:

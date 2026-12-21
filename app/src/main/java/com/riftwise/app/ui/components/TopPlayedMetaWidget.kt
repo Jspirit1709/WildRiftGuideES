@@ -156,7 +156,7 @@ fun TopPlayedMetaWidget(
           Column(modifier = Modifier.weight(1f)) {
             Text(
               text =
-                if (language == AppLanguage.TH) "Top 5 เมต้า & Tier List"
+                if (language == AppLanguage.ES) "Top 5 เมต้า & Tier List"
                 else "Top 5 Ranked Meta",
               style =
                 if (isMiniMode) MaterialTheme.typography.titleSmall
@@ -168,7 +168,7 @@ fun TopPlayedMetaWidget(
             )
             Text(
               text =
-                if (language == AppLanguage.TH) "สถิติ Win Rate • Pick • Ban แรงก์"
+                if (language == AppLanguage.ES) "สถิติ Win Rate • Pick • Ban แรงก์"
                 else "Win Rate • Tier • Pick/Ban",
               style = MaterialTheme.typography.labelSmall,
               color = TextMutedLight,
@@ -212,7 +212,7 @@ fun TopPlayedMetaWidget(
                 )
                 Text(
                   text =
-                    if (language == AppLanguage.TH) selectedServer.labelTh
+                    if (language == AppLanguage.ES) selectedServer.labelES
                     else selectedServer.labelEn,
                   style = MaterialTheme.typography.labelMedium,
                   color = palette.secondary,
@@ -238,7 +238,7 @@ fun TopPlayedMetaWidget(
                 DropdownMenuItem(
                   text = {
                     Text(
-                      text = if (language == AppLanguage.TH) server.labelTh else server.labelEn,
+                      text = if (language == AppLanguage.ES) server.labelES else server.labelEn,
                       fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Normal,
                       color = if (isSelected) ArcaneCyan else MaterialTheme.colorScheme.onSurface,
                     )
@@ -285,7 +285,7 @@ fun TopPlayedMetaWidget(
               } else {
                 Icon(
                   imageVector = Icons.Default.Refresh,
-                  contentDescription = if (language == AppLanguage.TH) "รีเฟรชข้อมูลเมต้า" else "Refresh Meta Stats",
+                  contentDescription = if (language == AppLanguage.ES) "รีเฟรชข้อมูลเมต้า" else "Refresh Meta Stats",
                   tint = AdvantageEmerald,
                   modifier = Modifier.size(15.dp),
                 )
@@ -294,9 +294,9 @@ fun TopPlayedMetaWidget(
               Text(
                 text =
                   when {
-                    isRefreshing && language == AppLanguage.TH -> "กำลังซิงค์"
+                    isRefreshing && language == AppLanguage.ES -> "กำลังซิงค์"
                     isRefreshing -> "Syncing"
-                    language == AppLanguage.TH -> "รีเฟรช"
+                    language == AppLanguage.ES -> "รีเฟรช"
                     else -> "Refresh"
                   },
                 style = MaterialTheme.typography.labelMedium,
@@ -311,7 +311,7 @@ fun TopPlayedMetaWidget(
         val statusInfo: Pair<String, Color> =
           when (metaRefreshState) {
             is MetaRefreshState.Refreshing ->
-              (if (language == AppLanguage.TH) "กำลังดึงสถิติ ${metaRefreshState.server.shortLabel} (Patch $patchVersion)..."
+              (if (language == AppLanguage.ES) "กำลังดึงสถิติ ${metaRefreshState.server.shortLabel} (Patch $patchVersion)..."
               else "Syncing ${metaRefreshState.server.shortLabel} ranked stats (Patch $patchVersion)...") to ArcaneCyan
             is MetaRefreshState.Synced -> {
               val timeStr =
@@ -324,10 +324,10 @@ fun TopPlayedMetaWidget(
               if (lastSyncedMs > 0L) {
                 val timeStr =
                   SimpleDateFormat("dd MMM HH:mm", Locale.getDefault()).format(Date(lastSyncedMs))
-                (if (language == AppLanguage.TH) "ซิงค์ล่าสุด $timeStr • ${selectedServer.shortLabel} • Patch $patchVersion"
+                (if (language == AppLanguage.ES) "ซิงค์ล่าสุด $timeStr • ${selectedServer.shortLabel} • Patch $patchVersion"
                 else "Synced $timeStr • ${selectedServer.shortLabel} • Patch $patchVersion") to TextMutedLight
               } else {
-                (if (language == AppLanguage.TH) "ฐานข้อมูล Patch $patchVersion • กดรีเฟรชเพื่อซิงค์สถิติ ${selectedServer.shortLabel}"
+                (if (language == AppLanguage.ES) "ฐานข้อมูล Patch $patchVersion • กดรีเฟรชเพื่อซิงค์สถิติ ${selectedServer.shortLabel}"
                 else "Patch $patchVersion matrix • Tap Refresh to sync ${selectedServer.shortLabel}") to TextMutedLight
               }
             }
@@ -369,7 +369,7 @@ fun TopPlayedMetaWidget(
               ),
             label = {
               Text(
-                text = if (language == AppLanguage.TH) mode.labelTh else mode.labelEn,
+                text = if (language == AppLanguage.ES) mode.labelES else mode.labelEn,
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
                 maxLines = 1,
@@ -385,13 +385,13 @@ fun TopPlayedMetaWidget(
           horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
           MetricSummaryMiniPill(
-            label = if (language == AppLanguage.TH) "Top 5 เฉลี่ย WR" else "Top 5 Avg WR",
+            label = if (language == AppLanguage.ES) "Top 5 เฉลี่ย WR" else "Top 5 Avg WR",
             value = "${"%.1f".format(avgWinRatePct)}%",
             accent = AdvantageEmerald,
             modifier = Modifier.weight(1f),
           )
           MetricSummaryMiniPill(
-            label = if (language == AppLanguage.TH) "เฉลี่ย Pick Rate" else "Top 5 Avg PR",
+            label = if (language == AppLanguage.ES) "เฉลี่ย Pick Rate" else "Top 5 Avg PR",
             value = "${"%.1f".format(avgPickRatePct)}%",
             accent = ArcaneCyan,
             modifier = Modifier.weight(1f),
@@ -422,7 +422,7 @@ fun TopPlayedMetaWidget(
               ),
             label = {
               Text(
-                text = if (language == AppLanguage.TH) "ทุกเลน" else "All",
+                text = if (language == AppLanguage.ES) "ทุกเลน" else "All",
                 style = MaterialTheme.typography.labelMedium,
               )
             },
@@ -449,7 +449,7 @@ fun TopPlayedMetaWidget(
               ),
             label = {
               Text(
-                text = if (language == AppLanguage.TH) lane.labelTh else lane.labelEn,
+                text = if (language == AppLanguage.ES) lane.labelES else lane.labelEn,
                 style = MaterialTheme.typography.labelMedium,
               )
             },
@@ -477,7 +477,7 @@ fun TopPlayedMetaWidget(
             )
             Text(
               text =
-                if (language == AppLanguage.TH) "ไม่พบข้อมูล Ranked Meta ในเลนนี้"
+                if (language == AppLanguage.ES) "ไม่พบข้อมูล Ranked Meta ในเลนนี้"
                 else "No Ranked Meta data matched this lane filter",
               style = MaterialTheme.typography.bodyMedium,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -486,7 +486,7 @@ fun TopPlayedMetaWidget(
               onClick = { onSelectLane(null) },
               modifier = Modifier.minimumInteractiveComponentSize(),
             ) {
-              Text(if (language == AppLanguage.TH) "แสดงทุกเลน" else "Show All Lanes")
+              Text(if (language == AppLanguage.ES) "แสดงทุกเลน" else "Show All Lanes")
             }
           }
         }
@@ -640,7 +640,7 @@ private fun TopMetaChampionRow(
             Text(
               text =
                 champ.lanes.joinToString("/") {
-                  if (language == AppLanguage.TH) it.labelTh else it.labelEn
+                  if (language == AppLanguage.ES) it.labelES else it.labelEn
                 },
               style = MaterialTheme.typography.labelSmall,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -669,7 +669,7 @@ private fun TopMetaChampionRow(
                 )
                 Text(
                   text =
-                    if (language == AppLanguage.TH) {
+                    if (language == AppLanguage.ES) {
                       "คุณเล่น ${entry.personalGames} เกม (${entry.personalWinRatePct}% WR)"
                     } else {
                       "You: ${entry.personalGames}G • ${entry.personalWinRatePct}% WR"
@@ -785,19 +785,19 @@ private fun TopMetaChampionRow(
             verticalArrangement = Arrangement.spacedBy(4.dp),
           ) {
             PhaseScoreChip(
-              label = if (language == AppLanguage.TH) "ต้นเกม" else "Early",
+              label = if (language == AppLanguage.ES) "ต้นเกม" else "Early",
               score = champ.earlyPower,
             )
             PhaseScoreChip(
-              label = if (language == AppLanguage.TH) "กลางเกม" else "Mid",
+              label = if (language == AppLanguage.ES) "กลางเกม" else "Mid",
               score = champ.midPower,
             )
             PhaseScoreChip(
-              label = if (language == AppLanguage.TH) "ท้ายเกม" else "Late",
+              label = if (language == AppLanguage.ES) "ท้ายเกม" else "Late",
               score = champ.latePower,
             )
             PhaseScoreChip(
-              label = if (language == AppLanguage.TH) "CC" else "CC",
+              label = if (language == AppLanguage.ES) "CC" else "CC",
               score = champ.ccRating,
             )
           }
@@ -815,7 +815,7 @@ private fun TopMetaChampionRow(
           ) {
             Text(
               text =
-                if (language == AppLanguage.TH) {
+                if (language == AppLanguage.ES) {
                   "ความยาก ${champ.difficulty}/3 • แพตช์ ${champ.patchVersion}"
                 } else {
                   "Difficulty ${champ.difficulty}/3 • Patch ${champ.patchVersion}"
@@ -831,7 +831,7 @@ private fun TopMetaChampionRow(
               contentPadding = PaddingValues(horizontal = 10.dp, vertical = 4.dp),
             ) {
               Text(
-                text = if (language == AppLanguage.TH) "ดูสกิล & บิลด์" else "View Kit",
+                text = if (language == AppLanguage.ES) "ดูสกิล & บิลด์" else "View Kit",
                 style = MaterialTheme.typography.labelMedium,
               )
               Spacer(modifier = Modifier.width(4.dp))

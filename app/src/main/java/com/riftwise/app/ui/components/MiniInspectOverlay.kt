@@ -218,7 +218,7 @@ private fun MiniInfoBoxDialog(
                 slot = target.ability.slot,
                 iconUrl = target.iconUrl,
                 contentDescription =
-                  if (language == AppLanguage.TH) target.ability.nameTh else target.ability.nameEn,
+                  if (language == AppLanguage.ES) target.ability.nameTh else target.ability.nameEn,
                 size = 44.dp,
               )
           }
@@ -230,7 +230,7 @@ private fun MiniInfoBoxDialog(
                 is MiniInspectTarget.Rune -> target.rune.displayName(language)
                 is MiniInspectTarget.Spell -> target.spell.displayName(language)
                 is MiniInspectTarget.Skill ->
-                  if (language == AppLanguage.TH) target.ability.nameTh else target.ability.nameEn
+                  if (language == AppLanguage.ES) target.ability.nameTh else target.ability.nameEn
               }
             Text(
               text = title,
@@ -280,7 +280,7 @@ private fun MiniInfoBoxDialog(
           ) {
             Icon(
               imageVector = Icons.Default.Close,
-              contentDescription = if (language == AppLanguage.TH) "ปิด" else "Close",
+              contentDescription = if (language == AppLanguage.ES) "ปิด" else "Close",
               tint = MaterialTheme.colorScheme.onSurfaceVariant,
               modifier = Modifier.size(18.dp),
             )
@@ -312,10 +312,10 @@ private fun MiniInfoBoxDialog(
               Text(
                 text =
                   if (isT3) {
-                    if (language == AppLanguage.TH) "ปลดล็อก 10:00+ • อัปจาก ${relatedBootItem.displayName(language)} (+1000g)"
-                    else "Unlocks 10:00+ • From ${relatedBootItem.displayName(language)} (+1000g)"
+                    if (language == AppLanguage.ES) "ปลดล็อก 10:00+ • อัปจาก ${relatedBootItem.displayName(language)} (+1000g)"
+                    else "Disponible a los 10:00+ • Desde ${relatedBootItem.displayName(language)} (+1000g)"
                   } else {
-                    if (language == AppLanguage.TH) "อัปเกรด 10:00+ → ${relatedBootItem.displayName(language)} (${relatedBootItem.cost}g)"
+                    if (language == AppLanguage.ES) "อัปเกรด 10:00+ → ${relatedBootItem.displayName(language)} (${relatedBootItem.cost}g)"
                     else "10:00+ Upgrade → ${relatedBootItem.displayName(language)} (${relatedBootItem.cost}g)"
                   },
                 style = MaterialTheme.typography.labelSmall,
@@ -347,7 +347,7 @@ private fun MiniInfoBoxDialog(
           is MiniInspectTarget.Skill -> {
             Text(
               text =
-                if (language == AppLanguage.TH) target.ability.summaryTh
+                if (language == AppLanguage.ES) target.ability.summaryTh
                 else target.ability.summaryEn,
               style = MaterialTheme.typography.bodySmall,
               color = TextPrimaryLight,
@@ -377,7 +377,7 @@ private fun MiniInfoBoxDialog(
             )
             Spacer(modifier = Modifier.width(6.dp))
             Text(
-              text = if (language == AppLanguage.TH) "ดูรายละเอียดเต็ม" else "Full Details",
+              text = if (language == AppLanguage.ES) "ดูรายละเอียดเต็ม" else "Full Details",
               style = MaterialTheme.typography.labelLarge,
               fontWeight = FontWeight.SemiBold,
               color = accentColor,
@@ -420,8 +420,8 @@ fun SkillDetailBottomSheet(
       "4", "R" -> HextechGold
       else -> SkillViolet
     }
-  val abilityName = if (language == AppLanguage.TH) ability.nameTh else ability.nameEn
-  val abilitySummary = if (language == AppLanguage.TH) ability.summaryTh else ability.summaryEn
+  val abilityName = if (language == AppLanguage.ES) ability.nameTh else ability.nameEn
+  val abilitySummary = if (language == AppLanguage.ES) ability.summaryTh else ability.summaryEn
 
   ModalBottomSheet(
     onDismissRequest = onDismiss,
@@ -484,7 +484,7 @@ fun SkillDetailBottomSheet(
       ) {
         Column(modifier = Modifier.padding(14.dp)) {
           Text(
-            text = if (language == AppLanguage.TH) "รายละเอียดสกิล (Wild Rift)" else "Ability Details (Wild Rift)",
+            text = if (language == AppLanguage.ES) "รายละเอียดสกิล (Wild Rift)" else "Ability Details (Wild Rift)",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )

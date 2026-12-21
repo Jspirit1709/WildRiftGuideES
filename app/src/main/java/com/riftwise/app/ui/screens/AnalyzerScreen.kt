@@ -128,12 +128,7 @@ fun AnalyzerScreen(
               Icon(Icons.Default.Shield, contentDescription = null, tint = ArcaneCyan)
               Spacer(modifier = Modifier.width(10.dp))
               Text(
-                text =
-                  if (lang == AppLanguage.TH) {
-                    "เลือกฝั่งตรงข้ามอย่างน้อย 1 ตัว (แนะนำครบ 5 ตัว) เพื่อปลดล็อกการวิเคราะห์ภัยคุกคาม บิลด์ปรับแก้ทาง ลำดับการออกไอเทม และแผนเล่นต้น-กลาง-ท้ายเกม"
-                  } else {
-                    "Select 1 to 5 enemy champions above to unlock threat ranking, adapted counter build order, rune/spell tuning, and phase-by-phase game plans."
-                  },
+                text = "Selecciona de 1 a 5 campeones enemigos arriba para ver el ranking de amenazas, build adaptativo, runas/hechizos y plan de juego por fase",
                 style = MaterialTheme.typography.bodyMedium,
               )
             }
@@ -142,7 +137,7 @@ fun AnalyzerScreen(
       } else if (state.smartBuild != null && state.threatProfile != null) {
         item {
           val tabs =
-            if (lang == AppLanguage.TH) {
+            if (lang == AppLanguage.ES) {
               listOf("ภัยคุกคาม & Matchup", "Smart Build & ลำดับ", "รูน & แผนเล่น")
             } else {
               listOf("Matchups & Threat", "Smart Build & Order", "Runes & Plan")
@@ -227,9 +222,9 @@ fun AnalyzerScreen(
                 Text(
                   text =
                     when {
-                      justSavedCustom && lang == AppLanguage.TH -> "บันทึกเข้า 'เซ็ตฉัน' เรียบร้อย ✓"
+                      justSavedCustom && lang == AppLanguage.ES -> "บันทึกเข้า 'เซ็ตฉัน' เรียบร้อย ✓"
                       justSavedCustom -> "Saved to My Custom Builds ✓"
-                      lang == AppLanguage.TH -> "บันทึกบิลด์นี้เป็นเซ็ตของฉัน"
+                      lang == AppLanguage.ES -> "บันทึกบิลด์นี้เป็นเซ็ตของฉัน"
                       else -> "Save as My Custom Build"
                     },
                   color = if (justSavedCustom) AdvantageEmerald else HextechGoldBright,

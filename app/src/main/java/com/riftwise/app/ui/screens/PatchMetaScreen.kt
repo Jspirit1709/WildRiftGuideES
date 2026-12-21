@@ -154,7 +154,7 @@ fun PatchMetaScreen(
             onClick = onBack,
             modifier = Modifier.minimumInteractiveComponentSize().testTag("patch_back_button"),
           ) {
-            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back")
+            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Atrás")
           }
         },
       )
@@ -205,8 +205,8 @@ fun PatchMetaScreen(
               Spacer(modifier = Modifier.height(8.dp))
               Text(
                 text =
-                  if (lang == AppLanguage.TH) {
-                    "แพทช์เกมล่าสุดคือ ${liveVersionState.officialPatch} (แอปปัจจุบัน $activePatchVersion)"
+                  if (lang == AppLanguage.ES) {
+                    "El último parche de Wild Rift es ${liveVersionState.officialPatch} (App actual: $activePatchVersion)"
                   } else {
                     "Live Wild Rift is on Patch ${liveVersionState.officialPatch} (App: $activePatchVersion)"
                   },
@@ -228,8 +228,8 @@ fun PatchMetaScreen(
                   Spacer(modifier = Modifier.width(8.dp))
                   Text(
                     text =
-                      if (lang == AppLanguage.TH) {
-                        "อัปเดตเป็น Patch ${liveVersionState.otaReady.diff.incomingPatchVersion}"
+                      if (lang == AppLanguage.ES) {
+                        "Actualizar a Patch ${liveVersionState.otaReady.diff.incomingPatchVersion}"
                       } else {
                         "Apply Patch ${liveVersionState.otaReady.diff.incomingPatchVersion}"
                       },
@@ -261,13 +261,13 @@ fun PatchMetaScreen(
                 Icon(Icons.AutoMirrored.Filled.ListAlt, contentDescription = null, tint = ArcaneCyan)
                 Column(modifier = Modifier.weight(1f)) {
                   Text(
-                    text = if (lang == AppLanguage.TH) "รายละเอียดแพทช์และประวัติการปรับสมดุล" else "Patch Notes & Balance History",
+                    text = if (lang == AppLanguage.ES) "Notas del parche e historial de balance" else "Patch Notes & Balance History",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                   )
                   Text(
                     text =
-                      if (lang == AppLanguage.TH) "${homeState.allPatchNotes.size} เวอร์ชั่น • แตะเพื่อดูรายการบัฟ/เนิร์ฟ"
+                      if (lang == AppLanguage.ES) "${homeState.allPatchNotes.size} versiones • Toca para ver detalles de buffs/nerfs"
                       else "${homeState.allPatchNotes.size} versions • Tap for buff/nerf details",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -299,13 +299,13 @@ fun PatchMetaScreen(
                 Icon(Icons.Default.CloudDownload, contentDescription = null, tint = AdvantageEmerald)
                 Column(modifier = Modifier.weight(1f)) {
                   Text(
-                    text = if (lang == AppLanguage.TH) "ตั้งค่า OTA อัตโนมัติ & Rollback" else "Signed OTA Sync & Rollback",
+                    text = if (lang == AppLanguage.ES) "Sincronización OTA firmada y rollback" else "Signed OTA Sync & Rollback",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                   )
                   val repoSummary =
                     homeState.preferences.otaRepoSlug.ifBlank {
-                      if (lang == AppLanguage.TH) "ยังไม่ได้ระบุ GitHub Repo" else "No GitHub Repo configured"
+                      if (lang == AppLanguage.ES) "No hay repo de GitHub configurado" else "No GitHub Repo configured"
                     }
                   Text(
                     text = repoSummary,
@@ -345,7 +345,7 @@ fun PatchMetaScreen(
                   )
                   Text(
                     text =
-                      if (lang == AppLanguage.TH) "นำเข้าไฟล์ JSON • ตรวจ Integrity • รีเซ็ตข้อมูลตั้งต้น"
+                      if (lang == AppLanguage.ES) "Importar archivo JSON • Verificar integridad • Restaurar datos iniciales"
                       else "Import .json • Verify Integrity • Restore Seed",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -373,7 +373,7 @@ fun PatchMetaScreen(
         ) {
           item {
             Text(
-              text = if (lang == AppLanguage.TH) "รายละเอียดแพทช์ทั้งหมด" else "Patch Notes History",
+              text = if (lang == AppLanguage.ES) "Historial de notas de parche" else "Patch Notes History",
               style = MaterialTheme.typography.titleMedium,
               fontWeight = FontWeight.Bold,
               color = HextechGoldBright,
@@ -399,12 +399,12 @@ fun PatchMetaScreen(
               }
               Spacer(modifier = Modifier.height(4.dp))
               Text(
-                text = if (lang == AppLanguage.TH) patch.headlineTh else patch.headlineEn,
+                text = if (lang == AppLanguage.ES) patch.headlineTh else patch.headlineEn,
                 style = MaterialTheme.typography.titleSmall,
               )
               Spacer(modifier = Modifier.height(4.dp))
               Text(
-                text = if (lang == AppLanguage.TH) patch.summaryTh else patch.summaryEn,
+                text = if (lang == AppLanguage.ES) patch.summaryTh else patch.summaryEn,
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
               )
@@ -419,7 +419,7 @@ fun PatchMetaScreen(
                   }
                 Text(
                   text =
-                    "• [${if (lang == AppLanguage.TH) entry.changeType.labelTh else entry.changeType.labelEn}] ${entry.targetName}: ${if (lang == AppLanguage.TH) entry.detailTh else entry.detailEn}",
+                    "• [${if (lang == AppLanguage.ES) entry.changeType.labelES else entry.changeType.labelEn}] ${entry.targetName}: ${if (lang == AppLanguage.ES) entry.detailTh else entry.detailEn}",
                   style = MaterialTheme.typography.bodySmall,
                   color = color,
                   modifier = Modifier.padding(vertical = 2.dp),
@@ -467,7 +467,7 @@ fun PatchMetaScreen(
                 Icon(Icons.Default.CloudDownload, contentDescription = null, tint = AdvantageEmerald)
                 Text(
                   text =
-                    if (lang == AppLanguage.TH) "OTA Patch Pack (GitHub Releases + ECDSA)"
+                    if (lang == AppLanguage.ES) "OTA Patch Pack (GitHub Releases + ECDSA)"
                     else "Signed OTA Patch Pack (GitHub Releases)",
                   style = MaterialTheme.typography.titleMedium,
                   color = AdvantageEmerald,
@@ -477,8 +477,8 @@ fun PatchMetaScreen(
               OutlinedTextField(
                 value = repoSlugInput,
                 onValueChange = { repoSlugInput = it },
-                label = { Text("GitHub Repo (owner/repo)") },
-                placeholder = { Text("your-org/wild-rift-patches") },
+                label = { Text("Repositorio GitHub (propietario/repo)") },
+                placeholder = { Text("tu-org/wild-rift-patches") },
                 singleLine = true,
                 modifier = Modifier.fillMaxWidth().testTag("ota_repo_input"),
               )
@@ -486,7 +486,7 @@ fun PatchMetaScreen(
               OutlinedTextField(
                 value = pubKeyInput,
                 onValueChange = { pubKeyInput = it },
-                label = { Text("ECDSA P-256 Public Key (Base64 / PEM)") },
+                label = { Text("Clave pública ECDSA P-256 (Base64 / PEM)") },
                 minLines = 2,
                 maxLines = 3,
                 modifier = Modifier.fillMaxWidth().testTag("ota_pubkey_input"),
@@ -499,7 +499,7 @@ fun PatchMetaScreen(
               ) {
                 Text(
                   text =
-                    if (lang == AppLanguage.TH) "เช็คอัปเดตอัตโนมัติตอนเปิดแอป"
+                    if (lang == AppLanguage.ES) "Comprobar actualización OTA automáticamente al abrir la app"
                     else "Auto-check OTA on app launch",
                   style = MaterialTheme.typography.bodySmall,
                 )
@@ -525,7 +525,7 @@ fun PatchMetaScreen(
                   },
                   modifier = Modifier.weight(0.9f).minimumInteractiveComponentSize().testTag("ota_save_config_button"),
                 ) {
-                  Text(if (lang == AppLanguage.TH) "บันทึกค่า" else "Save")
+                  Text(if (lang == AppLanguage.ES) "Guardar" else "Save")
                 }
                 Button(
                   onClick = {
@@ -542,7 +542,7 @@ fun PatchMetaScreen(
                     ),
                 ) {
                   Text(
-                    text = if (lang == AppLanguage.TH) "เช็คอัปเดต OTA" else "Check OTA",
+                    text = if (lang == AppLanguage.ES) "Comprobar OTA" else "Check OTA",
                     fontWeight = FontWeight.Bold,
                   )
                 }
@@ -559,7 +559,7 @@ fun PatchMetaScreen(
                     CircularProgressIndicator(modifier = Modifier.size(18.dp), strokeWidth = 2.dp)
                     Text(
                       text =
-                        if (lang == AppLanguage.TH) "กำลังโหลดและตรวจลายเซ็น SHA256withECDSA..."
+                        if (lang == AppLanguage.ES) "Descargando y verificando firma SHA256withECDSA..."
                         else "Downloading & verifying ECDSA signature...",
                       style = MaterialTheme.typography.bodySmall,
                       color = ArcaneCyan,
@@ -609,7 +609,7 @@ fun PatchMetaScreen(
                         colors = ButtonDefaults.buttonColors(containerColor = HextechGold, contentColor = Color(0xFF140F02)),
                       ) {
                         Text(
-                          text = if (lang == AppLanguage.TH) "ติดตั้งแพ็กที่ยืนยันแล้ว" else "Apply Verified Patch Pack",
+                          text = if (lang == AppLanguage.ES) "Aplicar paquete de parche verificado" else "Apply Verified Patch Pack",
                           fontWeight = FontWeight.Bold,
                         )
                       }
@@ -674,7 +674,7 @@ fun PatchMetaScreen(
                       onClick = onRollbackToPreviousPatch,
                       modifier = Modifier.minimumInteractiveComponentSize().testTag("ota_rollback_button"),
                     ) {
-                      Text(if (lang == AppLanguage.TH) "ย้อนกลับ" else "Rollback")
+                      Text(if (lang == AppLanguage.ES) "Revertir" else "Rollback")
                     }
                   }
                 }

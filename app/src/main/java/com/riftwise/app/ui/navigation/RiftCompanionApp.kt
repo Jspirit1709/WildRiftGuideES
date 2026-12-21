@@ -388,7 +388,7 @@ fun RiftCompanionApp(appContainer: AppContainer) {
                   Icon(
                     imageVector = Icons.Default.Menu,
                     contentDescription =
-                      if (prefs.language == AppLanguage.TH) "เปิดเมนูศูนย์รวมเครื่องมือ"
+                      if (prefs.language == AppLanguage.ES) "เปิดเมนูศูนย์รวมเครื่องมือ"
                       else "Open Game Hub Menu",
                     tint = palette.textPrimary,
                   )
@@ -437,7 +437,7 @@ fun RiftCompanionApp(appContainer: AppContainer) {
                   Icon(
                     Icons.Default.Layers,
                     contentDescription =
-                      if (prefs.language == AppLanguage.TH) "โหมด Overlay-Hub (Bubble)"
+                      if (prefs.language == AppLanguage.ES) "โหมด Overlay-Hub (Bubble)"
                       else "Overlay-Hub Bubble Mode",
                     tint =
                       if (overlayHubState.isServiceRunning) palette.primaryBright
@@ -487,7 +487,7 @@ fun RiftCompanionApp(appContainer: AppContainer) {
                     Icon(
                       Icons.AutoMirrored.Filled.HelpOutline,
                       contentDescription =
-                        if (prefs.language == AppLanguage.TH) "คู่มือ Mini-Window"
+                        if (prefs.language == AppLanguage.ES) "คู่มือ Mini-Window"
                         else "Mini-Window Tutorial",
                       tint = palette.textMuted,
                     )
@@ -783,7 +783,6 @@ fun RiftCompanionApp(appContainer: AppContainer) {
                   customModelIds = coachState.customAiModelIds.toSet(),
                   isRefreshingModels = coachState.isRefreshingModels,
                   modelRefreshMessage = coachState.modelRefreshMessage,
-                  onSelectLanguage = homePatchVm::setLanguage,
                   onChangeFontScale = homePatchVm::setFontScale,
                   onSelectThemePreset = homePatchVm::setDarkThemePreset,
                   onSelectFontPreset = homePatchVm::setFontPreset,

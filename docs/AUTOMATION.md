@@ -1,18 +1,18 @@
 # wr-patch automation
 
-## สรุปภาษาไทย
+## Resumen
 
-- repo นี้ (สาธารณะ) เก็บแพ็กข้อมูล OTA ที่เซ็นแล้วของ 2 แอป: **Drakewise** (ไฟล์ที่ root + `icons/`) และ **WR-AI Studio** (`wrai/`)
-- โฟลเดอร์ `tools/` มีสคริปต์ครบสำหรับสร้าง เซ็น ตรวจ และเช็กแพตช์ใหม่ บน GitHub runner ได้เลย ไม่ต้องใช้ Hark
-- งาน GitHub Actions ที่ติดตั้งแล้ว:
-  1. **อัปเดตสถิติรายวัน (`.github/workflows/daily-stats.yml`)** เวลา 14:00 น. เวลาไทย (`cron: "0 7 * * *"`, หลังแหล่งสถิติอัปเดตตอน 06:00 UTC): ดึงข้อมูล WrTrueMeta → สร้างแพ็ก Drakewise → สร้างแพ็ก WR-AI → ตรวจ → push (เพิ่ม `packVersion` +1 เฉพาะเมื่อข้อมูลจริงเปลี่ยน)
-  2. **เฝ้าแพตช์ (`.github/workflows/patch-watch.yml`)** วันพุธและพฤหัส 08:00 น. เวลาไทย (`cron: "0 1 * * 3,4"`): รัน `tools/check_riot_patch.py` ถ้าเจอแพตช์ใหม่ให้เปิด Issue แจ้งเตือน (ไม่สร้างหรือเซ็นแพ็กอัตโนมัติ)
-- **วิธีสั่งรันด้วยตนเอง (Manual Run):** ไปที่แท็บ **Actions** ของ repo `yooyoo78/wr-patch` → เลือก workflow ที่ต้องการ (**Daily Stats Pack** หรือ **Patch Watch**) → กด **Run workflow** → เลือก branch `main` → กด **Run workflow**
-- **ความหมายของแต่ละ Issue ที่ระบบเปิดอัตโนมัติ:**
-  - `Daily stats pack failed validation`: แพ็กที่สร้างใหม่ไม่ผ่านการตรวจ `tools/validate_pack.py` (เช่น ลายเซ็นไม่ตรง, sha256 ไม่ตรง, ไฟล์ใหญ่เกิน, ค่า rate นอกช่วง 0–100, จำนวนแชมเปียนลดลง >30%, หรือ `packVersion` ไม่เพิ่มขึ้น) ระบบจะ **หยุดทันทีและไม่ push** — ให้เปิดดู log ท้าย Issue เพื่อแก้ไขต้นเหตุก่อนรันใหม่
-  - `New Wild Rift patch <patch> detected`: พบแพตช์ทางการใหม่บนเว็บ Riot ที่ยังไม่มีใน `patches.json` — ให้มนุษย์อัปเดต `patches.json` และ `tools/overrides/riot_official.json` ใน repo `yooyoo78/Drakewise` แล้วค่อยสั่งรัน **Daily Stats Pack** ด้วยตนเอง
-- Secrets ที่ต้องเพิ่มใน repo นี้: `PACK_SIGNING_KEY_PEM` (วางไฟล์ PEM คีย์ส่วนตัวทั้งไฟล์) และ `DATA_REPOS_TOKEN` (fine-grained PAT อ่านอย่างเดียว ของ Drakewise + wildrift-scraper-private)
-- กฎ: ห้ามแตะ `secret.txt` • ถ้าขั้นใดล้มเหลวให้หยุด ไม่ push (fail closed) • ห้ามใช้ข้อมูล wrmeta.net • ข้อมูลทางการของ Riot ทับข้อมูลชุมชนเสมอ (ทำเป็นขั้นสุดท้าย) • ให้เครดิต WrTrueMeta • ห้าม commit คีย์ส่วนตัว/โทเคน
+- Este repo (público) almacena los paquetes de datos OTA firmados de 2 apps: **Drakewise** (archivos en la raíz + `icons/`) y **WR-AI Studio** (`wrai/`)
+- La carpeta `tools/` contiene todos los scripts para generar, firmar, verificar y comprobar nuevos parches directamente en el runner de GitHub, sin necesidad de Hark
+- Tareas de GitHub Actions instaladas:
+  1. **Actualización diaria de estadísticas (`.github/workflows/daily-stats.yml`)** a las 14:00 hora de Tailandia (`cron: "0 7 * * *"`, después de que la fuente de estadísticas se actualiza a las 06:00 UTC): descarga los datos de WrTrueMeta → genera el paquete Drakewise → genera el paquete WR-AI → verifica → push (incrementa `packVersion` +1 solo cuando los datos cambian realmente)
+  2. **Vigilancia de parches (`.github/workflows/patch-watch.yml`)** miércoles y jueves a las 08:00 hora de Tailandia (`cron: "0 1 * * 3,4"`): ejecuta `tools/check_riot_patch.py`; si detecta un parche nuevo, abre un Issue de alerta (no genera ni firma paquetes automáticamente)
+- **Cómo ejecutar manualmente (Manual Run):** ve a la pestaña **Actions** del repo `yooyoo78/wr-patch` → selecciona el workflow deseado (**Daily Stats Pack** o **Patch Watch**) → pulsa **Run workflow** → elige la rama `main` → pulsa **Run workflow**
+- **Significado de cada Issue que el sistema abre automáticamente:**
+  - `Daily stats pack failed validation`: el paquete recién generado no pasó la verificación de `tools/validate_pack.py` (p. ej., firma incorrecta, sha256 incorrecto, archivo demasiado grande, valores de rate fuera del rango 0–100, número de campeones reducido >30%, o `packVersion` no incrementado). El sistema **se detiene de inmediato y no hace push** — revisa el log al final del Issue para corregir la causa antes de volver a ejecutar
+  - `New Wild Rift patch <patch> detected`: se detectó un parche oficial nuevo en la web de Riot que aún no está en `patches.json` — un humano debe actualizar `patches.json` y `tools/overrides/riot_official.json` en el repo `yooyoo78/Drakewise` y luego ejecutar **Daily Stats Pack** manualmente
+- Secrets que deben añadirse en este repo: `PACK_SIGNING_KEY_PEM` (pega el archivo PEM de la clave privada completo) y `DATA_REPOS_TOKEN` (fine-grained PAT de solo lectura para Drakewise + wildrift-scraper-private)
+- Reglas: nunca tocar `secret.txt` • si cualquier paso falla, detenerse, no hacer push (fail closed) • no usar datos de wrmeta.net • los datos oficiales de Riot siempre prevalecen sobre los de la comunidad (se aplican como último paso) • dar crédito a WrTrueMeta • nunca commitear claves privadas/tokens
 
 ---
 

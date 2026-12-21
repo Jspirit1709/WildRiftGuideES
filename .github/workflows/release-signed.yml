@@ -157,14 +157,14 @@ jobs:
                       readme = f.read()
 
                   readme = re.sub(
-                      r'^## 📌 เวอร์ชันปัจจุบัน:.*$',
-                      f'## 📌 เวอร์ชันปัจจุบัน: {tag} (versionCode {ver_code})',
+                      r'^## 📌 Versión actual:.*$',
+                      f'## 📌 Versión actual: {tag} (versionCode {ver_code})',
                       readme,
                       count=1,
                       flags=re.MULTILINE,
                   )
 
-                  if f"### 📋 บันทึกการอัปเดตเวอร์ชัน {tag}" not in readme:
+                  if f"### 📋 Registro de actualización de versión {tag}" not in readme:
                       log_range = f"{latest_tag}..HEAD" if tags_out else "HEAD"
                       raw_logs = subprocess.check_output(
                           ["git", "log", log_range, "--pretty=format:%s"],
@@ -178,20 +178,20 @@ jobs:
                           and not line.strip().startswith("chore(release):")
                       ]
                       if not changes:
-                          changes = [f"อัปเดตและปรับปรุงระบบ ({tag})"]
+                          changes = [f"Actualización y mejoras del sistema ({tag})"]
 
                       checklist_lines = "\n".join(f"- [x] {c}" for c in changes[:15])
                       new_section = (
-                          f"### 📋 บันทึกการอัปเดตเวอร์ชัน {tag} (Release Checklist)\n"
+                          f"### 📋 Registro de actualización de versión {tag} (Release Checklist)\n"
                           f"{checklist_lines}\n\n"
                       )
 
-                      marker = "### 📋 บันทึกการอัปเดตเวอร์ชัน "
+                      marker = "### 📋 Registro de actualización de versión "
                       if marker in readme:
                           readme = readme.replace(marker, new_section + marker, 1)
                       else:
                           readme = re.sub(
-                              r'(\* \*\*ความต้องการระบบ:\*\*[^\n]*\n)',
+                              r'(\* \*\*Requisitos del sistema:\*\*[^\n]*\n)',
                               rf'\1\n{new_section}',
                               readme,
                               count=1,

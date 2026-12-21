@@ -100,8 +100,8 @@ fun QuickScanBottomSheet(
       context = context,
       onDeclined = {
         coordinator.reportCaptureError(
-          if (language == AppLanguage.TH) {
-            "ไม่ได้รับอนุญาตให้จับภาพหน้าจอ คุณยังสามารถใช้ปุ่ม 'เลือกรูปที่แคปไว้' หรือแชร์ภาพเข้าแอปได้"
+          if (language == AppLanguage.ES) {
+            "No se concedió permiso para capturar pantalla. Aún puedes elegir o compartir una captura."
           } else {
             "Screen capture permission declined. You can still pick or share a screenshot."
           }
@@ -131,15 +131,15 @@ fun QuickScanBottomSheet(
         Column(modifier = Modifier.weight(1f)) {
           Text(
             text =
-              if (language == AppLanguage.TH) "แคปเร็ว & สแกนแชมเปี้ยนอัตโนมัติ"
+              if (language == AppLanguage.ES) "Captura rápida y escaneo automático de campeones"
               else "Quick Capture & Auto Champion Scan",
             style = MaterialTheme.typography.titleLarge,
             color = HextechGoldBright,
           )
           Text(
             text =
-              if (language == AppLanguage.TH) {
-                "ตรวจจับฝั่งเรา/ฝั่งตรงข้าม ข้ามช่องที่ยังไม่เลือก และส่งเข้า 1v5, Draft, AI Coach ทันที"
+              if (language == AppLanguage.ES) {
+                "Detecta aliados y enemigos, omite los espacios no elegidos y sincroniza con 1v5, Draft y AI Coach."
               } else {
                 "Detects allies & enemies, skips unpicked slots, and syncs to 1v5, Draft & AI Coach."
               },
@@ -183,10 +183,10 @@ fun QuickScanBottomSheet(
               Text(
                 text =
                   if (state.isQuickCaptureActive) {
-                    if (language == AppLanguage.TH) "โหมดแคปเร็วกำลังเปิดใช้งานอยู่"
+                    if (language == AppLanguage.ES) "El modo de captura rápida está activo"
                     else "Quick Capture Service Active"
                   } else {
-                    if (language == AppLanguage.TH) "แคปหน้าจอแบบเร็ว (1-Tap Notification / Tile)"
+                    if (language == AppLanguage.ES) "Captura de pantalla rápida (notificación y Tile QS)"
                     else "Quick Screen Capture (Notification & QS Tile)"
                   },
                 style = MaterialTheme.typography.titleSmall,
@@ -195,14 +195,14 @@ fun QuickScanBottomSheet(
               Text(
                 text =
                   if (state.isQuickCaptureActive) {
-                    if (language == AppLanguage.TH) {
-                      "สลับเข้าเกม Wild Rift แล้วดึงแถบแจ้งเตือนกด 'แคป & สแกน' หรือกดปุ่มนับถอยหลัง 3 วิ"
+                    if (language == AppLanguage.ES) {
+                      "Cambia a Wild Rift, despliega la barra de notificaciones y toca 'Capturar y Escanear', o usa el temporizador de 3 s."
                     } else {
                       "Switch to Wild Rift, pull notification shade & tap 'Capture & Scan', or use 3s timer."
                     }
                   } else {
-                    if (language == AppLanguage.TH) {
-                      "เปิดทิ้งไว้ข้างเกม เพื่อกดแคปจากแถบแจ้งเตือนหรือ Quick Settings ส่งเข้าแอปอัตโนมัติ"
+                    if (language == AppLanguage.ES) {
+                      "Manténlo activo mientras juegas Wild Rift para capturar desde la notificación/Quick Settings automáticamente."
                     } else {
                       "Keep active while in Wild Rift to capture from Notification/Quick Settings automatically."
                     }
@@ -230,7 +230,7 @@ fun QuickScanBottomSheet(
               Spacer(modifier = Modifier.width(8.dp))
               Text(
                 text =
-                  if (language == AppLanguage.TH) "เปิดโหมดแคปเร็วบนแถบแจ้งเตือน"
+                  if (language == AppLanguage.ES) "Activar captura rápida en la barra de notificaciones"
                   else "Enable Quick Screen Capture",
                 fontWeight = FontWeight.Bold,
               )
@@ -265,10 +265,10 @@ fun QuickScanBottomSheet(
                 Text(
                   text =
                     state.countdownSeconds?.let { sec ->
-                      if (language == AppLanguage.TH) "กำลังแคปใน ${sec}s... (แตะยกเลิก)"
+                      if (language == AppLanguage.ES) "Capturando en ${sec}s... (Cancelar)"
                       else "Capturing in ${sec}s... (Cancel)"
                     }
-                      ?: if (language == AppLanguage.TH) "แคป & สแกนใน 3 วิ"
+                      ?: if (language == AppLanguage.ES) "Capturar y escanear en 3 s"
                       else "Capture in 3s",
                   fontWeight = FontWeight.Bold,
                   maxLines = 1,
@@ -316,10 +316,10 @@ fun QuickScanBottomSheet(
             Text(
               text =
                 if (isOverlayHubRunning) {
-                  if (language == AppLanguage.TH) "เปิด Bubble Overlay-Hub (ซ่อนตัวก่อนสแกนอัตโนมัติ)"
+                  if (language == AppLanguage.ES) "Abrir Bubble Overlay-Hub (ocultarse antes del escaneo automático)"
                   else "Open Bubble Overlay-Hub (Zero-Occlusion)"
                 } else {
-                  if (language == AppLanguage.TH) "ปล่อยปุ่ม Bubble Overlay-Hub ทับจอเกม"
+                  if (language == AppLanguage.ES) "Lanzar Bubble Overlay-Hub flotante sobre el juego"
                   else "Launch Floating Bubble Overlay-Hub"
                 },
               color = if (isOverlayHubRunning) AdvantageEmerald else HextechGoldBright,
@@ -352,7 +352,7 @@ fun QuickScanBottomSheet(
           Spacer(modifier = Modifier.width(6.dp))
           Text(
             text =
-              if (language == AppLanguage.TH) "เลือกรูปสแกน"
+              if (language == AppLanguage.ES) "Elegir imagen para escanear"
               else "Pick Image",
             color = HextechGoldBright,
             maxLines = 1,
@@ -379,7 +379,7 @@ fun QuickScanBottomSheet(
           Spacer(modifier = Modifier.width(6.dp))
           Text(
             text =
-              if (language == AppLanguage.TH) "วิเคราะห์จบเกม"
+              if (language == AppLanguage.ES) "Analizar post-partida"
               else "Post-Game",
             color = AdvantageEmerald,
             maxLines = 1,
@@ -390,8 +390,8 @@ fun QuickScanBottomSheet(
 
       Text(
         text =
-          if (language == AppLanguage.TH) {
-            "เคล็ดลับ: กดแคปหน้าจอมือถือตามปกติแล้วกด 'แชร์ -> WR-AI' ระบบจะสแกนเข้า 1v5, Draft และ AI Coach ให้อัตโนมัติทันที"
+          if (language == AppLanguage.ES) {
+            "Consejo: toma una captura de pantalla del sistema y toca Compartir -> WR-AI; el sistema escaneará automáticamente en 1v5, Draft y AI Coach."
           } else {
             "Tip: Take a system screenshot and tap Share -> WR-AI to auto-scan directly into 1v5, Draft, and AI Coach."
           },
@@ -434,7 +434,7 @@ fun QuickScanBottomSheet(
                 )
                 Text(
                   text =
-                    if (language == AppLanguage.TH) "กำลังตรวจจับแชมเปี้ยนในภาพ..."
+                    if (language == AppLanguage.ES) "Detectando campeones en la imagen..."
                     else "Detecting champions from screenshot...",
                   style = MaterialTheme.typography.labelLarge,
                   color = TextPrimaryLight,
@@ -458,7 +458,7 @@ fun QuickScanBottomSheet(
           )
           Text(
             text =
-              if (language == AppLanguage.TH) "กำลังสแกนแชมเปี้ยนฝั่งเราและฝั่งตรงข้าม..."
+              if (language == AppLanguage.ES) "Escaneando campeones aliados y enemigos..."
               else "Scanning allied and enemy champions...",
             style = MaterialTheme.typography.bodyMedium,
             color = ArcaneCyan,
@@ -488,7 +488,7 @@ fun QuickScanBottomSheet(
               modifier = Modifier.align(Alignment.End),
             ) {
               Text(
-                text = if (language == AppLanguage.TH) "ปิดข้อความ" else "Dismiss",
+                text = if (language == AppLanguage.ES) "Cerrar mensaje" else "Dismiss",
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.secondary,
                 fontWeight = FontWeight.Bold,
@@ -529,8 +529,8 @@ fun QuickScanBottomSheet(
                 )
                 Text(
                   text =
-                    if (language == AppLanguage.TH) {
-                      "ซิงก์เข้า 1v5 • Draft • AI Coach แล้ว"
+                    if (language == AppLanguage.ES) {
+                      "Sincronizado con 1v5 • Draft • AI Coach"
                     } else {
                       "Synced to 1v5 • Draft • AI Coach"
                     },
@@ -547,7 +547,7 @@ fun QuickScanBottomSheet(
                 ) {
                   Text(
                     text =
-                      if (language == AppLanguage.TH) "ข้ามยังไม่เลือก ${res.skippedUnpickedCount}"
+                      if (language == AppLanguage.ES) "Omitidos sin elegir: ${res.skippedUnpickedCount}"
                       else "Skipped ${res.skippedUnpickedCount} empty",
                     style = MaterialTheme.typography.labelSmall,
                     color = WarningAmber,
@@ -571,7 +571,7 @@ fun QuickScanBottomSheet(
                 FilterChip(
                   selected = res.detectedLane == lane,
                   onClick = { coordinator.setDetectedLane(lane) },
-                  label = { Text(if (language == AppLanguage.TH) lane.labelTh else lane.labelEn) },
+                  label = { Text(if (language == AppLanguage.ES) lane.labelES else lane.labelEn) },
                 )
               }
             }
@@ -579,8 +579,8 @@ fun QuickScanBottomSheet(
             // Allies (tap to set as My Champion, tap X to remove)
             Text(
               text =
-                if (language == AppLanguage.TH) {
-                  "ฝั่งเรา (${res.allies.size}/5) — แตะเลือกเป็นตัวของคุณ"
+                if (language == AppLanguage.ES) {
+                  "Equipo aliado (${res.allies.size}/5) — Toca para elegirte"
                 } else {
                   "Allied Team (${res.allies.size}/5) — Tap to set as You"
                 },
@@ -590,7 +590,7 @@ fun QuickScanBottomSheet(
             if (res.allies.isEmpty()) {
               Text(
                 text =
-                  if (language == AppLanguage.TH) "ยังไม่มีฝั่งเราที่เลือกแล้ว (ข้ามช่องว่าง)"
+                  if (language == AppLanguage.ES) "Aún no se detectaron aliados elegidos (se omiten espacios vacíos)"
                   else "No picked allies detected yet (empty slots skipped)",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -617,7 +617,7 @@ fun QuickScanBottomSheet(
             // Enemies
             Text(
               text =
-                if (language == AppLanguage.TH) "ฝั่งตรงข้าม (${res.enemies.size}/5)"
+                if (language == AppLanguage.ES) "Equipo enemigo (${res.enemies.size}/5)"
                 else "Enemy Team (${res.enemies.size}/5)",
               style = MaterialTheme.typography.labelMedium,
               color = ThreatCrimson,
@@ -625,7 +625,7 @@ fun QuickScanBottomSheet(
             if (res.enemies.isEmpty()) {
               Text(
                 text =
-                  if (language == AppLanguage.TH) "ยังไม่มีฝั่งตรงข้ามที่เลือกแล้ว (ข้ามช่องว่าง)"
+                  if (language == AppLanguage.ES) "Aún no se detectaron enemigos elegidos (se omiten espacios vacíos)"
                   else "No picked enemies detected yet (empty slots skipped)",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -672,7 +672,7 @@ fun QuickScanBottomSheet(
                 Icon(Icons.Default.Security, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                  text = if (language == AppLanguage.TH) "1v5" else "1v5",
+                  text = if (language == AppLanguage.ES) "1v5" else "1v5",
                   fontWeight = FontWeight.Bold,
                   maxLines = 1,
                 )
@@ -691,7 +691,7 @@ fun QuickScanBottomSheet(
                 Icon(Icons.Default.Groups, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                  text = if (language == AppLanguage.TH) "Draft" else "Draft",
+                  text = if (language == AppLanguage.ES) "Draft" else "Draft",
                   maxLines = 1,
                 )
               }
@@ -714,7 +714,7 @@ fun QuickScanBottomSheet(
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                  text = if (language == AppLanguage.TH) "AI โค้ช" else "AI Coach",
+                  text = if (language == AppLanguage.ES) "AI Coach" else "AI Coach",
                   maxLines = 1,
                 )
               }
@@ -757,7 +757,7 @@ private fun DetectedChampionChip(
         )
         if (isHighlightedMe) {
           Text(
-            text = if (language == AppLanguage.TH) "ตัวเรา" else "You",
+            text = if (language == AppLanguage.ES) "Tú" else "You",
             style = MaterialTheme.typography.labelSmall,
             color = HextechGold,
           )

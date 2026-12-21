@@ -281,7 +281,7 @@ fun CoachScreen(
                 verticalAlignment = Alignment.CenterVertically,
               ) {
                 Text(
-                  text = if (lang == AppLanguage.TH) state.selectedLane.labelTh else state.selectedLane.labelEn,
+                  text = if (lang == AppLanguage.ES) state.selectedLane.labelES else state.selectedLane.labelEn,
                   style = MaterialTheme.typography.labelSmall,
                   color = palette.textPrimary,
                   maxLines = 1,
@@ -303,7 +303,7 @@ fun CoachScreen(
                 DropdownMenuItem(
                   text = {
                     Text(
-                      text = if (lang == AppLanguage.TH) lane.labelTh else lane.labelEn,
+                      text = if (lang == AppLanguage.ES) lane.labelES else lane.labelEn,
                       color = if (isSelectedLane) palette.primaryBright else palette.textPrimary,
                       fontWeight = if (isSelectedLane) FontWeight.Bold else FontWeight.Normal,
                     )
@@ -341,7 +341,7 @@ fun CoachScreen(
             ) {
               CompactModeSegment(
                 selected = selectedTab == 0,
-                label = if (lang == AppLanguage.TH) "คู่มือ" else "Guide",
+                label = if (lang == AppLanguage.ES) "Guía" else "Guide",
                 showIcon = showSegmentIcons,
                 icon = Icons.AutoMirrored.Filled.MenuBook,
                 iconSize = topIconSize,
@@ -363,12 +363,12 @@ fun CoachScreen(
               )
               CompactModeSegment(
                 selected = selectedTab == 2,
-                label = if (lang == AppLanguage.TH) "สด" else "Live",
+                label = if (lang == AppLanguage.ES) "En vivo" else "Live",
                 showIcon = showSegmentIcons,
                 icon = Icons.Default.Visibility,
                 iconSize = topIconSize,
                 accentColor = AdvantageEmerald,
-                contentDescription = if (lang == AppLanguage.TH) "โหมด Live Coach" else "Live Coach Mode",
+                contentDescription = if (lang == AppLanguage.ES) "Modo Live Coach" else "Live Coach Mode",
                 onClick = { selectedTab = 2 },
                 modifier = Modifier.testTag("coach_live_tab"),
               )
@@ -393,7 +393,7 @@ fun CoachScreen(
               Icon(
                 imageVector = Icons.Default.Palette,
                 contentDescription =
-                  if (lang == AppLanguage.TH) "ปรับสี ฟอนต์ และขนาด AI Coach"
+                  if (lang == AppLanguage.ES) "Personalizar apariencia del AI Coach"
                   else "Customize AI Coach appearance",
                 tint = palette.primaryBright,
                 modifier = Modifier.size(topIconSize),
@@ -418,7 +418,7 @@ fun CoachScreen(
           horizontalArrangement = Arrangement.spacedBy(6.dp),
         ) {
           Text(
-            text = if (lang == AppLanguage.TH) "บริบท:" else "Context:",
+            text = if (lang == AppLanguage.ES) "Contexto:" else "Context:",
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.SemiBold,
             color = palette.textMuted,
@@ -488,7 +488,7 @@ fun CoachScreen(
                 )
                 Text(
                   text =
-                    if (lang == AppLanguage.TH) "ยังไม่ระบุศัตรู • แตะเลือกใน 1v5"
+                    if (lang == AppLanguage.ES) "Sin enemigos • Elige en 1v5"
                     else "No enemies set • Pick in 1v5",
                   style = MaterialTheme.typography.labelSmall,
                   color = palette.secondary,
@@ -509,7 +509,7 @@ fun CoachScreen(
             ) {
               Text(
                 text =
-                  if (lang == AppLanguage.TH) "จำ ${state.journalGameCount} เกม"
+                  if (lang == AppLanguage.ES) "Recuerda ${state.journalGameCount} partidas"
                   else "${state.journalGameCount} matches",
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.SemiBold,
@@ -620,7 +620,7 @@ fun CoachScreen(
                         )
                         Text(
                           text =
-                            if (lang == AppLanguage.TH) "คู่มือและคำแนะนำการเล่น"
+                            if (lang == AppLanguage.ES) "Guía táctica y consejos"
                             else "Tactical Playbook & Advice",
                           style = MaterialTheme.typography.titleSmall,
                           fontWeight = FontWeight.Bold,
@@ -646,7 +646,7 @@ fun CoachScreen(
                     if (state.enemyContext.isNotEmpty()) {
                       Text(
                         text =
-                          (if (lang == AppLanguage.TH) "รับมือ: " else "Matchup vs ") +
+                          (if (lang == AppLanguage.ES) "Enfrenta: " else "Matchup vs ") +
                             state.enemyContext.joinToString(", ") { it.displayName(lang) },
                         style = MaterialTheme.typography.labelMedium,
                         color = ThreatCrimson,
@@ -661,7 +661,7 @@ fun CoachScreen(
                         verticalAlignment = Alignment.CenterVertically,
                       ) {
                         val jumpLabels =
-                          if (lang == AppLanguage.TH) listOf("ต้นเกม", "กลางเกม", "ท้ายเกม")
+                          if (lang == AppLanguage.ES) listOf("Inicio", "Medio", "Final")
                           else listOf("Early", "Mid", "Late")
                         playbookSections.forEachIndexed { idx, _ ->
                           val chipColor = phaseAccentColor(idx, palette)
@@ -695,9 +695,9 @@ fun CoachScreen(
                   val phaseAccent = phaseAccentColor(index, palette)
                   val phaseBadge =
                     when (index) {
-                      0 -> if (lang == AppLanguage.TH) "EARLY • ต้นเกม" else "EARLY PHASE"
-                      1 -> if (lang == AppLanguage.TH) "MID • กลางเกม" else "MID PHASE"
-                      else -> if (lang == AppLanguage.TH) "LATE • ท้ายเกม" else "LATE PHASE"
+                      0 -> if (lang == AppLanguage.ES) "EARLY • Inicio" else "EARLY PHASE"
+                      1 -> if (lang == AppLanguage.ES) "MID • Medio" else "MID PHASE"
+                      else -> if (lang == AppLanguage.ES) "LATE • Final" else "LATE PHASE"
                     }
                   val titleText = section.title(lang)
                   val bodyText = section.body(lang)
@@ -765,7 +765,7 @@ fun CoachScreen(
                             .testTag("coach_prompt_cat_${cat.name}"),
                       ) {
                         Text(
-                          text = if (lang == AppLanguage.TH) cat.labelTh else cat.labelEn,
+                          text = if (lang == AppLanguage.ES) cat.labelES else cat.labelEn,
                           style = MaterialTheme.typography.labelSmall,
                           fontWeight = if (selectedCat) FontWeight.Bold else FontWeight.Medium,
                           color = if (selectedCat) palette.primaryBright else palette.textSecondary,
@@ -816,13 +816,13 @@ fun CoachScreen(
                       accentColor = palette.secondary,
                       badgeText = "WR-AI COACH • PATCH ${state.activePatchVersion}",
                       title =
-                        if (lang == AppLanguage.TH) "พร้อมวิเคราะห์แมตช์อัปให้คุณทันที"
+                        if (lang == AppLanguage.ES) "Listo para analizar tu matchup al instante"
                         else "Ready for Live Matchup Coaching",
                       body =
-                        if (lang == AppLanguage.TH) {
+                        if (lang == AppLanguage.ES) {
                           val champName = state.selectedChampion?.displayName(lang) ?: ""
-                          val laneLabel = state.selectedLane.labelTh
-                          "กดปุ่มคำถามกลยุทธ์ด้านบนเพื่อถามทันทีในคลิกเดียว หรือพิมพ์ถามแผนเล่น $champName ($laneLabel) ด้านล่าง"
+                          val laneLabel = state.selectedLane.labelES
+                          "Toca cualquier chip de estrategia de arriba para preguntar con 1 toque, o escribe una pregunta sobre el plan de $champName ($laneLabel) abajo"
                         } else {
                           val champName = state.selectedChampion?.displayName(lang) ?: ""
                           val laneLabel = state.selectedLane.labelEn
@@ -863,7 +863,7 @@ fun CoachScreen(
                       badgeText = activeModelBadge,
                       cachedBadgeText =
                         if (msg.fromCache) {
-                          if (lang == AppLanguage.TH) "แคช • 0 โทเคน" else "Cached • 0 Tokens"
+                          if (lang == AppLanguage.ES) "Caché • 0 tokens" else "Cached • 0 Tokens"
                         } else null,
                       title = null,
                       body = msg.text,
@@ -902,7 +902,7 @@ fun CoachScreen(
                           val modelHint = geminiState.modelLabel.takeIf { it.isNotBlank() } ?: "WR-AI Coach"
                           Text(
                             text =
-                              if (lang == AppLanguage.TH) "กำลังวิเคราะห์คำแนะนำ ($modelHint)..."
+                              if (lang == AppLanguage.ES) "Analizando consejos ($modelHint)..."
                               else "Analyzing matchup with $modelHint...",
                             style = MaterialTheme.typography.bodyMedium,
                             color = palette.secondary,
@@ -918,7 +918,7 @@ fun CoachScreen(
                         cardId = "gemini_streaming",
                         accentColor = palette.secondary,
                         badgeText =
-                          if (lang == AppLanguage.TH) "กำลังตอบ ($modelHint)..."
+                          if (lang == AppLanguage.ES) "Respondiendo ($modelHint)..."
                           else "STREAMING ($modelHint)...",
                         title = null,
                         body = geminiState.text,
@@ -961,7 +961,7 @@ fun CoachScreen(
                               ) {
                                 Text(
                                   text =
-                                    if (lang == AppLanguage.TH) "สลับไป ${fallbackSpec.shortBadge}"
+                                    if (lang == AppLanguage.ES) "สลับไป ${fallbackSpec.shortBadge}"
                                     else "Switch to ${fallbackSpec.shortBadge}",
                                   style = MaterialTheme.typography.labelLarge,
                                   fontWeight = FontWeight.Bold,
@@ -989,9 +989,9 @@ fun CoachScreen(
                               Text(
                                 text =
                                   if (geminiState.errorKind == CoachErrorKind.INVALID_KEY) {
-                                    if (lang == AppLanguage.TH) "แก้ Key ฟรี" else "Edit Key"
+                                    if (lang == AppLanguage.ES) "แก้ Key ฟรี" else "Edit Key"
                                   } else {
-                                    if (lang == AppLanguage.TH) "เปลี่ยนโมเดล / ใส่ Key" else "Models / Keys"
+                                    if (lang == AppLanguage.ES) "เปลี่ยนโมเดล / ใส่ Key" else "Models / Keys"
                                   },
                                 style = MaterialTheme.typography.labelLarge,
                                 color = palette.primaryBright,
@@ -1009,7 +1009,7 @@ fun CoachScreen(
                                   .testTag("coach_retry_gemini_button"),
                             ) {
                               Text(
-                                text = if (lang == AppLanguage.TH) "ลองใหม่" else "Retry",
+                                text = if (lang == AppLanguage.ES) "ลองใหม่" else "Retry",
                                 style = MaterialTheme.typography.labelLarge,
                                 color = ThreatCrimson,
                                 modifier = Modifier.padding(horizontal = 12.dp, vertical = 10.dp),
@@ -1099,7 +1099,7 @@ fun CoachScreen(
                 Text(
                   text =
                     if (isCompactHeight) {
-                      if (lang == AppLanguage.TH) "ถามโค้ช AI..." else "Ask AI Coach..."
+                      if (lang == AppLanguage.ES) "ถามโค้ช AI..." else "Ask AI Coach..."
                     } else {
                       strings.askGeminiHint
                     },
@@ -1213,7 +1213,7 @@ fun CoachScreen(
       title = {
         Text(
           text =
-            if (lang == AppLanguage.TH) "แคชคำตอบประหยัดโทเคน"
+            if (lang == AppLanguage.ES) "แคชคำตอบประหยัดโทเคน"
             else "Token-Saving Response Cache",
           style = MaterialTheme.typography.titleMedium,
           fontWeight = FontWeight.Bold,
@@ -1222,7 +1222,7 @@ fun CoachScreen(
       text = {
         Text(
           text =
-            if (lang == AppLanguage.TH) {
+            if (lang == AppLanguage.ES) {
               "คำตอบที่บันทึกในเครื่อง: ${state.cacheStats.entryCount} รายการ\n" +
                 "ช่วยประหยัดการเรียก AI ซ้ำ: ${state.cacheStats.totalHitsSaved} ครั้ง (0 โทเคน)\n\n" +
                 "เมื่อถามคำถามเดิมในแชมเปี้ยน/เลน/ศัตรู/แพตช์เดิมซ้ำ ระบบจะตอบทันทีโดยไม่เปลืองโควตา"
@@ -1236,7 +1236,7 @@ fun CoachScreen(
       },
       confirmButton = {
         TextButton(onClick = { showCacheInfoDialog = false }) {
-          Text(if (lang == AppLanguage.TH) "ปิด" else "Close", color = palette.secondary)
+          Text(if (lang == AppLanguage.ES) "ปิด" else "Close", color = palette.secondary)
         }
       },
       dismissButton =
@@ -1249,7 +1249,7 @@ fun CoachScreen(
               },
               modifier = Modifier.testTag("coach_clear_cache_confirm_button"),
             ) {
-              Text(if (lang == AppLanguage.TH) "ล้างแคชทั้งหมด" else "Clear Cache", color = ThreatCrimson)
+              Text(if (lang == AppLanguage.ES) "ล้างแคชทั้งหมด" else "Clear Cache", color = ThreatCrimson)
             }
           }
         } else null,
@@ -1419,7 +1419,7 @@ private fun AdviceSpotlightCard(
                 Icon(
                   imageVector = Icons.Default.Refresh,
                   contentDescription =
-                    if (language == AppLanguage.TH) "ถาม AI สดใหม่ (ข้ามแคช)"
+                    if (language == AppLanguage.ES) "ถาม AI สดใหม่ (ข้ามแคช)"
                     else "Ask fresh (bypass cache)",
                   tint = palette.textSecondary,
                   modifier = Modifier.size(actionIconSize),
@@ -1437,9 +1437,9 @@ private fun AdviceSpotlightCard(
                     if (isSpeaking) Icons.Default.Stop else Icons.AutoMirrored.Filled.VolumeUp,
                   contentDescription =
                     if (isSpeaking) {
-                      if (language == AppLanguage.TH) "หยุดอ่านเสียง" else "Stop speaking"
+                      if (language == AppLanguage.ES) "หยุดอ่านเสียง" else "Stop speaking"
                     } else {
-                      if (language == AppLanguage.TH) "ฟังเสียงอ่านคำตอบ" else "Listen to advice"
+                      if (language == AppLanguage.ES) "ฟังเสียงอ่านคำตอบ" else "Listen to advice"
                     },
                   tint = if (isSpeaking) palette.primaryBright else accentColor,
                   modifier = Modifier.size(speakIconSize),

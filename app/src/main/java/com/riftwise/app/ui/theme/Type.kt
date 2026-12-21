@@ -24,7 +24,7 @@ fun fontFamilyFor(preset: AppFontPreset): FontFamily =
 
 fun createScaledTypography(
   scale: Float,
-  fontPreset: AppFontPreset = AppFontPreset.NOTO_SANS_THAI,
+  fontPreset: AppFontPreset = AppFontPreset.SYSTEM,
 ): Typography {
   val s = scale.coerceIn(0.85f, 1.35f)
   val primaryFamily = fontFamilyFor(fontPreset)

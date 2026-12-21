@@ -2,31 +2,31 @@ package com.riftwise.app.data.ai
 
 enum class AiProviderId(
   val labelEn: String,
-  val labelTh: String,
+  val labelES: String,
   val shortLabel: String,
   val requiresApiKey: Boolean,
 ) {
   AUTO_POOL(
     labelEn = "Auto (Smart BYOK Pool)",
-    labelTh = "อัตโนมัติ (สลับโมเดลจาก Key ที่ตั้งไว้)",
+    labelES = "อัตโนมัติ (สลับโมเดลจาก Key ที่ตั้งไว้)",
     shortLabel = "Auto",
     requiresApiKey = false,
   ),
   GOOGLE_AI_STUDIO(
     labelEn = "Google AI Studio (Free Key)",
-    labelTh = "Google AI Studio (ใส่ Key ฟรี)",
+    labelES = "Google AI Studio (ใส่ Key ฟรี)",
     shortLabel = "AI Studio",
     requiresApiKey = true,
   ),
   GROQ(
     labelEn = "Groq LPU (Free API Key)",
-    labelTh = "Groq LPU (ใส่ Key ฟรี • เร็วมาก)",
+    labelES = "Groq LPU (ใส่ Key ฟรี • เร็วมาก)",
     shortLabel = "Groq",
     requiresApiKey = true,
   ),
   OPENROUTER(
     labelEn = "OpenRouter (:free API Key)",
-    labelTh = "OpenRouter (ใส่ Key ฟรี • รวมโมเดล :free)",
+    labelES = "OpenRouter (ใส่ Key ฟรี • รวมโมเดล :free)",
     shortLabel = "OpenRouter",
     requiresApiKey = true,
   ),

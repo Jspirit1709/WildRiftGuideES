@@ -139,7 +139,7 @@ fun TopBarVersionCheckPill(
         )
       }
       Text(
-        text = if (language == AppLanguage.TH) "ตรวจสอบ" else "Check",
+        text = if (language == AppLanguage.ES) "ตรวจสอบ" else "Check",
         style = MaterialTheme.typography.labelSmall,
         fontWeight = FontWeight.Medium,
         color =
@@ -184,7 +184,7 @@ fun LiveVersionCheckSheet(
       ) {
         Text(
           text =
-            if (language == AppLanguage.TH) "ตรวจสอบเวอร์ชั่นเกมล่าสุด"
+            if (language == AppLanguage.ES) "ตรวจสอบเวอร์ชั่นเกมล่าสุด"
             else "Live Game Version Check",
           style = MaterialTheme.typography.titleMedium,
           fontWeight = FontWeight.Bold,
@@ -212,7 +212,7 @@ fun LiveVersionCheckSheet(
               CircularProgressIndicator(modifier = Modifier.size(20.dp), strokeWidth = 2.dp)
               Text(
                 text =
-                  if (language == AppLanguage.TH) "กำลังเช็ค Patch Notes ทางการ และ OTA Pack..."
+                  if (language == AppLanguage.ES) "กำลังเช็ค Patch Notes ทางการ และ OTA Pack..."
                   else "Checking Official Patch Notes & OTA Pack...",
                 style = MaterialTheme.typography.bodyMedium,
               )
@@ -233,7 +233,7 @@ fun LiveVersionCheckSheet(
             ) {
               Text(
                 text =
-                  if (language == AppLanguage.TH) {
+                  if (language == AppLanguage.ES) {
                     "เวอร์ชั่นตรงกับเกมล่าสุดแล้ว (Patch ${state.appPatch})"
                   } else {
                     "Up to date with Live Game (Patch ${state.appPatch})"
@@ -244,7 +244,7 @@ fun LiveVersionCheckSheet(
               )
               Text(
                 text =
-                  if (language == AppLanguage.TH) {
+                  if (language == AppLanguage.ES) {
                     "แอป: ${state.appPatch} • ทางการล่าสุด: ${state.officialPatch}"
                   } else {
                     "App: ${state.appPatch} • Official Live: ${state.officialPatch}"
@@ -269,7 +269,7 @@ fun LiveVersionCheckSheet(
             ) {
               Text(
                 text =
-                  if (language == AppLanguage.TH) {
+                  if (language == AppLanguage.ES) {
                     "พบแพทช์เกมใหม่: ${state.officialPatch} (แอปปัจจุบัน ${state.appPatch})"
                   } else {
                     "Newer Live Patch ${state.officialPatch} detected (App: ${state.appPatch})"
@@ -302,7 +302,7 @@ fun LiveVersionCheckSheet(
                   Spacer(modifier = Modifier.width(8.dp))
                   Text(
                     text =
-                      if (language == AppLanguage.TH) {
+                      if (language == AppLanguage.ES) {
                         "อัปเดตเป็น Patch ${state.otaReady.diff.incomingPatchVersion} ทันที"
                       } else {
                         "Update to Patch ${state.otaReady.diff.incomingPatchVersion} Now"
@@ -323,7 +323,7 @@ fun LiveVersionCheckSheet(
           ) {
             Icon(Icons.AutoMirrored.Filled.OpenInNew, contentDescription = null, modifier = Modifier.size(16.dp))
             Spacer(modifier = Modifier.width(6.dp))
-            Text(if (language == AppLanguage.TH) "เปิดหน้า Patch Notes ทางการ" else "View Official Patch Notes")
+            Text(if (language == AppLanguage.ES) "เปิดหน้า Patch Notes ทางการ" else "View Official Patch Notes")
           }
         }
 
@@ -351,7 +351,7 @@ fun LiveVersionCheckSheet(
           ) {
             Text(
               text =
-                if (language == AppLanguage.TH) {
+                if (language == AppLanguage.ES) {
                   "เวอร์ชั่นแอปปัจจุบัน: Patch ${state.appPatch}" +
                     (state.lastKnownOfficialPatch?.let { " • ล่าสุดที่เคยตรวจ: $it" } ?: "")
                 } else {
@@ -378,7 +378,7 @@ fun LiveVersionCheckSheet(
         ) {
           Icon(Icons.Default.Refresh, contentDescription = null, modifier = Modifier.size(16.dp))
           Spacer(modifier = Modifier.width(6.dp))
-          Text(if (language == AppLanguage.TH) "ตรวจสอบอีกครั้ง" else "Re-check")
+          Text(if (language == AppLanguage.ES) "ตรวจสอบอีกครั้ง" else "Re-check")
         }
         OutlinedButton(
           onClick = {
@@ -392,7 +392,7 @@ fun LiveVersionCheckSheet(
         ) {
           Icon(Icons.Default.Settings, contentDescription = null, modifier = Modifier.size(16.dp), tint = HextechGold)
           Spacer(modifier = Modifier.width(6.dp))
-          Text(if (language == AppLanguage.TH) "ไป Patch Center" else "Patch Center")
+          Text(if (language == AppLanguage.ES) "ไป Patch Center" else "Patch Center")
         }
       }
 

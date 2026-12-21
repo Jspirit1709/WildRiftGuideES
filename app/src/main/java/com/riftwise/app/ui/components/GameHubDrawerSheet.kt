@@ -129,7 +129,7 @@ fun GameHubDrawerSheet(
                     )
                     Text(
                       text =
-                        if (language == AppLanguage.TH) "ศูนย์รวมเครื่องมือและผู้ช่วย AI"
+                        if (language == AppLanguage.ES) "ศูนย์รวมเครื่องมือและผู้ช่วย AI"
                         else "All Tactical AI & Hub Modules",
                       style = MaterialTheme.typography.bodySmall,
                       color = palette.textMuted,
@@ -144,7 +144,7 @@ fun GameHubDrawerSheet(
                 ) {
                   Icon(
                     imageVector = Icons.Default.Close,
-                    contentDescription = if (language == AppLanguage.TH) "ปิดเมนู" else "Close menu",
+                    contentDescription = if (language == AppLanguage.ES) "ปิดเมนู" else "Close menu",
                     tint = palette.textMuted,
                   )
                 }
@@ -205,7 +205,7 @@ fun GameHubDrawerSheet(
 
       item(key = "drawer_section_tools") {
         Text(
-          text = if (language == AppLanguage.TH) "ศูนย์รวมเครื่องมือ" else "Game Hub Tools",
+          text = if (language == AppLanguage.ES) "ศูนย์รวมเครื่องมือ" else "Game Hub Tools",
           style = MaterialTheme.typography.labelLarge,
           fontWeight = FontWeight.Bold,
           color = palette.textMuted,
@@ -216,9 +216,9 @@ fun GameHubDrawerSheet(
       item(key = "drawer_home") {
         DrawerHubItemRow(
           icon = Icons.Default.Home,
-          title = if (language == AppLanguage.TH) "หน้าหลัก & ตารางเมต้า" else "Home & Meta Board",
+          title = if (language == AppLanguage.ES) "หน้าหลัก & ตารางเมต้า" else "Home & Meta Board",
           subtitle =
-            if (language == AppLanguage.TH) "Top 5 เมต้าแรงก์และ Tier List รายเลน"
+            if (language == AppLanguage.ES) "Top 5 เมต้าแรงก์และ Tier List รายเลน"
             else "Top 5 ranked meta and lane tier list",
           accent = palette.primaryBright,
           selected = currentRoute == NavRoutes.HOME,
@@ -230,9 +230,9 @@ fun GameHubDrawerSheet(
       item(key = "drawer_analyzer") {
         DrawerHubItemRow(
           icon = Icons.Default.Security,
-          title = if (language == AppLanguage.TH) "วิเคราะห์บิลด์ 1v5" else "1v5 Build Analyzer",
+          title = if (language == AppLanguage.ES) "วิเคราะห์บิลด์ 1v5" else "1v5 Build Analyzer",
           subtitle =
-            if (language == AppLanguage.TH) "จัดไอเทม รูน และตัวแก้ทางครบทีมศัตรู"
+            if (language == AppLanguage.ES) "จัดไอเทม รูน และตัวแก้ทางครบทีมศัตรู"
             else "Counter items, runes, and threats vs enemy team",
           accent = palette.primaryBright,
           selected = currentRoute == NavRoutes.ANALYZER,
@@ -245,9 +245,9 @@ fun GameHubDrawerSheet(
       item(key = "drawer_coach") {
         DrawerHubItemRow(
           icon = Icons.Default.AutoAwesome,
-          title = if (language == AppLanguage.TH) "AI โค้ช & กลยุทธ์สด" else "AI Coach & Live Tactics",
+          title = if (language == AppLanguage.ES) "AI โค้ช & กลยุทธ์สด" else "AI Coach & Live Tactics",
           subtitle =
-            if (language == AppLanguage.TH) "ถามคอมโบ การเดินเกม และวิเคราะห์สด"
+            if (language == AppLanguage.ES) "ถามคอมโบ การเดินเกม และวิเคราะห์สด"
             else "Combos, macro calls, and live match Q&A",
           accent = palette.primaryBright,
           selected = currentRoute == NavRoutes.COACH,
@@ -260,9 +260,9 @@ fun GameHubDrawerSheet(
       item(key = "drawer_draft") {
         DrawerHubItemRow(
           icon = Icons.Default.Groups,
-          title = if (language == AppLanguage.TH) "ช่วยดราฟต์ทีม & เคาน์เตอร์" else "Draft & Counter Picker",
+          title = if (language == AppLanguage.ES) "ช่วยดราฟต์ทีม & เคาน์เตอร์" else "Draft & Counter Picker",
           subtitle =
-            if (language == AppLanguage.TH) "คำนวณสมดุลทีม 5v5 และตัวแก้ทางตามเลน"
+            if (language == AppLanguage.ES) "คำนวณสมดุลทีม 5v5 และตัวแก้ทางตามเลน"
             else "5v5 team balance and lane counter picks",
           accent = palette.secondary,
           selected = currentRoute == NavRoutes.DRAFT,
@@ -274,9 +274,9 @@ fun GameHubDrawerSheet(
       item(key = "drawer_champions") {
         DrawerHubItemRow(
           icon = Icons.Default.Shield,
-          title = if (language == AppLanguage.TH) "คลังแชมเปี้ยน ไอเทม & รูน" else "Champions, Items & Runes",
+          title = if (language == AppLanguage.ES) "คลังแชมเปี้ยน ไอเทม & รูน" else "Champions, Items & Runes",
           subtitle =
-            if (language == AppLanguage.TH) "ดูคูลดาวน์ คอมโบ บิลด์ และบันทึกแมตช์"
+            if (language == AppLanguage.ES) "ดูคูลดาวน์ คอมโบ บิลด์ และบันทึกแมตช์"
             else "Abilities, combos, builds, and match journal",
           accent = palette.secondary,
           selected = currentRoute == NavRoutes.CHAMPIONS,
@@ -288,9 +288,9 @@ fun GameHubDrawerSheet(
       item(key = "drawer_scan") {
         DrawerHubItemRow(
           icon = Icons.Default.CameraAlt,
-          title = if (language == AppLanguage.TH) "สแกนหน้าจอ & หลังจบเกม" else "Screen Scan & Post-Game",
+          title = if (language == AppLanguage.ES) "สแกนหน้าจอ & หลังจบเกม" else "Screen Scan & Post-Game",
           subtitle =
-            if (language == AppLanguage.TH) "จับภาพ scoreboard เพื่อแนะนำแก้ทางทันที"
+            if (language == AppLanguage.ES) "จับภาพ scoreboard เพื่อแนะนำแก้ทางทันที"
             else "Capture scoreboard for instant item adjustments",
           accent = AdvantageEmerald,
           selected = false,
@@ -308,7 +308,7 @@ fun GameHubDrawerSheet(
 
       item(key = "drawer_section_system") {
         Text(
-          text = if (language == AppLanguage.TH) "หน้าต่างลอย & ระบบ" else "Overlay & System",
+          text = if (language == AppLanguage.ES) "หน้าต่างลอย & ระบบ" else "Overlay & System",
           style = MaterialTheme.typography.labelLarge,
           fontWeight = FontWeight.Bold,
           color = palette.textMuted,
@@ -353,7 +353,7 @@ fun GameHubDrawerSheet(
             }
             Column(modifier = Modifier.weight(1f)) {
               Text(
-                text = if (language == AppLanguage.TH) "โหมด Bubble ลอย" else "Floating Bubble Hub",
+                text = if (language == AppLanguage.ES) "โหมด Bubble ลอย" else "Floating Bubble Hub",
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = FontWeight.SemiBold,
                 color = palette.textPrimary,
@@ -363,9 +363,9 @@ fun GameHubDrawerSheet(
               Text(
                 text =
                   if (isOverlayHubRunning) {
-                    if (language == AppLanguage.TH) "กำลังเปิดใช้งานหน้าต่างลอย" else "Floating overlay active"
+                    if (language == AppLanguage.ES) "กำลังเปิดใช้งานหน้าต่างลอย" else "Floating overlay active"
                   } else {
-                    if (language == AppLanguage.TH) "แตะเพื่อเปิดใช้งานขณะเล่นเกม" else "Tap to launch in-game bubble"
+                    if (language == AppLanguage.ES) "แตะเพื่อเปิดใช้งานขณะเล่นเกม" else "Tap to launch in-game bubble"
                   },
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.textMuted,
@@ -384,9 +384,9 @@ fun GameHubDrawerSheet(
       item(key = "drawer_patch") {
         DrawerHubItemRow(
           icon = Icons.Default.Update,
-          title = if (language == AppLanguage.TH) "ศูนย์อัปเดตแพตช์ & OTA" else "Patch & OTA Center",
+          title = if (language == AppLanguage.ES) "ศูนย์อัปเดตแพตช์ & OTA" else "Patch & OTA Center",
           subtitle =
-            if (language == AppLanguage.TH) "ซิงค์แพตช์ นำเข้า JSON และสำรองย้อนแพตช์"
+            if (language == AppLanguage.ES) "ซิงค์แพตช์ นำเข้า JSON และสำรองย้อนแพตช์"
             else "Sync patch metadata and signed OTA packs",
           accent = palette.primaryBright,
           selected = currentRoute == NavRoutes.PATCH_CENTER,
@@ -399,9 +399,9 @@ fun GameHubDrawerSheet(
       item(key = "drawer_settings") {
         DrawerHubItemRow(
           icon = Icons.Default.Settings,
-          title = if (language == AppLanguage.TH) "ตั้งค่ารูปแบบ & ระบบ" else "Appearance & Settings",
+          title = if (language == AppLanguage.ES) "ตั้งค่ารูปแบบ & ระบบ" else "Appearance & Settings",
           subtitle =
-            if (language == AppLanguage.TH) "ธีม ฟอนต์ ขนาดไอคอน โมเดล AI และ Bubble"
+            if (language == AppLanguage.ES) "ธีม ฟอนต์ ขนาดไอคอน โมเดล AI และ Bubble"
             else "Themes, fonts, icon density, AI models, bubble",
           accent = palette.textSecondary,
           selected = currentRoute == NavRoutes.SETTINGS,

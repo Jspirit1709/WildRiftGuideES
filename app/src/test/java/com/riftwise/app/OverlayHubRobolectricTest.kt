@@ -92,7 +92,7 @@ class OverlayHubRobolectricTest {
     composeRule.onNodeWithTag("overlay_tuning_drawer").assertIsDisplayed()
 
     composeRule.onNodeWithTag("overlay_tune_corner_bottom_left").performScrollTo().assertIsDisplayed().performClick()
-    val expectedCornerLabel = OverlayCornerAnchor.BOTTOM_LEFT.shortLabel(AppLanguage.TH)
+    val expectedCornerLabel = OverlayCornerAnchor.BOTTOM_LEFT.shortLabel(AppLanguage.ES)
     composeRule.waitUntil(timeoutMillis = 5000) {
       composeRule
         .onAllNodes(hasTestTag("overlay_tune_corner_bottom_left") and isSelected())

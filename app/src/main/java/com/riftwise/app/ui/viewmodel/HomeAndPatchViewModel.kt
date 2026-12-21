@@ -228,7 +228,7 @@ class HomeAndPatchViewModel(
           LiveVersionCheckState.Error(
             appPatch = appPatch,
             reason =
-              if (lang == AppLanguage.TH) "ตรวจสอบเวอร์ชั่นทางการไม่สำเร็จ: $msg"
+              if (lang == AppLanguage.ES) "Error al comprobar las notas oficiales del parche: $msg"
               else "Failed to check official patch notes: $msg",
           )
         return@launch
@@ -259,8 +259,8 @@ class HomeAndPatchViewModel(
             }
             is OtaCheckStatus.UpToDate -> {
               otaHint =
-                if (lang == AppLanguage.TH) {
-                  "OTA Repo (${otaRes.remoteTag}) ยังไม่อัปเดตเป็น Patch ${official.patchVersion}"
+                if (lang == AppLanguage.ES) {
+                  "El repositorio OTA (${otaRes.remoteTag}) aún no ha publicado el parche ${official.patchVersion}"
                 } else {
                   "OTA Repo (${otaRes.remoteTag}) has not published Patch ${official.patchVersion} yet."
                 }
@@ -272,8 +272,8 @@ class HomeAndPatchViewModel(
           }
         } else {
           otaHint =
-            if (lang == AppLanguage.TH) {
-              "ตั้งค่า OTA Repo ใน Patch Center หรือนำเข้าไฟล์ .json เพื่ออัปเดตเป็น ${official.patchVersion}"
+            if (lang == AppLanguage.ES) {
+              "Configura el repositorio OTA en el Patch Center o importa un archivo .json para actualizar a ${official.patchVersion}"
             } else {
               "Configure OTA Repo in Patch Center or import a .json pack to update to ${official.patchVersion}."
             }
@@ -308,7 +308,7 @@ class HomeAndPatchViewModel(
           val cmp = OfficialPatchParser.comparePatchVersions(outdated.officialPatch, outcome.patchVersion)
           val syncedSuffix =
             if (syncedCount > 0) {
-              if (lang == AppLanguage.TH) " • ซิงค์ Winrate/Tier ${syncedCount} แชมป์"
+              if (lang == AppLanguage.ES) " • Winrate/Tier sincronizados para ${syncedCount} campeones"
               else " • Synced $syncedCount champ stats"
             } else ""
           _liveVersionState.value =
@@ -326,8 +326,8 @@ class HomeAndPatchViewModel(
                 officialUrl = outdated.officialUrl,
                 otaReady = null,
                 otaMessage =
-                  if (lang == AppLanguage.TH) {
-                    "อัปเดตเป็น ${outcome.patchVersion} แล้ว$syncedSuffix (ทางการอยู่ที่ ${outdated.officialPatch})"
+                  if (lang == AppLanguage.ES) {
+                    "Actualizado a ${outcome.patchVersion}$syncedSuffix (el oficial está en ${outdated.officialPatch})"
                   } else {
                     "Updated to ${outcome.patchVersion}$syncedSuffix (Live game is ${outdated.officialPatch})."
                   },
@@ -361,8 +361,8 @@ class HomeAndPatchViewModel(
             updatedCount = updated,
             syncedAtMs = now,
             note =
-              if (lang == AppLanguage.TH) {
-                "ซิงค์ Winrate & Tier List (${updated} แชมป์) ตามแพทช์ $appliedPatch แล้ว"
+              if (lang == AppLanguage.ES) {
+                "Winrate y Tier List sincronizados ($updated campeones) para el parche $appliedPatch"
               } else {
                 "Auto-synced Winrate & Tier List ($updated champs) for Patch $appliedPatch"
               },
@@ -448,8 +448,8 @@ class HomeAndPatchViewModel(
                 updatedCount = updated,
                 syncedAtMs = now,
                 note =
-                  if (lang == AppLanguage.TH) {
-                    "อัปเดตสถิติแรงก์ Diamond+ (${updated} แชมป์) แล้ว"
+                  if (lang == AppLanguage.ES) {
+                    "Estadísticas de rango Diamond+ actualizadas ($updated campeones)"
                   } else {
                     "Synced CN Diamond+ stats ($updated champions)"
                   },
@@ -460,7 +460,7 @@ class HomeAndPatchViewModel(
               MetaRefreshState.Failed(
                 server = server,
                 message =
-                  if (lang == AppLanguage.TH) "ดึงสถิติเซิร์ฟ CN ไม่สำเร็จ: $err"
+                  if (lang == AppLanguage.ES) "No se pudieron obtener las estadísticas del servidor CN: $err"
                   else "CN server sync failed: $err",
               )
           }
@@ -483,7 +483,7 @@ class HomeAndPatchViewModel(
                       updatedCount = otaRes.download.validation.championsCount,
                       syncedAtMs = now,
                       note =
-                        if (lang == AppLanguage.TH) "อัปเดต Global/SEA OTA Patch ${applied.patchVersion} แล้ว"
+                        if (lang == AppLanguage.ES) "Parche Global/SEA OTA ${applied.patchVersion} aplicado"
                         else "Applied Global/SEA OTA Patch ${applied.patchVersion}",
                     )
                 } else if (applied is OtaCheckStatus.Error) {
@@ -500,7 +500,7 @@ class HomeAndPatchViewModel(
                     updatedCount = repository.champions.first().size,
                     syncedAtMs = now,
                     note =
-                      if (lang == AppLanguage.TH) "Global/SEA Meta ตรงกับ Patch ${otaRes.currentPatch} แล้ว"
+                      if (lang == AppLanguage.ES) "Meta Global/SEA ya está en el parche ${otaRes.currentPatch}"
                       else "Global/SEA Meta already on Patch ${otaRes.currentPatch}",
                   )
               }
@@ -514,7 +514,7 @@ class HomeAndPatchViewModel(
               MetaRefreshState.Failed(
                 server = server,
                 message =
-                  if (lang == AppLanguage.TH) {
+                  if (lang == AppLanguage.ES) {
                     "กรุณาตั้งค่า OTA Repo ใน Patch Center หรือสลับเป็นเซิร์ฟจีน (CN) เพื่อดึงสถิติสด"
                   } else {
                     "Configure OTA Repo in Patch Center or switch to CN Official for live stats."
@@ -757,7 +757,7 @@ class HomeAndPatchViewModel(
           PatchActionStatus.Message(
             isError = false,
             text =
-              if (lang == AppLanguage.TH) {
+              if (lang == AppLanguage.ES) {
                 "อัปเดต OTA Patch ${outcome.patchVersion} สำเร็จ$syncNoteTh (บันทึกจุด Rollback แล้ว)"
               } else {
                 "Applied signed OTA Patch ${outcome.patchVersion}$syncNoteEn (Rollback snapshot saved)."
@@ -780,7 +780,7 @@ class HomeAndPatchViewModel(
             PatchActionStatus.Message(
               isError = false,
               text =
-                if (lang == AppLanguage.TH) {
+                if (lang == AppLanguage.ES) {
                   "ย้อนกลับเป็น Patch ${result.patchVersion} เรียบร้อย"
                 } else {
                   "Rolled back cleanly to Patch ${result.patchVersion}."

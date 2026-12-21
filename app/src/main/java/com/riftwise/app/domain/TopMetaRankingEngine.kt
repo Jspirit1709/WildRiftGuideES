@@ -5,7 +5,7 @@ import com.riftwise.app.data.model.Lane
 import com.riftwise.app.data.model.MatchJournalEntryData
 import kotlin.math.roundToInt
 
-enum class TopMetaSortMode(val labelEn: String, val labelTh: String) {
+enum class TopMetaSortMode(val labelEn: String, val labelES: String) {
   MOST_PLAYED("Top Played", "ฮิต+เมต้า"),
   HIGHEST_WINRATE("Win Rate", "ชนะสูงสุด"),
   BAN_PRIORITY("Ban Rate", "แบนสูงสุด"),

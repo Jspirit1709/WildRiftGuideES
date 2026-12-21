@@ -44,7 +44,7 @@ private val Context.dataStore: DataStore<Preferences>
   get() = resolvePreferencesDataStore(this)
 
 data class UserPreferences(
-  val language: AppLanguage = AppLanguage.TH,
+  val language: AppLanguage = AppLanguage.ES,
   val fontScaleMultiplier: Float = 1.0f,
   val highContrastCards: Boolean = false,
   val activePatchLabel: String = "7.3h",
@@ -64,7 +64,7 @@ data class UserPreferences(
   val lastKnownOfficialPatch: String = "",
   val lastOfficialCheckMs: Long = 0L,
   val darkThemePreset: AppDarkThemePreset = AppDarkThemePreset.GRAPHITE,
-  val fontPreset: AppFontPreset = AppFontPreset.NOTO_SANS_THAI,
+  val fontPreset: AppFontPreset = AppFontPreset.SYSTEM,
   val iconSizePreset: IconSizePreset = IconSizePreset.COMPACT,
   val hasSeenMiniWindowTutorial: Boolean = false,
   val overlayRatioPreset: OverlayWindowRatioPreset = OverlayWindowRatioPreset.AUTO,
@@ -128,28 +128,26 @@ class PreferencesRepository(private val context: Context) {
 
   val preferencesFlow: Flow<UserPreferences> =
     context.dataStore.data.map { prefs ->
-      val langCode = prefs[Keys.LANGUAGE] ?: AppLanguage.TH.code
-      val language = AppLanguage.entries.firstOrNull { it.code == langCode } ?: AppLanguage.TH
+      val langCode = prefs[Keys.LANGUAGE] ?: AppLanguage.ES.code
+      val language = AppLanguage.entries.firstOrNull { it.code == langCode } ?: AppLanguage.ES
       val recentRaw = prefs[Keys.RECENT_CHAMPION_IDS] ?: ""
       val recentList =
-        recentRaw.split(",").map { it.trim() }.filter { it.isNotEmpty() }.distinct().take(5)
+        recentRaw.split(",").map { it.trim() }.filter { it.isNotEmpty() }.distinct()
       val customModelsRaw = prefs[Keys.CUSTOM_AI_MODEL_IDS] ?: ""
       val customModels =
-        customModelsRaw.split(",").map { it.trim() }.filter { it.isNotEmpty() }.distinct().take(20)
+        customModelsRaw.split(",").map { it.trim() }.filter { it.isNotEmpty() }.distinct()
       val lastAllies =
         (prefs[Keys.LAST_ALLY_IDS] ?: "")
           .split(",")
           .map { it.trim() }
           .filter { it.isNotEmpty() }
           .distinct()
-          .take(5)
       val lastEnemies =
         (prefs[Keys.LAST_ENEMY_IDS] ?: "")
           .split(",")
           .map { it.trim() }
           .filter { it.isNotEmpty() }
           .distinct()
-          .take(5)
       UserPreferences(
         language = language,
         fontScaleMultiplier = (prefs[Keys.FONT_SCALE] ?: 1.0f).coerceIn(0.85f, 1.35f),
@@ -311,7 +309,7 @@ class PreferencesRepository(private val context: Context) {
             .split(",")
             .map { it.trim() }
             .filter { it.isNotEmpty() && it != championId }
-        prefs[Keys.RECENT_CHAMPION_IDS] = (listOf(championId) + existing).take(5).joinToString(",")
+        prefs[Keys.RECENT_CHAMPION_IDS] = (listOf(championId) + existing).joinToString(",")
       }
       prefs[Keys.LAST_SELECTED_LANE_ID] = lane.name
     }
@@ -357,7 +355,7 @@ class PreferencesRepository(private val context: Context) {
           .split(",")
           .map { it.trim() }
           .filter { it.isNotEmpty() && it != clean }
-      prefs[Keys.CUSTOM_AI_MODEL_IDS] = (listOf(clean) + existing).take(20).joinToString(",")
+      prefs[Keys.CUSTOM_AI_MODEL_IDS] = (listOf(clean) + existing).joinToString(",")
     }
   }
 

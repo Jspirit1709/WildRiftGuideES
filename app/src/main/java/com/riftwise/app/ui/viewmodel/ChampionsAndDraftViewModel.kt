@@ -68,7 +68,7 @@ data class ChampionsUiState(
   val customBuilds: List<CustomBuildData> = emptyList(),
   val matchJournal: List<MatchJournalEntryData> = emptyList(),
   val journalSummary: MatchJournalSummary = MatchJournalSummary(),
-  val language: AppLanguage = AppLanguage.TH,
+  val language: AppLanguage = AppLanguage.ES,
   val activePatchVersion: String = "7.3f",
 )
 
