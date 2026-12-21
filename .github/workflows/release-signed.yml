@@ -214,6 +214,21 @@ jobs:
           print(f"Resolved release: tag={tag}, versionName={ver_name}, versionCode={ver_code}")
           PY
 
+      - name: Run Unit Tests
+        run: ./gradlew testDebugUnitTest --stacktrace
+
+      - name: Build Signed Release APK
+        env:
+          RIFTWISE_KEYSTORE_PATH: ${{ github.workspace }}/release.jks
+          RIFTWISE_KEYSTORE_PASSWORD: ${{ env.KEYSTORE_PASS }}
+          RIFTWISE_KEY_ALIAS: ${{ env.ALIAS }}
+          RIFTWISE_KEY_PASSWORD: ${{ env.KEY_PASS }}
+        run: ./gradlew assembleRelease -PversionCode=${{ steps.version.outputs.version_code }} -PversionName=${{ steps.version.outputs.version_name }} --stacktrace
+
+      - name: Clean Keystore
+        if: always()
+        run: rm -f release.jks
+
       - name: Commit Version Bump & Push Tag
         if: steps.version.outputs.should_commit == 'true'
         run: |
@@ -233,18 +248,6 @@ jobs:
             git tag "${TAG}"
             git push origin "${TAG}"
           fi
-
-      - name: Build Signed Release APK
-        env:
-          RIFTWISE_KEYSTORE_PATH: ${{ github.workspace }}/release.jks
-          RIFTWISE_KEYSTORE_PASSWORD: ${{ env.KEYSTORE_PASS }}
-          RIFTWISE_KEY_ALIAS: ${{ env.ALIAS }}
-          RIFTWISE_KEY_PASSWORD: ${{ env.KEY_PASS }}
-        run: ./gradlew testDebugUnitTest assembleRelease -PversionCode=${{ steps.version.outputs.version_code }} -PversionName=${{ steps.version.outputs.version_name }}
-
-      - name: Clean Keystore
-        if: always()
-        run: rm -f release.jks
 
       - name: Prepare Release Assets
         run: |
