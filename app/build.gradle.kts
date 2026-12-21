@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-  namespace = "com.wildrift.guide.es"
+  namespace = "com.riftwise.app"
   compileSdk = 36
 
   defaultConfig {
