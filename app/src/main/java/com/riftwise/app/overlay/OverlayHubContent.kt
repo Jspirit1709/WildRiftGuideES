@@ -724,7 +724,7 @@ private fun OverlayQuickTuningDrawer(
             selected = preferences.overlayCornerAnchor == corner,
             onClick = { onSelectCorner(corner) },
             label = {
-              Text(corner.shortLabel()
+              Text(corner.shortLabel())
             },
             modifier = Modifier.testTag("overlay_tune_corner_${corner.id}"),
           )
