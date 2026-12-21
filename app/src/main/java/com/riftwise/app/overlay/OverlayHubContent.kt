@@ -568,7 +568,7 @@ private fun OverlayCompactHeaderBar(
       ) {
         Box(modifier = Modifier.padding(horizontal = 7.dp), contentAlignment = Alignment.Center) {
           Text(
-            text = preferences.overlayCornerAnchor.shortLabel(lang),
+            text = preferences.overlayCornerAnchor.shortLabel(),
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.SemiBold,
             color = palette.primaryBright,
@@ -724,7 +724,7 @@ private fun OverlayQuickTuningDrawer(
             selected = preferences.overlayCornerAnchor == corner,
             onClick = { onSelectCorner(corner) },
             label = {
-              Text(corner.shortLabel(lang), style = MaterialTheme.typography.labelSmall)
+              Text(corner.shortLabel()
             },
             modifier = Modifier.testTag("overlay_tune_corner_${corner.id}"),
           )

@@ -189,7 +189,7 @@ fun GameHubDrawerSheet(
                       modifier = Modifier.size(14.dp),
                     )
                     Text(
-                      text = currentThemePreset.shortLabel(language),
+                      text = currentThemePreset.shortLabel(),
                       style = MaterialTheme.typography.labelMedium,
                       fontWeight = FontWeight.SemiBold,
                       color = palette.textPrimary,

@@ -415,7 +415,7 @@ private fun QuickThemeCycleShortcutTile(
         modifier = Modifier.size(16.dp),
       )
       Text(
-        text = currentPreset.shortLabel(language),
+        text = currentPreset.shortLabel(),
         style = MaterialTheme.typography.labelMedium,
         fontWeight = FontWeight.SemiBold,
         color = palette.textPrimary,
