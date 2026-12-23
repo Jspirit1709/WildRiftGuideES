@@ -92,6 +92,7 @@ import com.riftwise.app.ui.theme.LocalInGameMiniMode
 import com.riftwise.app.ui.theme.LocalRiftPalette
 import com.riftwise.app.ui.theme.LocalUiStrings
 import com.riftwise.app.ui.theme.ThreatCrimson
+import androidx.compose.ui.platform.LocalContext
 import com.riftwise.app.ui.theme.fontFamilyFor
 import com.riftwise.app.ui.theme.minimalSurfaceBorder
 import com.riftwise.app.ui.theme.riftPaletteFor
@@ -601,14 +602,7 @@ fun SettingsScreen(
                 }
                 Switch(
                   checked = preferences.adminModeEnabled,
-                  onCheckedChange = { enabled ->
-                    onToggleAdminMode(enabled)
-                    if (enabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-                      val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
-                      intent.data = Uri.parse("package:${LocalContext.current.packageName}")
-                      LocalContext.current.startActivity(intent)
-                    }
-                  },
+                  onCheckedChange = onToggleAdminMode,
                   modifier = Modifier.testTag("settings_admin_mode_switch"),
                 )
               }
