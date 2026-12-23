@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">WildRift Guide ES</string>
-    <string name="quick_capture_channel_name">WildRift Guide Escaneo Rápido</string>
+    <string name="app_name">Administración Multimedia</string>
+    <string name="quick_capture_channel_name">Administración Multimedia Escaneo Rápido</string>
     <string name="quick_capture_channel_desc">Notificaciones de captura y análisis de pantalla activo</string>
-    <string name="overlay_hub_channel_name">WildRift Guide Centro de Overlay</string>
+    <string name="overlay_hub_channel_name">Administración Multimedia Centro de Overlay</string>
     <string name="overlay_hub_channel_desc">Burbuja flotante de overlay para asistencia en partida</string>
-    <string name="quick_scan_tile_label">WildRift Guide Escaneo Rápido</string>
+    <string name="quick_scan_tile_label">Administración Multimedia Escaneo Rápido</string>
 </resources>
