@@ -138,6 +138,7 @@ fun SettingsScreen(
   onSyncAllData: () -> Unit = {},
   isSyncing: Boolean = false,
   onSetPlayerName: (String) -> Unit = {},
+  onToggleAdminMode: (Boolean) -> Unit = {},
   onBack: () -> Unit,
 ) {
   BackHandler(onBack = onBack)
@@ -558,6 +559,49 @@ fun SettingsScreen(
                   unfocusedIndicatorColor = palette.primary.copy(alpha = 0.5f),
                 ),
             )
+          }
+        }
+
+        // Admin Mode Protection
+        item(key = "settings_admin_mode_card") {
+          HextechCard(
+            accentColor = ThreatCrimson,
+            modifier = Modifier.testTag("settings_admin_mode_card"),
+          ) {
+            Column(
+              modifier = Modifier.fillMaxWidth().padding(12.dp),
+              verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+              Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically,
+              ) {
+                Column(modifier = Modifier.weight(1f)) {
+                  Text(
+                    text = if (lang == AppLanguage.ES) "Modo Administrador" else "Admin Mode",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = palette.textPrimary,
+                  )
+                  Text(
+                    text =
+                      if (lang == AppLanguage.ES) {
+                        "Protege la app de que la cierren o maten el proceso. Mantiene el servicio activo permanentemente."
+                      } else {
+                        "Protects app from being closed or killed. Keeps service always active."
+                      },
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                  )
+                }
+                Switch(
+                  checked = preferences.adminModeEnabled,
+                  onCheckedChange = onToggleAdminMode,
+                  modifier = Modifier.testTag("settings_admin_mode_switch"),
+                )
+              }
+            }
           }
         }
 

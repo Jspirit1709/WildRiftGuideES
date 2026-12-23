@@ -760,6 +760,10 @@ class HomeAndPatchViewModel(
     viewModelScope.launch { preferencesRepository.setPlayerName(name) }
   }
 
+  fun setAdminModeEnabled(enabled: Boolean) {
+    viewModelScope.launch { preferencesRepository.setAdminModeEnabled(enabled) }
+  }
+
   fun clearCoachCache() {
     viewModelScope.launch {
       geminiCoachService?.clearPersistentCache() ?: gameDao?.clearAllCoachCache()

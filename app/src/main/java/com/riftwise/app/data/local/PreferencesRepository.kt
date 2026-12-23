@@ -83,6 +83,7 @@ data class UserPreferences(
   val recentChampionIds: List<String> = emptyList(),
   val customAiModelIds: List<String> = emptyList(),
   val playerName: String = "",
+  val adminModeEnabled: Boolean = false,
 )
 
 class PreferencesRepository(private val context: Context) {
@@ -126,6 +127,7 @@ class PreferencesRepository(private val context: Context) {
     val RECENT_CHAMPION_IDS = stringPreferencesKey("recent_champion_ids")
     val CUSTOM_AI_MODEL_IDS = stringPreferencesKey("custom_ai_model_ids")
     val PLAYER_NAME = stringPreferencesKey("player_name")
+    val ADMIN_MODE_ENABLED = booleanPreferencesKey("admin_mode_enabled")
   }
 
   val preferencesFlow: Flow<UserPreferences> =
@@ -191,6 +193,7 @@ class PreferencesRepository(private val context: Context) {
         recentChampionIds = recentList,
         customAiModelIds = customModels,
         playerName = prefs[Keys.PLAYER_NAME] ?: "",
+        adminModeEnabled = prefs[Keys.ADMIN_MODE_ENABLED] ?: false,
       )
     }
 
@@ -376,5 +379,9 @@ class PreferencesRepository(private val context: Context) {
 
   suspend fun setPlayerName(name: String) {
     context.dataStore.edit { it[Keys.PLAYER_NAME] = name.trim() }
+  }
+
+  suspend fun setAdminModeEnabled(enabled: Boolean) {
+    context.dataStore.edit { it[Keys.ADMIN_MODE_ENABLED] = enabled }
   }
 }
