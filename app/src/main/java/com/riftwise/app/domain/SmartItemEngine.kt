@@ -299,37 +299,6 @@ class SmartItemEngine {
       }
     }
 
-    // If still less than 5 items (patch data only has 4), add a generic filler item
-    if (adaptedCoreList.size < 5) {
-      val fillerItem = when {
-        isApChampion -> itemMap["rabadons_deathcap"] ?: itemMap["void_staff"] ?: itemMap["lich_bane"]
-        isMarksman -> itemMap["infinity_edge"] ?: itemMap["rapidfire_cannon"] ?: itemMap["bloodthirster"]
-        isTankOrFrontline -> itemMap["warmogs_armor"] ?: itemMap["spirit_visage"] ?: itemMap["randuins_omen"]
-        myChampion.damageType == DamageType.AD -> itemMap["youmuus_ghostblade"] ?: itemMap["steraks_gage"] ?: itemMap["maw_of_malmortius"]
-        else -> itemMap["rabadons_deathcap"]
-      }
-      if (fillerItem != null && adaptedCoreList.none { it.id == fillerItem.id }) {
-        adaptedCoreList.add(fillerItem)
-        entries.add(
-          ItemRecommendationEntry(
-            item = fillerItem,
-            priorityLabelEn = "Objeto de juego tardío (relleno)",
-            priorityLabelTh = "Objeto de fase tardía (extra)",
-            isAdapted = false,
-            replacedStandardItemName = null,
-            reasonEn = "Objeto genérico de juego tardío para completar el inventario de 6 huecos.",
-            reasonTh = "Objeto genérico de fase tardía para completar el inventario de 6 huecos.",
-            targetThreatEn = "Escalado tardío del juego",
-            targetThreatTh = "Potencia de fase tardía",
-            buyTimingEn = "Último objeto del juego (minuto 25+)",
-            buyTimingTh = "Último objeto (Minutos 25+)",
-            tacticalBenefitEn = fillerItem.passiveDescEn,
-            tacticalBenefitTh = fillerItem.passiveDescTh,
-          )
-        )
-      }
-    }
-
     recommendedTier3Boots?.let { entries.add(it) }
 
     val swappedIn = adaptedCoreList.filter { item -> standardCore.none { it.id == item.id } }
