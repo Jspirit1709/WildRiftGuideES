@@ -277,6 +277,7 @@ internal object PostGameVisionHelpers {
       7. `lessons`: Exactly 3 specific, actionable post-game lessons covering (1) Itemization/Counter-buy, (2) Deaths/Gold/Wave tempo, (3) Matchup/Teamfight positioning.
       8. `spokenBriefing`: A natural 2-3 sentence summary suitable for TTS playback.
       $langRule
+      $playerContext
       $hint
     """.trimIndent()
   }
