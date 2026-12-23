@@ -98,6 +98,10 @@ import com.riftwise.app.ui.theme.riftPaletteFor
 import com.riftwise.app.ui.viewmodel.ProviderKeyTestState
 import kotlin.math.abs
 import kotlin.math.roundToInt
+import android.os.Build
+import android.content.Intent
+import android.net.Uri
+import android.provider.Settings
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalLayoutApi::class)
 @Composable
@@ -597,7 +601,14 @@ fun SettingsScreen(
                 }
                 Switch(
                   checked = preferences.adminModeEnabled,
-                  onCheckedChange = onToggleAdminMode,
+                  onCheckedChange = { enabled ->
+                    onToggleAdminMode(enabled)
+                    if (enabled && Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
+                      val intent = Intent(Settings.ACTION_REQUEST_IGNORE_BATTERY_OPTIMIZATIONS)
+                      intent.data = Uri.parse("package:${LocalContext.current.packageName}")
+                      LocalContext.current.startActivity(intent)
+                    }
+                  },
                   modifier = Modifier.testTag("settings_admin_mode_switch"),
                 )
               }

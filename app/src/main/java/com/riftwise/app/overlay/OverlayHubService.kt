@@ -112,7 +112,7 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
           ensureOverlayInitialized(startExpanded = false, initialTab = null)
           appContainer.overlayHubCoordinator.restoreBubbleFromNotification(expand = false)
         }
-        return START_NOT_STICKY
+        return START_STICKY
       }
       ACTION_TOGGLE_EXPAND -> {
         isStopping = false
@@ -126,7 +126,7 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
             appContainer.overlayHubCoordinator.setExpanded(!state.isExpanded)
           }
         }
-        return START_NOT_STICKY
+        return START_STICKY
       }
       ACTION_EXPAND_TAB -> {
         isStopping = false
@@ -135,7 +135,7 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
         val tab = OverlayHubTab.entries.firstOrNull { it.name == tabName }
         ensureOverlayInitialized(startExpanded = true, initialTab = tab)
         appContainer.overlayHubCoordinator.restoreBubbleFromNotification(expand = true, tab = tab)
-        return START_NOT_STICKY
+        return START_STICKY
       }
       else -> {
         isStopping = false
@@ -147,7 +147,7 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
         appContainer.overlayHubCoordinator.restoreBubbleFromNotification(expand = expand, tab = tab)
       }
     }
-    return START_NOT_STICKY
+    return START_STICKY
   }
 
   private fun stopServiceAndRemoveNotification() {
