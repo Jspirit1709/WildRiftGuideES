@@ -66,10 +66,10 @@
         <service
             android:name=".overlay.OverlayHubService"
             android:exported="false"
-            android:foregroundServiceType="mediaProjection">
+            android:foregroundServiceType="specialUse">
             <property
                 android:name="android.app.PROPERTY_SPECIAL_USE_FGS_SUBTYPE"
-                android:value="Multimedia administration overlay for content analysis" />
+                android:value="Floating in-game companion bubble and compact overlay hub for live Wild Rift matches" />
         </service>
 
         <service
