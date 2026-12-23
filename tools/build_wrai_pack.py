@@ -270,8 +270,8 @@ for c in champs:
         for x in seq:
             if x in boots_ids or x in starter_ids or x in enchant_ids or x in core: continue
             core.append(x)
-            if len(core) == 4: break
-        if len(core) >= 3:
+            if len(core) == 5: break  # Updated to 5 items for 6-slot builds (1 boots + 5 core)
+        if len(core) >= 4:
             c["coreItemIds"] = core; upd.append("coreItems")
         if b.get("keystones"):
             k = b["keystones"][0]["id"].replace("-", "_"); k = RUNE_ALIAS.get(k, k)
