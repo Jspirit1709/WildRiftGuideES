@@ -377,7 +377,8 @@ class LiveCoachVisionService(
       5. CRITICAL: Always provide a complete build of 5 items + boots (6 slots). Do not stop at 3-4 items.
       6. Keep `spokenBriefing` to 2–3 natural spoken sentences suitable for reading aloud before the match starts.
       7. $langRule
-      8. $contextHint
+      8. $playerContext
+      9. $contextHint
     """.trimIndent()
   }
 }
