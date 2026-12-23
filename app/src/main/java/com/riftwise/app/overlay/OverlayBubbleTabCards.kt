@@ -1563,8 +1563,7 @@ fun OverlayCounterBuildCard(
             remember(build) {
               buildList {
                 add(build.recommendedBoots)
-                add(build.recommendedEnchant)
-                addAll(build.prioritizedItems.take(4))
+                addAll(build.prioritizedItems.take(5))
               }.distinctBy { it.item.id }
             }
 
