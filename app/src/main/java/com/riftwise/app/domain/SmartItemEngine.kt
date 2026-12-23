@@ -223,8 +223,7 @@ class SmartItemEngine {
     adaptedCoreList.add(rushItem)
     entries.add(rushEntry)
 
-    // Add Boots right after or alongside 1st item
-    entries.add(recommendedBoots)
+    // Boots are added separately in UI, not in prioritizedItems
 
     // Fill slots 2, 3, 4 by prioritizing counterInjections (not yet added) then remaining standardCore
     val remainingCounters = counterInjections.filter { it.item.id != rushItem.id }
@@ -255,9 +254,7 @@ class SmartItemEngine {
       }
     }
 
-    // Add Enchantment timing
-    entries.add(recommendedEnchant)
-
+    // Enchantment is handled separately in UI
     // Inject adapted counter items
     remainingCounters.forEach { counterEntry ->
       if (adaptedCoreList.size < 5 && adaptedCoreList.none { it.id == counterEntry.item.id }) {
