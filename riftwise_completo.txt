@@ -1,0 +1,596 @@
+RIFTWISE - CODIGO COMPLETO CORREGIDO
+Uso:
+  1) Guarda este txt como riftwise_completo.txt
+  2) Crea crear.py con estas 8 lineas y ejecutalo (arma las carpetas solo):
+
+import re, pathlib
+t = pathlib.Path("riftwise_completo.txt").read_text(encoding="utf-8")
+p = re.split(r"^===== ARCHIVO: (\S+) =====\n", t, flags=re.M)
+for nombre, cuerpo in zip(p[1::2], p[2::2]):
+    f = pathlib.Path(nombre)
+    f.parent.mkdir(parents=True, exist_ok=True)
+    f.write_text(cuerpo, encoding="utf-8")
+    print("creado", nombre)
+
+  3) pip install -r requirements.txt
+  4) python -m riftwise.cli check
+  5) python -m riftwise.cli refresh
+     python -m riftwise.cli build 10038 --lane mid
+     uvicorn riftwise.api:app --reload
+  Test sin internet:  python -m tests.t
+
+===== ARCHIVO: requirements.txt =====
+httpx
+fastapi
+uvicorn
+===== ARCHIVO: riftwise/__init__.py =====
+===== ARCHIVO: riftwise/config.py =====
+import os
+from pathlib import Path
+
+BASE_WR     = "https://wrchina.gg"
+URL_TENCENT = "https://mlol.qt.qq.com/go/lgame_battle_info/hero_rank_list_v2"
+URL_SEEMETA = "https://seemeta.com/en/wild-rift/champions"
+
+CACHE_DIR = Path(os.getenv("RIFTWISE_CACHE", ".cache/riftwise"))
+PACK_FILE = Path(os.getenv("RIFTWISE_PACK", "patch_pack.json"))
+TTL           = 24 * 3600
+MAX_STATS_AGE = 2      # días
+RATE          = 1.0    # segundos entre requests
+TIMEOUT       = 20
+RETRIES       = 3
+MIN_CHAMPIONS = 100
+
+# SIN VERIFICAR: compruébalo con: python -m riftwise.cli check
+RANKS = {"0": "all", "1": "diamond_plus", "2": "master_plus",
+         "3": "challenger_plus", "4": "sovereign"}
+RANK_DEFAULT = "1"
+LANES = {"1": "mid", "2": "baron", "3": "ad", "4": "support", "5": "jungle"}
+LANE_NAMES = set(LANES.values())
+
+SLOTS    = 6
+MIN_FREQ = 8           # % mínimo para rellenar slots
+
+# Semilla; lo demás se aprende y se guarda en items.json
+ITEM_MAP = {
+    "lol_ldhs": "Luden's Echo", "lol_wyzh": "Lich Bane",
+    "lol_mszdswzm": "Rabadon's Deathcap", "lol_cy": "Malignance",
+    "lol_InfinityOrb": "Infinity Orb", "lol_mllmd": "Morellonomicon",
+    "lol_lns": "Ionian Boots of Lucidity",
+}
+BOOT_WORDS = ("Boots", "Greaves", "Shoes", "Treads")
+===== ARCHIVO: riftwise/store.py =====
+"""Lectura/escritura JSON y caché 24h. La caché vive en su propia carpeta."""
+import json
+import os
+import time
+
+from . import config
+
+
+def read_json(path, default):
+    try:
+        return json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError):
+        return default
+
+
+def write_json(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    tmp = path.with_suffix(".tmp")
+    tmp.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
+    os.replace(tmp, path)
+
+
+def _builds():
+    return config.CACHE_DIR / "builds"
+
+
+def load(key):
+    d = read_json(_builds() / f"{key}.json", None)
+    if not d or time.time() - d.get("fetched_at", 0) > config.TTL:
+        return None
+    return d["payload"]
+
+
+def save(key, payload):
+    write_json(_builds() / f"{key}.json",
+               {"fetched_at": time.time(), "payload": payload})
+
+
+def clear_builds():
+    for f in _builds().glob("*.json"):
+        f.unlink()
+
+
+def check_patch(patch):
+    """Borra las builds si el patch cambió. No toca campeones ni items."""
+    marker = config.CACHE_DIR / "patch.json"
+    old = read_json(marker, None)
+    if old != patch:
+        if old:
+            clear_builds()
+        write_json(marker, patch)
+===== ARCHIVO: riftwise/client.py =====
+import time
+
+import httpx
+
+from . import config
+
+_last = 0.0
+HEADERS = {"User-Agent": "RiftWise/1.0"}
+RETRY_CODES = {429, 500, 502, 503, 504}
+
+
+def get(url):
+    global _last
+    error = None
+    for attempt in range(config.RETRIES):
+        wait = config.RATE - (time.monotonic() - _last)
+        if wait > 0:
+            time.sleep(wait)
+        try:
+            r = httpx.get(url, headers=HEADERS, timeout=config.TIMEOUT,
+                          follow_redirects=True)
+        except httpx.TransportError as e:
+            error = e
+        else:
+            if r.status_code not in RETRY_CODES:
+                r.raise_for_status()
+                return r
+            error = RuntimeError(f"HTTP {r.status_code}")
+        finally:
+            _last = time.monotonic()
+        if attempt < config.RETRIES - 1:
+            time.sleep(2 ** attempt)
+    raise RuntimeError(f"fallo tras {config.RETRIES} intentos: {url}: {error}")
+===== ARCHIVO: riftwise/htmlparse.py =====
+"""Convierte HTML en una lista ordenada de tokens: ('text'|'img'|'link', ...)."""
+import re
+from html.parser import HTMLParser
+
+
+class _Tokens(HTMLParser):
+    def __init__(self):
+        super().__init__(convert_charrefs=True)
+        self.out = []
+        self.skip = 0
+
+    def handle_starttag(self, tag, attrs):
+        a = {k: v or "" for k, v in attrs}
+        if tag in ("script", "style"):
+            self.skip += 1
+        elif tag == "img":
+            src = a.get("src", "")
+            if not src or src.startswith("data:"):
+                src = a.get("data-src", "")
+            self.out.append(("img", src, a.get("alt", "").strip()))
+        elif tag == "a":
+            self.out.append(("link", a.get("href", ""), ""))
+
+    def handle_endtag(self, tag):
+        if tag in ("script", "style") and self.skip:
+            self.skip -= 1
+        elif tag == "a":
+            self.out.append(("endlink", "", ""))
+
+    def handle_data(self, data):
+        text = data.strip()
+        if text and not self.skip:
+            self.out.append(("text", text, ""))
+
+
+def tokens(html):
+    p = _Tokens()
+    p.feed(html)
+    p.close()
+    return p.out
+
+
+def section(toks, start, stops):
+    """Tokens entre el título `start` y el primer título de `stops`."""
+    out, inside = [], False
+    for t in toks:
+        if t[0] == "text":
+            low = t[1].lower()
+            if inside and low in stops:
+                break
+            if low == start:
+                inside = True
+                continue
+        if inside:
+            out.append(t)
+    return out
+
+
+def first(pattern, toks):
+    text = " ".join(t[1] for t in toks if t[0] == "text")
+    m = re.search(pattern, text, re.I)
+    return m.group(1) if m else None
+===== ARCHIVO: riftwise/registry.py =====
+"""Campeones (hero_id -> slug, nombre) e items (slug -> nombre)."""
+import re
+
+from . import client, config, htmlparse, store
+
+HERO = re.compile(r"H_S_(\d+)\.png")
+CHAMP = re.compile(r"/c/([a-z0-9-]+)/?$")
+
+
+def _champ_file():
+    return config.CACHE_DIR / "champions.json"
+
+
+def parse_champions(html):
+    out, slug = {}, None
+    for kind, val, alt in htmlparse.tokens(html):
+        if kind == "link":
+            m = CHAMP.search(val)
+            slug = m.group(1) if m else None
+        elif kind == "endlink":
+            slug = None
+        elif kind == "img" and slug:
+            m = HERO.search(val)
+            if m:
+                name = alt or slug.replace("-", " ").title()
+                out[m.group(1)] = {"slug": slug, "name": name}
+    return out
+
+
+def refresh_champions():
+    out = parse_champions(client.get(f"{config.BASE_WR}/c/").text)
+    if len(out) < config.MIN_CHAMPIONS:
+        raise RuntimeError(f"registro incompleto: {len(out)} campeones "
+                           "(revisa el HTML de wrchina)")
+    store.write_json(_champ_file(), out)
+    return out
+
+
+def champions():
+    return store.read_json(_champ_file(), None) or refresh_champions()
+
+
+def items():
+    return {**config.ITEM_MAP,
+            **store.read_json(config.CACHE_DIR / "items.json", {})}
+
+
+def pending():
+    return store.read_json(config.CACHE_DIR / "items_pending.json", [])
+
+
+def learn_items(found):
+    """found = [(slug, nombre_o_vacío)]. Sin nombre -> pendiente."""
+    known = items()
+    learned = store.read_json(config.CACHE_DIR / "items.json", {})
+    waiting = set(pending())
+    for slug, name in found:
+        if name and slug not in known:
+            learned[slug] = known[slug] = name
+        if slug in known:
+            waiting.discard(slug)
+        else:
+            waiting.add(slug)
+    store.write_json(config.CACHE_DIR / "items.json", learned)
+    store.write_json(config.CACHE_DIR / "items_pending.json", sorted(waiting))
+
+
+def is_boot(slug, names):
+    return any(w in names.get(slug, "") for w in config.BOOT_WORDS)
+
+
+def slug_for(name, names):
+    norm = lambda s: re.sub(r"[^a-z0-9]", "", s.lower())
+    return next((k for k, v in names.items() if norm(v) == norm(name)), None)
+===== ARCHIVO: riftwise/build.py =====
+"""Ensambla la build. Nunca inventa items y siempre dice de dónde salieron."""
+import datetime as dt
+import logging
+
+from . import config, registry, store
+from .connectors import seemeta, tencent, wrchina
+
+log = logging.getLogger("riftwise")
+
+
+class BuildUnavailable(Exception):
+    pass
+
+
+def _pack(hero_id, lane):
+    pack = store.read_json(config.PACK_FILE, {})
+    return pack.get("items", {}).get(hero_id, {}).get(lane, [])
+
+
+def assemble(hero_id, lane):
+    champ = registry.champions().get(hero_id)
+    if not champ:
+        raise BuildUnavailable(f"hero_id desconocido: {hero_id}")
+
+    cached = store.load(f"{hero_id}_{lane}")
+    if cached:
+        return cached
+
+    try:
+        st = tencent.stats().get(hero_id, {}).get(lane)
+    except Exception as e:
+        raise BuildUnavailable(f"stats no disponibles: {e}") from e
+    if not st:
+        raise BuildUnavailable(f"sin stats {champ['name']}/{lane}")
+
+    warnings, chosen = [], []      # chosen = [(slug, fuente)]
+    patch = None
+
+    def add(slug, source):
+        names = registry.items()
+        used = [s for s, _ in chosen]
+        if slug not in names or slug in used or len(chosen) >= config.SLOTS:
+            return
+        if registry.is_boot(slug, names) and any(
+                registry.is_boot(s, names) for s in used):
+            return
+        chosen.append((slug, source))
+
+    try:
+        w = wrchina.fetch(champ["slug"])
+        registry.learn_items(w["names"])
+        patch = w["patch"]
+        for slug in w["core"]:
+            add(slug, "wrchina")
+        for slug, pct in w["freq"]:
+            if pct >= config.MIN_FREQ:
+                add(slug, "wrchina")
+    except Exception as e:
+        log.warning("wrchina %s: %s", champ["slug"], e)
+
+    if not chosen:
+        try:
+            sm = seemeta.fetch(champ["slug"])
+            patch = patch or sm["patch"]
+            names = registry.items()
+            for name in sm["core"]:
+                add(registry.slug_for(name, names), "seemeta")
+        except Exception as e:
+            log.warning("seemeta %s: %s", champ["slug"], e)
+
+    for slug in _pack(hero_id, lane):
+        add(slug, "patch_pack")
+
+    if not chosen:
+        raise BuildUnavailable(f"sin items para {champ['name']}/{lane}")
+
+    names = registry.items()
+    sources = sorted({src for _, src in chosen})
+    age = (dt.date.today() - dt.date.fromisoformat(st["date"])).days
+    if age > config.MAX_STATS_AGE:
+        warnings.append(f"stats con {age} días")
+    if not patch:
+        warnings.append("patch desconocido")
+    if len(chosen) < config.SLOTS:
+        warnings.append(f"solo {len(chosen)}/{config.SLOTS} items")
+    if not any(registry.is_boot(s, names) for s, _ in chosen):
+        warnings.append("sin botas")
+    if sources != ["wrchina"]:
+        warnings.append("usa fuente de respaldo")
+
+    payload = {
+        "champion": {"hero_id": hero_id, **champ},
+        "lane": lane,
+        "items": [{"slug": s, "name": names[s], "source": src,
+                   "boot": registry.is_boot(s, names)} for s, src in chosen],
+        "stats": st,
+        "patch": patch,
+        "partial": bool(warnings),
+        "warnings": warnings,
+        "stamp": (f"patch {patch or '?'} · stats {st['date']} (Tencent) · "
+                  f"items: {', '.join(sources)}"),
+    }
+    if patch:
+        store.check_patch(patch)
+    if not warnings:               # las parciales se reintentan
+        store.save(f"{hero_id}_{lane}", payload)
+    return payload
+===== ARCHIVO: riftwise/api.py =====
+from fastapi import FastAPI, HTTPException
+
+from . import build, config, registry
+
+app = FastAPI(title="RiftWise builds")
+
+
+@app.get("/builds/{hero_id}")
+def get_build(hero_id: str, lane: str = "mid"):
+    if lane not in config.LANE_NAMES:
+        raise HTTPException(400, f"lane inválido: {sorted(config.LANE_NAMES)}")
+    try:
+        return build.assemble(hero_id, lane)
+    except build.BuildUnavailable as e:
+        raise HTTPException(404, str(e))
+    except Exception as e:
+        raise HTTPException(503, f"fuente caída: {e}")
+
+
+@app.get("/items/pending")
+def items_pending():
+    return registry.pending()
+===== ARCHIVO: riftwise/cli.py =====
+import argparse
+import json
+
+from . import build, config, registry, store
+from .connectors import tencent, wrchina
+
+
+def refresh():
+    champs = registry.refresh_champions()
+    stats = tencent.stats()
+    store.clear_builds()
+    ok = partial = fail = 0
+    for hero_id in champs:
+        for lane in stats.get(hero_id, {}):
+            try:
+                b = build.assemble(hero_id, lane)
+                ok += 1
+                partial += b["partial"]
+            except build.BuildUnavailable as e:
+                fail += 1
+                print(e)
+    print(f"ok={ok} parciales={partial} fallos={fail} campeones={len(champs)}")
+
+
+def check():
+    """Diagnóstico: compara esto con lo que muestran las páginas."""
+    champs = registry.refresh_champions()
+    print("campeones:", len(champs))
+    stats = tencent.stats()
+    for lane in config.LANES.values():
+        ex = [champs[h]["name"] for h, l in stats.items()
+              if lane in l and h in champs][:5]
+        print(f"{lane}: {ex}")
+    first = next(iter(champs.values()))
+    w = wrchina.fetch(first["slug"])
+    print(first["name"], {k: w[k] for k in ("patch", "core", "freq")})
+
+
+def main():
+    ap = argparse.ArgumentParser(prog="riftwise")
+    ap.add_argument("cmd", choices=["check", "refresh", "build", "pending"])
+    ap.add_argument("hero_id", nargs="?")
+    ap.add_argument("--lane", default="mid", choices=sorted(config.LANE_NAMES))
+    a = ap.parse_args()
+    if a.cmd == "check":
+        check()
+    elif a.cmd == "refresh":
+        refresh()
+    elif a.cmd == "pending":
+        print(json.dumps(registry.pending(), indent=2))
+    else:
+        if not a.hero_id:
+            ap.error("build necesita hero_id")
+        try:
+            print(json.dumps(build.assemble(a.hero_id, a.lane),
+                             ensure_ascii=False, indent=2))
+        except build.BuildUnavailable as e:
+            raise SystemExit(str(e))
+
+
+if __name__ == "__main__":
+    main()
+===== ARCHIVO: riftwise/connectors/__init__.py =====
+===== ARCHIVO: riftwise/connectors/tencent.py =====
+"""Stats oficiales. Una sola descarga por hora para todos los campeones."""
+import time
+
+from .. import client, config
+
+_memo = {"at": 0.0, "data": None}
+
+
+def parse(data):
+    out = {}
+    block = data.get(config.RANK_DEFAULT) or {}
+    for lane_key, heroes in block.items():
+        lane = config.LANES.get(str(lane_key))
+        if not lane:
+            continue
+        for h in heroes:
+            d = str(h["dtstatdate"])
+            out.setdefault(str(h["hero_id"]), {})[lane] = {
+                "wr": float(h["win_rate_percent"]),
+                "pick": float(h["appear_rate_percent"]),
+                "ban": float(h["forbid_rate_percent"]),
+                "tier": int(h["strength_level"]),
+                "date": f"{d[:4]}-{d[4:6]}-{d[6:8]}",
+            }
+    return out
+
+
+def stats():
+    if _memo["data"] is None or time.time() - _memo["at"] > 3600:
+        data = parse(client.get(config.URL_TENCENT).json()["data"])
+        if not data:
+            raise RuntimeError("Tencent respondió sin stats")
+        _memo.update(at=time.time(), data=data)
+    return _memo["data"]
+===== ARCHIVO: riftwise/connectors/wrchina.py =====
+import re
+
+from .. import client, config, htmlparse
+
+ICON = re.compile(r"EquipIcons/(lol_[A-Za-z0-9_]+)\.png")
+STOPS = {"runes", "most-used items", "core items", "skill order", "spells"}
+
+
+def _icons(toks):
+    """[(slug, nombre, porcentaje)] en orden de aparición."""
+    out = []
+    for kind, val, alt in toks:
+        if kind == "img":
+            m = ICON.search(val)
+            if m:
+                out.append([m.group(1), alt, None])
+        elif kind == "text" and out and out[-1][2] is None:
+            p = re.fullmatch(r"(\d{1,3}(?:\.\d+)?)\s*%", val)
+            if p:
+                out[-1][2] = float(p.group(1))
+    return [(s, n, pct or 0.0) for s, n, pct in out]
+
+
+def parse(html):
+    toks = htmlparse.tokens(html)
+    core = _icons(htmlparse.section(toks, "core items", STOPS))
+    freq = _icons(htmlparse.section(toks, "most-used items", STOPS))
+    return {
+        "patch": htmlparse.first(r"Patch\s+(\d+(?:\.\d+)+[a-z]?)", toks),
+        "core": list(dict.fromkeys(s for s, _, _ in core))[:3],
+        "freq": [(s, p) for s, _, p in sorted(freq, key=lambda x: -x[2])],
+        "names": [(s, n) for s, n, _ in core + freq],
+    }
+
+
+def fetch(slug):
+    return parse(client.get(f"{config.BASE_WR}/c/{slug}/").text)
+===== ARCHIVO: riftwise/connectors/seemeta.py =====
+"""Fallback. Devuelve NOMBRES de items; build.py los traduce a slugs."""
+from .. import client, config, htmlparse
+
+
+def parse(html):
+    toks = htmlparse.tokens(html)
+    sec = htmlparse.section(toks, "core items", {"runes", "skill order", "spells"})
+    names = [alt for kind, _, alt in sec if kind == "img" and alt]
+    return {"patch": htmlparse.first(r"Patch\s+(\d+(?:\.\d+)+[a-z]?)", toks),
+            "core": list(dict.fromkeys(names))[:6]}
+
+
+def fetch(slug):
+    return parse(client.get(f"{config.URL_SEEMETA}/{slug}").text)
+===== ARCHIVO: tests/t.py =====
+import datetime as dt, os, tempfile
+os.environ["RIFTWISE_CACHE"] = tempfile.mkdtemp()
+from riftwise import build, config, registry
+from riftwise.connectors import tencent, wrchina, seemeta
+config.MIN_CHAMPIONS = 1
+idx = '<a href="/c/ahri/"><img src="x/H_S_10038.png" alt="Ahri"></a>'
+assert registry.parse_champions(idx)["10038"]["slug"] == "ahri"
+img = lambda s, n: f'<img src="/EquipIcons/{s}.png" alt="{n}">'
+page = ("<p>Patch 7.3j</p><h2>Core items</h2>" + img("lol_ldhs", "") + img("lol_cy", "") + img("lol_wyzh", "")
+        + "<h2>Most-used items</h2>" + img("lol_lns", "") + "<span>60%</span>" + img("lol_mllmd", "") + "<span>20%</span>"
+        + img("lol_InfinityOrb", "") + "<span>15%</span>" + "<h2>Runes</h2>")
+w = wrchina.parse(page)
+assert w["patch"] == "7.3j" and len(w["core"]) == 3 and w["freq"][0] == ("lol_lns", 60.0)
+registry.champions = lambda: {"10038": {"slug": "ahri", "name": "Ahri"}}
+today = dt.date.today().isoformat()
+tencent.stats = lambda: {"10038": {"mid": {"date": today}}}
+wrchina.fetch = lambda s: w
+b = build.assemble("10038", "mid")
+assert len(b["items"]) == 6 and not b["partial"], b
+def down(s): raise RuntimeError("down")
+wrchina.fetch = down
+seemeta.fetch = lambda s: {"patch": "7.3j", "core": ["Luden's Echo"]}
+tencent.stats = lambda: {"10038": {"ad": {"date": today}}}
+b = build.assemble("10038", "ad")
+assert b["partial"] and "seemeta" in b["stamp"] and len(b["items"]) == 1
+registry.learn_items([("lol_nuevo", "")]); assert registry.pending() == ["lol_nuevo"]
+print("OK")

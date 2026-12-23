@@ -1,0 +1,578 @@
+{
+ "10002": {
+  "slug": "aatrox",
+  "name": "Aatrox"
+ },
+ "10082": {
+  "slug": "ambessa",
+  "name": "Ambessa"
+ },
+ "10055": {
+  "slug": "camille",
+  "name": "Camille"
+ },
+ "10071": {
+  "slug": "darius",
+  "name": "Darius"
+ },
+ "10032": {
+  "slug": "fiora",
+  "name": "Fiora"
+ },
+ "10001": {
+  "slug": "garen",
+  "name": "Garen"
+ },
+ "10078": {
+  "slug": "gnar",
+  "name": "Gnar"
+ },
+ "10054": {
+  "slug": "gwen",
+  "name": "Gwen"
+ },
+ "10094": {
+  "slug": "irelia",
+  "name": "Irelia"
+ },
+ "10040": {
+  "slug": "jax",
+  "name": "Jax"
+ },
+ "10152": {
+  "slug": "ksante",
+  "name": "K'Sante"
+ },
+ "10134": {
+  "slug": "kalista",
+  "name": "Kalista"
+ },
+ "10041": {
+  "slug": "kayle",
+  "name": "Kayle"
+ },
+ "10035": {
+  "slug": "mordekaiser",
+  "name": "Mordekaiser"
+ },
+ "10106": {
+  "slug": "olaf",
+  "name": "Olaf"
+ },
+ "10136": {
+  "slug": "ornn",
+  "name": "Ornn"
+ },
+ "10076": {
+  "slug": "poppy",
+  "name": "Poppy"
+ },
+ "10121": {
+  "slug": "renekton",
+  "name": "Renekton"
+ },
+ "10092": {
+  "slug": "riven",
+  "name": "Riven"
+ },
+ "10140": {
+  "slug": "rumble",
+  "name": "Rumble"
+ },
+ "10068": {
+  "slug": "sett",
+  "name": "Sett"
+ },
+ "10118": {
+  "slug": "shen",
+  "name": "Shen"
+ },
+ "10125": {
+  "slug": "sion",
+  "name": "Sion"
+ },
+ "10046": {
+  "slug": "teemo",
+  "name": "Teemo"
+ },
+ "10045": {
+  "slug": "tristana",
+  "name": "Tristana"
+ },
+ "10102": {
+  "slug": "urgot",
+  "name": "Urgot"
+ },
+ "10010": {
+  "slug": "vayne",
+  "name": "Vayne"
+ },
+ "10058": {
+  "slug": "volibear",
+  "name": "Volibear"
+ },
+ "10009": {
+  "slug": "wukong",
+  "name": "Wukong"
+ },
+ "10069": {
+  "slug": "yone",
+  "name": "Yone"
+ },
+ "10004": {
+  "slug": "amumu",
+  "name": "Amumu"
+ },
+ "10088": {
+  "slug": "chogath",
+  "name": "Cho'Gath"
+ },
+ "10062": {
+  "slug": "dr-mundo",
+  "name": "Dr. Mundo"
+ },
+ "10029": {
+  "slug": "evelynn",
+  "name": "Evelynn"
+ },
+ "10133": {
+  "slug": "fiddlesticks",
+  "name": "Fiddlesticks"
+ },
+ "10086": {
+  "slug": "fizz",
+  "name": "Fizz"
+ },
+ "10072": {
+  "slug": "graves",
+  "name": "Graves"
+ },
+ "10019": {
+  "slug": "hecarim",
+  "name": "Hecarim"
+ },
+ "10056": {
+  "slug": "jarvan-iv",
+  "name": "Jarvan IV"
+ },
+ "10005": {
+  "slug": "kayn",
+  "name": "Kayn"
+ },
+ "10017": {
+  "slug": "khazix",
+  "name": "Kha'Zix"
+ },
+ "10073": {
+  "slug": "kindred",
+  "name": "Kindred"
+ },
+ "10059": {
+  "slug": "lee-sin",
+  "name": "Lee Sin"
+ },
+ "10135": {
+  "slug": "lillia",
+  "name": "Lillia"
+ },
+ "10070": {
+  "slug": "master-yi",
+  "name": "Master Yi"
+ },
+ "10084": {
+  "slug": "nidalee",
+  "name": "Nidalee"
+ },
+ "10151": {
+  "slug": "nocturne",
+  "name": "Nocturne"
+ },
+ "10008": {
+  "slug": "nunu-willump",
+  "name": "Nunu & Willump"
+ },
+ "10030": {
+  "slug": "pantheon",
+  "name": "Pantheon"
+ },
+ "10064": {
+  "slug": "rammus",
+  "name": "Rammus"
+ },
+ "10145": {
+  "slug": "reksai",
+  "name": "Rek'Sai"
+ },
+ "10006": {
+  "slug": "rengar",
+  "name": "Rengar"
+ },
+ "10049": {
+  "slug": "shyvana",
+  "name": "Shyvana"
+ },
+ "10117": {
+  "slug": "skarner",
+  "name": "Skarner"
+ },
+ "10120": {
+  "slug": "sylas",
+  "name": "Sylas"
+ },
+ "10128": {
+  "slug": "talon",
+  "name": "Talon"
+ },
+ "10015": {
+  "slug": "tryndamere",
+  "name": "Tryndamere"
+ },
+ "10050": {
+  "slug": "vi",
+  "name": "Vi"
+ },
+ "10057": {
+  "slug": "viego",
+  "name": "Viego"
+ },
+ "10131": {
+  "slug": "warwick",
+  "name": "Warwick"
+ },
+ "10016": {
+  "slug": "xin-zhao",
+  "name": "Xin Zhao"
+ },
+ "10038": {
+  "slug": "ahri",
+  "name": "Ahri"
+ },
+ "10031": {
+  "slug": "akali",
+  "name": "Akali"
+ },
+ "10100": {
+  "slug": "akshan",
+  "name": "Akshan"
+ },
+ "10036": {
+  "slug": "annie",
+  "name": "Annie"
+ },
+ "10023": {
+  "slug": "aurelion-sol",
+  "name": "Aurelion Sol"
+ },
+ "10085": {
+  "slug": "aurora",
+  "name": "Aurora"
+ },
+ "10119": {
+  "slug": "brand",
+  "name": "Brand"
+ },
+ "10011": {
+  "slug": "ekko",
+  "name": "Ekko"
+ },
+ "10099": {
+  "slug": "galio",
+  "name": "Galio"
+ },
+ "10127": {
+  "slug": "heimerdinger",
+  "name": "Heimerdinger"
+ },
+ "10101": {
+  "slug": "jayce",
+  "name": "Jayce"
+ },
+ "10103": {
+  "slug": "kassadin",
+  "name": "Kassadin"
+ },
+ "10095": {
+  "slug": "katarina",
+  "name": "Katarina"
+ },
+ "10061": {
+  "slug": "kennen",
+  "name": "Kennen"
+ },
+ "10109": {
+  "slug": "lissandra",
+  "name": "Lissandra"
+ },
+ "10139": {
+  "slug": "mel",
+  "name": "Mel"
+ },
+ "10028": {
+  "slug": "morgana",
+  "name": "Morgana"
+ },
+ "10065": {
+  "slug": "nasus",
+  "name": "Nasus"
+ },
+ "10166": {
+  "slug": "norra",
+  "name": "Norra"
+ },
+ "10012": {
+  "slug": "orianna",
+  "name": "Orianna"
+ },
+ "10137": {
+  "slug": "ryze",
+  "name": "Ryze"
+ },
+ "10126": {
+  "slug": "swain",
+  "name": "Swain"
+ },
+ "10024": {
+  "slug": "syndra",
+  "name": "Syndra"
+ },
+ "10146": {
+  "slug": "taliyah",
+  "name": "Taliyah"
+ },
+ "10025": {
+  "slug": "twisted-fate",
+  "name": "Twisted Fate"
+ },
+ "10122": {
+  "slug": "veigar",
+  "name": "Veigar"
+ },
+ "10129": {
+  "slug": "velkoz",
+  "name": "Vel'Koz"
+ },
+ "10141": {
+  "slug": "vex",
+  "name": "Vex"
+ },
+ "10144": {
+  "slug": "viktor",
+  "name": "Viktor"
+ },
+ "10090": {
+  "slug": "vladimir",
+  "name": "Vladimir"
+ },
+ "10037": {
+  "slug": "yasuo",
+  "name": "Yasuo"
+ },
+ "10039": {
+  "slug": "zed",
+  "name": "Zed"
+ },
+ "10087": {
+  "slug": "ziggs",
+  "name": "Ziggs"
+ },
+ "10063": {
+  "slug": "zyra",
+  "name": "Zyra"
+ },
+ "10079": {
+  "slug": "ashe",
+  "name": "Ashe"
+ },
+ "10112": {
+  "slug": "caitlyn",
+  "name": "Caitlyn"
+ },
+ "10060": {
+  "slug": "corki",
+  "name": "Corki"
+ },
+ "10077": {
+  "slug": "draven",
+  "name": "Draven"
+ },
+ "10098": {
+  "slug": "ezreal",
+  "name": "Ezreal"
+ },
+ "10022": {
+  "slug": "jhin",
+  "name": "Jhin"
+ },
+ "10018": {
+  "slug": "jinx",
+  "name": "Jinx"
+ },
+ "10026": {
+  "slug": "kaisa",
+  "name": "Kai'Sa"
+ },
+ "10110": {
+  "slug": "kogmaw",
+  "name": "Kog'Maw"
+ },
+ "10042": {
+  "slug": "lucian",
+  "name": "Lucian"
+ },
+ "10066": {
+  "slug": "miss-fortune",
+  "name": "Miss Fortune"
+ },
+ "10104": {
+  "slug": "samira",
+  "name": "Samira"
+ },
+ "10107": {
+  "slug": "sivir",
+  "name": "Sivir"
+ },
+ "10138": {
+  "slug": "smolder",
+  "name": "Smolder"
+ },
+ "10053": {
+  "slug": "twitch",
+  "name": "Twitch"
+ },
+ "10093": {
+  "slug": "varus",
+  "name": "Varus"
+ },
+ "10051": {
+  "slug": "xayah",
+  "name": "Xayah"
+ },
+ "10148": {
+  "slug": "yunara",
+  "name": "Yunara"
+ },
+ "10067": {
+  "slug": "zeri",
+  "name": "Zeri"
+ },
+ "10081": {
+  "slug": "alistar",
+  "name": "Alistar"
+ },
+ "10033": {
+  "slug": "blitzcrank",
+  "name": "Blitzcrank"
+ },
+ "10021": {
+  "slug": "braum",
+  "name": "Braum"
+ },
+ "10147": {
+  "slug": "hwei",
+  "name": "Hwei"
+ },
+ "10075": {
+  "slug": "janna",
+  "name": "Janna"
+ },
+ "10007": {
+  "slug": "karma",
+  "name": "Karma"
+ },
+ "10044": {
+  "slug": "leona",
+  "name": "Leona"
+ },
+ "10048": {
+  "slug": "lulu",
+  "name": "Lulu"
+ },
+ "10003": {
+  "slug": "lux",
+  "name": "Lux"
+ },
+ "10083": {
+  "slug": "malphite",
+  "name": "Malphite"
+ },
+ "10074": {
+  "slug": "maokai",
+  "name": "Maokai"
+ },
+ "10108": {
+  "slug": "milio",
+  "name": "Milio"
+ },
+ "10091": {
+  "slug": "nami",
+  "name": "Nami"
+ },
+ "10132": {
+  "slug": "nautilus",
+  "name": "Nautilus"
+ },
+ "10124": {
+  "slug": "pyke",
+  "name": "Pyke"
+ },
+ "10052": {
+  "slug": "rakan",
+  "name": "Rakan"
+ },
+ "10116": {
+  "slug": "rell",
+  "name": "Rell"
+ },
+ "10123": {
+  "slug": "senna",
+  "name": "Senna"
+ },
+ "10034": {
+  "slug": "seraphine",
+  "name": "Seraphine"
+ },
+ "10047": {
+  "slug": "sona",
+  "name": "Sona"
+ },
+ "10097": {
+  "slug": "soraka",
+  "name": "Soraka"
+ },
+ "10130": {
+  "slug": "thresh",
+  "name": "Thresh"
+ },
+ "10020": {
+  "slug": "yuumi",
+  "name": "Yuumi"
+ },
+ "10080": {
+  "slug": "zilean",
+  "name": "Zilean"
+ },
+ "10105": {
+  "slug": "bard",
+  "name": "Bard"
+ },
+ "10013": {
+  "slug": "diana",
+  "name": "Diana"
+ },
+ "10089": {
+  "slug": "gragas",
+  "name": "Gragas"
+ },
+ "10027": {
+  "slug": "nilah",
+  "name": "Nilah"
+ },
+ "10096": {
+  "slug": "singed",
+  "name": "Singed"
+ },
+ "10014": {
+  "slug": "zoe",
+  "name": "Zoe"
+ }
+}
