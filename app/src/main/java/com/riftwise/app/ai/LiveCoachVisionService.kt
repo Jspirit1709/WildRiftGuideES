@@ -278,7 +278,7 @@ class LiveCoachVisionService(
       skippedUnpickedCount = matchResult.skippedUnpickedCount,
       headline = json.optString("headline", "").trim(),
       recommendedPicks = picks.take(3),
-      recommendedItems = items.take(4),
+      recommendedItems = items.take(5),
       earlyLanePlan = json.optString("earlyLanePlan", "").trim(),
       threatAlert = json.optString("threatAlert", "").trim(),
       spokenBriefing = json.optString("spokenBriefing", "").trim(),

@@ -118,9 +118,9 @@ fun CustomBuildEditorSheet(
     mutableStateOf(resolveLegacyRuneId(initialBuild.keystoneId))
   }
   var minorRuneIds by remember(initialBuild.id, initialBuild.minorRuneIds) {
-    val resolved = initialBuild.minorRuneIds.map(::resolveLegacyRuneId).take(4).toMutableList()
+    val resolved = initialBuild.minorRuneIds.map(::resolveLegacyRuneId).take(5).toMutableList()
     val fallbackDefaults = listOf("triumph", "coup_de_grace", "legend_alacrity", "bone_plating")
-    while (resolved.size < 4) {
+    while (resolved.size < 5) {
       val nextFallback = fallbackDefaults.firstOrNull { it !in resolved } ?: "bone_plating"
       resolved.add(nextFallback)
     }

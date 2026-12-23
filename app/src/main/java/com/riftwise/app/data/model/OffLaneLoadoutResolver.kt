@@ -140,7 +140,7 @@ internal object OffLaneLoadoutResolver {
         hasPureSupportCore && isAp -> listOf("ludens_echo", "infinity_orb", "rabadons_deathcap", "banshees_veil")
         hasPureSupportCore -> listOf("sunfire_aegis", "heartsteel", "dead_mans_plate", "amaranths_twinguard")
         isTankLike && "sunfire_aegis" !in champ.coreItemIds && "titanic_hydra" !in champ.coreItemIds ->
-          (listOf("sunfire_aegis") + champ.coreItemIds).distinct().take(4)
+          (listOf("sunfire_aegis") + champ.coreItemIds).distinct().take(5)
         else -> champ.coreItemIds
       }
     val normalizedMinors = champ.defaultMinorRuneIds.map(::resolveLegacyRuneId)
@@ -312,7 +312,7 @@ internal object OffLaneLoadoutResolver {
         hasPureSupportCore && isAp -> listOf("riftmaker", "liandrys_torment", "cosmic_drive", "amaranths_twinguard")
         hasPureSupportCore -> listOf("heartsteel", "sunfire_aegis", "iceborn_gauntlet", "amaranths_twinguard")
         isAp && ChampionRole.TANK !in champ.roles && "riftmaker" !in champ.coreItemIds ->
-          (listOf("riftmaker") + champ.coreItemIds).distinct().take(4)
+          (listOf("riftmaker") + champ.coreItemIds).distinct().take(5)
         else -> champ.coreItemIds
       }
     val keystone =

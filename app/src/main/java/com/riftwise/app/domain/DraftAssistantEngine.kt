@@ -340,7 +340,7 @@ class DraftAssistantEngine {
           )
         }
         .sortedByDescending { it.totalScore }
-        .take(4)
+        .take(5)
 
     return DraftAnalysisReport(
       physicalSharePct = physicalPct,

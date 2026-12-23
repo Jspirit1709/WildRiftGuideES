@@ -80,7 +80,7 @@ class BuildAccuracyEngine(
     // 1) Core items (each 16 pts, max ~64-80)
     val matchedCore = mutableListOf<ItemData>()
     val missedCore = mutableListOf<ItemData>()
-    recommendedCore.take(4).forEach { rec ->
+    recommendedCore.take(5).forEach { rec ->
       maxPts += 16.0
       if (rec.id in boughtIds) {
         earnedPts += 16.0

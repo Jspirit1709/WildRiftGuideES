@@ -505,7 +505,7 @@ fun PostGameReviewSheet(
               )
               Spacer(modifier = Modifier.height(4.dp))
               FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                report.missedCoreItems.take(4).forEach { missed ->
+                report.missedCoreItems.take(5).forEach { missed ->
                   ItemIconSlot(
                     item = missed,
                     language = language,
