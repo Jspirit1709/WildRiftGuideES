@@ -173,7 +173,7 @@ class SmartItemEngine {
       }
     }
 
-    // Merge Standard Core + Counter Injections into a crisp 4-item Full Core + Boots + Enchant
+    // Merge Standard Core + Counter Injections into a crisp 5-item Full Core + Boots + Enchant
     val adaptedCoreList = mutableListOf<ItemData>()
     val entries = mutableListOf<ItemRecommendationEntry>()
 
@@ -260,7 +260,7 @@ class SmartItemEngine {
 
     // Inject adapted counter items
     remainingCounters.forEach { counterEntry ->
-      if (adaptedCoreList.size < 4 && adaptedCoreList.none { it.id == counterEntry.item.id }) {
+      if (adaptedCoreList.size < 5 && adaptedCoreList.none { it.id == counterEntry.item.id }) {
         val replaced = remainingStandard.getOrNull(slotNum - 1)
         adaptedCoreList.add(counterEntry.item)
         entries.add(
@@ -274,9 +274,9 @@ class SmartItemEngine {
       }
     }
 
-    // Fill remaining up to 4 core/situational items from standardCore
+    // Fill remaining up to 5 core/situational items from standardCore
     remainingStandard.forEach { stdItem ->
-      if (adaptedCoreList.size < 4 && adaptedCoreList.none { it.id == stdItem.id }) {
+      if (adaptedCoreList.size < 5 && adaptedCoreList.none { it.id == stdItem.id }) {
         adaptedCoreList.add(stdItem)
         entries.add(
           ItemRecommendationEntry(
