@@ -812,6 +812,7 @@ class EngineModuleUnitTests {
           patchVersion = "7.3f",
           language = AppLanguage.ES,
           playerMemorySummary = memory,
+          playerName = "",
         )
     assertTrue(prompt.contains("Player History & Habits"))
     assertTrue(prompt.contains("Missed Anti-Heal"))
@@ -1435,6 +1436,7 @@ class EngineModuleUnitTests {
         enemies = listOf(zed),
         patchVersion = "7.3f",
         language = AppLanguage.ES,
+        playerName = "",
       )
     assertTrue(prompt.contains("Grounded Champion Fact Sheet"))
     assertTrue(prompt.contains("Watch Out (Hard Counters)"))

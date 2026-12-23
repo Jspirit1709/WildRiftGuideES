@@ -1216,6 +1216,7 @@ class ExampleRobolectricTest {
             enemies = listOf(zed),
             patchVersion = "7.3f",
             language = AppLanguage.ES,
+            playerName = "",
           )
           .collect { events += it }
 
