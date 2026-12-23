@@ -813,7 +813,7 @@ fun RiftCompanionApp(appContainer: AppContainer) {
                   onChangeOverlayCountdown = homePatchVm::setOverlayCountdownSeconds,
                   onChangeAutoEndProcessMinutes = homePatchVm::setAutoEndProcessMinutes,
                   onSyncAllData = homePatchVm::syncAllDataManually,
-                  isSyncing = homePatchVm.patchActionStatus.value is PatchActionStatus.Working,
+                  isSyncing = homePatchVm.patchActionStatus.value is com.riftwise.app.ui.viewmodel.PatchActionStatus.Working,
                   onSetPlayerName = homePatchVm::setPlayerName,
                   onBack = { navController.popBackStack() },
                 )

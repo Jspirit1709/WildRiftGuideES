@@ -148,7 +148,7 @@ class OtaPatchRepository(
         if (!validation.isValid) {
           return@withContext OtaCheckStatus.Error(
             if (language == AppLanguage.ES) "El paquete OTA no ha superado la validación de datos:\n${validation.errors.joinToString("\n")}"
-            else "Error en el paquete OTA PatchDataValidator:\n${validación.errores.joinToString("\n")}"
+            else "Error en el paquete OTA PatchDataValidator:\n${validation.errors.joinToString("\n")}"
           )
         }
 
