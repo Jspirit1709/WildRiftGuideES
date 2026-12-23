@@ -78,21 +78,21 @@ class MatchupCounterEngine {
         when {
           phaseDelta >= 1.8 -> {
             reasonsEn.add("Power curve favors you (${weightedCurve(myChamp, myLane)} vs ${weightedCurve(enemy, myLane)} phase tempo).")
-            reasonsTh.add("กราฟพลังช่วงเลนเอียงมาฝั่งคุณ (${weightedCurve(myChamp, myLane)} ต่อ ${weightedCurve(enemy, myLane)}) ดันชิงจังหวะก่อนได้")
+            reasonsTh.add("La curva de poder en el carril te favorece (${weightedCurve(myChamp, myLane)} frente a ${weightedCurve(enemy, myLane)}); busca tomar la iniciativa")
           }
           phaseDelta <= -1.8 -> {
             reasonsEn.add("${enemy.nameEn} out-curves in this lane phase; respect spikes and farm cleanly.")
-            reasonsTh.add("${enemy.nameTh} ได้เปรียบช่วงพลังในเลนนี้ ควรฟาร์มประคองและรอจังหวะพาวเวอร์สไปก์")
+            reasonsTh.add("${enemy.nameTh} tiene ventaja en este carril; farmea con cuidado y espera tu pico de poder")
           }
         }
         when {
           ccVsMobilityDelta <= -2.0 -> {
             reasonsEn.add("${enemy.nameEn}'s CC (${enemy.ccRating}/10) threatens your mobility (${myChamp.mobilityRating}/10).")
-            reasonsTh.add("CC ของ ${enemy.nameTh} (${enemy.ccRating}/10) กดดันการขยับตัวของคุณ ควรเผื่อ QSS/Cleanse")
+            reasonsTh.add("El control de ${enemy.nameTh} (${enemy.ccRating}/10) limita tus movimientos; considera comprar Mercurio o llevar Purificación")
           }
           sustainDelta >= 2.5 -> {
             reasonsEn.add("Your sustain (${myChamp.sustainRating}/10) lets you win extended trades vs ${enemy.nameEn}.")
-            reasonsTh.add("ค่าฟื้นฟูเลือด (${myChamp.sustainRating}/10) ช่วยให้เทรดยื้อใส่ ${enemy.nameTh} ได้เปรียบ")
+            reasonsTh.add("Tu capacidad de supervivencia (${myChamp.sustainRating}/10) te ayuda a ganar intercambios prolongados contra ${enemy.nameTh}")
           }
         }
       }
@@ -106,7 +106,7 @@ class MatchupCounterEngine {
     ) {
       score -= 1.6
       reasonsEn.add("${enemy.nameEn} can dive your immobile kit quickly.")
-      reasonsTh.add("${enemy.nameTh} สามารถพุ่งล้วงตัวคุณที่ไม่มีสกิลหนีได้ง่าย")
+      reasonsTh.add("${enemy.nameTh} puede lanzarse fácilmente sobre ti si no tienes una habilidad de escape")
     }
     if (
       ThreatTag.HEAVY_CC in enemy.threatTags &&
@@ -115,7 +115,7 @@ class MatchupCounterEngine {
     ) {
       score -= 1.0
       reasonsEn.add("${enemy.nameEn}'s hard CC disrupts your dive windows.")
-      reasonsTh.add("CC ของ ${enemy.nameTh} ขัดจังหวะการพุ่งเข้าล้วงของคุณได้ดี")
+      reasonsTh.add("El control de ${enemy.nameTh} puede interrumpir tus intentos de entrar sobre el rival")
     }
     if (
       myChamp.damageType == DamageType.TRUE &&
@@ -123,7 +123,7 @@ class MatchupCounterEngine {
     ) {
       score += 1.8
       reasonsEn.add("Your True Damage cuts directly through ${enemy.nameEn}'s resistances.")
-      reasonsTh.add("True Damage ของคุณเจาะเกราะและเลือดของ ${enemy.nameTh} ได้โดยตรง")
+      reasonsTh.add("Tu daño verdadero atraviesa directamente la armadura y la vida de ${enemy.nameTh}")
     }
     if (
       enemy.id == "rammus" &&
@@ -132,7 +132,7 @@ class MatchupCounterEngine {
     ) {
       score -= 2.8
       reasonsEn.add("Rammus W + Thornmail reflects your rapid auto-attacks.")
-      reasonsTh.add("สกิล W + Thornmail ของ Rammus สะท้อนดาเมจใส่การโจมตีต่อเนื่องของคุณ")
+      reasonsTh.add("La habilidad W y la Malla de espinas de Rammus reflejan el daño de tus ataques consecutivos")
     }
     if (
       enemy.id == "sylas" &&
@@ -140,16 +140,16 @@ class MatchupCounterEngine {
     ) {
       score -= 1.8
       reasonsEn.add("Sylas gains massive value stealing your high-impact teamfight Ultimate.")
-      reasonsTh.add("Sylas ได้เปรียบมากจากการขโมยอัลติเปิดไฟต์ของคุณไปใช้สเกล AP")
+      reasonsTh.add("Sylas obtiene mucha ventaja al robar tu definitiva de iniciación y aprovechar su escalado de poder de habilidad")
     }
     if (!hasExplicitRule && myChamp.earlyPower - enemy.earlyPower >= 3) {
       score += 0.8
       reasonsEn.add("You hold stronger early-game priority (${myChamp.earlyPower} vs ${enemy.earlyPower}).")
-      reasonsTh.add("คุณได้เปรียบจังหวะต้นเกมมากกว่า (${myChamp.earlyPower} ต่อ ${enemy.earlyPower})")
+      reasonsTh.add("Tienes ventaja al principio de la partida (${myChamp.earlyPower} frente a ${enemy.earlyPower})")
     } else if (!hasExplicitRule && enemy.earlyPower - myChamp.earlyPower >= 3) {
       score -= 0.8
       reasonsEn.add("${enemy.nameEn} spikes earlier; respect levels 1-5.")
-      reasonsTh.add("${enemy.nameTh} เก่งต้นเกมกว่า ควรระวังช่วงเลเวล 1-5")
+      reasonsTh.add("${enemy.nameTh} es más fuerte al principio; ten cuidado entre los niveles 1 y 5")
     }
 
     val clampedScore = score.roundToInt().coerceIn(-5, 5)
@@ -192,9 +192,9 @@ class MatchupCounterEngine {
     val tipTh =
       reasonsTh.firstOrNull()
         ?: if (clampedScore >= 0) {
-          "คุมจังหวะเวฟและกดดัน ${enemy.nameTh} ช่วงที่สกิลหลักติดคูลดาวน์"
+          "Controla la oleada y presiona a ${enemy.nameTh} cuando sus habilidades principales estén recargándose"
         } else {
-          "รักษาระยะและรอสกิลป้องกัน/ไอเทมแก้ทางก่อนเข้าปะทะกับ ${enemy.nameTh}"
+          "Mantén la distancia y espera a tener habilidades defensivas u objetos de contraataque antes de enfrentarte a ${enemy.nameTh}"
         }
 
     val spikeEn =
@@ -202,14 +202,14 @@ class MatchupCounterEngine {
         ?: when {
           enemy.earlyPower >= 8 -> "Early (Lvl 1-5)"
           enemy.midPower >= 9 -> "Mid (1-2 Items)"
-          else -> "Late (3+ Items)"
+          else -> "Tarde (más de 3 artículos)"
         }
     val spikeTh =
       directRule?.keySpikeTh
         ?: when {
-          enemy.earlyPower >= 8 -> "ต้นเกม (เลเวล 1-5)"
-          enemy.midPower >= 9 -> "กลางเกม (1-2 ชิ้น)"
-          else -> "ท้ายเกม (3+ ชิ้น)"
+          enemy.earlyPower >= 8 -> "Inicio de partida (niveles 1-5)"
+          enemy.midPower >= 9 -> "Mitad de partida (1-2 objetos)"
+          else -> "Final de partida (3 o más objetos)"
         }
 
     return EnemyMatchupAnalysis(
@@ -277,8 +277,8 @@ class MatchupCounterEngine {
 
   private fun buildDefaultDangerTh(enemy: ChampionData): String {
     val firstTag = enemy.threatTags.firstOrNull()?.labelES ?: enemy.damageType.labelES
-    val ult = enemy.abilities.lastOrNull()?.nameTh ?: "อัลติเมท"
-    return "$firstTag • ระวังสกิล $ult"
+    val ult = enemy.abilities.lastOrNull()?.nameTh ?: "definitiva"
+    return "$firstTag • cuidado con la habilidad $ult"
   }
 
   private fun buildTeamThreatProfile(enemies: List<ChampionData>): EnemyTeamThreatProfile {

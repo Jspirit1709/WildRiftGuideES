@@ -83,17 +83,17 @@ class SmartItemEngine {
         counterInjections.add(
           ItemRecommendationEntry(
             item = antiTankItem,
-            priorityLabelEn = "Anti-Tank Core",
+            priorityLabelEn = "Núcleo antitanque",
             priorityLabelTh = "Perforar armadura/Fundir tanques",
             isAdapted = antiTankItem.id !in laneLoadout.coreItemIds,
             replacedStandardItemName = null,
-            reasonEn = "Enemy frontline ($names) stacks high HP and resistances. Percentage-HP or penetration prevents your damage from stalling.",
+            reasonEn = "La primera línea enemiga ($names) acumula muchos HP y resistencias. El porcentaje de HP o la penetración evitan que el daño se detenga.",
             reasonTh = "El frente enemigo ($names) acumula mucha vida y resistencias. El daño porcentual de vida o la penetración evitan que tu daño se estanque a mitad de partida.",
-            targetThreatEn = "Tank Frontline: $names",
+            targetThreatEn = "Primera línea del tanque: $names",
             targetThreatTh = "Fundir tanques: $names",
-            buyTimingEn = "2nd or 3rd Item before major Dragon/Baron fights",
+            buyTimingEn = "Segundo o tercer elemento antes de las principales peleas entre Dragón y Barón",
             buyTimingTh = "Compra como 2º o 3er objeto antes de las peleas grandes de Dragón/Barón",
-            tacticalBenefitEn = "Breaks through Heartsteel/Amaranth stacking so you win front-to-back fights.",
+            tacticalBenefitEn = "Rompe la acumulación de Heartsteel/Amaranth para que puedas ganar peleas de adelante hacia atrás.",
             tacticalBenefitTh = "Atraviesa la acumulación de Heartsteel y Amaranth para que ganes las peleas de frente a fondo.",
           )
         )
@@ -119,17 +119,17 @@ class SmartItemEngine {
         counterInjections.add(
           ItemRecommendationEntry(
             item = antiApItem,
-            priorityLabelEn = "Anti-AP Defense",
+            priorityLabelEn = "Defensa Anti-AP",
             priorityLabelTh = "Defensa anti-burst AP",
             isAdapted = antiApItem.id !in laneLoadout.coreItemIds,
             replacedStandardItemName = null,
-            reasonEn = "High enemy AP burst ($names) threatens one-shot combos without Magic Resist or spell-shield protection.",
+            reasonEn = "La alta ráfaga de AP del enemigo ($names) amenaza con combos de un solo disparo sin resistencia mágica ni protección de escudo contra hechizos.",
             reasonTh = "El burst AP enemigo ($names) amenaza combos de un solo golpe si no tienes resistencia mágica o escudo contra hechizos.",
-            targetThreatEn = "AP Burst: $names",
+            targetThreatEn = "Explosión AP: $names",
             targetThreatTh = "Anti-burst AP: $names",
-            buyTimingEn = "2nd or 3rd Item as AP carries hit 2-item spike",
+            buyTimingEn = "El segundo o tercer elemento, ya que los acarreos AP alcanzan un pico de 2 elementos",
             buyTimingTh = "Compra como 2º o 3er objeto cuando los magos enemigos alcanzan su pico de 2 objetos",
-            tacticalBenefitEn = "Absorbs magic burst and preserves uptime to counter-attack.",
+            tacticalBenefitEn = "Absorbe la ráfaga mágica y preserva el tiempo de actividad para contraatacar.",
             tacticalBenefitTh = "Absorbe el burst mágico y conserva tu presencia para contraatacar.",
           )
         )
@@ -156,17 +156,17 @@ class SmartItemEngine {
         counterInjections.add(
           ItemRecommendationEntry(
             item = antiAdItem,
-            priorityLabelEn = "Anti-AD / AS",
+            priorityLabelEn = "Anti-AD/AS",
             priorityLabelTh = "Anti-AD / Velocidad de ataque / Crítico",
             isAdapted = antiAdItem.id !in laneLoadout.coreItemIds,
             replacedStandardItemName = null,
-            reasonEn = "Enemy physical DPS/Crit/AS ($names) will shred unarmored targets in sustained fights.",
+            reasonEn = "El DPS/Crit/AS físico del enemigo ($names) destrozará objetivos desarmados en combates sostenidos.",
             reasonTh = "El DPS físico/Crítico/Velocidad de ataque enemigo ($names) destroza objetivos sin armadura en peleas prolongadas.",
-            targetThreatEn = "Physical DPS: $names",
+            targetThreatEn = "DPS físico: $names",
             targetThreatTh = "Contra físico/Crítico: $names",
-            buyTimingEn = "3rd or 4th Item before late-game teamfights",
+            buyTimingEn = "Tercer o cuarto elemento antes de las peleas en equipo al final del juego",
             buyTimingTh = "Compra como 3er o 4to objeto antes de las peleas de equipo de fin de partida",
-            tacticalBenefitEn = "Cuts enemy DPS output and prevents instant physical resets.",
+            tacticalBenefitEn = "Corta la salida de DPS del enemigo y evita reinicios físicos instantáneos.",
             tacticalBenefitTh = "Reduce el daño continuo de los carries y luchadores enemigos de forma notable.",
           )
         )
@@ -196,24 +196,24 @@ class SmartItemEngine {
     val rushEntry =
       if (rushIsAdapted && urgentFirst != null) {
         urgentFirst.copy(
-          priorityLabelEn = "Buy 1st (Adapted)",
+          priorityLabelEn = "Compra primero (adaptado)",
           priorityLabelTh = "Comprar 1º (Adaptado)",
           replacedStandardItemName = firstStandard?.nameEn,
-          buyTimingEn = "First Full Item (Minute 3–6)",
+          buyTimingEn = "Primer artículo completo (minuto 3 a 6)",
           buyTimingTh = "Primer objeto completo (Minutos 3–6)",
         )
       } else {
         ItemRecommendationEntry(
           item = rushItem,
-          priorityLabelEn = "Buy 1st (Power Spike)",
+          priorityLabelEn = "Compre primero (pico de potencia)",
           priorityLabelTh = "Comprar 1º (Pico de poder)",
           isAdapted = false,
           replacedStandardItemName = null,
-          reasonEn = "${rushItem.nameEn} unlocks ${myChampion.nameEn}'s primary laning and skirmish spike.",
+          reasonEn = "${rushItem.nameEn} desbloquea la línea principal y el pico de escaramuza de ${myChampion.nameEn}.",
           reasonTh = "${rushItem.nameTh} es el núcleo que desbloquea el pico de ${myChampion.nameTh} en la fase de línea y escaramuzas tempranas-medias.",
-          targetThreatEn = "General Lane & Mid-Game Tempo",
+          targetThreatEn = "Carril general y ritmo a mitad del juego",
           targetThreatTh = "Control de tempo de línea y fase media",
-          buyTimingEn = "First Full Item (Minute 3–6)",
+          buyTimingEn = "Primer artículo completo (minuto 3 a 6)",
           buyTimingTh = "Primer objeto completo (Minutos 3–6)",
           tacticalBenefitEn = rushItem.passiveDescEn,
           tacticalBenefitTh = rushItem.passiveDescTh,
@@ -237,15 +237,15 @@ class SmartItemEngine {
         entries.add(
           ItemRecommendationEntry(
             item = stdItem,
-            priorityLabelEn = "Core #$slotNum",
+            priorityLabelEn = "Núcleo #$slotNum",
             priorityLabelTh = "Objeto principal #$slotNum",
             isAdapted = false,
             replacedStandardItemName = null,
-            reasonEn = "Synergizes directly with ${myChampion.nameEn}'s kit and 1st item spike.",
+            reasonEn = "Hace sinergia directamente con el kit de ${myChampion.nameEn} y el primer pico de artículo.",
             reasonTh = "Potencia la sinergia del kit y el pico del 1er objeto de ${myChampion.nameTh}.",
-            targetThreatEn = "Core Kit Synergy",
+            targetThreatEn = "Sinergia del kit básico",
             targetThreatTh = "Sinergia del kit principal del campeón",
-            buyTimingEn = "2nd Full Item (Minute 7–10)",
+            buyTimingEn = "Segundo artículo completo (minuto 7 a 10)",
             buyTimingTh = "2º objeto completo (Minutos 7–10)",
             tacticalBenefitEn = stdItem.passiveDescEn,
             tacticalBenefitTh = stdItem.passiveDescTh,
@@ -265,7 +265,7 @@ class SmartItemEngine {
         adaptedCoreList.add(counterEntry.item)
         entries.add(
           counterEntry.copy(
-            priorityLabelEn = "Adapted #$slotNum",
+            priorityLabelEn = "Adaptado #$slotNum",
             priorityLabelTh = "Adaptado #$slotNum",
             replacedStandardItemName = replaced?.nameEn,
           )
@@ -281,15 +281,15 @@ class SmartItemEngine {
         entries.add(
           ItemRecommendationEntry(
             item = stdItem,
-            priorityLabelEn = "Core #$slotNum",
+            priorityLabelEn = "Núcleo #$slotNum",
             priorityLabelTh = "Objeto principal #$slotNum",
             isAdapted = false,
             replacedStandardItemName = null,
-            reasonEn = "Completes your late-game scaling profile.",
+            reasonEn = "Completa tu perfil de escalamiento tardío.",
             reasonTh = "Completa tu perfil de escalado de fase media-tardía según las fortalezas del campeón.",
-            targetThreatEn = "Late-Game Scaling",
+            targetThreatEn = "Escalado tardío del juego",
             targetThreatTh = "Potencia de fase tardía",
-            buyTimingEn = "Late-Game Slot #$slotNum",
+            buyTimingEn = "Tragamonedas de juego tardío #$slotNum",
             buyTimingTh = "Fase tardía (Objeto #$slotNum)",
             tacticalBenefitEn = stdItem.passiveDescEn,
             tacticalBenefitTh = stdItem.passiveDescTh,

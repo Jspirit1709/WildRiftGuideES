@@ -113,10 +113,10 @@ class DraftAssistantEngine {
       warnings.add(
         DraftWarning(
           severityCritical = true,
-          titleEn = "All-AD Composition Risk",
-          titleTh = "ทีมขาดดาเมจเวท (All-AD Risk)",
-          detailEn = "Enemy tanks can rush Plated Steelcaps, Thornmail, and Frozen Heart freely.",
-          detailTh = "แทงค์ศัตรูจะออกเกราะล้วน (Steelcaps/Thornmail/Frozen Heart) แก้ทางทั้งทีมได้ง่าย",
+          titleEn = "Riesgo de composición All-AD",
+          titleTh = "Riesgo de composición todo AD",
+          detailEn = "Los tanques enemigos pueden atacar libremente a los Plateados Steelcaps, Thornmail y Frozen Heart.",
+          detailTh = "Los tanques rivales pueden comprar Botas Blindadas, Cota de Espinas y Corazón Helado sin penalización.",
         )
       )
     }
@@ -124,10 +124,10 @@ class DraftAssistantEngine {
       warnings.add(
         DraftWarning(
           severityCritical = true,
-          titleEn = "Heavy AP Overload",
-          titleTh = "ทีมมีแต่ดาเมจเวท (Heavy AP)",
-          detailEn = "Force of Nature + Mercury's Treads will shut down your team's damage.",
-          detailTh = "ศัตรูออก Force of Nature + Mercury's Treads แล้วทีมจะตีไม่เข้า",
+          titleEn = "Sobrecarga pesada de AP",
+          titleTh = "Exceso de daño AP",
+          detailEn = "Force of Nature + Mercury's Treads cerrará el daño de tu equipo.",
+          detailTh = "Fuerza de la Naturaleza + Botas de Mercurio anularán el daño de tu equipo.",
         )
       )
     }
@@ -135,10 +135,10 @@ class DraftAssistantEngine {
       warnings.add(
         DraftWarning(
           severityCritical = true,
-          titleEn = "Missing Tank Frontline",
-          titleTh = "ขาดแทงค์ยืนแนวหน้า",
-          detailEn = "Your carries lack a frontline sponge for Dragon/Baron face-checks.",
-          detailTh = "ทีมตัวบางเกินไป ไม่มีคนเปิดทางและรับสกิลหน้ามังกร/บารอน",
+          titleEn = "Tanque perdido en primera línea",
+          titleTh = "Falta línea frontal tanque",
+          detailEn = "Tus carry carecen de una esponja de primera línea para los controles faciales de Dragon/Baron.",
+          detailTh = "A tus carries les falta un tanque delantero para asegurar visión en Dragón/Barón.",
         )
       )
     }
@@ -146,10 +146,10 @@ class DraftAssistantEngine {
       warnings.add(
         DraftWarning(
           severityCritical = false,
-          titleEn = "Low Hard Crowd Control",
-          titleTh = "ขาดสกิล CC หยุดศัตรู",
-          detailEn = "Mobile carries or assassins on the enemy team can freely dive.",
-          detailTh = "ขาดสกิลสตั๊น/จับขัง ทำให้ตัวคล่องและแอสซาซินศัตรูเล่นง่าย",
+          titleEn = "Control de multitudes bajo y duro",
+          titleTh = "Poco control de masas (CC)",
+          detailEn = "Los portadores móviles o asesinos del equipo enemigo pueden sumergirse libremente.",
+          detailTh = "Los carries móviles o asesinos enemigos podrán divear libremente.",
         )
       )
     }
@@ -173,25 +173,25 @@ class DraftAssistantEngine {
           if (apCount == 0 && cand.damageType == DamageType.AP) {
             score += 22
             reasonsEn.add("Balances team damage with strong AP.")
-            reasonsTh.add("ช่วยเติมดาเมจเวทให้ทีมไม่โดนแก้ทางด้วยเกราะล้วน")
+            reasonsTh.add("Equilibra el daño del equipo con fuerte AP.")
           } else if (adCount == 0 && cand.damageType == DamageType.AD) {
             score += 20
             reasonsEn.add("Adds needed physical DPS.")
-            reasonsTh.add("ช่วยเติมดาเมจกายภาพให้ทีมสมดุล")
+            reasonsTh.add("Aporta el DPS físico necesario.")
           }
 
           // Fix frontline gap
           if (frontlineScore < 50 && cand.tankinessRating >= 8) {
             score += 20
             reasonsEn.add("Supplies crucial frontline durability.")
-            reasonsTh.add("เติมแนวหน้าและตัวรับดาเมจให้ทีม")
+            reasonsTh.add("Suministra resistencia frontal clave.")
           }
 
           // Fix CC gap
           if (ccScore < 50 && cand.ccRating >= 7) {
             score += 15
             reasonsEn.add("Brings reliable engage/peel CC.")
-            reasonsTh.add("เติมสกิล CC สำหรับเปิดไฟต์และกันแครี่")
+            reasonsTh.add("Aporta CC fiable para iniciar o proteger.")
           }
 
           // Enemy counters
@@ -207,7 +207,7 @@ class DraftAssistantEngine {
             val namesEn = counteredEnemies.joinToString(", ") { it.nameEn }
             val namesTh = counteredEnemies.joinToString(", ") { it.nameTh }
             reasonsEn.add("Counters enemy $namesEn.")
-            reasonsTh.add("แก้ทางฝั่งศัตรู ($namesTh)")
+            reasonsTh.add("Contrarresta al enemigo ($namesTh).")
           }
 
           // Penalize if countered by enemies
@@ -223,7 +223,7 @@ class DraftAssistantEngine {
               },
             reasonTh =
               reasonsTh.joinToString(" ").ifBlank {
-                "ตัวเลือก Tier ${cand.tierRank.label} ที่แข็งแกร่งใน ${intendedLane.labelES}"
+                "Sólida elección Tier ${cand.tierRank.label} en ${intendedLane.labelES}."
               },
           )
         }
@@ -262,8 +262,8 @@ class DraftAssistantEngine {
                 DraftPickSuggestion(
                   champion = cand,
                   totalScore = counterScore.coerceIn(10, 99),
-                  reasonEn = "Counters ${target.nameEn} in ${lane.labelEn}",
-                  reasonTh = "แก้ทาง ${target.nameTh} ใน${lane.labelES}",
+                  reasonEn = "Contadores ${target.nameEn} en ${lane.labelEn}",
+                  reasonTh = "Counter de ${target.nameTh} en ${lane.labelES}",
                 )
               }
               .sortedByDescending { it.totalScore }
@@ -297,27 +297,27 @@ class DraftAssistantEngine {
 
           if (needsTeamfight && cand.ccRating >= 7 && (cand.midPower + cand.latePower) >= 14) {
             needScore += 22
-            tagsTh.add("ทีมไฟต์ 5v5")
+            tagsTh.add("Teamfight 5v5")
             tagsEn.add("Teamfight")
           }
           if (needsFrontline && cand.tankinessRating >= 8) {
             needScore += 22
-            tagsTh.add("แทงค์แนวหน้า")
+            tagsTh.add("Línea frontal")
             tagsEn.add("Frontline")
           }
           if (needsAp && cand.damageType == DamageType.AP) {
             needScore += 20
-            tagsTh.add("เติมดาเมจเวท (AP)")
+            tagsTh.add("Daño AP")
             tagsEn.add("AP Damage")
           }
           if (needsAd && cand.damageType == DamageType.AD) {
             needScore += 20
-            tagsTh.add("เติมดาเมจกายภาพ (AD)")
+            tagsTh.add("Daño AD")
             tagsEn.add("AD Damage")
           }
-          if (needsCc && cand.ccRating >= 7 && "ทีมไฟต์ 5v5" !in tagsTh) {
+          if (needsCc && cand.ccRating >= 7 && "Teamfight 5v5" !in tagsTh) {
             needScore += 15
-            tagsTh.add("เติม CC หยุดศัตรู")
+            tagsTh.add("CC duro")
             tagsEn.add("Hard CC")
           }
           if (
@@ -326,7 +326,7 @@ class DraftAssistantEngine {
                 cand.ccRating >= 8)
           ) {
             needScore += 14
-            tagsTh.add("กันล้วง/Peel")
+            tagsTh.add("Peel")
             tagsEn.add("Peel")
           }
 
@@ -335,8 +335,8 @@ class DraftAssistantEngine {
           DraftPickSuggestion(
             champion = cand,
             totalScore = needScore.coerceIn(10, 99),
-            reasonEn = "Fills: ${tagsEn.joinToString(" • ")}",
-            reasonTh = "เติมจุดขาด: ${tagsTh.joinToString(" • ")}",
+            reasonEn = "Rellenos: ${tagsEn.joinToString(" • ")}",
+            reasonTh = "Cubre: ${tagsTh.joinToString(" • ")}",
           )
         }
         .sortedByDescending { it.totalScore }

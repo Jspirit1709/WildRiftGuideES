@@ -31,10 +31,12 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.minimumInteractiveComponentSize
@@ -57,7 +59,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Palette
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.PhotoSizeSelectSmall
+import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.TextFields
 import androidx.compose.material3.Surface
 import androidx.compose.ui.draw.clip
@@ -131,6 +135,9 @@ fun SettingsScreen(
   onToggleOverlayZeroOcclusion: (Boolean) -> Unit = {},
   onChangeOverlayCountdown: (Int) -> Unit = {},
   onChangeAutoEndProcessMinutes: (Int) -> Unit = {},
+  onSyncAllData: () -> Unit = {},
+  isSyncing: Boolean = false,
+  onSetPlayerName: (String) -> Unit = {},
   onBack: () -> Unit,
 ) {
   BackHandler(onBack = onBack)
@@ -283,7 +290,7 @@ fun SettingsScreen(
             Text(
               text =
                 if (lang == AppLanguage.ES) "AI Coach & Visión: modelos gratis, claves extra y caché que ahorra tokens"
-                else "AI Coach & Vision: Free Models, Keys & Cache",
+                else "AI Coach & Vision: modelos, claves y caché gratuitos",
               style = MaterialTheme.typography.titleMedium,
               color = palette.secondary,
             )
@@ -327,7 +334,7 @@ fun SettingsScreen(
                   Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = palette.secondary, modifier = Modifier.size(16.dp))
                   Spacer(modifier = Modifier.width(6.dp))
                   Text(
-                    text = if (lang == AppLanguage.ES) "Modelo de análisis (${activeSpec.displayName.take(12)})" else "Text Model (${activeSpec.displayName.take(12)})",
+                    text = if (lang == AppLanguage.ES) "Modelo de análisis (${activeSpec.displayName.take(12)})" else "Modelo de texto (${activeSpec.displayName.take(12)})\nModelo de visión",
                     style = MaterialTheme.typography.labelLarge,
                     color = palette.secondary,
                   )
@@ -351,7 +358,7 @@ fun SettingsScreen(
                   Icon(Icons.Default.CameraAlt, contentDescription = null, tint = AdvantageEmerald, modifier = Modifier.size(16.dp))
                   Spacer(modifier = Modifier.width(6.dp))
                   Text(
-                    text = if (lang == AppLanguage.ES) "Modelo de visión (${activeLiveSpec.displayName.take(12)})" else "Vision Model (${activeLiveSpec.displayName.take(12)})",
+                    text = if (lang == AppLanguage.ES) "Modelo de visión (${activeLiveSpec.displayName.take(12)})" else "(${activeLiveSpec.displayName.take(12)})",
                     style = MaterialTheme.typography.labelLarge,
                     color = AdvantageEmerald,
                   )
@@ -372,7 +379,7 @@ fun SettingsScreen(
                   Icon(Icons.Default.Key, contentDescription = null, tint = palette.primaryBright, modifier = Modifier.size(16.dp))
                   Spacer(modifier = Modifier.width(6.dp))
                   Text(
-                    text = if (lang == AppLanguage.ES) "Gestionar claves gratuitas" else "Manage Free Keys",
+                    text = if (lang == AppLanguage.ES) "Gestionar claves gratuitas" else "Administrar claves gratuitas",
                     style = MaterialTheme.typography.labelLarge,
                     color = palette.primaryBright,
                     fontWeight = FontWeight.SemiBold,
@@ -402,13 +409,155 @@ fun SettingsScreen(
                   )
                   Spacer(modifier = Modifier.width(6.dp))
                   Text(
-                    text = if (lang == AppLanguage.ES) "Borrar caché de IA" else "Clear AI Cache",
+                    text = if (lang == AppLanguage.ES) "Borrar caché de IA" else "Borrar caché de IA",
                     style = MaterialTheme.typography.labelLarge,
                     color = if (cacheStats.entryCount > 0) ThreatCrimson else MaterialTheme.colorScheme.onSurfaceVariant,
                   )
                 }
               }
             }
+          }
+        }
+
+        // Data Sync (OTA + Meta Stats)
+        item(key = "settings_data_sync_section") {
+          HextechCard(
+            accentColor = AdvantageEmerald,
+            modifier = Modifier.testTag("settings_data_sync_card"),
+          ) {
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              horizontalArrangement = Arrangement.SpaceBetween,
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              Column(modifier = Modifier.weight(1f).padding(end = 12.dp)) {
+                Text(
+                  text =
+                    if (lang == AppLanguage.ES) "Sincronizar datos del juego"
+                    else "Sync Game Data",
+                  style = MaterialTheme.typography.titleMedium,
+                  color = AdvantageEmerald,
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                  text =
+                    if (lang == AppLanguage.ES) {
+                      "Actualiza parche OTA, estadísticas (winrate, tier, daño, vida), builds completas de 6 objetos y botas"
+                    } else {
+                      "Update OTA patch, stats (winrate, tier, damage, HP), full 6-item builds with boots"
+                    },
+                  style = MaterialTheme.typography.bodySmall,
+                  color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+              }
+            }
+            Spacer(modifier = Modifier.height(10.dp))
+            Surface(
+              onClick = onSyncAllData,
+              enabled = !isSyncing,
+              shape = RoundedCornerShape(10.dp),
+              color = if (isSyncing) palette.surfaceNavy else AdvantageEmerald.copy(alpha = 0.15f),
+              border = minimalSurfaceBorder(AdvantageEmerald),
+              modifier =
+                Modifier.fillMaxWidth()
+                  .minimumInteractiveComponentSize()
+                  .testTag("settings_sync_data_button"),
+            ) {
+              Row(
+                modifier = Modifier.padding(horizontal = 12.dp, vertical = 11.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.Center,
+              ) {
+                if (isSyncing) {
+                  androidx.compose.material3.CircularProgressIndicator(
+                    modifier = Modifier.size(18.dp),
+                    strokeWidth = 2.dp,
+                    color = AdvantageEmerald,
+                  )
+                  Spacer(modifier = Modifier.width(10.dp))
+                  Text(
+                    text = if (lang == AppLanguage.ES) "Sincronizando..." else "Syncing...",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = AdvantageEmerald,
+                  )
+                } else {
+                  Icon(
+                    imageVector = Icons.Default.Refresh,
+                    contentDescription = null,
+                    tint = AdvantageEmerald,
+                    modifier = Modifier.size(17.dp),
+                  )
+                  Spacer(modifier = Modifier.width(8.dp))
+                  Text(
+                    text =
+                      if (lang == AppLanguage.ES) "Actualizar datos ahora"
+                      else "Update Data Now",
+                    style = MaterialTheme.typography.labelLarge,
+                    color = AdvantageEmerald,
+                    fontWeight = FontWeight.SemiBold,
+                  )
+                }
+              }
+            }
+          }
+        }
+
+        // Player Name
+        item(key = "settings_player_name_section") {
+          HextechCard(
+            accentColor = palette.primary,
+            modifier = Modifier.testTag("settings_player_name_card"),
+          ) {
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              verticalAlignment = Alignment.CenterVertically,
+              horizontalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
+              Icon(
+                imageVector = Icons.Default.Person,
+                contentDescription = null,
+                tint = palette.primaryBright,
+                modifier = Modifier.size(18.dp),
+              )
+              Text(
+                text =
+                  if (lang == AppLanguage.ES) "Tu nombre de invocador"
+                  else "Your Summoner Name",
+                style = MaterialTheme.typography.titleMedium,
+              )
+            }
+            Spacer(modifier = Modifier.height(4.dp))
+            Text(
+              text =
+                if (lang == AppLanguage.ES) {
+                  "La IA usará tu nombre cuando analice capturas para personalizar el análisis"
+                } else {
+                  "AI will use your name when analyzing screenshots for personalized coaching"
+                },
+              style = MaterialTheme.typography.bodySmall,
+              color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.height(10.dp))
+            OutlinedTextField(
+              value = preferences.playerName,
+              onValueChange = onSetPlayerName,
+              modifier = Modifier.fillMaxWidth().testTag("settings_player_name_input"),
+              placeholder = {
+                Text(
+                  text =
+                    if (lang == AppLanguage.ES) "Escribe tu nombre aquí..."
+                    else "Enter your name here...",
+                )
+              },
+              singleLine = true,
+              colors =
+                TextFieldDefaults.colors(
+                  focusedContainerColor = palette.surfaceHigh,
+                  unfocusedContainerColor = palette.surfaceHigh,
+                  focusedIndicatorColor = palette.primary,
+                  unfocusedIndicatorColor = palette.primary.copy(alpha = 0.5f),
+                ),
+            )
           }
         }
 
@@ -595,14 +744,14 @@ fun SettingsScreen(
                 Text(
                   text =
                     if (lang == AppLanguage.ES) "Proporción de iconos actual (${preferences.iconSizePreset.displayLabel()})"
-                    else "Live icon preview (${preferences.iconSizePreset.displayLabel()})",
+                    else "Vista previa del icono en vivo (${preferences.iconSizePreset.displayLabel()})",
                   style = MaterialTheme.typography.labelMedium,
                   color = palette.primaryBright,
                 )
                 Text(
                   text =
                     if (lang == AppLanguage.ES) "Se aplica al instante en Analizador 1v5, Habilidades de campeón, Objetos, Hechizos y Runas"
-                    else "Applies across 1v5 Analyzer, Champion Skills, Items, Spells, and Runes.",
+                    else "Se aplica al analizador 1v5, habilidades de campeón, elementos, hechizos y runas.",
                   style = MaterialTheme.typography.bodySmall,
                   color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
@@ -626,7 +775,7 @@ fun SettingsScreen(
                 Text(
                   text =
                     if (lang == AppLanguage.ES) "Modo Bubble Card (tarjeta de 3 pestañas en la esquina)"
-                    else "Corner Bubble Card (Curated 3 Tabs)",
+                    else "Tarjeta de burbujas de esquina (3 pestañas seleccionadas)",
                   style = MaterialTheme.typography.titleMedium,
                   color = palette.primaryBright,
                 )
@@ -653,7 +802,7 @@ fun SettingsScreen(
             Text(
               text =
                 if (lang == AppLanguage.ES) "Proporción de la ventana Bubble Card (Window Ratio)"
-                else "Overlay Window Ratio Preset",
+                else "Preestablecido de relación de ventana de superposición",
               style = MaterialTheme.typography.labelLarge,
               color = palette.secondary,
             )
@@ -676,7 +825,7 @@ fun SettingsScreen(
             Text(
               text =
                 if (lang == AppLanguage.ES) "Tamaño compacto de la ventana"
-                else "Overlay Compact Size",
+                else "Superposición Tamaño compacto",
               style = MaterialTheme.typography.labelLarge,
               color = palette.secondary,
             )
@@ -702,7 +851,7 @@ fun SettingsScreen(
                 Text(
                   text =
                     if (lang == AppLanguage.ES) "Escaneo sin oclusión (oculta Bubble y tarjeta)"
-                    else "Zero-Occlusion Scan (Hide Bubble & Card)",
+                    else "Escaneo de oclusión cero (ocultar burbuja y tarjeta)",
                   style = MaterialTheme.typography.labelLarge,
                 )
                 Text(
@@ -727,7 +876,7 @@ fun SettingsScreen(
             Text(
               text =
                 if (lang == AppLanguage.ES) "Esquina donde se ancla la tarjeta flotante (Corner Anchor)"
-                else "Corner Dock Anchor",
+                else "Ancla de muelle de esquina",
               style = MaterialTheme.typography.labelLarge,
               color = palette.secondary,
             )
@@ -750,7 +899,7 @@ fun SettingsScreen(
             Text(
               text =
                 if (lang == AppLanguage.ES) "Cuenta atrás para ocultar la app antes de escanear (Countdown)"
-                else "Pre-Scan Countdown Hide",
+                else "Ocultar cuenta regresiva previa al escaneo",
               style = MaterialTheme.typography.labelLarge,
               color = palette.secondary,
             )
@@ -767,7 +916,7 @@ fun SettingsScreen(
                         sec == 0 && lang == AppLanguage.ES -> "Ocultar al instante (0 s)"
                         sec == 0 -> "Instant (0s)"
                         lang == AppLanguage.ES -> "Cuenta atrás de $sec s (recomendado)"
-                        else -> "${sec}s Countdown"
+                        else -> "${sec}s Cuenta regresiva"
                       }
                     )
                   },
@@ -784,7 +933,7 @@ fun SettingsScreen(
               Text(
                 text =
                   if (lang == AppLanguage.ES) "Opacidad de la ventana Bubble Card"
-                  else "Overlay Window Opacity",
+                  else "Opacidad de ventana de superposición",
                 style = MaterialTheme.typography.labelLarge,
               )
               Text(
@@ -804,7 +953,7 @@ fun SettingsScreen(
             Text(
               text =
                 if (lang == AppLanguage.ES) "Auto End Process (ahorra batería + guarda la sesión)"
-                else "Auto End Process (Battery Saver + Save Session)",
+                else "Proceso de finalización automática (ahorro de batería + guardar sesión)",
               style = MaterialTheme.typography.labelLarge,
               color = palette.secondary,
             )
@@ -832,9 +981,9 @@ fun SettingsScreen(
                   label = {
                     Text(
                       when {
-                        mins == 0 && lang == AppLanguage.ES -> "ปิด"
+                        mins == 0 && lang == AppLanguage.ES -> "Desactivado"
                         mins == 0 -> "Off"
-                        lang == AppLanguage.ES -> "$mins นาที"
+                        lang == AppLanguage.ES -> "$mins min"
                         else -> "${mins}m"
                       }
                     )
@@ -896,8 +1045,8 @@ fun SettingsScreen(
                 Spacer(modifier = Modifier.width(8.dp))
                 Text(
                   text =
-                    if (lang == AppLanguage.ES) "ดูคู่มือวิธีใช้ Mini-Window & Bubble Mode"
-                    else "View Mini-Window & Bubble Mode Guide",
+                    if (lang == AppLanguage.ES) "Ver la guía de la ventana pequeña y el modo burbuja"
+                    else "Ver guía del modo de miniventana y burbuja",
                   style = MaterialTheme.typography.labelLarge,
                   color = palette.secondary,
                   fontWeight = FontWeight.SemiBold,
@@ -924,7 +1073,7 @@ fun SettingsScreen(
                 Text(
                   text =
                     if (lang == AppLanguage.ES) {
-                      "เพิ่มความชัดของเส้นขอบการ์ดและคอนทราสต์ตัวอักษรเพื่อให้อ่านไวขณะเลือกตัวละคร"
+                      "Aumenta la definición de los bordes de las tarjetas y el contraste del texto para leerlo mejor al elegir campeón"
                     } else {
                       "Boosts card rim borders and separation for fast scanning under draft timers."
                     },

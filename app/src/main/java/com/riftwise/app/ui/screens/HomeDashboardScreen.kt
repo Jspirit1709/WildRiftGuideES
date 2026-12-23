@@ -155,7 +155,7 @@ fun HomeDashboardScreen(
                       hasOtaUpdate ->
                         "OTA ${(otaStatus as OtaCheckStatus.UpdateReady).download.diff.incomingPatchVersion}"
                       lang == AppLanguage.ES -> "Último parche"
-                      else -> "Latest Patch"
+                      else -> "Último parche"
                     },
                   style = MaterialTheme.typography.labelSmall,
                   color = if (hasOtaUpdate) AdvantageEmerald else palette.textMuted,
@@ -184,14 +184,14 @@ fun HomeDashboardScreen(
       // 2. Drakewise-style Clean Quick Actions Grid (1v5 + Bubble + Draft + Coach)
       item(key = "home_quick_actions") {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
-          SectionTitle(if (lang == AppLanguage.ES) "ทางลัดด่วน" else "Quick Actions")
+          SectionTitle(if (lang == AppLanguage.ES) "Accesos rápidos" else "Acciones rápidas")
           Row(
             modifier = Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(8.dp),
             verticalAlignment = Alignment.CenterVertically,
           ) {
             DwQuickTile(
-              label = if (lang == AppLanguage.ES) "วิเคราะห์ 1v5" else "1v5",
+              label = if (lang == AppLanguage.ES) "Analizador 1v5" else "1v5",
               icon = Icons.Default.Security,
               accent = palette.primary,
               onClick = { onOpenAnalyzer(null) },
@@ -201,14 +201,14 @@ fun HomeDashboardScreen(
                   .testTag("home_launch_analyzer_button"),
             )
             DwQuickTile(
-              label = if (lang == AppLanguage.ES) "ดราฟต์" else "Draft",
+              label = if (lang == AppLanguage.ES) "Selección" else "Borrador",
               icon = Icons.Default.Groups,
               accent = palette.secondary,
               onClick = onOpenDraft,
               modifier = Modifier.weight(1f).minimumInteractiveComponentSize(),
             )
             DwQuickTile(
-              label = if (lang == AppLanguage.ES) "โค้ช AI" else "Coach",
+              label = if (lang == AppLanguage.ES) "Entrenador de IA" else "Entrenador",
               icon = Icons.Default.Psychology,
               accent = palette.tertiary,
               onClick = onOpenCoach,
@@ -217,9 +217,9 @@ fun HomeDashboardScreen(
             DwQuickTile(
               label =
                 if (isOverlayHubRunning) {
-                  if (lang == AppLanguage.ES) "ปิดลอย" else "Stop"
+                  if (lang == AppLanguage.ES) "Cerrar ventana flotante" else "Detener"
                 } else {
-                  if (lang == AppLanguage.ES) "หน้าต่างลอย" else "Bubble"
+                  if (lang == AppLanguage.ES) "Ventana flotante" else "Burbuja"
                 },
               icon = Icons.Default.Layers,
               accent = if (isOverlayHubRunning) palette.win else palette.primaryBright,
@@ -337,7 +337,7 @@ fun HomeDashboardScreen(
               Icon(
                 imageVector = Icons.Default.Refresh,
                 contentDescription =
-                  if (lang == AppLanguage.ES) "รีเฟรช Tier List" else "Refresh Tier List",
+                  if (lang == AppLanguage.ES) "Actualizar clasificación" else "Actualizar lista de niveles",
                 tint = palette.primary,
                 modifier = Modifier.size(18.dp),
               )
@@ -354,7 +354,7 @@ fun HomeDashboardScreen(
                     selectedContainerColor = palette.primaryContainer,
                     selectedLabelColor = palette.onPrimaryContainer,
                   ),
-                label = { Text(if (lang == AppLanguage.ES) "ทุกเลน" else "All") },
+                label = { Text(if (lang == AppLanguage.ES) "Todos los carriles" else "Todos") },
               )
             }
             items(Lane.entries, key = { it.name }) { lane ->
@@ -410,7 +410,7 @@ private fun QuickThemeCycleShortcutTile(
     ) {
       Icon(
         imageVector = Icons.Default.Palette,
-        contentDescription = if (language == AppLanguage.ES) "สลับธีมมืด" else "Switch dark theme",
+        contentDescription = if (language == AppLanguage.ES) "Cambiar tema oscuro" else "Cambiar tema oscuro",
         tint = palette.primaryBright,
         modifier = Modifier.size(16.dp),
       )

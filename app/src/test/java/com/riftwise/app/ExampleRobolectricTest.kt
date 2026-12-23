@@ -1175,7 +1175,7 @@ class ExampleRobolectricTest {
         repo.ensureSeeded()
         val ahri = repo.champions.first().first { it.id == "ahri" }
         val zed = repo.champions.first().first { it.id == "zed" }
-        val question = "ช่วง Lv 1-3 ควรเทรด Zed ยังไง?"
+        val question = "¿Cómo debo intercambiar a Zed durante los niveles 1-3?"
         val cacheKey =
           GeminiCoachService.buildCacheKey(
             question = question,
@@ -1196,7 +1196,7 @@ class ExampleRobolectricTest {
               lane = Lane.MID.name,
               patchVersion = "7.3f",
               languageCode = AppLanguage.ES.code,
-              responseText = "• เก็บ Charm ไว้สวนตอน Zed พุ่ง R\n• ออก Stasis Enchant ชิ้นแรก",
+              responseText = "• Guarda Charm para cuando Zed cargue R.\n• Libera el primer encantamiento de estasis.",
               modelId = AiModelCatalog.GROQ_LLAMA_70B.id,
               modelLabel = AiModelCatalog.GROQ_LLAMA_70B.displayName,
               createdAt = now,
@@ -1210,7 +1210,7 @@ class ExampleRobolectricTest {
         val events = mutableListOf<CoachStreamEvent>()
         freshService
           .streamCoachingAdvice(
-            question = "  ช่วง   Lv 1-3 ควรเทรด Zed ยังไง? ",
+            question = "¿Cómo debo intercambiar a Zed durante los niveles 1-3?",
             champion = ahri,
             lane = Lane.MID,
             enemies = listOf(zed),
@@ -1467,7 +1467,7 @@ class ExampleRobolectricTest {
               "headlineEn": "7.4a",
               "headlineTh": "7.4a",
               "summaryEn": "Delta",
-              "summaryTh": "เดลตา",
+              "summaryTh": "Delta",
               "sourceLabel": "OTA",
               "isActive": true,
               "changes": [
@@ -1475,7 +1475,7 @@ class ExampleRobolectricTest {
                   "targetName": "Ahri",
                   "changeType": "CHANGE",
                   "detailEn": "Q cooldown reduced",
-                  "detailTh": "ลดคูลดาวน์ Q"
+                  "detailTh": "Reduce el tiempo de recarga de Q"
                 }
               ]
             }

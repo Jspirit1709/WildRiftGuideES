@@ -511,6 +511,7 @@ class CoachViewModel(
         repository.ensureSeeded()
         val current = uiState.value
         val catalog = current.allChampions.ifEmpty { repository.champions.first() }
+        val prefs = preferencesRepository.preferencesFlow.first()
         val outcome =
           liveCoachVisionService.analyzeUri(
             uri = uri,
@@ -520,6 +521,7 @@ class CoachViewModel(
             patchVersion = current.activePatchVersion,
             language = current.language,
             preferredModelId = current.selectedLiveModelId,
+            playerName = prefs.playerName,
           )
         handleLiveOutcome(outcome, current.language)
       }
@@ -541,6 +543,7 @@ class CoachViewModel(
         repository.ensureSeeded()
         val current = uiState.value
         val catalog = current.allChampions.ifEmpty { repository.champions.first() }
+        val prefs = preferencesRepository.preferencesFlow.first()
         val outcome =
           liveCoachVisionService.analyzeBitmap(
             sourceBitmap = bitmap,
@@ -550,6 +553,7 @@ class CoachViewModel(
             patchVersion = current.activePatchVersion,
             language = current.language,
             preferredModelId = current.selectedLiveModelId,
+            playerName = prefs.playerName,
           )
         handleLiveOutcome(outcome, current.language)
       }
@@ -671,7 +675,7 @@ class CoachViewModel(
         "Acabo de terminar una partida de $champName ($resTag ${entry.kills}/${entry.deaths}/${entry.assists}, Precisión de build ${entry.buildAccuracyPct}%). " +
           "Quiero que me ayudes a planificar las correcciones para la próxima partida, especialmente en la fase de carril y el orden de los objetos."
       } else {
-        val resTag = if (entry.isWin) "WIN" else "LOSS"
+        val resTag = if (entry.isWin) "WIN" else "PÉRDIDA"
         "Review my recent $champName match ($resTag ${entry.kills}/${entry.deaths}/${entry.assists}, Build Accuracy ${entry.buildAccuracyPct}%). " +
           "Give me concrete fixes for laning and itemization next game."
       }
@@ -711,6 +715,7 @@ class CoachViewModel(
 
     streamJob =
       viewModelScope.launch {
+        val prefs = preferencesRepository.preferencesFlow.first()
         geminiCoachService
           .streamCoachingAdvice(
             question = question,
@@ -722,6 +727,7 @@ class CoachViewModel(
             preferredModelId = targetModelId,
             bypassCache = bypassCache,
             playerMemorySummary = current.playerMemorySummary,
+            playerName = prefs.playerName,
           )
           .collect { event ->
             when (event) {
@@ -921,7 +927,7 @@ class CoachViewModel(
           ),
           CoachQuickPrompt(
             id = "counter_threat",
-            shortLabel = if (topEnemy != null) "Counter $topEnemy" else "Counter Top Threat",
+            shortLabel = if (topEnemy != null) "Counter $topEnemy" else "Amenaza de encimera",
             fullQuestion =
               if (topEnemy != null) {
                 "How do I counter $topEnemy and the enemy comp with $champTag, including key cooldowns and counter items?"

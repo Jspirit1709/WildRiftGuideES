@@ -67,7 +67,7 @@ fun ChampionsItemsCatalogTab(
         onValueChange = onSearchChange,
         modifier = Modifier.fillMaxWidth().testTag("items_search_input"),
         placeholder = {
-          Text(if (language == AppLanguage.ES) "Buscar objetos de Wild Rift..." else "Search Wild Rift items...")
+          Text(if (language == AppLanguage.ES) "Buscar objetos de Wild Rift..." else "Buscar elementos de Wild Rift...")
         },
         leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
         singleLine = true,
@@ -79,7 +79,7 @@ fun ChampionsItemsCatalogTab(
           FilterChip(
             selected = selectedCategory == null,
             onClick = { onSelectCategory(null) },
-            label = { Text(if (language == AppLanguage.ES) "ทั้งหมด" else "All") },
+            label = { Text(if (language == AppLanguage.ES) "Todos" else "Todos") },
           )
         }
         items(ItemCategory.entries, key = { it.name }) { cat ->
@@ -188,7 +188,7 @@ fun ChampionsRunesCatalogTab(
         onValueChange = onSearchChange,
         modifier = Modifier.fillMaxWidth().testTag("runes_search_input"),
         placeholder = {
-          Text(if (language == AppLanguage.ES) "ค้นหารูน Wild Rift..." else "Search Wild Rift runes...")
+          Text(if (language == AppLanguage.ES) "Buscar runas de Wild Rift..." else "Buscar runas de Wild Rift...")
         },
         leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
         singleLine = true,
@@ -201,7 +201,7 @@ fun ChampionsRunesCatalogTab(
           FilterChip(
             selected = selectedTree == null,
             onClick = { onSelectTree(null) },
-            label = { Text(if (language == AppLanguage.ES) "ทุกสาย" else "All Trees") },
+            label = { Text(if (language == AppLanguage.ES) "Todas las ramas" else "Todos los árboles") },
           )
         }
         items(trees, key = { it }) { tree ->

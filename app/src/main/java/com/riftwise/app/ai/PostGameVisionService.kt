@@ -56,11 +56,12 @@ class PostGameVisionService(
     patchVersion: String,
     language: AppLanguage,
     preferredModelId: String = AiModelCatalog.AUTO_MODEL_ID,
+    playerName: String = "",
   ): PostGameScanOutcome {
     val bitmap =
       withContext(Dispatchers.IO) { decodeScaledBitmapFromUri(uri) }
         ?: return PostGameScanOutcome.Failure(
-          if (language == AppLanguage.ES) "ไม่สามารถเปิดไฟล์ภาพสกอร์บอร์ดได้" else "Unable to decode scoreboard screenshot."
+          if (language == AppLanguage.ES) "No se pudo decodificar la captura del marcador." else "No se puede decodificar la captura de pantalla del marcador."
         )
     return scanScoreboardBitmap(
       sourceBitmap = bitmap,
@@ -74,6 +75,7 @@ class PostGameVisionService(
       patchVersion = patchVersion,
       language = language,
       preferredModelId = preferredModelId,
+      playerName = playerName,
     )
   }
 
@@ -89,13 +91,14 @@ class PostGameVisionService(
     patchVersion: String,
     language: AppLanguage,
     preferredModelId: String = AiModelCatalog.AUTO_MODEL_ID,
+    playerName: String = "",
   ): PostGameScanOutcome {
     val keyStatus = secureKeyStore?.keyStatusFlow?.value ?: ExternalApiKeyStatus()
     val candidates = buildVisionCandidates(preferredModelId, keyStatus)
     if (candidates.isEmpty()) {
       return PostGameScanOutcome.Failure(
         if (language == AppLanguage.ES) {
-          "ไม่พบโมเดล Vision ที่พร้อมใช้งาน กรุณาใส่ Key (AI Studio / Groq) หรือสลับกลับ Auto"
+          "No hay modelo de visión disponible. Añade una clave de AI Studio / Groq o vuelve a Auto."
         } else {
           "No vision-capable model available. Add an AI Studio / Groq key or switch to Auto."
         }
@@ -103,7 +106,7 @@ class PostGameVisionService(
     }
 
     val scaledBitmap = withContext(Dispatchers.Default) { prepareScaledBitmap(sourceBitmap) }
-    val prompt = buildScoreboardPrompt(fallbackChampion, fallbackLane, patchVersion, language)
+    val prompt = buildScoreboardPrompt(fallbackChampion, fallbackLane, patchVersion, language, playerName)
     val isManualLock = preferredModelId != AiModelCatalog.AUTO_MODEL_ID
     var lastError: Exception? = null
 
@@ -176,7 +179,7 @@ class PostGameVisionService(
     val msg =
       lastError?.let { GeminiCoachService.buildDetailedErrorMessage(it, language) }
         ?: if (language == AppLanguage.ES) {
-          "ไม่สามารถอ่านผลสกอร์บอร์ดได้ ลองเลือกภาพที่เห็นไอเทมและ KDA ชัดเจน"
+          "No se pudieron extraer los datos del marcador. Prueba una captura más clara."
         } else {
           "Could not extract scoreboard details. Try a clearer post-game screenshot."
         }
@@ -270,11 +273,13 @@ class PostGameVisionService(
     fallbackLane: Lane,
     patchVersion: String,
     language: AppLanguage,
+    playerName: String = "",
   ): String =
     PostGameVisionHelpers.buildScoreboardPrompt(
       fallbackChampion = fallbackChampion,
       fallbackLane = fallbackLane,
       patchVersion = patchVersion,
       language = language,
+      playerName = playerName,
     )
 }

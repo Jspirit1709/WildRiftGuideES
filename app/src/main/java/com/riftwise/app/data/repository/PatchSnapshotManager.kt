@@ -94,8 +94,8 @@ internal class PatchSnapshotManager(
                   AbilityPatchDelta(
                     slot = "Q",
                     cooldownNote = "6s",
-                    summaryEn = "Orb of Deception base damage +10 at all ranks.",
-                    summaryTh = "เพิ่มความเสียหายพื้นฐานสกิล Q +10 ทุกระดับ",
+                    summaryEn = "Daño base del Orbe de Engaño +10 en todos los rangos.",
+                    summaryTh = "Daño base de Orbe de Engaño (Q) +10 en todos los niveles.",
                   )
                 ),
             )
@@ -105,8 +105,8 @@ internal class PatchSnapshotManager(
             ItemPatchDelta(
               id = "statikk_shiv",
               cost = 2900,
-              statsSummaryEn = "+35 AD • +30 AP • +25% Attack Speed",
-              statsSummaryTh = "+35 AD • +30 AP • +25% ความเร็วโจมตี",
+              statsSummaryEn = "+35 DA • +30 AP • +25% Velocidad de ataque",
+              statsSummaryTh = "+35 AD • +30 AP • +25% Vel. de ataque",
             )
           ),
         patchNotes =
@@ -114,10 +114,10 @@ internal class PatchSnapshotManager(
             PatchNoteData(
               version = "7.3h",
               releaseDate = "2026-12-14",
-              headlineEn = "Patch 7.3h Balance Update",
-              headlineTh = "แพทช์ 7.3h ปรับสมดุล",
-              summaryEn = "Compact delta update for champions and items.",
-              summaryTh = "อัปเดตค่าสถานะ สกิล และไอเทมเฉพาะจุดที่ปรับสมดุล",
+              headlineEn = "Parche 7.3h Actualización de equilibrio",
+              headlineTh = "Actualización de balance del parche 7.3h",
+              summaryEn = "Actualización delta compacta para campeones y artículos.",
+              summaryTh = "Actualización compacta de campeones y objetos.",
               sourceLabel = "OTA",
               isActive = true,
               changes =
@@ -125,8 +125,8 @@ internal class PatchSnapshotManager(
                   PatchChangeEntry(
                     targetName = "Ahri",
                     changeType = PatchChangeType.BUFF,
-                    detailEn = "Q cooldown reduced and base damage increased.",
-                    detailTh = "ลดคูลดาวน์และเพิ่มดาเมจสกิล Q",
+                    detailEn = "Se redujo el tiempo de reutilización de Q y se aumentó el daño base.",
+                    detailTh = "Enfriamiento de la Q reducido y daño base aumentado.",
                   )
                 ),
             )

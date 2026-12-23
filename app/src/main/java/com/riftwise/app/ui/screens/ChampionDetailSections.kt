@@ -68,7 +68,7 @@ fun ChampionGamePlanCard(champion: ChampionData, lang: AppLanguage) {
       verticalAlignment = Alignment.CenterVertically,
     ) {
       Text(
-        text = if (lang == AppLanguage.ES) "Game Plan • แผนการเดินเกม" else "Game Plan & Strategy",
+        text = if (lang == AppLanguage.ES) "Plan de juego y estrategia" else "Plan de juego y estrategia",
         style = MaterialTheme.typography.titleMedium,
         modifier = Modifier.testTag("detail_game_plan_title"),
       )
@@ -78,7 +78,7 @@ fun ChampionGamePlanCard(champion: ChampionData, lang: AppLanguage) {
         border = minimalSurfaceBorder(palette.secondary.copy(alpha = 0.55f)),
       ) {
         Text(
-          text = if (lang == AppLanguage.ES) "3 ช่วงเกม" else "3 Phases",
+          text = if (lang == AppLanguage.ES) "3 fases" else "3 Fases",
           style = MaterialTheme.typography.labelSmall,
           fontWeight = FontWeight.Bold,
           color = palette.secondary,
@@ -101,7 +101,7 @@ fun ChampionGamePlanCard(champion: ChampionData, lang: AppLanguage) {
         modifier = Modifier.testTag("game_plan_tab_0"),
         text = {
           Text(
-            text = if (lang == AppLanguage.ES) "ต้นเกม (Early)" else "Early Game",
+            text = if (lang == AppLanguage.ES) "Juego temprano" else "Juego temprano",
             style = MaterialTheme.typography.labelMedium,
             fontWeight = if (selectedGamePlanTab == 0) FontWeight.Bold else FontWeight.Normal,
           )
@@ -113,7 +113,7 @@ fun ChampionGamePlanCard(champion: ChampionData, lang: AppLanguage) {
         modifier = Modifier.testTag("game_plan_tab_1"),
         text = {
           Text(
-            text = if (lang == AppLanguage.ES) "กลางเกม (Mid)" else "Mid Game",
+            text = if (lang == AppLanguage.ES) "Juego medio" else "Mitad del juego",
             style = MaterialTheme.typography.labelMedium,
             fontWeight = if (selectedGamePlanTab == 1) FontWeight.Bold else FontWeight.Normal,
           )
@@ -125,7 +125,7 @@ fun ChampionGamePlanCard(champion: ChampionData, lang: AppLanguage) {
         modifier = Modifier.testTag("game_plan_tab_2"),
         text = {
           Text(
-            text = if (lang == AppLanguage.ES) "ท้ายเกม (Late)" else "Late Game",
+            text = if (lang == AppLanguage.ES) "Juego tardío" else "Juego tardío",
             style = MaterialTheme.typography.labelMedium,
             fontWeight = if (selectedGamePlanTab == 2) FontWeight.Bold else FontWeight.Normal,
           )
@@ -138,7 +138,7 @@ fun ChampionGamePlanCard(champion: ChampionData, lang: AppLanguage) {
     when (selectedGamePlanTab) {
       0 -> {
         TacticalMeterBar(
-          label = if (lang == AppLanguage.ES) "ระดับพลังต้นเกม (Early Power)" else "Early Game Power",
+          label = if (lang == AppLanguage.ES) "Poder temprano" else "Poder del juego temprano",
           valuePercent = champion.earlyPower * 10,
           barColor = palette.secondary,
           trailingLabel = "${champion.earlyPower}/10",
@@ -153,7 +153,7 @@ fun ChampionGamePlanCard(champion: ChampionData, lang: AppLanguage) {
       }
       1 -> {
         TacticalMeterBar(
-          label = if (lang == AppLanguage.ES) "ระดับพลังกลางเกม (Mid Power)" else "Mid Game Power",
+          label = if (lang == AppLanguage.ES) "Poder medio" else "Poder a mitad del juego",
           valuePercent = champion.midPower * 10,
           barColor = palette.primary,
           trailingLabel = "${champion.midPower}/10",
@@ -168,7 +168,7 @@ fun ChampionGamePlanCard(champion: ChampionData, lang: AppLanguage) {
       }
       else -> {
         TacticalMeterBar(
-          label = if (lang == AppLanguage.ES) "ระดับพลังท้ายเกม (Late Power)" else "Late Game Power",
+          label = if (lang == AppLanguage.ES) "Poder tardío" else "Poder tardío en el juego",
           valuePercent = champion.latePower * 10,
           barColor = AdvantageEmerald,
           trailingLabel = "${champion.latePower}/10",
@@ -240,8 +240,8 @@ fun ChampionCombosCard(champion: ChampionData, lang: AppLanguage) {
         )
         Text(
           text =
-            if (lang == AppLanguage.ES) "คอมโบใช้งานจริง (Basic – Hard)"
-            else "Combo Playbook (Basic – Hard)",
+            if (lang == AppLanguage.ES) "Guía de combos (Básico – Difícil)"
+            else "Combo Playbook (Básico – Difícil)",
           style = MaterialTheme.typography.titleMedium,
           color = palette.textPrimary,
         )
@@ -252,7 +252,7 @@ fun ChampionCombosCard(champion: ChampionData, lang: AppLanguage) {
         border = minimalSurfaceBorder(palette.primary.copy(alpha = 0.55f)),
       ) {
         Text(
-          text = if (lang == AppLanguage.ES) "5 สถานการณ์" else "5 Situations",
+          text = if (lang == AppLanguage.ES) "5 situaciones" else "5 Situaciones",
           style = MaterialTheme.typography.labelSmall,
           fontWeight = FontWeight.Bold,
           color = palette.primaryBright,
@@ -393,8 +393,8 @@ fun ChampionCombosCard(champion: ChampionData, lang: AppLanguage) {
                 )
                 Text(
                   text =
-                    if (lang == AppLanguage.ES) "ทริคจังหวะกด: ${entry.timingTipTh}"
-                    else "Timing & Practice Tip: ${entry.timingTipEn}",
+                    if (lang == AppLanguage.ES) "Consejo de tiempo y práctica: ${entry.timingTipTh}"
+                    else "Consejos de práctica y sincronización: ${entry.timingTipEn}",
                   style = MaterialTheme.typography.labelSmall,
                   color = palette.onSecondaryContainer,
                   modifier = Modifier.weight(1f),
@@ -445,8 +445,8 @@ fun ChampionTeamSynergyCard(
         )
         Text(
           text =
-            if (lang == AppLanguage.ES) "คู่แชมเปี้ยนเข้าขา & คอมโบร่วมทีม"
-            else "Best Teammates & Team Combos",
+            if (lang == AppLanguage.ES) "Mejores compañeros y combos"
+            else "Mejores compañeros de equipo y combinaciones de equipos",
           style = MaterialTheme.typography.titleMedium,
           color = palette.textPrimary,
         )
@@ -469,8 +469,8 @@ fun ChampionTeamSynergyCard(
     Spacer(modifier = Modifier.height(4.dp))
     Text(
       text =
-        if (lang == AppLanguage.ES) "แตะที่ตัวละครเพื่อเปิดหน้าโปรไฟล์และดูคอมโบคู่กัน"
-        else "Tap any partner to inspect their full profile & combos.",
+        if (lang == AppLanguage.ES) "Toca un compañero para ver su perfil completo y combos."
+        else "Toque cualquier socio para inspeccionar su perfil completo y sus combinaciones.",
       style = MaterialTheme.typography.bodySmall,
       color = palette.textMuted,
     )
@@ -579,13 +579,13 @@ fun ChampionCountersCard(
   HextechCard {
     Text(
       text =
-        if (lang == AppLanguage.ES) "ตัวแก้ทางและตัวที่ชนะทาง"
-        else "Counters & Favorable Matchups",
+        if (lang == AppLanguage.ES) "Counters y enfrentamientos favorables"
+        else "Contraataques y enfrentamientos favorables",
       style = MaterialTheme.typography.titleMedium,
     )
     Spacer(modifier = Modifier.height(8.dp))
     Text(
-      text = if (lang == AppLanguage.ES) "แพ้ทาง:" else "Countered By:",
+      text = if (lang == AppLanguage.ES) "Débil contra:" else "Respondido por:",
       style = MaterialTheme.typography.labelMedium,
       color = ThreatCrimson,
     )
@@ -622,7 +622,7 @@ fun ChampionCountersCard(
     }
     Spacer(modifier = Modifier.height(8.dp))
     Text(
-      text = if (lang == AppLanguage.ES) "ชนะทาง:" else "Strong Against:",
+      text = if (lang == AppLanguage.ES) "Fuerte contra:" else "Fuerte en contra:",
       style = MaterialTheme.typography.labelMedium,
       color = AdvantageEmerald,
     )

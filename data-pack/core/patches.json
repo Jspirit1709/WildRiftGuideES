@@ -1,102 +1,102 @@
 {"schema":1,"patches":[{
       "version": "7.3h",
       "releaseDate": "2026-12-09",
-      "headlineEn": "Patch 7.3h: Tryndamere, Fizz, Lulu, Rek'Sai buffs; Hwei, Vladimir, Nocturne & Teleport nerfs",
-      "headlineTh": "แพตช์ 7.3h: บัฟ Tryndamere, Fizz, Lulu, Rek'Sai • เนิร์ฟ Hwei, Vladimir, Nocturne และ Teleport",
-      "summaryEn": "Tryndamere, Fizz, Viego, Lulu, Yunara, Nasus and Rek'Sai receive buffs, Tristana trades late-game AD growth for attack range, while Hwei, Vladimir, Nocturne and Teleport are toned down. Blade of the Ruined King is buffed for melee, Fated Ashes is cheaper with less AP, and bounty thresholds are raised.",
-      "summaryTh": "บัฟ Tryndamere, Fizz, Viego, Lulu, Yunara, Nasus และ Rek'Sai ปรับ Tristana เพิ่มระยะตีแลก AD ต่อเลเวล เนิร์ฟ Hwei, Vladimir, Nocturne และคูลดาวน์ Teleport ส่วนไอเทมบัฟ Blade of the Ruined King สายประชิด ลดราคาและ AP ของ Fated Ashes และปรับระบบค่าหัวให้ทีมตามกลับมาได้ยากขึ้น",
-      "sourceLabel": "Official Wild Rift Patch 7.3h Notes (wildrift.leagueoflegends.com, 2026-12-09)",
+      "headlineEn": "Parche 7.3h: Mejoras de Tryndamere, Fizz, Lulu y Rek'Sai; Nerfs de Hwei, Vladimir, Nocturne y Teleport",
+      "headlineTh": "Parche 7.3h: Buff Tryndamere, Fizz, Lulu, Rek'Sai • Nerf Hwei, Vladimir, Nocturne y Teleport.",
+      "summaryEn": "Tryndamere, Fizz, Viego, Lulu, Yunara, Nasus y Rek'Sai reciben mejoras, Tristana cambia el crecimiento de AD al final del juego por rango de ataque, mientras que Hwei, Vladimir, Nocturne y Teleport están atenuados. Blade of the Ruined King tiene mejoras para el combate cuerpo a cuerpo, Fated Ashes es más barato con menos AP y los umbrales de recompensa aumentan.",
+      "summaryTh": "Mejora Tryndamere, Fizz, Viego, Lulu, Yunara, Nasus y Rek'Sai, ajusta Tristana, aumenta la distancia de intercambio de AD por nivel, debilita el tiempo de reutilización de Hwei, Vladimir, Nocturne y Teleport. En cuanto al elemento de mejora cuerpo a cuerpo Blade of the Ruined King, reduce el precio y el AP de Fated Ashes y ajusta el sistema de recompensas para que sea más difícil para los equipos regresar.",
+      "sourceLabel": "Notas oficiales del parche 7.3h de Wild Rift (wildrift.leagueoflegends.com, 9 de diciembre de 2026)",
       "changes": [
         {
           "targetName": "Tryndamere",
           "changeType": "BUFF",
-          "detailEn": "Bloodlust cooldown 12s → 10.5s; Spinning Slash Fury per enemy hit 2 → 4.",
-          "detailTh": "Bloodlust คูลดาวน์ 12 → 10.5 วิ, Spinning Slash ได้ Fury ต่อศัตรูที่โดน 2 → 4"
+          "detailEn": "Tiempo de reutilización de Sed de sangre 12 s → 10,5 s; Furia de corte giratorio por enemigo golpeado 2 → 4.",
+          "detailTh": "Enfriamiento de Sed de sangre 12 → 10,5 s, Tajo giratorio otorga furia por enemigo golpeado 2 → 4"
         },
         {
           "targetName": "Fizz",
           "changeType": "BUFF",
-          "detailEn": "Base Armor 30 → 34; Rending Wave CD 10/9.5/9/8.5s → 8/7/6/5s; Chum the Waters base damage 150/250/350~300/400/500 → 175/275/375~350/450/550.",
-          "detailTh": "เกราะพื้นฐาน 30 → 34, Rending Wave คูลดาวน์ 10/9.5/9/8.5 → 8/7/6/5 วิ, Chum the Waters ดาเมจพื้นฐาน 150-300/250-400/350-500 → 175-350/275-450/375-550"
+          "detailEn": "Armadura básica 30 → 34; CD de onda de rendimiento 10/9,5/9/8,5 s → 8/7/6/5 s; Daño base de Chum the Waters 150/250/350~300/400/500 → 175/275/375~350/450/550.",
+          "detailTh": "Armadura base 30 → 34, tiempo de reutilización de Ola desgarradora 10/9,5/9/8,5 → 8/7/6/5 segundos, daño base de Chum the Waters 150-300/250-400/350-500 → 175-350/275-450/375-550"
         },
         {
           "targetName": "Viego",
           "changeType": "BUFF",
-          "detailEn": "Base Attack Damage 60 → 64.",
-          "detailTh": "AD พื้นฐาน 60 → 64"
+          "detailEn": "Daño de ataque base 60 → 64.",
+          "detailTh": "AD Básico 60 → 64"
         },
         {
           "targetName": "Lulu",
           "changeType": "BUFF",
-          "detailEn": "Glitterlance damage 50/85/120/155 + 30% AP → 60/105/150/195 + 50% AP; Whimsy projectile speed 12 → 16; Help, Pix! CD 10s → 10/9.5/9/8.5s.",
-          "detailTh": "Glitterlance ดาเมจ 50/85/120/155 + 30% AP → 60/105/150/195 + 50% AP, ความเร็ว Whimsy 12 → 16, Help, Pix! คูลดาวน์ 10 → 10/9.5/9/8.5 วิ"
+          "detailEn": "Daño de Glitterlance 50/85/120/155 + 30% AP → 60/105/150/195 + 50% AP; Velocidad de proyectil caprichosa 12 → 16; ¡Ayuda, Pix! CD 10s → 10/9,5/9/8,5s.",
+          "detailTh": "Daño de Glitterlance 50/85/120/155 + 30% AP → 60/105/150/195 + 50% AP, Velocidad caprichosa 12 → 16, ¡Ayuda, Pix! Tiempo de reutilización 10 → 10/9,5/9/8,5 s"
         },
         {
           "targetName": "Tristana",
           "changeType": "ADJUST",
-          "detailEn": "Base Attack Range 5.45 → 5.75; Attack Damage per level 5 → 4.5.",
-          "detailTh": "ระยะโจมตีพื้นฐาน 5.45 → 5.75, AD ต่อเลเวล 5 → 4.5"
+          "detailEn": "Rango de ataque base 5,45 → 5,75; Daño de ataque por nivel 5 → 4.5.",
+          "detailTh": "Rango de ataque base 5,45 → 5,75, AD por nivel 5 → 4,5"
         },
         {
           "targetName": "Yunara",
           "changeType": "BUFF",
-          "detailEn": "Vow of the First Lands bonus crit damage 8% → 10%; Cultivation of Spirit AS 25/35/45/55% → 30/40/50/60%.",
-          "detailTh": "Vow of the First Lands โบนัสคริ 8% → 10%, Cultivation of Spirit ความเร็วโจมตี 25/35/45/55% → 30/40/50/60%"
+          "detailEn": "Daño crítico adicional del Voto de las Primeras Tierras 8% → 10%; Cultivo del Espíritu AS 25/35/45/55% → 30/40/50/60%.",
+          "detailTh": "Bonificación de crítico del Voto de las Primeras Tierras 8% → 10%, Cultivo de velocidad de ataque espiritual 25/35/45/55% → 30/40/50/60%"
         },
         {
           "targetName": "Nasus",
           "changeType": "BUFF",
-          "detailEn": "Siphoning Strike stacks 5 → 6.",
-          "detailTh": "Siphoning Strike สแต็กต่อครั้ง 5 → 6"
+          "detailEn": "Golpe de sifón se acumula 5 → 6.",
+          "detailTh": "Golpe de sifón se acumula por golpe 5 → 6"
         },
         {
           "targetName": "Hwei",
           "changeType": "NERF",
-          "detailEn": "Base Health 630 → 600; Base Mana Regen 12 → 10.",
-          "detailTh": "เลือดพื้นฐาน 630 → 600, รีเจนมานาพื้นฐาน 12 → 10"
+          "detailEn": "Salud básica 630 → 600; Regeneración de maná base 12 → 10.",
+          "detailTh": "Salud base 630 → 600, regeneración de maná base 12 → 10"
         },
         {
           "targetName": "Vladimir",
           "changeType": "NERF",
-          "detailEn": "Base Armor 37 → 34; Tides of Blood max HP damage ratio 3% → 2%.",
-          "detailTh": "เกราะพื้นฐาน 37 → 34, Tides of Blood สเกลเลือดสูงสุด 3% → 2%"
+          "detailEn": "Armadura básica 37 → 34; Mareas de sangre Proporción de daño máximo de HP 3% → 2%.",
+          "detailTh": "Armadura básica 37 → 34, Mareas de sangre Escala de sangre máxima 3% → 2%"
         },
         {
           "targetName": "Nocturne",
           "changeType": "NERF",
-          "detailEn": "Base AD 54 → 56, AD/lvl 5 → 4; Shroud of Darkness slow 20/25/30/35% → 20%; Paranoia bonus AD ratio 120% → 110%.",
-          "detailTh": "AD พื้นฐาน 54 → 56 แต่ AD/เลเวล 5 → 4, สโลว์ Shroud of Darkness 20-35% → 20% ทุกระดับ, Paranoia สเกลโบนัส AD 120% → 110%"
+          "detailEn": "Base AD 54 → 56, AD/nivel 5 → 4; Velo de Oscuridad ralentiza 20/25/30/35% → 20%; Proporción de DA de bonificación de paranoia 120% → 110%.",
+          "detailTh": "Base AD 54 → 56 pero AD/nivel 5 → 4, Velo de Oscuridad ralentiza 20-35% → 20% en todos los niveles, bonificación de escala de Paranoia AD 120% → 110%"
         },
         {
           "targetName": "Rek'Sai",
           "changeType": "BUFF",
-          "detailEn": "MS 3.45 → 3.5, AS/lvl 0.1 → 0.2; Passive heal 9~18% → 10~21%, Fury decay 5s → 10s; Q CD 4/3.5/3/2.5s → 3.5/3/2.5/2s, AS 35% → 40%, Prey Seeker 55/90/125/160+25% bAD → 55/95/135/175+30% bAD; R 150/250/350+100% bAD+15/17.5/20% → 175/275/375+110% bAD+15/20/25%.",
-          "detailTh": "ความเร็วเคลื่อนที่ 3.45 → 3.5, AS/เลเวล 0.1 → 0.2, ฮีล Passive 9~18% → 10~21%, Fury ค้างนอกไฟต์ 5 → 10 วิ, Q คูลดาวน์ลดและ AS 35% → 40%, Prey Seeker และอัลติ Void Rush แรงขึ้น"
+          "detailEn": "MS 3,45 → 3,5, AS/nivel 0,1 → 0,2; Curación pasiva 9~18% → 10~21%, decaimiento de furia 5s → 10s; Q CD 4/3,5/3/2,5s → 3,5/3/2,5/2s, AS 35% → 40%, Buscador de presas 55/90/125/160+25% malo → 55/95/135/175+30% malo; R 150/250/350+100% bAD+15/17,5/20% → 175/275/375+110% bAD+15/20/25%.",
+          "detailTh": "Velocidad de movimiento 3.45 → 3.5, AS/Nivel 0.1 → 0.2, curación pasiva 9~18% → 10~21%, Furia fuera de combate 5 → 10s, tiempo de reutilización de Q reducido y AS 35% → 40%, Buscador de presas y habilidad definitiva Void Rush. mas fuerte"
         },
         {
           "targetName": "Blade of the Ruined King",
           "changeType": "BUFF",
-          "detailEn": "Ruined Strikes melee damage 8% → 9%.",
-          "detailTh": "Ruined Strikes ดาเมจสายประชิด 8% → 9%"
+          "detailEn": "Daño cuerpo a cuerpo de Golpes arruinados 8% → 9%.",
+          "detailTh": "Daño cuerpo a cuerpo de Golpes arruinados 8% → 9%"
         },
         {
           "targetName": "Fated Ashes",
           "changeType": "ADJUST",
-          "detailEn": "Price 900 → 800; Ability Power 40 → 30.",
-          "detailTh": "ราคา 900 → 800, AP 40 → 30"
+          "detailEn": "Precio 900 → 800; Poder de habilidad 40 → 30.",
+          "detailTh": "precio 900 → 800, AP 40 → 30"
         },
         {
           "targetName": "Teleport",
           "changeType": "NERF",
-          "detailEn": "Cooldown 150s → 180s.",
-          "detailTh": "คูลดาวน์ 150 → 180 วิ"
+          "detailEn": "Enfriamiento 150s → 180s.",
+          "detailTh": "Enfriamiento 150 → 180 seg."
         },
         {
           "targetName": "Bounty System",
           "changeType": "ADJUST",
-          "detailEn": "Gold per 1 bounty gold: farm 25 → 30, kills/assists 3.5 → 4; raised bounty tier thresholds.",
-          "detailTh": "ปรับเกณฑ์ค่าหัวให้เก็บยากขึ้น (ทองฟาร์ม 25 → 30, คิล/แอสซิสต์ 3.5 → 4 ต่อค่าหัว 1 ทอง) และเพิ่มเพดานทุกระดับ"
+          "detailEn": "Oro por 1 recompensa de oro: granja 25 → 30, muertes/asistencias 3,5 → 4; umbrales de niveles de recompensa elevados.",
+          "detailTh": "Se ajustaron los criterios de recompensa para que sean más difíciles de recolectar (recolectar oro 25 → 30, matar/asistir 3,5 → 4 por 1 recompensa de oro) y aumentó el límite en todos los niveles."
         }
       ],
       "sourceUrl": "https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3h/"
-        },{"version":"7.3g","releaseDate":"2026-11-25","headlineEn":"Patch 7.3g: Vayne, Irelia, Garen & Sylas buffs, Smolder nerf, late-game marksman tuning","headlineTh":"แพตช์ 7.3g: บัฟ Vayne, Irelia, Garen, Sylas • เนิร์ฟ Smolder • ลดพลังสายยิงช่วงท้ายเกม","summaryEn":"Vayne and Irelia regain dueling power, Garen scales better with AD, Smolder's W/E cooldowns rise, and attack-speed boots, Guinsoo's, Ardent Censer and Harmonic Echo are toned down. Absolute Focus is weaker.","summaryTh":"Vayne และ Irelia แรงขึ้นในไฟต์ตัวต่อตัว Garen สเกลกับ AD ดีขึ้น Smolder คูลดาวน์ W/E นานขึ้น รองเท้าตีไว Guinsoo Ardent Censer และ Harmonic Echo ถูกลดพลัง รูน Absolute Focus อ่อนลง","sourceLabel":"Official Wild Rift Patch 7.3g Notes (wildrift.leagueoflegends.com, 2026-11-25)","changes":[{"targetName":"Vayne","changeType":"BUFF","detailEn":"Silver Bolts 6/7/8/9% → 5.5/7/8.5/10% max HP; Final Hour bonus AD 30/40/50 → 40/50/60.","detailTh":"Silver Bolts 6/7/8/9% → 5.5/7/8.5/10% ของเลือดสูงสุด, Final Hour AD โบนัส 30/40/50 → 40/50/60"},{"targetName":"Irelia","changeType":"BUFF","detailEn":"Base AD 58 → 62; Bladesurge cooldown 9/8/7/6s → 8/7/6/5s, healing 9/11/13/15% → 11/13/15/17%.","detailTh":"AD พื้นฐาน 58 → 62, Bladesurge คูลดาวน์ 9/8/7/6 → 8/7/6/5 วิ, ฮีล 9/11/13/15% → 11/13/15/17%"},{"targetName":"Garen","changeType":"BUFF","detailEn":"Judgment per spin 13/17/21/25 + 25/30/35/40% AD → 10/13/16/19 + 30/36/42/48% AD; Armor Shred 10% → 15%.","detailTh":"Judgment ต่อรอบ 13/17/21/25 + 25/30/35/40% AD → 10/13/16/19 + 30/36/42/48% AD, ลดเกราะ 10% → 15%"},{"targetName":"Sylas","changeType":"BUFF","detailEn":"Chain Lash explosion damage to minions 30% → 35%; Kingslayer healing ratio from bonus HP 5% → 6.5%.","detailTh":"Chain Lash ระเบิดใส่มินเนียน 30% → 35%, Kingslayer ฮีลตามเลือดโบนัส 5% → 6.5%"},{"targetName":"Smolder","changeType":"NERF","detailEn":"Achooo! cooldown 12/11/10/9s → 13/12/11/10s; Flap, Flap, Flap cooldown 18/16/14/12s → 22/19/16/13s.","detailTh":"Achooo! คูลดาวน์ 12/11/10/9 → 13/12/11/10 วิ, Flap, Flap, Flap คูลดาวน์ 18/16/14/12 → 22/19/16/13 วิ"},{"targetName":"Aurora","changeType":"ADJUST","detailEn":"Twofold Hex: initial projectile narrower, return projectile wider.","detailTh":"Twofold Hex: ลูกแรกแคบลง ลูกดึงกลับกว้างขึ้น"},{"targetName":"Immortal Shieldbow","changeType":"BUFF","detailEn":"Lifeline shield 350-650 melee / 300-550 ranged → 380-700 melee / 320-550 ranged.","detailTh":"โล่ Lifeline 350-650 ประชิด / 300-550 ระยะไกล → 380-700 / 320-550"},{"targetName":"Berserker's & Gunmetal Greaves","changeType":"NERF","detailEn":"Berserker's AS 35% → 30%, on-hit heal 10 → 5; Gunmetal AS 50% → 45%, on-hit heal 12 → 5.","detailTh":"Berserker's AS 35% → 30% ฮีลต่อฮิต 10 → 5, Gunmetal AS 50% → 45% ฮีลต่อฮิต 12 → 5"},{"targetName":"Guinsoo's Rageblade / Ardent Censer / Harmonic Echo","changeType":"NERF","detailEn":"Guinsoo's AS 30% → 25%; Ardent Censer AS granted 30% → 25%; Harmonic Echo AP 40 → 25.","detailTh":"Guinsoo AS 30% → 25%, Ardent Censer มอบ AS 30% → 25%, Harmonic Echo AP 40 → 25"},{"targetName":"Absolute Focus","changeType":"NERF","detailEn":"Threshold 65% → 70% HP; AD 2-20 → 2-18; AP 4-40 → 3.3-30.","detailTh":"เงื่อนไขเลือด 65% → 70%, AD 2-20 → 2-18, AP 4-40 → 3.3-30"}],"sourceUrl":"https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/"}]}
+        },{"version":"7.3g","releaseDate":"2026-11-25","headlineEn":"Parche 7.3g: mejoras de Vayne, Irelia, Garen y Sylas, nerf de Smolder, ajuste del tirador al final del juego","headlineTh":"Parche 7.3g: Buff Vayne, Irelia, Garen, Sylas • Nerf Smolder • Reduce el poder de disparo al final del juego.","summaryEn":"Vayne e Irelia recuperan poder de duelo, Garen escala mejor con AD, los tiempos de reutilización W/E de Smolder aumentan y las botas de velocidad de ataque, Guinsoo, Ardent Censer y Harmonic Echo se atenuan. El enfoque absoluto es más débil.","summaryTh":"Vayne e Irelia son más poderosas en peleas uno contra uno. Se han mejorado el AD y la escala de Garen. El tiempo de reutilización W/E de Smolder es más largo. Los zapatos de ataque rápido de Guinsoo, Ardent Censer y Harmonic Echo se han debilitado. Las runas de enfoque absoluto se han debilitado.","sourceLabel":"Notas oficiales del parche 7.3g de Wild Rift (wildrift.leagueoflegends.com, 25/11/2026)","changes":[{"targetName":"Vayne","changeType":"BUFF","detailEn":"Pernos plateados 6/7/8/9% → 5,5/7/8,5/10% HP máximo; Bonificación de la hora final AD 30/40/50 → 40/50/60.","detailTh":"Pernos de plata 6/7/8/9% → 5,5/7/8,5/10% de salud máxima, bonificación de AD de la hora final 30/40/50 → 40/50/60"},{"targetName":"Irelia","changeType":"BUFF","detailEn":"Base AD 58 → 62; Enfriamiento de Bladesurge 9/8/7/6s → 8/7/6/5s, curación 9/11/13/15% → 11/13/15/17%.","detailTh":"AD base 58 → 62, tiempo de reutilización de Bladesurge 9/8/7/6 → 8/7/6/5s, curación 9/11/13/15% → 11/13/15/17%"},{"targetName":"Garen","changeType":"BUFF","detailEn":"Juicio por giro 13/17/21/25 + 25/30/35/40% AD → 10/13/16/19 + 30/36/42/48% AD; Destrozo de armadura 10% → 15%.","detailTh":"Juicio por ronda 13/17/21/25 + 25/30/35/40% AD → 10/13/16/19 + 30/36/42/48% AD, reducción de armadura 10% → 15%"},{"targetName":"Sylas","changeType":"BUFF","detailEn":"Daño de explosión de Chain Lash a súbditos 30% → 35%; Proporción de curación de Kingslayer de HP adicional 5% → 6,5%.","detailTh":"Chain Lash explota en súbditos 30% → 35%, Kingslayer cura para obtener salud adicional 5% → 6.5%"},{"targetName":"Smolder","changeType":"NERF","detailEn":"¡Achooo! tiempo de reutilización 12/11/10/9s → 13/12/11/10s; Tiempo de reutilización de Flap, Flap, Flap 18/16/14/12s → 22/19/16/13s.","detailTh":"¡Achooo! Enfriamiento 12/11/10/9 → 13/12/11/10 segundos, Flap, Flap, Flap Enfriamiento 18/16/14/12 → 22/19/16/13 segundos"},{"targetName":"Aurora","changeType":"ADJUST","detailEn":"Twofold Hex: proyectil inicial más estrecho, proyectil de retorno más ancho.","detailTh":"Doble hexágono: la primera orejeta es más estrecha, la orejeta es más ancha."},{"targetName":"Immortal Shieldbow","changeType":"BUFF","detailEn":"Escudo de línea de vida 350-650 cuerpo a cuerpo / 300-550 a distancia → 380-700 cuerpo a cuerpo / 320-550 a distancia.","detailTh":"Escudo de línea de vida 350-650 cuerpo a cuerpo / 300-550 a distancia → 380-700 / 320-550"},{"targetName":"Berserker's & Gunmetal Greaves","changeType":"NERF","detailEn":"AS de Berserker 35% → 30%, curación al impacto 10 → 5; Gunmetal AS 50% → 45%, curación al impacto 12 → 5.","detailTh":"AS de Berserker 35% → 30% de curación por golpe 10 → 5, AS de Gunmetal 50% → 45% de curación por golpe 12 → 5"},{"targetName":"Guinsoo's Rageblade / Ardent Censer / Harmonic Echo","changeType":"NERF","detailEn":"AS de Guinsoo 30% → 25%; Ardent Censer AS otorgado 30% → 25%; Eco armónico AP 40 → 25.","detailTh":"Guinsoo AS 30% → 25%, Incensario ardiente otorga AS 30% → 25%, Eco armónico AP 40 → 25"},{"targetName":"Absolute Focus","changeType":"NERF","detailEn":"Umbral 65% → 70% HP; 2-20 dC → 2-18; PA 4-40 → 3.3-30.","detailTh":"Condiciones de sangre 65% → 70%, AD 2-20 → 2-18, AP 4-40 → 3.3-30"}],"sourceUrl":"https://wildrift.leagueoflegends.com/en-us/news/game-updates/wild-rift-patch-notes-7-3g/"}]}

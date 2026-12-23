@@ -316,6 +316,7 @@ class ChampionsViewModel(
             patchVersion = prefs?.activePatchLabel ?: "7.3f",
             language = lang,
             preferredModelId = modelId,
+            playerName = prefs?.playerName ?: "",
           )
         handlePostGameOutcome(outcome)
       }
@@ -360,6 +361,7 @@ class ChampionsViewModel(
             patchVersion = prefs?.activePatchLabel ?: "7.3f",
             language = lang,
             preferredModelId = modelId,
+            playerName = prefs?.playerName ?: "",
           )
         handlePostGameOutcome(outcome)
       }

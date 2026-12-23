@@ -131,7 +131,7 @@ class CoachSpeechController(private val context: Context) {
                         isSpeaking = false,
                         errorMessage =
                           if (initialLanguage == AppLanguage.ES) {
-                            "ไม่สามารถเล่นเสียงอ่านบนอุปกรณ์ได้ (รหัส $errorCode)"
+                            "No se puede reproducir la voz en este dispositivo (código $errorCode)"
                           } else {
                             "Device speech playback error ($errorCode)"
                           },
@@ -156,7 +156,7 @@ class CoachSpeechController(private val context: Context) {
                 activeMessageId = null,
                 errorMessage =
                   if (initialLanguage == AppLanguage.ES) {
-                    "อุปกรณ์นี้ยังไม่พร้อมใช้งานเสียงอ่าน (Text-to-Speech)"
+                    "La función de lectura en voz alta no está disponible todavía en este dispositivo"
                   } else {
                     "Text-to-Speech engine is unavailable on this device."
                   },

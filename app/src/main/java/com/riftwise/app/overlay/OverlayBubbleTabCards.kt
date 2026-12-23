@@ -133,8 +133,8 @@ fun OverlayScanCard(
       context = context,
       onDeclined = {
         coordinator.reportCaptureError(
-          if (lang == AppLanguage.ES) "ไม่ได้รับอนุญาตจับภาพหน้าจอ ลองใช้ปุ่มเลือกรูปแทนได้"
-          else "Capture permission denied. Pick an image instead."
+          if (lang == AppLanguage.ES) "No se concedió permiso para capturar la pantalla. Usa el botón para elegir una imagen."
+          else "Permiso de captura denegado. Elija una imagen en su lugar."
         )
       },
     )
@@ -181,13 +181,13 @@ fun OverlayScanCard(
               text =
                 when {
                   state.countdownSeconds != null && lang == AppLanguage.ES ->
-                    "กำลังนับถอยหลัง ${state.countdownSeconds} วิ • ซ่อนหน้าต่างอัตโนมัติ"
+                    "Cuenta atrás de ${state.countdownSeconds} s • ocultar ventana automáticamente"
                   state.countdownSeconds != null ->
                     "Countdown ${state.countdownSeconds}s • Hiding overlays"
                   lang == AppLanguage.ES ->
-                    "ซ่อน Bubble+แผงก่อนแคป (${preferences.overlayCountdownSeconds} วิ)"
+                    "Ocultar la burbuja y el panel antes de capturar (${preferences.overlayCountdownSeconds} s)"
                   else ->
-                    "Zero-Occlusion Countdown (${preferences.overlayCountdownSeconds}s)"
+                    "Cuenta regresiva de oclusión cero (${preferences.overlayCountdownSeconds}s)"
                 },
               style = MaterialTheme.typography.labelMedium,
               fontWeight = FontWeight.Bold,
@@ -209,9 +209,9 @@ fun OverlayScanCard(
             Text(
               text =
                 if (state.isQuickCaptureActive) {
-                  if (lang == AppLanguage.ES) "พร้อมแคป" else "Ready"
+                  if (lang == AppLanguage.ES) "Listo para capturar" else "Listo"
                 } else {
-                  if (lang == AppLanguage.ES) "รอสิทธิ์" else "Idle"
+                  if (lang == AppLanguage.ES) "Esperando permiso" else "Inactivo"
                 },
               style = MaterialTheme.typography.labelSmall,
               fontWeight = FontWeight.Bold,
@@ -242,7 +242,7 @@ fun OverlayScanCard(
               Icon(Icons.Default.CameraAlt, contentDescription = null, modifier = Modifier.size(16.dp))
               Spacer(modifier = Modifier.width(5.dp))
               Text(
-                text = if (lang == AppLanguage.ES) "เปิดจับภาพหน้าจอ" else "Enable Capture",
+                text = if (lang == AppLanguage.ES) "Activar captura de pantalla" else "Habilitar captura",
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 maxLines = 1,
@@ -261,13 +261,13 @@ fun OverlayScanCard(
             ) {
               Icon(
                 Icons.Default.PhotoLibrary,
-                contentDescription = if (lang == AppLanguage.ES) "เลือกรูป" else "Pick image",
+                contentDescription = if (lang == AppLanguage.ES) "Elegir imagen" else "Seleccionar imagen",
                 tint = palette.primaryBright,
                 modifier = Modifier.size(16.dp),
               )
               Spacer(modifier = Modifier.width(4.dp))
               Text(
-                text = if (lang == AppLanguage.ES) "รูป" else "Image",
+                text = if (lang == AppLanguage.ES) "Imagen" else "Imagen",
                 style = MaterialTheme.typography.labelMedium,
                 color = palette.primaryBright,
               )
@@ -304,9 +304,9 @@ fun OverlayScanCard(
               Text(
                 text =
                   if (state.countdownSeconds != null) {
-                    if (lang == AppLanguage.ES) "ยกเลิก (${state.countdownSeconds})" else "Cancel (${state.countdownSeconds})"
+                    if (lang == AppLanguage.ES) "Cancelar (${state.countdownSeconds})" else "Cancelar (${state.countdownSeconds})"
                   } else {
-                    if (lang == AppLanguage.ES) "สแกน $countdownSec วิ (ซ่อน)" else "Scan ${countdownSec}s"
+                    if (lang == AppLanguage.ES) "Escanear durante $countdownSec s (ocultar)" else "Escanear ${countdownSec}"
                   },
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
@@ -324,7 +324,7 @@ fun OverlayScanCard(
               Box(contentAlignment = Alignment.Center) {
                 Icon(
                   Icons.Default.CameraAlt,
-                  contentDescription = if (lang == AppLanguage.ES) "แคปทันที" else "Instant capture",
+                  contentDescription = if (lang == AppLanguage.ES) "Capturar ahora" else "Captura instantánea",
                   tint = AdvantageEmerald,
                   modifier = Modifier.size(17.dp),
                 )
@@ -340,7 +340,7 @@ fun OverlayScanCard(
               Box(contentAlignment = Alignment.Center) {
                 Icon(
                   Icons.Default.AutoAwesome,
-                  contentDescription = if (lang == AppLanguage.ES) "สแกนสดเข้า Live Coach" else "Live Coach Scan",
+                  contentDescription = if (lang == AppLanguage.ES) "Escanear pantalla para el entrenador en vivo" else "Escaneo del entrenador en vivo",
                   tint = palette.secondary,
                   modifier = Modifier.size(17.dp),
                 )
@@ -356,7 +356,7 @@ fun OverlayScanCard(
               Box(contentAlignment = Alignment.Center) {
                 Icon(
                   Icons.Default.PhotoLibrary,
-                  contentDescription = if (lang == AppLanguage.ES) "เลือกรูป" else "Pick image",
+                  contentDescription = if (lang == AppLanguage.ES) "Elegir imagen" else "Seleccionar imagen",
                   tint = palette.primaryBright,
                   modifier = Modifier.size(17.dp),
                 )
@@ -372,7 +372,7 @@ fun OverlayScanCard(
               Box(contentAlignment = Alignment.Center) {
                 Icon(
                   Icons.Default.StopCircle,
-                  contentDescription = if (lang == AppLanguage.ES) "ปิดจับภาพ" else "Stop capture",
+                  contentDescription = if (lang == AppLanguage.ES) "Detener captura" else "Detener captura",
                   tint = ThreatCrimson,
                   modifier = Modifier.size(17.dp),
                 )
@@ -415,8 +415,8 @@ fun OverlayScanCard(
               )
               Text(
                 text =
-                  if (lang == AppLanguage.ES) "กำลังสแกนแชมเปี้ยนจากภาพเกมแบบไร้การบัง..."
-                  else "Scanning unobstructed screen capture...",
+                  if (lang == AppLanguage.ES) "Analizando campeones en la pantalla del juego sin obstrucciones…"
+                  else "Escaneando captura de pantalla sin obstáculos...",
                 style = MaterialTheme.typography.bodySmall,
                 color = palette.primary,
                 maxLines = 2,
@@ -433,7 +433,7 @@ fun OverlayScanCard(
             )
           }
           res != null -> {
-            val myName = res.myChampion?.displayName(lang) ?: (if (lang == AppLanguage.ES) "ไม่ระบุตัว" else "Auto")
+            val myName = res.myChampion?.displayName(lang) ?: (if (lang == AppLanguage.ES) "Sin identificar" else "Auto")
             val laneTxt = if (lang == AppLanguage.ES) res.detectedLane.labelES else res.detectedLane.labelEn
             Row(
               verticalAlignment = Alignment.CenterVertically,
@@ -448,7 +448,7 @@ fun OverlayScanCard(
               Text(
                 text =
                   if (lang == AppLanguage.ES) {
-                    "ตรวจพบ: ฝั่งเรา ${res.allies.size} • ศัตรู ${res.enemies.size}"
+                    "Detectados: aliados ${res.allies.size} • enemigos ${res.enemies.size}"
                   } else {
                     "Detected: ${res.allies.size} Allies • ${res.enemies.size} Enemies"
                   },
@@ -462,7 +462,7 @@ fun OverlayScanCard(
             Text(
               text =
                 if (lang == AppLanguage.ES) {
-                  "ตัวหลัก: $myName ($laneTxt) — ซิงค์เข้าแก้ทาง/ไอเทม & AI โค้ชแล้ว"
+                  "Principal: $myName ($laneTxt) — sincronizado con los contraataques, los objetos y el entrenador de IA"
                 } else {
                   "Main: $myName ($laneTxt) — Synced to Counter & AI Coach"
                 },
@@ -476,9 +476,9 @@ fun OverlayScanCard(
             Text(
               text =
                 if (lang == AppLanguage.ES) {
-                  "1. กด 'สแกน $countdownSec วิ' ระบบจะพับแผงแล้วซ่อน Bubble อัตโนมัติ\n" +
-                    "2. แคปช่วง Champ Select, โหลดเกม หรือกด Tab ดูคะแนน\n" +
-                    "3. ส่งรายชื่อศัตรูเข้าแท็บ แก้ทาง/ของ และ AI โค้ช ทันที"
+                  "1. Pulsa «Escanear durante $countdownSec s» para plegar el panel y ocultar la burbuja automáticamente.\n" +
+                    "2. Captura la selección de campeones, la carga de la partida o la pantalla de puntuaciones al pulsar Tab.\n" +
+                    "3. Envía al instante los campeones enemigos a las pestañas de contraataques, objetos y entrenador de IA."
                 } else {
                   "1. Tap 'Scan ${countdownSec}s' to auto-hide Bubble & card cleanly\n" +
                     "2. Capture Champ Select, Loading, or Tab Scoreboard\n" +
@@ -541,7 +541,7 @@ fun OverlayScanCard(
               modifier = Modifier.weight(1f).testTag("overlay_scan_to_counter"),
             ) {
               Text(
-                text = if (lang == AppLanguage.ES) "ดูไอเทมแก้ทาง" else "Counter Build",
+                text = if (lang == AppLanguage.ES) "Ver objetos de contraataque" else "Construcción de mostrador",
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
                 color = palette.secondarySoft,
@@ -559,7 +559,7 @@ fun OverlayScanCard(
               modifier = Modifier.weight(1f).testTag("overlay_scan_to_coach"),
             ) {
               Text(
-                text = if (lang == AppLanguage.ES) "ถาม AI โค้ช" else "Ask AI Coach",
+                text = if (lang == AppLanguage.ES) "Preguntar al entrenador de IA" else "Pregúntele al entrenador de IA",
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
                 color = palette.secondary,
@@ -637,14 +637,14 @@ fun OverlayCoachCard(
       spotlightTitle =
         when (geminiState) {
           is GeminiUiState.Loading ->
-            if (lang == AppLanguage.ES) "กำลังวิเคราะห์คำถาม (${geminiState.modelLabel})..."
-            else "Analyzing (${geminiState.modelLabel})..."
+            if (lang == AppLanguage.ES) "Analizando la pregunta (${geminiState.modelLabel})…"
+            else "Analizando (${geminiState.modelLabel})..."
           is GeminiUiState.Streaming ->
-            if (lang == AppLanguage.ES) "AI โค้ชกำลังตอบ..." else "Streaming Coach..."
+            if (lang == AppLanguage.ES) "El entrenador de IA está respondiendo…" else "Entrenador de Streaming..."
           is GeminiUiState.Error ->
-            if (lang == AppLanguage.ES) "เชื่อมต่อ AI ไม่สำเร็จ" else "AI Error"
+            if (lang == AppLanguage.ES) "No se pudo conectar con la IA" else "Error de IA"
           else ->
-            if (lang == AppLanguage.ES) "สรุปแผน AI โค้ช (3 บรรทัด)" else "AI Coach 3-Line Call"
+            if (lang == AppLanguage.ES) "Plan del entrenador de IA (3 líneas)" else "AI Coach Llamada de 3 líneas"
         }
       spotlightBody =
         when (geminiState) {
@@ -653,18 +653,18 @@ fun OverlayCoachCard(
           else ->
             latestAssistantReply?.takeIf { it.isNotBlank() }
               ?: primarySection?.body(lang)
-              ?: (if (lang == AppLanguage.ES) "แตะชิปด้านล่างเพื่อถามเทรดเลน ออกของ หรือทีมไฟต์"
-              else "Tap a quick prompt below for laning, build, or fight plan.")
+              ?: (if (lang == AppLanguage.ES) "Toca una opción para preguntar sobre intercambios en línea, objetos o combates de equipo"
+              else "Toca un mensaje rápido a continuación para un plan de líneas, construcción o pelea.")
         }
     }
     2 -> {
       accentColor = AdvantageEmerald
       spotlightTitle =
         if (liveState.isAnalyzing) {
-          if (lang == AppLanguage.ES) "กำลังอ่านภาพเกมสด..." else "Analyzing live screen..."
+          if (lang == AppLanguage.ES) "Analizando la pantalla del juego en directo…" else "Analizando pantalla en vivo..."
         } else {
           liveState.analysis?.headline?.takeIf { it.isNotBlank() }
-            ?: if (lang == AppLanguage.ES) "Live Vision Coach (ไร้การบัง)" else "Live Vision Coach"
+            ?: if (lang == AppLanguage.ES) "Live Vision Coach (sin obstrucciones)" else "Entrenador de visión en vivo"
         }
       spotlightBody =
         liveState.errorMessage
@@ -672,15 +672,15 @@ fun OverlayCoachCard(
             listOfNotNull(
               a.earlyLanePlan.takeIf { it.isNotBlank() },
               a.recommendedItems.firstOrNull()?.takeIf { it.isNotBlank() }?.let {
-                if (lang == AppLanguage.ES) "ไอเทมแนะนำ: $it" else "Next item: $it"
+                if (lang == AppLanguage.ES) "Objeto recomendado: $it" else "Siguiente artículo: $it"
               },
               a.threatAlert.takeIf { it.isNotBlank() }?.let {
-                if (lang == AppLanguage.ES) "ระวัง: $it" else "Watch: $it"
+                if (lang == AppLanguage.ES) "Cuidado con: $it" else "Reloj: $it"
               },
             ).joinToString("\n")
           }
           ?: if (lang == AppLanguage.ES) {
-            "กดสแกนสดเพื่อนับถอยหลังและซ่อน Bubble/แผง แล้วอ่านสถานการณ์หน้าจอให้อัตโนมัติ"
+            "Pulsa Escanear en vivo para iniciar la cuenta atrás, ocultar la burbuja y el panel, y analizar automáticamente la situación en pantalla"
           } else {
             "Tap Live Scan to countdown & hide overlays cleanly, then receive a 3-line callout."
           }
@@ -690,21 +690,21 @@ fun OverlayCoachCard(
       spotlightTitle =
         primarySection?.title(lang)
           ?: (activeChamp?.let { "${it.displayName(lang)} • ${if (lang == AppLanguage.ES) state.selectedLane.labelES else state.selectedLane.labelEn}" }
-          ?: if (lang == AppLanguage.ES) "แผนเล่น 3 บรรทัด" else "3-Line Playbook")
+          ?: if (lang == AppLanguage.ES) "Plan de juego en 3 líneas" else "Libro de jugadas de 3 líneas")
       val line1 = primarySection?.body(lang).orEmpty()
       val line2 = secondSection?.body(lang).orEmpty()
       val line3 =
         state.enemyContext.firstOrNull()?.let { enemy ->
-          if (lang == AppLanguage.ES) "โฟกัสศัตรู: ระวัง ${enemy.displayName(lang)} ต้นเกมและเก็บสกิลหนี"
-          else "Target focus: respect ${enemy.displayName(lang)} spike and hold disengage"
+          if (lang == AppLanguage.ES) "Prioridad enemiga: ten cuidado con ${enemy.displayName(lang)} al principio y guarda una habilidad para escapar"
+          else "Enfoque objetivo: respetar el pico ${enemy.displayName(lang)} y mantener desconectado"
         }.orEmpty()
       spotlightBody =
         listOf(line1, line2, line3)
           .filter { it.isNotBlank() }
           .joinToString("\n")
           .ifBlank {
-            if (lang == AppLanguage.ES) "เลือกแชมเปี้ยนด้านบนเพื่อดูแผนเล่น 3 บรรทัด"
-            else "Select a champion above for a 3-line tactical summary."
+            if (lang == AppLanguage.ES) "Selecciona un campeón arriba para ver su plan de juego en 3 líneas"
+            else "Selecciona un campeón arriba para obtener un resumen táctico de 3 líneas."
           }
     }
   }
@@ -760,7 +760,7 @@ fun OverlayCoachCard(
       ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
           CoachMiniModeChip(
-            label = if (lang == AppLanguage.ES) "แผน" else "Tip",
+            label = if (lang == AppLanguage.ES) "Plan" else "Consejo",
             selected = subMode == 0,
             accent = palette.primaryBright,
             onClick = { subMode = 0 },
@@ -774,7 +774,7 @@ fun OverlayCoachCard(
             tag = "overlay_coach_mode_ai",
           )
           CoachMiniModeChip(
-            label = if (lang == AppLanguage.ES) "สด" else "Live",
+            label = if (lang == AppLanguage.ES) "En vivo" else "En Vivo",
             selected = subMode == 2,
             accent = AdvantageEmerald,
             onClick = { subMode = 2 },
@@ -796,7 +796,7 @@ fun OverlayCoachCard(
           Icon(
             imageVector =
               if (isSpeakingThis) Icons.AutoMirrored.Filled.VolumeOff else Icons.AutoMirrored.Filled.VolumeUp,
-            contentDescription = if (lang == AppLanguage.ES) "อ่านออกเสียง" else "Speak advice",
+            contentDescription = if (lang == AppLanguage.ES) "Leer consejo en voz alta" else "Habla consejo",
             tint = if (isSpeakingThis) palette.primaryBright else palette.secondary,
             modifier = Modifier.size(16.dp),
           )
@@ -813,11 +813,11 @@ fun OverlayCoachCard(
         val sel = lane == state.selectedLane
         val shortLabel =
           when (lane) {
-            Lane.BARON -> if (lang == AppLanguage.ES) "บารอน" else "Baron"
-            Lane.JUNGLE -> if (lang == AppLanguage.ES) "ป่า" else "JG"
-            Lane.MID -> if (lang == AppLanguage.ES) "กลาง" else "Mid"
-            Lane.DRAGON -> if (lang == AppLanguage.ES) "มังกร" else "Duo"
-            Lane.SUPPORT -> if (lang == AppLanguage.ES) "ซัพ" else "Sup"
+            Lane.BARON -> if (lang == AppLanguage.ES) "Barón" else "Barón"
+            Lane.JUNGLE -> if (lang == AppLanguage.ES) "Jungla" else "JG"
+            Lane.MID -> if (lang == AppLanguage.ES) "Central" else "Medio"
+            Lane.DRAGON -> if (lang == AppLanguage.ES) "Dragón" else "Dúo"
+            Lane.SUPPORT -> if (lang == AppLanguage.ES) "Apoyo" else "Sup."
           }
         Surface(
           onClick = { onSelectLane(lane) },
@@ -870,7 +870,7 @@ fun OverlayCoachCard(
             onValueChange = { champQuery = it },
             placeholder = {
               Text(
-                text = if (lang == AppLanguage.ES) "ค้นหาแชมเปี้ยน..." else "Find champion...",
+                text = if (lang == AppLanguage.ES) "Buscar campeón…" else "Encuentra campeón...",
                 style = MaterialTheme.typography.labelSmall,
               )
             },
@@ -1044,7 +1044,7 @@ fun OverlayCoachCard(
               modifier = Modifier.weight(1f),
             ) {
               Text(
-                text = if (lang == AppLanguage.ES) "ลองสแกนใหม่" else "Retry Scan",
+                text = if (lang == AppLanguage.ES) "Volver a escanear" else "Reintentar escaneo",
                 style = MaterialTheme.typography.labelSmall,
                 color = Color(0xFF03170D),
                 fontWeight = FontWeight.Bold,
@@ -1063,7 +1063,7 @@ fun OverlayCoachCard(
               modifier = Modifier.weight(1f),
             ) {
               Text(
-                text = if (lang == AppLanguage.ES) "สลับเป็น Auto" else "Use Auto",
+                text = if (lang == AppLanguage.ES) "Cambiar a automático" else "Uso automático",
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.secondary,
                 fontWeight = FontWeight.Bold,
@@ -1096,9 +1096,9 @@ fun OverlayCoachCard(
         Text(
           text =
             if (!isQuickCaptureActive) {
-              if (lang == AppLanguage.ES) "เปิดสิทธิ์จับภาพในแท็บ 'สแกน' ก่อน" else "Enable Capture in Scan Tab"
+              if (lang == AppLanguage.ES) "Activa el permiso de captura en la pestaña «Escanear» primero" else "Habilitar captura en la pestaña Escanear"
             } else if (lang == AppLanguage.ES) {
-              "สแกนสด ${preferences.overlayCountdownSeconds.coerceAtLeast(1)} วิ (ซ่อนอัตโนมัติ)"
+              "Escanear en vivo durante ${preferences.overlayCountdownSeconds.coerceAtLeast(1)} s (ocultar automáticamente)"
             } else {
               "Live Clean Scan (${preferences.overlayCountdownSeconds.coerceAtLeast(1)}s)"
             },
@@ -1142,7 +1142,7 @@ fun OverlayCoachCard(
             onValueChange = { askDraft = it },
             placeholder = {
               Text(
-                text = if (lang == AppLanguage.ES) "ถามโค้ชสั้นๆ..." else "Quick ask...",
+                text = if (lang == AppLanguage.ES) "Pregunta rápida al entrenador…" else "Pregunta rápida...",
                 style = MaterialTheme.typography.labelSmall,
               )
             },
@@ -1215,9 +1215,9 @@ private enum class OverlayQuickEnemyPreset(
   val labelEn: String,
   val enemyIds: List<String>,
 ) {
-  HEAL_BURST("ฮีลหนัก + เบิร์ส", "Heal + Burst", listOf("aatrox", "sylas", "zed", "jinx", "soraka")),
-  TANK_CC("แทงค์ + CC", "Tank + CC", listOf("dr_mundo", "rammus", "yasuo", "kalista", "leona")),
-  AP_BURST("เบิร์สเวทหนัก", "Heavy AP", listOf("malphite", "evelynn", "syndra", "kaisa", "lux")),
+  HEAL_BURST("Curación intensa + daño explosivo", "Heal + Burst", listOf("aatrox", "sylas", "zed", "jinx", "soraka")),
+  TANK_CC("Tanque + control de masas", "Tank + CC", listOf("dr_mundo", "rammus", "yasuo", "kalista", "leona")),
+  AP_BURST("Daño mágico explosivo", "Heavy AP", listOf("malphite", "evelynn", "syndra", "kaisa", "lux")),
 }
 
 /**
@@ -1262,7 +1262,7 @@ fun OverlayCounterBuildCard(
         .testTag("overlay_counter_card"),
     verticalArrangement = Arrangement.spacedBy(10.dp),
   ) {
-    // 1. Enemy Threat Strip + "+ศัตรู" Toggle
+    // 1. Enemy Threat Strip + "+ enemigos" Toggle
     Row(
       modifier = Modifier.fillMaxWidth(),
       verticalAlignment = Alignment.CenterVertically,
@@ -1289,7 +1289,7 @@ fun OverlayCounterBuildCard(
           Text(
             text =
               if (state.selectedEnemies.isEmpty()) {
-                if (lang == AppLanguage.ES) "ใส่ศัตรู" else "Enemies"
+                if (lang == AppLanguage.ES) "Añadir enemigos" else "Enemigos"
               } else {
                 "${state.selectedEnemies.size}/5"
               },
@@ -1303,8 +1303,8 @@ fun OverlayCounterBuildCard(
       if (state.enemyMatchups.isEmpty()) {
         Text(
           text =
-            if (lang == AppLanguage.ES) "แตะ '+ใส่ศัตรู' หรือสแกนทีมตรงข้ามเพื่อปรับไอเทม"
-            else "Tap '+Enemies' or scan opponents to adapt build",
+            if (lang == AppLanguage.ES) "Pulsa «+ Añadir enemigos» o escanea al equipo rival para ajustar los objetos"
+            else "Toca '+Enemigos' o escanea a tus oponentes para adaptar su estructura",
           style = MaterialTheme.typography.labelSmall,
           color = palette.textSecondary,
           maxLines = 1,
@@ -1391,7 +1391,7 @@ fun OverlayCounterBuildCard(
                 border = minimalSurfaceBorder(ThreatCrimson),
               ) {
                 Text(
-                  text = if (lang == AppLanguage.ES) "ล้าง" else "Clear",
+                  text = if (lang == AppLanguage.ES) "Limpiar" else "Claro",
                   style = MaterialTheme.typography.labelSmall,
                   color = ThreatCrimson,
                   modifier = Modifier.padding(horizontal = 8.dp, vertical = 5.dp),
@@ -1405,7 +1405,7 @@ fun OverlayCounterBuildCard(
             onValueChange = { enemySearch = it },
             placeholder = {
               Text(
-                text = if (lang == AppLanguage.ES) "เพิ่มศัตรูรายตัว..." else "Toggle enemy...",
+                text = if (lang == AppLanguage.ES) "Añadir enemigo…" else "Alternar enemigo...",
                 style = MaterialTheme.typography.labelSmall,
               )
             },
@@ -1465,8 +1465,8 @@ fun OverlayCounterBuildCard(
             "${focusedMatchup.enemy.displayName(lang)} • ${if (lang == AppLanguage.ES) focusedMatchup.verdict.labelES else focusedMatchup.verdict.labelEn} (${focusedMatchup.dangerAbilities(lang)})"
           val line2 = focusedMatchup.tacticalTip(lang)
           val line3 =
-            if (lang == AppLanguage.ES) "จังหวะระวัง: ${focusedMatchup.keySpike(lang)}"
-            else "Spike: ${focusedMatchup.keySpike(lang)}"
+            if (lang == AppLanguage.ES) "Momento de peligro: ${focusedMatchup.keySpike(lang)}"
+            else "Pico: ${focusedMatchup.keySpike(lang)}"
           Text(
             text = line1,
             style = MaterialTheme.typography.labelLarge,
@@ -1484,15 +1484,15 @@ fun OverlayCounterBuildCard(
           )
         } else {
           val myChampName =
-            state.selectedChampion?.displayName(lang) ?: (if (lang == AppLanguage.ES) "ตัวหลัก" else "Champion")
+            state.selectedChampion?.displayName(lang) ?: (if (lang == AppLanguage.ES) "Campeón principal" else "Campeón\nEquipamiento principal")
           val adaptLine =
             state.smartBuild?.buildDiff?.let {
               if (lang == AppLanguage.ES) it.adaptationHeadlineTh else it.adaptationHeadlineEn
             } ?: ""
           Text(
             text =
-              if (lang == AppLanguage.ES) "บิลด์มาตรฐาน: $myChampName"
-              else "Core Loadout: $myChampName",
+              if (lang == AppLanguage.ES) "Configuración estándar: $myChampName"
+              else ": $myChampName",
             style = MaterialTheme.typography.labelLarge,
             fontWeight = FontWeight.Bold,
             color = palette.primaryBright,
@@ -1502,7 +1502,7 @@ fun OverlayCounterBuildCard(
             text =
               adaptLine.ifBlank {
                 if (lang == AppLanguage.ES) {
-                  "ใส่รายชื่อศัตรูด้านบน หรือสแกนหน้าจอเพื่อให้ระบบสลับไอเทมแก้ทางให้อัตโนมัติ"
+                  "Añade arriba a los enemigos o escanea la pantalla para cambiar automáticamente a objetos de contraataque"
                 } else {
                   "Pick enemies above or run Clean Scan to adapt counter items automatically."
                 }
@@ -1536,8 +1536,8 @@ fun OverlayCounterBuildCard(
           ) {
             Text(
               text =
-                if (lang == AppLanguage.ES) "ไอเทมแนะนำ (แตะไอคอนดูเหตุผล)"
-                else "Counter Build (Tap icon)",
+                if (lang == AppLanguage.ES) "Objetos recomendados (toca un icono para ver el motivo)"
+                else "Construcción de contador (toque el ícono)",
               style = MaterialTheme.typography.labelMedium,
               fontWeight = FontWeight.Bold,
               color = palette.primaryBright,
@@ -1550,7 +1550,7 @@ fun OverlayCounterBuildCard(
               modifier = Modifier.testTag("overlay_counter_ask_coach_button"),
             ) {
               Text(
-                text = if (lang == AppLanguage.ES) "ถามโค้ช" else "Ask AI",
+                text = if (lang == AppLanguage.ES) "Preguntar al entrenador" else "Preguntar a AI",
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
                 color = palette.secondary,
@@ -1711,8 +1711,8 @@ fun OverlayCounterBuildCard(
           if (draftReport.laneCounterPicks.isNotEmpty()) {
             Text(
               text =
-                if (lang == AppLanguage.ES) "ตัวแก้ทางศัตรู (แยกตามเลน)"
-                else "Lane Counters",
+                if (lang == AppLanguage.ES) "Contraataques por carril"
+                else "Contadores de carriles",
               style = MaterialTheme.typography.labelMedium,
               fontWeight = FontWeight.Bold,
               color = ThreatCrimson,
@@ -1726,11 +1726,11 @@ fun OverlayCounterBuildCard(
                 Text(
                   text =
                     when (group.lane) {
-                      Lane.BARON -> if (lang == AppLanguage.ES) "บารอน" else "Baron"
-                      Lane.JUNGLE -> if (lang == AppLanguage.ES) "ป่า" else "JG"
-                      Lane.MID -> if (lang == AppLanguage.ES) "กลาง" else "Mid"
-                      Lane.DRAGON -> if (lang == AppLanguage.ES) "มังกร" else "Duo"
-                      Lane.SUPPORT -> if (lang == AppLanguage.ES) "ซัพ" else "Sup"
+                      Lane.BARON -> if (lang == AppLanguage.ES) "Barón" else "Barón"
+                      Lane.JUNGLE -> if (lang == AppLanguage.ES) "Jungla" else "JG"
+                      Lane.MID -> if (lang == AppLanguage.ES) "Central" else "Medio"
+                      Lane.DRAGON -> if (lang == AppLanguage.ES) "Dragón" else "Dúo"
+                      Lane.SUPPORT -> if (lang == AppLanguage.ES) "Apoyo" else "Sup."
                     },
                   style = MaterialTheme.typography.labelSmall,
                   fontWeight = FontWeight.Bold,
@@ -1776,8 +1776,8 @@ fun OverlayCounterBuildCard(
           if (draftReport.teamNeedPicks.isNotEmpty()) {
             Text(
               text =
-                if (lang == AppLanguage.ES) "ตัวทีมไฟต์ / เติมจุดที่ทีมขาด"
-                else "Teamfight & Missing-Role Picks",
+                if (lang == AppLanguage.ES) "Combate de equipo / cubrir las carencias del equipo"
+                else "Teamfight y selecciones de roles faltantes",
               style = MaterialTheme.typography.labelMedium,
               fontWeight = FontWeight.Bold,
               color = SkillViolet,

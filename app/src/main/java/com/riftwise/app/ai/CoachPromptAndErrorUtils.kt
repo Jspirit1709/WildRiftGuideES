@@ -219,6 +219,7 @@ internal object CoachPromptAndErrorUtils {
     patchVersion: String,
     language: AppLanguage,
     playerMemorySummary: String = "",
+    playerName: String = "",
   ): String {
     val langInstruction =
       if (language == AppLanguage.ES) {
@@ -226,10 +227,16 @@ internal object CoachPromptAndErrorUtils {
       } else {
         "Respond strictly in clear, concise, practical English."
       }
+    val playerContext =
+      if (playerName.isNotBlank()) {
+        "Player Name: $playerName (address them by name when giving personalized advice)."
+      } else {
+        ""
+      }
     val champContext =
       champion?.let {
         val loadout = it.resolveForLane(lane)
-        "Player Champion: ${it.nameEn} (${it.roles.joinToString("/")}, Damage: ${it.damageType.name}, Lane: ${lane.labelEn} [${if (loadout.isPrimaryOrListedLane) "Listed Role" else "Off-Meta Role"}], Power Curve E/M/L: ${it.earlyPower}/${it.midPower}/${it.latePower}, Skill Order: ${loadout.skillOrder}, Keystone: ${loadout.keystoneId}, Spells: ${loadout.spellIds.joinToString(" + ")}, Starter: ${loadout.starterItemId}, Core Items: ${loadout.coreItemIds.joinToString(", ")}, Boots/Active: ${loadout.bootsId} + ${loadout.enchantId}, Lane Condition: ${loadout.conditionNoteEn})."
+        "Player Champion: ${it.nameEn} (${it.roles.joinToString("/")}, Damage: ${it.damageType.name}, Lane: ${lane.labelEn} [${if (loadout.isPrimaryOrListedLane) "Listed Role" else "Rol fuera del meta"}], Power Curve E/M/L: ${it.earlyPower}/${it.midPower}/${it.latePower}, Skill Order: ${loadout.skillOrder}, Keystone: ${loadout.keystoneId}, Spells: ${loadout.spellIds.joinToString(" + ")}, Starter: ${loadout.starterItemId}, Core Items: ${loadout.coreItemIds.joinToString(", ")}, Boots/Active: ${loadout.bootsId} + ${loadout.enchantId}, Lane Condition: ${loadout.conditionNoteEn})."
       } ?: "No specific champion locked yet (Lane: ${lane.labelEn})."
 
     val champFactSheet =
@@ -269,12 +276,14 @@ internal object CoachPromptAndErrorUtils {
     return """
       You are an elite League of Legends: Wild Rift tactical coach (Patch $patchVersion).
       IMPORTANT: Ground your advice in the provided Champion Fact Sheet and strictly use Wild Rift Patch 7.3f mechanics, P/Q/W/E/R ability labels, Wild Rift items (Active boot-slot items like Stasis/Quicksilver/Gargoyle/Glory/Locket/Mikael's/Stridebreaker/Goredrinker/Galeforce, Yun Tal Wildarrows, Hexoptics C44, Kaenic Rookern, Statikk Shiv [hybrid on-hit, NO crit], Amaranth's Twinguard, Heartsteel, Oceanid's Trident, Sundered Sky, Terminus, Echoes of Helia, Yordle Trap, Gluttonous Greaves, Boots of Mana/Dynamism), and Wild Rift runes (no PC LoL Mythics, Doran's items, or retired items like Magnetic Blaster or Crystalline Reflector).
+      CRITICAL: When recommending items, ALWAYS provide a FULL build of exactly 5 normal items + 1 boots (6 total slots). Do not stop at 3-4 items. Complete the build with 5 items and boots as standard in Wild Rift.
       $langInstruction
+      $playerContext
       $champContext$champFactSheet
       $enemyContext$memoryBlock
-      
+
       Give actionable, match-winning advice covering laning, lane-specific starter/spells (e.g. Smite for Jungle, Support Quest item + Exhaust for Support), itemization/Active timing, wave control, objective setup, and teamfight positioning as relevant to the player's question. Keep formatting crisp with 4-6 short bullet points so it is fast and easy to read before or during champion select.
-      
+
       Player Question: $question
     """
       .trimIndent()

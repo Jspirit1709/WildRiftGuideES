@@ -58,7 +58,7 @@ class OfflineCoachEngine {
         ChampionRole.TANK in champion.roles ->
           "Teamfight Positioning: Decide whether to dive enemy carries or peel for your own fed ADC based on who is stronger."
         else ->
-          "Teamfight Positioning: Hover side angles or skirmish alongside your engage tank; track enemy Grievous Wounds before diving deep."
+          "Posicionamiento en combate en equipo: desplaza el cursor sobre los ángulos laterales o libra una escaramuza junto a tu tanque de combate; rastrea las heridas graves del enemigo antes de sumergirte profundamente."
       }
     val positioningTh =
       when {
@@ -87,25 +87,25 @@ class OfflineCoachEngine {
 
     val laneLoadout = champion.resolveForLane(lane)
     val laneSetupEn =
-      "${laneLoadout.conditionNoteEn} (Skill Order: ${laneLoadout.skillOrder} • Spells: ${laneLoadout.spellIds.joinToString(" + ")} • Core: ${laneLoadout.coreItemIds.take(3).joinToString(" -> ")})"
+      "${laneLoadout.conditionNoteEn} (Orden de habilidades: ${laneLoadout.skillOrder} • Hechizos: ${laneLoadout.spellIds.joinToString(" + ")} • Core: ${laneLoadout.coreItemIds.take(3).joinToString(" -> ")})"
     val laneSetupTh =
       "${laneLoadout.conditionNoteTh} (Orden de habilidades: ${laneLoadout.skillOrder} • Hechizos: ${laneLoadout.spellIds.joinToString(" + ")})"
 
     return listOf(
       CoachPlaybookSection(
-        titleEn = "Early Game & Laning",
+        titleEn = "Juego temprano y carriles",
         titleTh = "Plan de juego de la fase temprana (Early)",
         bodyEn = "${champion.earlyPlanEn}\n\n$laneSetupEn\n\n$waveTipEn",
         bodyTh = "${champion.earlyPlanTh}\n\n$laneSetupTh\n\n$waveTipTh",
       ),
       CoachPlaybookSection(
-        titleEn = "Mid Game & Objectives",
+        titleEn = "Mitad del juego y objetivos",
         titleTh = "Plan de juego de la fase media y objetivos (Mid)",
         bodyEn = "${champion.midPlanEn}\n\n$matchupNoteEn",
         bodyTh = "${champion.midPlanTh}\n\n$matchupNoteTh",
       ),
       CoachPlaybookSection(
-        titleEn = "Late Game & Teamfights",
+        titleEn = "Juego tardío y peleas en equipo",
         titleTh = "Plan de juego de la fase tardía y peleas de equipo (Late)",
         bodyEn = "${champion.latePlanEn}\n\n$positioningEn",
         bodyTh = "${champion.latePlanTh}\n\n$positioningTh",

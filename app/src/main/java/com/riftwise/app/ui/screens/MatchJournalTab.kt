@@ -120,7 +120,7 @@ fun MatchJournalTab(
           Text(
             text =
               if (language == AppLanguage.ES) "+ Escanear / Registrar partida"
-              else "+ Scan / Log Post-Game Match",
+              else "+ Escanear / Registrar partida posterior al juego\nEstadísticas generales de",
             fontWeight = FontWeight.Bold,
           )
         }
@@ -133,7 +133,7 @@ fun MatchJournalTab(
           Text(
             text =
               if (language == AppLanguage.ES) {
-                "ยังไม่มีประวัติแมตช์ที่บันทึก กด '+ สแกน / บันทึกผลหลังจบเกม' ด้านบน"
+                "Aún no hay partidas guardadas. Toca '+ Escanear / Registrar partida' arriba."
               } else {
                 "No matches logged yet. Tap '+ Scan / Log Post-Game Match' above."
               },
@@ -148,8 +148,8 @@ fun MatchJournalTab(
         HextechCard(accentColor = ArcaneCyan, modifier = Modifier.testTag("journal_summary_card")) {
           Text(
             text =
-              if (language == AppLanguage.ES) "สถิติรวม (${summary.totalGames} เกม)"
-              else "Overall Stats (${summary.totalGames} Games)",
+              if (language == AppLanguage.ES) "Estadísticas totales (${summary.totalGames} partidas)"
+              else "(juegos ${summary.totalGames})",
             style = MaterialTheme.typography.titleMedium,
             color = ArcaneCyan,
           )
@@ -171,7 +171,7 @@ fun MatchJournalTab(
               modifier = Modifier.weight(0.8f),
             )
             JournalMetricChip(
-              label = if (language == AppLanguage.ES) "ความแม่นบิลด์" else "Build Acc",
+              label = if (language == AppLanguage.ES) "Prec. build" else "Construir cuenta",
               value = "${summary.avgBuildAccuracyPct}%",
               accent = if (summary.avgBuildAccuracyPct >= 75) AdvantageEmerald else ArcaneCyan,
               modifier = Modifier.weight(1f),
@@ -218,8 +218,8 @@ fun MatchJournalTab(
               Icon(Icons.Default.WarningAmber, contentDescription = null, tint = WarningAmber)
               Text(
                 text =
-                  if (language == AppLanguage.ES) "จุดพลาดที่พบบ่อย"
-                  else "Recurring Mistakes",
+                  if (language == AppLanguage.ES) "Errores recurrentes"
+                  else "Errores recurrentes",
                 style = MaterialTheme.typography.titleSmall,
                 color = WarningAmber,
               )
@@ -269,7 +269,7 @@ fun MatchJournalTab(
                   color = statusColor.copy(alpha = 0.2f),
                 ) {
                   Text(
-                    text = if (entry.isWin) "WIN" else "LOSS",
+                    text = if (entry.isWin) "WIN" else "PÉRDIDA",
                     style = MaterialTheme.typography.labelSmall,
                     fontWeight = FontWeight.Bold,
                     color = statusColor,
@@ -336,7 +336,7 @@ fun MatchJournalTab(
           Column(modifier = Modifier.weight(1f)) {
             Text(
               text =
-                "${champ?.displayName(language) ?: entry.championId} (${if (entry.isWin) "WIN" else "LOSS"})",
+                "${champ?.displayName(language) ?: entry.championId} (${if (entry.isWin) "WIN" else "PÉRDIDA"})",
               style = MaterialTheme.typography.titleMedium,
               fontWeight = FontWeight.Bold,
               color = if (entry.isWin) AdvantageEmerald else ThreatCrimson,
@@ -410,7 +410,7 @@ fun MatchJournalTab(
               modifier = Modifier.size(16.dp),
             )
             Spacer(modifier = Modifier.width(6.dp))
-            Text(if (isSpeaking) "Stop" else if (language == AppLanguage.ES) "ฟังสรุป" else "Speak")
+            Text(if (isSpeaking) "Stop" else if (language == AppLanguage.ES) "Escuchar" else "Hablar")
           }
           Button(
             onClick = {
@@ -430,7 +430,7 @@ fun MatchJournalTab(
             Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(16.dp))
             Spacer(modifier = Modifier.width(6.dp))
             Text(
-              text = if (language == AppLanguage.ES) "ถาม AI โค้ช" else "Ask Coach",
+              text = if (language == AppLanguage.ES) "Preguntar al coach" else "Pregunta al entrenador",
               fontWeight = FontWeight.Bold,
             )
           }

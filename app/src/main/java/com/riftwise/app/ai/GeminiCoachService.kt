@@ -57,6 +57,7 @@ class GeminiCoachService(
     patchVersion: String,
     language: AppLanguage,
     playerMemorySummary: String = "",
+    playerName: String = "",
   ): String =
     CoachPromptAndErrorUtils.buildTacticalPrompt(
       question = question,
@@ -66,6 +67,7 @@ class GeminiCoachService(
       patchVersion = patchVersion,
       language = language,
       playerMemorySummary = playerMemorySummary,
+      playerName = playerName,
     )
 
   fun streamCoachingAdvice(
@@ -77,6 +79,7 @@ class GeminiCoachService(
     language: AppLanguage,
     preferredModelId: String = AiModelCatalog.AUTO_MODEL_ID,
     playerMemorySummary: String = "",
+    playerName: String = "",
     bypassCache: Boolean = false,
   ): Flow<CoachStreamEvent> = flow {
     val cacheKey =
@@ -116,7 +119,7 @@ class GeminiCoachService(
       val requestedSpec = AiModelCatalog.findById(preferredModelId)
       val errMsg =
         if (language == AppLanguage.ES) {
-          "ยังไม่ได้ใส่ API Key ฟรีสำหรับ ${requestedSpec.provider.shortLabel} กรุณากดปุ่มกุญแจเพื่อใส่ Key (BYOK) หรือใช้คู่มือโค้ชออฟไลน์"
+          "Aún no has añadido una clave de API gratuita para ${requestedSpec.provider.shortLabel}. Pulsa el botón de la llave para añadirla (BYOK) o usa la guía del entrenador sin conexión"
         } else {
           "No API key saved for ${requestedSpec.provider.shortLabel}. Tap the key icon to add one (BYOK) or use Offline Playbook."
         }
@@ -140,6 +143,7 @@ class GeminiCoachService(
         patchVersion = patchVersion,
         language = language,
         playerMemorySummary = playerMemorySummary,
+        playerName = playerName,
       )
     val isManualLock = preferredModelId != AiModelCatalog.AUTO_MODEL_ID
     var lastError: Throwable? = null
@@ -253,7 +257,7 @@ class GeminiCoachService(
     val msg =
       if (finalThrowable is TimeoutCancellationException) {
         if (language == AppLanguage.ES) {
-          "หมดเวลาเชื่อมต่อโมเดล ${AiModelCatalog.findById(lastFailedModelId).displayName} กรุณาลองเปลี่ยนโมเดลหรือลองใหม่อีกครั้ง"
+          "Se agotó el tiempo de conexión con el modelo ${AiModelCatalog.findById(lastFailedModelId).displayName}. Prueba otro modelo o inténtalo de nuevo"
         } else {
           "Timed out waiting for ${AiModelCatalog.findById(lastFailedModelId).displayName}. Try switching models or retry."
         }
@@ -403,6 +407,7 @@ class GeminiCoachService(
     patchVersion: String,
     language: AppLanguage,
     playerMemorySummary: String = "",
+    playerName: String = "",
   ): String =
     CoachPromptAndErrorUtils.buildTacticalPrompt(
       question = question,
@@ -412,6 +417,7 @@ class GeminiCoachService(
       patchVersion = patchVersion,
       language = language,
       playerMemorySummary = playerMemorySummary,
+      playerName = playerName,
     )
 
   companion object {

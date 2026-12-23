@@ -8,17 +8,17 @@ import com.riftwise.app.data.model.Lane
 import com.riftwise.app.data.model.ThreatTag
 
 enum class ComboDifficulty(val labelEn: String, val labelES: String) {
-  BASIC("Basic", "Basic • พื้นฐาน"),
-  MEDIUM("Medium", "Medium • ระดับกลาง"),
-  HARD("Hard", "Hard • ขั้นสูง"),
+  BASIC("Basic", "Básico"),
+  MEDIUM("Medium", "Medio"),
+  HARD("Hard", "Difícil"),
 }
 
 enum class ComboSituation(val labelEn: String, val labelES: String) {
-  WAVE_CLEAR("Wave Clear", "เคลียร์เวฟ"),
-  LANE_TRADE("Lane Trade", "เทรดเลน"),
-  SOLO_KILL("Solo Kill", "โซโล่คิล"),
-  TEAMFIGHT("Teamfight", "ทีมไฟต์"),
-  ESCAPE_SURVIVAL("Escape / Survival", "เอาตัวรอด / หนีตาย"),
+  WAVE_CLEAR("Wave Clear", "Limpieza de oleada"),
+  LANE_TRADE("Lane Trade", "Intercambio"),
+  SOLO_KILL("Solo Kill", "Solo kill"),
+  TEAMFIGHT("Teamfight", "Teamfight"),
+  ESCAPE_SURVIVAL("Escape / Survival", "Escape / Supervivencia"),
 }
 
 data class ChampionComboEntry(

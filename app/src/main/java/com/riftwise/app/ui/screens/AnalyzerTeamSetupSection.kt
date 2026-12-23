@@ -154,7 +154,7 @@ fun AnalyzerMyChampionSetupCard(
             )
             Spacer(modifier = Modifier.width(4.dp))
             Text(
-              text = if (lang == AppLanguage.ES) "Cambiar" else "Swap",
+              text = if (lang == AppLanguage.ES) "Cambiar" else "Intercambiar",
               style = MaterialTheme.typography.labelMedium,
               color = HextechGoldBright,
             )
@@ -209,7 +209,7 @@ fun AnalyzerEnemyTeamSetupCard(
           onClick = { presetsExpanded = !presetsExpanded },
           modifier = Modifier.testTag("analyzer_presets_toggle"),
         ) {
-          Text(if (lang == AppLanguage.ES) "ทีมสำเร็จรูป" else "Presets")
+          Text(if (lang == AppLanguage.ES) "Preajustes" else "Preajustes")
           Icon(
             imageVector = if (presetsExpanded) Icons.Default.ExpandLess else Icons.Default.ExpandMore,
             contentDescription = null,
@@ -324,8 +324,8 @@ fun AnalyzerEnemyTeamSetupCard(
       Spacer(modifier = Modifier.width(6.dp))
       Text(
         text =
-          if (lang == AppLanguage.ES) "เลือก / แก้ไข 5 แชมเปี้ยนฝั่งตรงข้าม"
-          else "Pick / Edit 5 Enemy Champions",
+          if (lang == AppLanguage.ES) "Elegir / editar 5 campeones enemigos"
+          else "Elige/Edita 5 campeones enemigos",
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
       )
@@ -341,7 +341,7 @@ fun AnalyzerEnemyTeamSetupCard(
             selected = false,
             onClick = { onApplyPresetEnemies(listOf("aatrox", "sylas", "zed", "jinx", "soraka")) },
             modifier = Modifier.testTag("preset_heal_burst"),
-            label = { Text(if (lang == AppLanguage.ES) "ฮีลหนัก + เบิร์ส" else "Heal + Burst") },
+            label = { Text(if (lang == AppLanguage.ES) "Curación + Burst" else "Curación + Explosión") },
           )
         }
         item {
@@ -351,7 +351,7 @@ fun AnalyzerEnemyTeamSetupCard(
               onApplyPresetEnemies(listOf("dr_mundo", "rammus", "yasuo", "kalista", "leona"))
             },
             modifier = Modifier.testTag("preset_tank_cc"),
-            label = { Text(if (lang == AppLanguage.ES) "แทงค์ + CC + ตีไว" else "Tank + CC + AS") },
+            label = { Text(if (lang == AppLanguage.ES) "Tanque + CC + AS" else "Tanque + CC + AS") },
           )
         }
         item {
@@ -361,7 +361,7 @@ fun AnalyzerEnemyTeamSetupCard(
               onApplyPresetEnemies(listOf("malphite", "evelynn", "syndra", "kaisa", "lux"))
             },
             modifier = Modifier.testTag("preset_ap_burst"),
-            label = { Text(if (lang == AppLanguage.ES) "เบิร์สเวทหนัก" else "Heavy AP") },
+            label = { Text(if (lang == AppLanguage.ES) "Mucho AP" else "AP pesado") },
           )
         }
       }

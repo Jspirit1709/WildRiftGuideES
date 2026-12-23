@@ -139,15 +139,15 @@ fun PostGameReviewSheet(
         Column(modifier = Modifier.weight(1f)) {
           Text(
             text =
-              if (language == AppLanguage.ES) "วิเคราะห์หลังจบเกม (Post-Game Review)"
-              else "Post-Game Scoreboard Review",
+              if (language == AppLanguage.ES) "Revisión del marcador post-partida"
+              else "Revisión del marcador posterior al juego",
             style = MaterialTheme.typography.titleLarge,
             color = HextechGoldBright,
           )
           Text(
             text =
               if (language == AppLanguage.ES) {
-                "สแกนสกอร์บอร์ดหรือปรับค่าด้านล่างเพื่อวัดความแม่นยำบิลด์และรับ 3 บทเรียนโค้ช"
+                "Escanea el marcador o ajusta los datos para medir la precisión de tu build y recibir 3 consejos del coach."
               } else {
                 "Scan scoreboard or edit stats below to score Build Accuracy & get 3 Coach lessons."
               },
@@ -181,8 +181,8 @@ fun PostGameReviewSheet(
         Spacer(modifier = Modifier.width(8.dp))
         Text(
           text =
-            if (language == AppLanguage.ES) "สแกนภาพสกอร์บอร์ดหลังจบเกม (Photo Picker)"
-            else "Scan Post-Game Scoreboard Screenshot",
+            if (language == AppLanguage.ES) "Escanear captura del marcador post-partida"
+            else "Escanear captura de pantalla del marcador posterior al juego",
           color = ArcaneCyan,
         )
       }
@@ -214,8 +214,8 @@ fun PostGameReviewSheet(
           CircularProgressIndicator(color = ArcaneCyan, modifier = Modifier.size(22.dp))
           Text(
             text =
-              if (language == AppLanguage.ES) "AI กำลังอ่าน KDA ไอเทม ทอง และให้คะแนนบิลด์..."
-              else "Reading KDA, items, gold & evaluating build accuracy...",
+              if (language == AppLanguage.ES) "Leyendo KDA, objetos, oro y evaluando precisión de la build..."
+              else "Lectura de KDA, objetos, oro y evaluación de la precisión de la construcción...",
             style = MaterialTheme.typography.bodyMedium,
             color = ArcaneCyan,
           )
@@ -253,7 +253,7 @@ fun PostGameReviewSheet(
             FilterChip(
               selected = draft.isWin,
               onClick = { onUpdateDraft(false) { it.copy(isWin = true) } },
-              label = { Text(if (language == AppLanguage.ES) "ชนะ (WIN)" else "WIN") },
+              label = { Text(if (language == AppLanguage.ES) "VICTORIA" else "GANAR") },
               modifier = Modifier.testTag("post_game_win_chip"),
               colors =
                 FilterChipDefaults.filterChipColors(
@@ -264,7 +264,7 @@ fun PostGameReviewSheet(
             FilterChip(
               selected = !draft.isWin,
               onClick = { onUpdateDraft(false) { it.copy(isWin = false) } },
-              label = { Text(if (language == AppLanguage.ES) "แพ้ (LOSS)" else "LOSS") },
+              label = { Text(if (language == AppLanguage.ES) "DERROTA" else "PÉRDIDA") },
               modifier = Modifier.testTag("post_game_loss_chip"),
               colors =
                 FilterChipDefaults.filterChipColors(
@@ -298,7 +298,7 @@ fun PostGameReviewSheet(
               Text(
                 text =
                   draft.myChampion?.displayName(language)
-                    ?: if (language == AppLanguage.ES) "เลือกแชมเปี้ยน" else "Pick Champion",
+                    ?: if (language == AppLanguage.ES) "Elegir campeón" else "Campeón de selección",
                 maxLines = 1,
                 overflow = TextOverflow.Ellipsis,
               )
@@ -342,7 +342,7 @@ fun PostGameReviewSheet(
               modifier = Modifier.weight(1f),
             )
             StatNumberField(
-              label = if (language == AppLanguage.ES) "นาที" else "Min",
+              label = if (language == AppLanguage.ES) "Min" else "Mín.",
               value = draft.durationMinutes,
               onValueChange = { m ->
                 onUpdateDraft(false) { it.copy(durationMinutes = m.coerceIn(5, 60)) }
@@ -361,8 +361,8 @@ fun PostGameReviewSheet(
           ) {
             Text(
               text =
-                if (language == AppLanguage.ES) "ไอเทมที่ซื้อจริง (${draft.boughtItems.size})"
-                else "Bought Items (${draft.boughtItems.size})",
+                if (language == AppLanguage.ES) "Objetos comprados (${draft.boughtItems.size})"
+                else "Artículos comprados (${draft.boughtItems.size})",
               style = MaterialTheme.typography.labelLarge,
               color = HextechGold,
             )
@@ -373,7 +373,7 @@ fun PostGameReviewSheet(
             ) {
               Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
               Spacer(modifier = Modifier.width(4.dp))
-              Text(if (language == AppLanguage.ES) "เพิ่มไอเทม" else "Add Item")
+              Text(if (language == AppLanguage.ES) "Añadir objeto" else "Agregar artículo")
             }
           }
           if (draft.boughtItems.isNotEmpty()) {
@@ -414,8 +414,8 @@ fun PostGameReviewSheet(
           ) {
             Text(
               text =
-                if (language == AppLanguage.ES) "ฝั่งตรงข้าม (${draft.enemyChampions.size}/5)"
-                else "Enemy Team (${draft.enemyChampions.size}/5)",
+                if (language == AppLanguage.ES) "Equipo rival (${draft.enemyChampions.size}/5)"
+                else "Equipo enemigo (${draft.enemyChampions.size}/5)",
               style = MaterialTheme.typography.labelLarge,
               color = ThreatCrimson,
             )
@@ -426,7 +426,7 @@ fun PostGameReviewSheet(
             ) {
               Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
               Spacer(modifier = Modifier.width(4.dp))
-              Text(if (language == AppLanguage.ES) "เลือกศัตรู" else "Add Enemy")
+              Text(if (language == AppLanguage.ES) "Añadir rival" else "Agregar enemigo")
             }
           }
           if (draft.enemyChampions.isNotEmpty()) {
@@ -475,7 +475,7 @@ fun PostGameReviewSheet(
               verticalAlignment = Alignment.CenterVertically,
             ) {
               Text(
-                text = if (language == AppLanguage.ES) "Build Accuracy Score" else "Build Accuracy",
+                text = if (language == AppLanguage.ES) "Build Accuracy Score" else "Precisión de construcción",
                 style = MaterialTheme.typography.titleMedium,
                 color = accColor,
               )
@@ -498,8 +498,8 @@ fun PostGameReviewSheet(
               Spacer(modifier = Modifier.height(8.dp))
               Text(
                 text =
-                  if (language == AppLanguage.ES) "ไอเทมแนะนำที่พลาดไป:"
-                  else "Missed Smart Build Items:",
+                  if (language == AppLanguage.ES) "Objetos inteligentes omitidos:"
+                  else "Elementos de compilación inteligente perdidos:",
                 style = MaterialTheme.typography.labelMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
               )
@@ -559,8 +559,8 @@ fun PostGameReviewSheet(
               Icon(Icons.Default.AutoAwesome, contentDescription = null, tint = ArcaneCyan)
               Text(
                 text =
-                  if (language == AppLanguage.ES) "3 บทเรียนสำคัญจากโค้ช"
-                  else "3 Post-Game Coach Lessons",
+                  if (language == AppLanguage.ES) "3 lecciones del coach post-partida"
+                  else "3 lecciones de entrenador posteriores al juego",
                 style = MaterialTheme.typography.titleMedium,
                 color = ArcaneCyan,
               )
@@ -637,9 +637,9 @@ fun PostGameReviewSheet(
             Text(
               text =
                 if (state.isSaved) {
-                  if (language == AppLanguage.ES) "บันทึกแล้ว" else "Saved"
+                  if (language == AppLanguage.ES) "Guardado" else "Guardado"
                 } else {
-                  if (language == AppLanguage.ES) "บันทึกลง Journal" else "Save Journal"
+                  if (language == AppLanguage.ES) "Guardar en Diario" else "Guardar diario"
                 },
               fontWeight = FontWeight.Bold,
             )
@@ -669,7 +669,7 @@ fun PostGameReviewSheet(
               modifier = Modifier.size(18.dp),
             )
             Spacer(modifier = Modifier.width(6.dp))
-            Text(if (language == AppLanguage.ES) "ถาม AI โค้ชต่อ" else "Ask Coach")
+            Text(if (language == AppLanguage.ES) "Preguntar al coach" else "Pregunta al entrenador")
           }
         }
       }
@@ -679,7 +679,7 @@ fun PostGameReviewSheet(
 
   if (showMyChampPicker) {
     ChampionPickerBottomSheet(
-      title = if (language == AppLanguage.ES) "เลือกแชมเปี้ยนของคุณ" else "Select Your Champion",
+      title = if (language == AppLanguage.ES) "Selecciona tu campeón" else "Selecciona tu campeón",
       champions = allChampions,
       selectedIds = setOfNotNull(state.evaluation?.draft?.myChampion?.id),
       language = language,
@@ -700,7 +700,7 @@ fun PostGameReviewSheet(
   if (showEnemyPicker) {
     val draft = state.evaluation?.draft
     ChampionPickerBottomSheet(
-      title = if (language == AppLanguage.ES) "เลือกแชมเปี้ยนฝั่งตรงข้าม" else "Toggle Enemy Champion",
+      title = if (language == AppLanguage.ES) "Alternar campeón rival" else "Alternar campeón enemigo",
       champions = allChampions,
       selectedIds = draft?.enemyChampions?.map { it.id }?.toSet().orEmpty(),
       disabledIds = setOfNotNull(draft?.myChampion?.id),
@@ -722,7 +722,7 @@ fun PostGameReviewSheet(
 
   if (showItemPicker) {
     ItemPickerBottomSheet(
-      title = if (language == AppLanguage.ES) "เพิ่มไอเทมที่ซื้อในเกม" else "Add Bought Item",
+      title = if (language == AppLanguage.ES) "Añadir objeto comprado" else "Agregar artículo comprado",
       items = allItems,
       selectedIds = state.evaluation?.draft?.boughtItems?.map { it.id }?.toSet().orEmpty(),
       language = language,

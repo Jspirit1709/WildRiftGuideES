@@ -264,7 +264,7 @@ private fun MiniInfoBoxDialog(
                 is MiniInspectTarget.Skill -> {
                   val slotLabel =
                     if (target.ability.slot.equals("P", true)) "Passive (P)"
-                    else "Skill ${target.ability.slot.uppercase()}"
+                    else "Habilidad ${target.ability.slot.uppercase()}"
                   MiniPill(slotLabel, accentColor)
                   if (target.ability.cooldownNote.isNotBlank()) {
                     MiniPill("CD ${target.ability.cooldownNote}", ArcaneCyan)
@@ -280,7 +280,7 @@ private fun MiniInfoBoxDialog(
           ) {
             Icon(
               imageVector = Icons.Default.Close,
-              contentDescription = if (language == AppLanguage.ES) "ปิด" else "Close",
+              contentDescription = if (language == AppLanguage.ES) "Cerrar" else "Cerrar",
               tint = MaterialTheme.colorScheme.onSurfaceVariant,
               modifier = Modifier.size(18.dp),
             )
@@ -312,11 +312,11 @@ private fun MiniInfoBoxDialog(
               Text(
                 text =
                   if (isT3) {
-                    if (language == AppLanguage.ES) "ปลดล็อก 10:00+ • อัปจาก ${relatedBootItem.displayName(language)} (+1000g)"
-                    else "Disponible a los 10:00+ • Desde ${relatedBootItem.displayName(language)} (+1000g)"
+                    if (language == AppLanguage.ES) "Se desbloquea a los 10:00 • mejora desde ${relatedBootItem.displayName(language)} (+1000 de oro)"
+                    else "Disponible a las 10:00+ • Desde ${relatedBootItem.displayName(language)} (+1000g)"
                   } else {
-                    if (language == AppLanguage.ES) "อัปเกรด 10:00+ → ${relatedBootItem.displayName(language)} (${relatedBootItem.cost}g)"
-                    else "10:00+ Upgrade → ${relatedBootItem.displayName(language)} (${relatedBootItem.cost}g)"
+                    if (language == AppLanguage.ES) "Mejora disponible a los 10:00 → ${relatedBootItem.displayName(language)} (${relatedBootItem.cost} de oro)"
+                    else "10:00+ Actualización → ${relatedBootItem.displayName(language)} (${relatedBootItem.cost}g)"
                   },
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.SemiBold,
@@ -377,7 +377,7 @@ private fun MiniInfoBoxDialog(
             )
             Spacer(modifier = Modifier.width(6.dp))
             Text(
-              text = if (language == AppLanguage.ES) "ดูรายละเอียดเต็ม" else "Full Details",
+              text = if (language == AppLanguage.ES) "Ver detalles completos" else "Todos los detalles",
               style = MaterialTheme.typography.labelLarge,
               fontWeight = FontWeight.SemiBold,
               color = accentColor,
@@ -454,7 +454,7 @@ fun SkillDetailBottomSheet(
             verticalArrangement = Arrangement.spacedBy(4.dp),
           ) {
             MiniPill(
-              if (ability.slot.equals("P", true)) "Passive (P)" else "Skill ${ability.slot.uppercase()}",
+              if (ability.slot.equals("P", true)) "Passive (P)" else "Habilidad ${ability.slot.uppercase()}",
               slotColor,
             )
             if (ability.cooldownNote.isNotBlank()) {
@@ -484,7 +484,7 @@ fun SkillDetailBottomSheet(
       ) {
         Column(modifier = Modifier.padding(14.dp)) {
           Text(
-            text = if (language == AppLanguage.ES) "รายละเอียดสกิล (Wild Rift)" else "Ability Details (Wild Rift)",
+            text = if (language == AppLanguage.ES) "Detalles de habilidades (Wild Rift)" else "Detalles de habilidad (Wild Rift)",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )

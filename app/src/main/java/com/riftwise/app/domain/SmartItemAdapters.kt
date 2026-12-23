@@ -22,18 +22,18 @@ internal object SmartItemAdapters {
       itemMap[t3Id]?.let { t3Item ->
         ItemRecommendationEntry(
           item = t3Item,
-          priorityLabelEn = "10:00+ Tier 3 Boot",
-          priorityLabelTh = "อัปเกรดรองเท้า 10:00+",
+          priorityLabelEn = "10:00+ Arranque de nivel 3",
+          priorityLabelTh = "Bota Nivel 3 (10:00+)",
           isAdapted = recommendedBoots.isAdapted,
           replacedStandardItemName = null,
           reasonEn =
-            "Unlocks at 10:00+ (+1000g from ${recommendedBoots.item.nameEn}). Upgrades stats and adds ${t3Item.passiveNameEn}.",
+            "Se desbloquea a las 10:00+ (+1000 g de ${recommendedBoots.item.nameEn}). Actualiza las estadísticas y agrega ${t3Item.passiveNameEn}.",
           reasonTh =
-            "ปลดล็อกนาทีที่ 10:00+ (อัปจาก ${recommendedBoots.item.nameTh} +1000g) เพิ่มค่าพลังและได้ความสามารถ ${t3Item.passiveNameTh}",
+            "Se desbloquea al 10:00+ (+1000g desde ${recommendedBoots.item.nameTh}). Mejora estadísticas y añade ${t3Item.passiveNameTh}.",
           targetThreatEn = recommendedBoots.targetThreatEn,
           targetThreatTh = recommendedBoots.targetThreatTh,
-          buyTimingEn = "After 10:00 in-game (+1000g, typically after 2–3 Core items)",
-          buyTimingTh = "หลังนาทีที่ 10:00+ ในเกม (+1000g มักอัปหลังครบ 2–3 ชิ้นหลัก)",
+          buyTimingEn = "Después de las 10:00 en el juego (+1000 g, normalmente después de 2 o 3 elementos básicos)",
+          buyTimingTh = "Después del 10:00 en partida (+1000g, normalmente tras 2–3 objetos núcleo)",
           tacticalBenefitEn = t3Item.passiveDescEn,
           tacticalBenefitTh = t3Item.passiveDescTh,
         )
@@ -69,18 +69,18 @@ internal object SmartItemAdapters {
       counterInjections.add(
         ItemRecommendationEntry(
           item = antiHealItem,
-          priorityLabelEn = if (urgent) "Rush Counter" else "Situational Counter",
-          priorityLabelTh = if (urgent) "ออกแก้ทางด่วน" else "ไอเทมแก้ทาง",
+          priorityLabelEn = if (urgent) "Rush Counter" else "Contador situacional",
+          priorityLabelTh = if (urgent) "Counter urgente" else "Contra situacional",
           isAdapted = true,
           replacedStandardItemName = null,
-          reasonEn = "Enemy composition packs heavy sustain/healing ($names). Applying Grievous Wounds cuts their effective health drastically.",
-          reasonTh = "ศัตรูมีการฮีลและดูดเลือดสูง ($names) การติดตัดฮีลจะลดความอึดและโอกาสพลิกไฟต์ของศัตรูลงอย่างมาก",
-          targetThreatEn = "Healing Threat: $names",
-          targetThreatTh = "แก้ทางตัวฮีล: $names",
-          buyTimingEn = if (urgent) "Buy component after Boots / 1st Core" else "2nd or 3rd Full Item",
-          buyTimingTh = if (urgent) "ขึ้นชิ้นส่วนตัดฮีลหลังรองเท้าหรือชิ้น 1" else "ออกเป็นชิ้นที่ 2-3",
-          tacticalBenefitEn = "Reduces enemy healing by 40–60% in lane duels and Dragon skirmishes.",
-          tacticalBenefitTh = "ลดพลังฮีลศัตรู 40–60% ทำให้ปิดคิลในเลนและทีมไฟต์ง่ายขึ้นมาก",
+          reasonEn = "La composición enemiga contiene mucho mantenimiento/curación ($names). La aplicación de heridas graves reduce drásticamente su salud efectiva.",
+          reasonTh = "La composición rival tiene mucha curación/sustain ($names). Aplicar Heridas graves reduce drásticamente su vida efectiva.",
+          targetThreatEn = "Amenaza curativa: $names",
+          targetThreatTh = "Amenaza de curación: $names",
+          buyTimingEn = if (urgent) "Buy component after Boots / 1st Core" else "2do o 3er artículo completo",
+          buyTimingTh = if (urgent) "Compra componente tras Botas / 1.er núcleo" else "2.º o 3.er objeto completo",
+          tacticalBenefitEn = "Reduce la curación del enemigo entre un 40% y un 60% en duelos de carril y escaramuzas de dragones.",
+          tacticalBenefitTh = "Reduce la curación rival entre un 40 y 60% en duelos de línea y peleas de Dragón.",
         )
       )
     }
@@ -105,39 +105,39 @@ internal object SmartItemAdapters {
     when {
       profile.ccScore >= 60 || (profile.apBurstScore >= 65 && isTankOrFighter) -> {
         chosen = itemMap["mercurys_treads"] ?: defaultBoots
-        reasonEn = "Enemy team packs heavy Crowd Control and/or Magic Burst—Mercury's Treads grants +150 HP, +25 MR, and +30% Tenacity."
-        reasonTh = "ฝั่งศัตรูมี CC ล็อกและดาเมจเวทสูง Mercury's Treads เพิ่ม +150 เลือด, +25 ต้านเวท และลดเวลาติด CC 30%"
+        reasonEn = "El equipo enemigo cuenta con un gran control de multitudes y/o Explosión mágica: los botines de Mercurio otorgan +150 HP, +25 MR y +30 % de tenacidad."
+        reasonTh = "El equipo rival acumula mucho CC y/o ráfaga mágica: Botas de Mercurio otorga +150 de vida, +25 de resistencia mágica y +30% de Tenacidad."
         targetEn = (profile.ccThreats + profile.apThreats).distinctBy { it.id }.take(3).joinToString { it.nameEn }.ifBlank { "Heavy CC & AP" }
-        targetTh = (profile.ccThreats + profile.apThreats).distinctBy { it.id }.take(3).joinToString { it.nameTh }.ifBlank { "CC และเวท" }
+        targetTh = (profile.ccThreats + profile.apThreats).distinctBy { it.id }.take(3).joinToString { it.nameTh }.ifBlank { "CC y AP pesado" }
       }
       profile.adDpsScore >= 65 && (isTankOrFighter || profile.diveScore >= 35) -> {
         chosen = itemMap["plated_steelcaps"] ?: defaultBoots
-        reasonEn = "Strong physical DPS & auto-attackers on enemy team—Plated Steelcaps grants +150 HP, +25 Armor, and cuts champion basic attacks by 10%."
-        reasonTh = "ศัตรูเน้นการโจมตีปกติและดาเมจกายภาพสูง Plated Steelcaps เพิ่ม +150 เลือด, +25 เกราะ และลดดาเมจตีปกติจากแชมเปี้ยน 10%"
+        reasonEn = "Fuerte DPS físico y autoatacantes en el equipo enemigo: Plateado Steelcaps otorga +150 HP, +25 Armadura y reduce los ataques básicos de los campeones en un 10 %."
+        reasonTh = "Fuerte DPS físico y ataques básicos rivales: Botas Blindadas otorga +150 de vida, +25 de armadura y reduce el daño de ataques básicos en un 10%."
         targetEn = profile.adThreats.take(3).joinToString { it.nameEn }.ifBlank { "Heavy AD" }
-        targetTh = profile.adThreats.take(3).joinToString { it.nameTh }.ifBlank { "AD หนัก" }
+        targetTh = profile.adThreats.take(3).joinToString { it.nameTh }.ifBlank { "AD pesado" }
       }
       else -> {
         chosen = defaultBoots
-        reasonEn = "Optimal offensive/tempo boots matching ${myChamp.nameEn}'s power curve."
-        reasonTh = "รองเท้ามาตรฐานที่เข้ากับจังหวะทำดาเมจและการเดินเกมของ ${myChamp.nameTh}"
-        targetEn = "Lane Tempo & Kit Synergy"
-        targetTh = "เร่งสไปก์ตามชุดสกิล"
+        reasonEn = "Botas óptimas ofensivas y de tempo que coinciden con la curva de potencia de ${myChamp.nameEn}."
+        reasonTh = "Botas ofensivas/de ritmo óptimas para la curva de poder de ${myChamp.nameTh}."
+        targetEn = "Lane Tempo y sinergia del kit"
+        targetTh = "Ritmo de línea y sinergia de kit"
       }
     }
 
     return ItemRecommendationEntry(
       item = chosen,
-      priorityLabelEn = if (chosen.id != defaultBoots.id) "Boots (Adapted)" else "Boots",
-      priorityLabelTh = if (chosen.id != defaultBoots.id) "รองเท้า (ปรับแก้ทาง)" else "รองเท้าแนะนำ",
+      priorityLabelEn = if (chosen.id != defaultBoots.id) "Boots (Adapted)" else "Botas",
+      priorityLabelTh = if (chosen.id != defaultBoots.id) "Botas (Adaptadas)" else "Botas",
       isAdapted = chosen.id != defaultBoots.id,
       replacedStandardItemName = if (chosen.id != defaultBoots.id) defaultBoots.nameEn else null,
       reasonEn = reasonEn,
       reasonTh = reasonTh,
       targetThreatEn = targetEn,
       targetThreatTh = targetTh,
-      buyTimingEn = "Complete Tier-2 Boots right after or before 1st Core",
-      buyTimingTh = "อัปรองเท้าขั้น 2 ช่วงก่อนหรือหลังไอเทมชิ้นแรก",
+      buyTimingEn = "Completa las botas de nivel 2 justo después o antes del primer núcleo.",
+      buyTimingTh = "Completa Botas Nivel 2 justo antes o después del 1.er objeto núcleo",
       tacticalBenefitEn = chosen.passiveDescEn,
       tacticalBenefitTh = chosen.passiveDescTh,
     )
@@ -172,53 +172,53 @@ internal object SmartItemAdapters {
     when {
       isSquishyCarry && hasPointClickBurst -> {
         chosen = itemMap["stasis_enchant"] ?: defaultEnchant
-        reasonEn = "Zhonya's Stasis nullifies point-and-click assassin/burst ultimates (Zed (R), Syndra (R), Evelynn (R))."
-        reasonTh = "Zhonya's (Stasis) กดเป็นอมตะ 2.5 วิ หลบอัลติล็อกเป้าสายเบิร์สอย่าง Zed, Syndra, Evelynn ได้ทันที"
+        reasonEn = "La estasis de Zhonya anula los asesinos de apuntar y hacer clic/explosiones definitivas (Zed (R), Syndra (R), Evelynn (R))."
+        reasonTh = "La Estasis de Zhonya anula definitivas apuntadas de asesinos o ráfaga (Zed (R), Syndra (R), Evelynn (R))."
         targetEn = enemies.filter { it.id in listOf("zed", "evelynn", "syndra", "vi", "camille") }.joinToString { it.nameEn }
         targetTh = enemies.filter { it.id in listOf("zed", "evelynn", "syndra", "vi", "camille") }.joinToString { it.nameTh }
       }
       isEnchanterSupport && profile.ccScore >= 55 && hasCriticalLockdown -> {
         chosen = itemMap["mikaels_blessing"] ?: itemMap["locket_enchant"] ?: defaultEnchant
-        reasonEn = "Enemy team stacks lethal lockdown CC—Mikael's Blessing cleanses and heals your carry immediately."
-        reasonTh = "ศัตรูมี CC จับตายหลายสกิล Mikael's Blessing ช่วยล้างสถานะและฮีลแครี่ให้รอดในทีมไฟต์"
+        reasonEn = "El equipo enemigo acumula CC de bloqueo letal: la Bendición de Mikael limpia y cura tu carry inmediatamente."
+        reasonTh = "El equipo rival acumula CC letal: Bendición de Mikael limpia y cura a tu carry al instante."
         targetEn = profile.ccThreats.take(3).joinToString { it.nameEn }.ifBlank { "Hard CC" }
-        targetTh = profile.ccThreats.take(3).joinToString { it.nameTh }.ifBlank { "CC หนัก" }
+        targetTh = profile.ccThreats.take(3).joinToString { it.nameTh }.ifBlank { "CC duro" }
       }
       profile.ccScore >= 55 && hasCriticalLockdown && ChampionRole.TANK !in myChamp.roles -> {
         chosen = itemMap["quicksilver_enchant"] ?: defaultEnchant
-        reasonEn = "Enemy team relies on lethal CC chains—Quicksilver Sash cleanses stuns/taunts immediately so you keep dealing DPS."
-        reasonTh = "ศัตรูมี CC จับตายหลายสกิล Quicksilver Sash ล้างสตั๊น/ยั่วยุทันทีเพื่อไม่ให้โดนจับตาย"
+        reasonEn = "El equipo enemigo depende de cadenas CC letales: Quicksilver Sash limpia los aturdimientos/burlas inmediatamente para que puedas seguir causando DPS."
+        reasonTh = "El equipo rival depende de cadenas de CC letales: Fajín de Mercurio limpia aturdimientos y provocaciones para que sigas haciendo DPS."
         targetEn = profile.ccThreats.take(3).joinToString { it.nameEn }.ifBlank { "Hard CC" }
-        targetTh = profile.ccThreats.take(3).joinToString { it.nameTh }.ifBlank { "CC หนัก" }
+        targetTh = profile.ccThreats.take(3).joinToString { it.nameTh }.ifBlank { "CC duro" }
       }
       myChamp.id in listOf("darius", "sett", "rammus") && profile.diveScore == 0 -> {
         chosen = itemMap["glory_enchant"] ?: defaultEnchant
-        reasonEn = "Shurelya's Battlesong closes the gap onto backline carries who want to kite you."
-        reasonTh = "Shurelya's Battlesong เร่งความเร็วทีมเข้าประชิดตัวตีไกลที่พยายามไคท์หนี"
-        targetEn = "Kiting Backline"
-        targetTh = "ไล่จับตัวตีไกล"
+        reasonEn = "Battlesong de Shurelya cierra la brecha con los acarreos de la línea de fondo que quieren atacarte."
+        reasonTh = "Ensueño de Shurelya cierra la distancia contra carries de línea trasera que intentan kitearte."
+        targetEn = "Línea trasera de cometa"
+        targetTh = "Línea trasera que kitea"
       }
       else -> {
         chosen = defaultEnchant
-        reasonEn = "Matches ${myChamp.nameEn}'s primary teamfight survivability or engage role."
-        reasonTh = "เหมาะที่สุดกับบทบาทการเอาตัวรอดหรือเปิดไฟต์ของ ${myChamp.nameTh}"
-        targetEn = "Teamfight Utility"
-        targetTh = "จังหวะทีมไฟต์"
+        reasonEn = "Coincide con la capacidad de supervivencia o participación principal en peleas en equipo de ${myChamp.nameEn}."
+        reasonTh = "Coincide con el rol principal de supervivencia o iniciación de ${myChamp.nameTh} en teamfights."
+        targetEn = "Utilidad de lucha en equipo"
+        targetTh = "Utilidad en teamfight"
       }
     }
 
     return ItemRecommendationEntry(
       item = chosen,
-      priorityLabelEn = if (chosen.id != defaultEnchant.id) "Active Item (Adapted)" else "Active Item",
-      priorityLabelTh = if (chosen.id != defaultEnchant.id) "ไอเทมกดใช้ (ปรับแก้ทาง)" else "ไอเทมกดใช้แนะนำ",
+      priorityLabelEn = if (chosen.id != defaultEnchant.id) "Active Item (Adapted)" else "Artículo activo",
+      priorityLabelTh = if (chosen.id != defaultEnchant.id) "Objeto activo (Adaptado)" else "Objeto activo",
       isAdapted = chosen.id != defaultEnchant.id,
       replacedStandardItemName = if (chosen.id != defaultEnchant.id) defaultEnchant.nameEn else null,
       reasonEn = reasonEn,
       reasonTh = reasonTh,
       targetThreatEn = targetEn,
       targetThreatTh = targetTh,
-      buyTimingEn = "Dedicated Active Slot before 2nd Dragon / Teamfight phase",
-      buyTimingTh = "ออกในช่อง Active ก่อนเข้าสู่ช่วงทีมไฟต์มังกรตัวที่ 2",
+      buyTimingEn = "Ranura activa dedicada antes de la segunda fase de Dragon/Teamfight",
+      buyTimingTh = "Espacio activo dedicado antes del 2.º Dragón / fase de teamfights",
       tacticalBenefitEn = chosen.passiveDescEn,
       tacticalBenefitTh = chosen.passiveDescTh,
     )
@@ -284,7 +284,7 @@ internal object SmartItemAdapters {
       runeMap["fleet_footwork"]?.let {
         keystone = it
         notesEn.add("Fleet Footwork helps sustain heavy enemy poke.")
-        notesTh.add("เลือก Fleet Footwork เพื่อฮีลยืนเลนสู้สกิลตอด")
+        notesTh.add("Pies Veloces ayuda a sostener el fuerte hostigamiento rival.")
       }
     }
 
@@ -294,7 +294,7 @@ internal object SmartItemAdapters {
         if (minors.none { it.id == "bone_plating" } && minors.isNotEmpty()) {
           applyAdaptiveMinor(bp)
           notesEn.add("Bone Plating reduces 3-hit assassin burst.")
-          notesTh.add("ใส่ Bone Plating ลดเบิร์ส 3 ฮิตของตัวล้วง")
+          notesTh.add("Revestimiento Óseo reduce la ráfaga de 3 golpes de los asesinos.")
         }
       }
     }
@@ -303,7 +303,7 @@ internal object SmartItemAdapters {
         if (minors.none { it.id == "perseverance" } && minors.isNotEmpty()) {
           applyAdaptiveMinor(pers)
           notesEn.add("Perseverance adds Tenacity vs heavy CC.")
-          notesTh.add("เสริม Perseverance เพิ่ม Tenacity ลดเวลาติด CC")
+          notesTh.add("Perseverancia añade Tenacidad contra mucho CC.")
         }
       }
     }
@@ -312,7 +312,7 @@ internal object SmartItemAdapters {
         if (minors.none { it.id == "cut_down" } && minors.isNotEmpty()) {
           applyAdaptiveMinor(cd)
           notesEn.add("Cut Down deals bonus damage against high-HP tanks.")
-          notesTh.add("เลือก Cut Down เพิ่มดาเมจใส่แชมเปี้ยนเลือดเยอะและแทงค์")
+          notesTh.add("Corte hace daño adicional contra tanques con mucha vida.")
         }
       }
     }
@@ -326,13 +326,13 @@ internal object SmartItemAdapters {
         spellMap["exhaust"]?.let { ex ->
           spells[1] = ex
           notesEn.add("Swapped to Exhaust to slash diver burst by 40%.")
-          notesTh.add("เปลี่ยนเป็น Exhaust เพื่อลดดาเมจตัวล้วงลง 40%")
+          notesTh.add("Cambiado a Extenuación (Exhaust) para reducir en 40% la ráfaga de diveo.")
         }
       } else if (profile.healingScore >= 60 && secondary in listOf("barrier", "ghost")) {
         spellMap["ignite"]?.let { ign ->
           spells[1] = ign
           notesEn.add("Swapped to Ignite for extra Grievous Wounds anti-heal.")
-          notesTh.add("เปลี่ยนเป็น Ignite เพื่อช่วยตัดฮีลศัตรูในจังหวะปะทะ")
+          notesTh.add("Cambiado a Prender (Ignite) para aplicar Heridas graves adicionales.")
         }
       }
     }
@@ -343,7 +343,7 @@ internal object SmartItemAdapters {
       }
     val finalReasonTh =
       notesTh.joinToString(" ").ifBlank {
-        "รูนและ Spell มาตรฐานของ ${myChamp.nameTh} เหมาะสมกับไฟต์นี้อยู่แล้ว"
+        "Las runas y hechizos estándar de ${myChamp.nameTh} ya son óptimos para este enfrentamiento."
       }
 
     return RuneSpellBundle(keystone, minors.distinctBy { it.id }, spells, finalReasonEn, finalReasonTh)

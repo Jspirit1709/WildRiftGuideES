@@ -124,7 +124,7 @@ class QuickCaptureService : Service() {
                   container.overlayHubCoordinator.restoreAfterCleanCapture(null)
                 }
                 container.quickScanCoordinator.reportCaptureError(
-                  "หน้าจอนิ่งอยู่ ลองขยับหน้าจอเกมเล็กน้อยแล้วกดแคปอีกครั้ง"
+                  "La pantalla no cambia. Mueve un poco la pantalla del juego y vuelve a capturar"
                 )
               }
             }
@@ -182,7 +182,7 @@ class QuickCaptureService : Service() {
     if (projection == null) {
       AppContainer.getInstance(applicationContext)
         .quickScanCoordinator
-        .reportCaptureError("ไม่สามารถเริ่มจับภาพหน้าจอได้ กรุณาลองอนุญาตใหม่อีกครั้ง")
+        .reportCaptureError("No se pudo iniciar la captura de pantalla. Vuelve a conceder el permiso")
       stopSelf()
       return
     }
@@ -313,8 +313,8 @@ class QuickCaptureService : Service() {
         }
         container.quickScanCoordinator.dispatchLiveCoachFrame(bitmap)
         updateNotification(
-          title = "Live Coach กำลังวิเคราะห์หน้าจอสด...",
-          body = "ส่งภาพหน้าจอเข้า Live Coach แล้ว แตะเพื่อกลับไปดูคำแนะนำสด",
+          title = "El entrenador en vivo está analizando la pantalla…",
+          body = "Captura enviada al entrenador en vivo. Toca para volver a ver sus consejos",
         )
         return@launch
       }
@@ -324,8 +324,8 @@ class QuickCaptureService : Service() {
       }
 
       updateNotification(
-        title = "กำลังสแกนแชมเปี้ยนจากหน้าจอ...",
-        body = "กำลังวิเคราะห์ฝั่งเราและฝั่งตรงข้ามส่งเข้า 1v5, Draft, AI Coach",
+        title = "Analizando los campeones en pantalla…",
+        body = "Analizando a tu equipo y al rival; enviando los resultados a 1v5, Draft y al entrenador de IA",
       )
       val outcome =
         container.quickScanCoordinator.scanCapturedBitmap(bitmap, openSheet = !overlayRunning)
@@ -339,16 +339,16 @@ class QuickCaptureService : Service() {
           }
           val res = outcome.result
           val msg =
-            "พบฝั่งเรา ${res.allies.size} • ศัตรู ${res.enemies.size}" +
-              if (res.skippedUnpickedCount > 0) " (ข้ามช่องว่าง ${res.skippedUnpickedCount})" else ""
+            "Detectados: aliados ${res.allies.size} • enemigos ${res.enemies.size}" +
+              if (res.skippedUnpickedCount > 0) " (se omitieron ${res.skippedUnpickedCount} posiciones vacías)" else ""
           updateNotification(
-            title = "ส่งข้อมูลเข้า 1v5 / Draft / AI Coach แล้ว",
-            body = "$msg — แตะเพื่อเปิดดูวิเคราะห์ทันที",
+            title = "Datos enviados a 1v5, Draft y al entrenador de IA",
+            body = "$msg — Toca para abrir el análisis",
           )
         }
         is ScreenScanOutcome.Failure -> {
           updateNotification(
-            title = "สแกนภาพไม่สำเร็จ",
+            title = "No se pudo analizar la imagen",
             body = outcome.message.take(120),
           )
         }
@@ -502,8 +502,8 @@ class QuickCaptureService : Service() {
       .setOngoing(true)
       .setOnlyAlertOnce(true)
       .setContentIntent(openAppPi)
-      .addAction(android.R.drawable.ic_menu_camera, "แคป & สแกน", capturePi)
-      .addAction(android.R.drawable.ic_menu_close_clear_cancel, "ปิดโหมด", stopPi)
+      .addAction(android.R.drawable.ic_menu_camera, "Capturar y analizar", capturePi)
+      .addAction(android.R.drawable.ic_menu_close_clear_cancel, "Cerrar modo", stopPi)
       .setPriority(NotificationCompat.PRIORITY_HIGH)
       .build()
   }

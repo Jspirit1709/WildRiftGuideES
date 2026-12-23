@@ -160,73 +160,73 @@ object MatchJournalAggregator {
         RecurringMistakeStat(
           tag = tag,
           count = count,
-          labelEn = "Missed Anti-Heal",
-          labelES = "ลืมออกไอเทมตัดฮีล",
-          fixTipEn = "Grab Oblivion Orb / Executioner's / Bramble Vest (800g) before Dragon 2.",
-          fixTipTh = "แวะซื้อชิ้นส่วนตัดฮีล 800g ก่อนไฟต์มังกร 2 เมื่อเจอตัวดูดเลือด/ฮีล",
+          labelEn = "Anti-curación perdida",
+          labelES = "Falta un objeto anti-curación",
+          fixTipEn = "Agarra Oblivion Orb / Verdugo / Chaleco de zarzas (800 g) antes de Dragon 2.",
+          fixTipTh = "Compra un componente anti-curación de 800 de oro antes del segundo combate por el dragón contra campeones con mucho robo de vida o curación",
         )
       BuildAccuracyEngine.MISTAKE_MISSED_ANTI_SHIELD ->
         RecurringMistakeStat(
           tag = tag,
           count = count,
-          labelEn = "Missed Anti-Shield",
-          labelES = "ลืมออกไอเทมเจาะเกราะขาว",
-          fixTipEn = "Build Serpent's Fang or Oceanid's Trident vs Lulu/Janna/Lux comps.",
-          fixTipTh = "ออก Serpent's Fang หรือ Oceanid's Trident ตัดโล่ซัพพอร์ต/แชมป์เกราะขาว",
+          labelEn = "Antiescudo perdido",
+          labelES = "Falta penetración de escudos",
+          fixTipEn = "Construye el Colmillo de la Serpiente o el Tridente de la Oceánida frente a las composiciones de Lulu/Janna/Lux.",
+          fixTipTh = "Compra Colmillo de serpiente o Tridente de Oceanid para contrarrestar los escudos del apoyo o de los campeones con escudo",
         )
       BuildAccuracyEngine.MISTAKE_MISSED_STASIS_QSS ->
         RecurringMistakeStat(
           tag = tag,
           count = count,
-          labelEn = "Delayed Stasis / QSS",
-          labelES = "ออก Stasis / QSS ช้าหรือผิดชิ้น",
-          fixTipEn = "Prioritize Stasis vs burst/dive or Quicksilver vs unavoidable lockdown.",
-          fixTipTh = "อัป Boot Enchant เป็น Stasis กันเบิร์สต์ หรือ Quicksilver แก้สตัน",
+          labelEn = "Estasis retardada / QSS",
+          labelES = "Estasis o Mercurio comprado tarde o de forma incorrecta",
+          fixTipEn = "Priorice la estasis frente a la ráfaga/inmersión o Quicksilver frente al bloqueo inevitable.",
+          fixTipTh = "Mejora el encantamiento de botas a Estasis contra el daño explosivo o a Mercurio contra los aturdimientos",
         )
       BuildAccuracyEngine.MISTAKE_NO_ENCHANT ->
         RecurringMistakeStat(
           tag = tag,
           count = count,
-          labelEn = "Missing Boot Enchant",
-          labelES = "ไม่ได้อัปเกรด Boot Enchant",
-          fixTipEn = "Finish your active Boot Enchant by 2nd item / objective fight.",
-          fixTipTh = "อย่าปล่อยรองเท้าว่าง รีบอัป Active Enchant ช่วงไอเทมชิ้นที่ 2",
+          labelEn = "Falta el encantamiento de arranque",
+          labelES = "Falta mejorar el encantamiento de botas",
+          fixTipEn = "Termina tu Boot Enchant activo con el segundo elemento/lucha objetivo.",
+          fixTipTh = "No dejes las botas sin mejorar; compra pronto el encantamiento activo, alrededor del segundo objeto",
         )
       BuildAccuracyEngine.MISTAKE_MISSED_PEN ->
         RecurringMistakeStat(
           tag = tag,
           count = count,
-          labelEn = "Lacked Tank Penetration",
-          labelES = "ขาดเจาะเกราะ / %HP ตีแทงก์",
-          fixTipEn = "Add Mortal Reminder, Serylda's, Liandry's, or Infinity Orb vs tanks.",
-          fixTipTh = "เจอแนวหน้าหนาต้องเสริมเจาะเกราะ/เจาะเวทเป็นชิ้นที่ 3–4",
+          labelEn = "Faltaba penetración en el tanque",
+          labelES = "Falta penetración o daño porcentual contra tanques",
+          fixTipEn = "Agregue Mortal Reminder, Serylda's, Liandry's o Infinity Orb vs tanques.",
+          fixTipTh = "Contra una primera línea resistente, compra penetración de armadura o de magia como tercer o cuarto objeto",
         )
       BuildAccuracyEngine.MISTAKE_HIGH_DEATHS ->
         RecurringMistakeStat(
           tag = tag,
           count = count,
-          labelEn = "Over-Trading / High Deaths",
-          labelES = "ตายบ่อยเกิน (เสียจังหวะสไปก์)",
-          fixTipEn = "Track enemy jungler on minimap before pushing past river.",
-          fixTipTh = "เช็คป่าฝั่งตรงข้ามก่อนดันเวฟเกินกลางเลน และรอคูลดาวน์ก่อนเข้าซ้ำ",
+          labelEn = "Sobre-Trading / Altas Muertes",
+          labelES = "Demasiadas muertes (retrasan el pico de poder)",
+          fixTipEn = "Sigue al jungla enemigo en el minimapa antes de pasar por el río.",
+          fixTipTh = "Comprueba dónde está el jungla rival antes de avanzar más allá de la mitad del carril y espera a que se recarguen tus habilidades antes de volver a entrar",
         )
       BuildAccuracyEngine.MISTAKE_LOW_GPM ->
         RecurringMistakeStat(
           tag = tag,
           count = count,
-          labelEn = "Low Gold Per Minute",
-          labelES = "GPM ต่ำกว่ามาตรฐาน",
-          fixTipEn = "Catch side waves between skirmishes instead of mid-lane ARAMing.",
-          fixTipTh = "สลับเก็บครีปเลนข้างระหว่างรอไฟต์แทนการยืนรุมกลางเลนเปล่าๆ",
+          labelEn = "Bajo nivel de oro por minuto",
+          labelES = "GPM por debajo de lo esperado",
+          fixTipEn = "Atrapa olas laterales entre escaramuzas en lugar de ARAMing en el carril central.",
+          fixTipTh = "Farmea súbditos en los carriles laterales mientras esperas una pelea, en vez de agruparte sin objetivo en el carril central",
         )
       else ->
         RecurringMistakeStat(
           tag = tag,
           count = count,
-          labelEn = "Off-Plan Core Build",
-          labelES = "บิลด์หลักหลุดแผนแก้ทาง",
-          fixTipEn = "Review 1v5 Smart Build right in Loading Screen.",
-          fixTipTh = "เช็คบิลด์แก้ทางใน 1v5 Analyzer ช่วงหน้าโหลดก่อนซื้อของ",
+          labelEn = "Construcción central sobre plano",
+          labelES = "La configuración principal no se adapta al contraataque",
+          fixTipEn = "Revise 1v5 Smart Build directamente en la pantalla de carga.",
+          fixTipTh = "Consulta la configuración de contraataque en el Analizador 1v5 durante la pantalla de carga, antes de comprar",
         )
     }
 }

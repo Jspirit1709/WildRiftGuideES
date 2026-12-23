@@ -327,7 +327,7 @@ class ExternalAiProvidersClient(
         return@withContext ApiKeyTestResult(
           isValid = false,
           message =
-            if (language == AppLanguage.ES) "กรุณาวาง API Key ก่อนกดทดสอบ" else "Please enter an API key first.",
+            if (language == AppLanguage.ES) "Introduce primero una clave API." else "Primero ingrese una clave API.",
         )
       }
 
@@ -354,7 +354,7 @@ class ExternalAiProvidersClient(
           else ->
             return@withContext ApiKeyTestResult(
               isValid = true,
-              message = if (language == AppLanguage.ES) "พร้อมใช้งาน" else "Ready",
+              message = if (language == AppLanguage.ES) "Listo" else "Listo",
             )
         }
 
@@ -366,7 +366,7 @@ class ExternalAiProvidersClient(
               isValid = true,
               message =
                 if (language == AppLanguage.ES) {
-                  "เชื่อมต่อ ${provider.shortLabel} สำเร็จ (0 โทเคน)"
+                  "Conectado a ${provider.shortLabel} correctamente (0 tokens usados)."
                 } else {
                   "Connected to ${provider.shortLabel} successfully (0 tokens used)."
                 },
@@ -378,13 +378,13 @@ class ExternalAiProvidersClient(
               message =
                 if (response.code == 401 || response.code == 403) {
                   if (language == AppLanguage.ES) {
-                    "Key ไม่ถูกต้องหรือถูกปฏิเสธ (HTTP ${response.code}): $detail"
+                    "Clave inválida o no autorizada (HTTP ${response.code}): $detail"
                   } else {
                     "Invalid or unauthorized key (HTTP ${response.code}): $detail"
                   }
                 } else {
                   if (language == AppLanguage.ES) {
-                    "ทดสอบ ${provider.shortLabel} ไม่ผ่าน (HTTP ${response.code}): $detail"
+                    "Falló la prueba de ${provider.shortLabel} (HTTP ${response.code}): $detail"
                   } else {
                     "${provider.shortLabel} check failed (HTTP ${response.code}): $detail"
                   }
@@ -397,7 +397,7 @@ class ExternalAiProvidersClient(
           isValid = false,
           message =
             if (language == AppLanguage.ES) {
-              "เชื่อมต่อ ${provider.shortLabel} ไม่สำเร็จ: ${e.localizedMessage ?: e::class.simpleName}"
+              "Error de red al probar ${provider.shortLabel}: ${e.localizedMessage ?: e::class.simpleName}"
             } else {
               "Network error testing ${provider.shortLabel}: ${e.localizedMessage ?: e::class.simpleName}"
             },

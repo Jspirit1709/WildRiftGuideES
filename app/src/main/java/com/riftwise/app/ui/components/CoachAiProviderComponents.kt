@@ -150,7 +150,7 @@ fun AiEngineControlStrip(
           )
           if (isInCooldown) {
             Text(
-              text = if (language == AppLanguage.ES) "พักลิมิต" else "Cooldown",
+              text = if (language == AppLanguage.ES) "Tiempo de espera" else "Enfriamiento",
               style = MaterialTheme.typography.labelSmall,
               color = WarningAmber,
               maxLines = 1,
@@ -159,7 +159,7 @@ fun AiEngineControlStrip(
           Icon(
             imageVector = Icons.Default.ArrowDropDown,
             contentDescription =
-              if (language == AppLanguage.ES) "เปลี่ยนโมเดล AI" else "Switch AI Model",
+              if (language == AppLanguage.ES) "Cambiar modelo de IA" else "Cambiar modelo AI",
             tint = palette.secondary,
             modifier = Modifier.size(arrowIconSize),
           )
@@ -191,7 +191,7 @@ fun AiEngineControlStrip(
           ) {
             Icon(
               imageVector = Icons.Default.Bolt,
-              contentDescription = if (language == AppLanguage.ES) "แคชประหยัดโทเคน" else "Cached responses",
+              contentDescription = if (language == AppLanguage.ES) "Respuestas guardadas para ahorrar tokens" else "Respuestas almacenadas en caché",
               tint = if (cacheStats.entryCount > 0) AdvantageEmerald else palette.textSecondary,
               modifier = Modifier.size(pillIconSize),
             )
@@ -235,15 +235,15 @@ fun AiEngineControlStrip(
         ) {
           Icon(
             imageVector = Icons.Default.Key,
-            contentDescription = if (language == AppLanguage.ES) "ตั้งค่า Free API Key" else "Manage Free API Keys",
+            contentDescription = if (language == AppLanguage.ES) "Administrar claves de API gratuitas" else "Administrar claves API gratuitas",
             tint = if (extCount > 0) palette.primaryBright else palette.secondary,
             modifier = Modifier.size(pillIconSize),
           )
           Text(
             text =
               if (extCount > 0) "Key ($extCount)"
-              else if (language == AppLanguage.ES) "+ Key ฟรี"
-              else "+ Key",
+              else if (language == AppLanguage.ES) "+ Clave gratuita"
+              else "+ Llave",
             style = MaterialTheme.typography.labelSmall,
             fontWeight = FontWeight.Bold,
             color = if (extCount > 0) palette.primaryBright else palette.secondary,
@@ -301,11 +301,11 @@ fun ModelPickerBottomSheet(
             Text(
               text =
                 if (forVision) {
-                  if (language == AppLanguage.ES) "เลือกโมเดลสำหรับ Live Coach (สแกนภาพ)"
-                  else "Select Live Coach Vision Model"
+                  if (language == AppLanguage.ES) "Seleccionar modelo para el entrenador en vivo (análisis de imagen)"
+                  else "Seleccione el modelo Live Coach Vision"
                 } else {
-                  if (language == AppLanguage.ES) "เลือกโมเดล AI Coach (สลับได้ทันที)"
-                  else "Select AI Coach Model"
+                  if (language == AppLanguage.ES) "Seleccionar modelo del entrenador de IA (cambio inmediato)"
+                  else "Seleccionar modelo de entrenador de IA"
                 },
               style = MaterialTheme.typography.titleMedium,
               fontWeight = FontWeight.Bold,
@@ -314,7 +314,7 @@ fun ModelPickerBottomSheet(
             Text(
               text =
                 if (language == AppLanguage.ES) {
-                  "เลือก Auto เพื่อสลับโมเดลฟรีอัตโนมัติ หรือดึง/เพิ่มโมเดลจาก API Key ได้อิสระ"
+                  "Elige Automático para cambiar entre modelos gratuitos o consulta y añade modelos con una clave de API"
                 } else {
                   "Use Auto for smart fallback, or refresh/add any model ID from your API keys."
                 },
@@ -350,7 +350,7 @@ fun ModelPickerBottomSheet(
               Text(
                 text =
                   if (language == AppLanguage.ES) "Keys (${keyStatus.configuredExternalCount}/3)"
-                  else "Keys (${keyStatus.configuredExternalCount}/3)",
+                  else "Teclas (${keyStatus.configuredExternalCount}/3)",
                 color = palette.primaryBright,
                 style = MaterialTheme.typography.labelLarge,
                 maxLines = 1,
@@ -374,8 +374,8 @@ fun ModelPickerBottomSheet(
               Spacer(modifier = Modifier.width(6.dp))
               Text(
                 text =
-                  if (language == AppLanguage.ES) "รีเฟรชโมเดล"
-                  else "Refresh Models",
+                  if (language == AppLanguage.ES) "Actualizar modelos"
+                  else "Actualizar modelos",
                 color = palette.secondary,
                 style = MaterialTheme.typography.labelLarge,
                 maxLines = 1,
@@ -404,8 +404,8 @@ fun ModelPickerBottomSheet(
             ) {
               Text(
                 text =
-                  if (language == AppLanguage.ES) "เพิ่มชื่อโมเดลเอง (Custom Model ID)"
-                  else "Add Custom Model ID",
+                  if (language == AppLanguage.ES) "Añadir un modelo por ID personalizado"
+                  else "Agregar ID de modelo personalizado",
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 color = palette.textPrimary,
@@ -448,7 +448,7 @@ fun ModelPickerBottomSheet(
                         when (customProvider) {
                           AiProviderId.GROQ -> "e.g. openai/gpt-oss-120b"
                           AiProviderId.OPENROUTER -> "e.g. google/gemma-4-31b-it:free"
-                          else -> "e.g. gemini-3.6-flash"
+                          else -> "p.ej. geminis-3.6-flash"
                         },
                       style = MaterialTheme.typography.bodySmall,
                     )
@@ -476,7 +476,7 @@ fun ModelPickerBottomSheet(
                 ) {
                   Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(16.dp))
                   Spacer(modifier = Modifier.width(4.dp))
-                  Text(if (language == AppLanguage.ES) "เพิ่ม" else "Add")
+                  Text(if (language == AppLanguage.ES) "Añadir" else "Agregar")
                 }
               }
             }
@@ -627,12 +627,12 @@ private fun ModelOptionRow(
             }
             if (!hasKey) {
               StatusTagPill(
-                text = if (language == AppLanguage.ES) "ใส่ Key ฟรี" else "Add Key",
+                text = if (language == AppLanguage.ES) "Añadir clave gratuita" else "Agregar clave",
                 color = palette.primaryBright,
               )
             } else if (isCooldown) {
               StatusTagPill(
-                text = if (language == AppLanguage.ES) "พักลิมิต" else "Cooldown",
+                text = if (language == AppLanguage.ES) "Tiempo de espera" else "Enfriamiento",
                 color = WarningAmber,
               )
             }
@@ -709,8 +709,8 @@ fun FreeApiKeysBottomSheet(
           Column(modifier = Modifier.weight(1f)) {
             Text(
               text =
-                if (language == AppLanguage.ES) "เพิ่ม Free API Key สำรองช่วงพีค"
-                else "Add Optional Free API Keys",
+                if (language == AppLanguage.ES) "Añadir Free API Key de respaldo para las horas de mayor demanda"
+                else "Agregar claves API gratuitas opcionales",
               style = MaterialTheme.typography.titleMedium,
               fontWeight = FontWeight.Bold,
               color = palette.primaryBright,
@@ -718,7 +718,7 @@ fun FreeApiKeysBottomSheet(
             Text(
               text =
                 if (language == AppLanguage.ES) {
-                  "เข้ารหัสเก็บเฉพาะบนเครื่องของคุณด้วย Android Keystore • ใช้ร่วมกับ BYOK ฟรีได้ทันที"
+                  "Se cifra y guarda solo en tu dispositivo mediante Android Keystore • Compatible con BYOK gratuito"
                 } else {
                   "Encrypted on-device via Android Keystore. Expands your free quota pool alongside BYOK AI."
                 },
@@ -775,19 +775,19 @@ private fun ProviderKeyCard(
     when (provider) {
       AiProviderId.GROQ ->
         if (language == AppLanguage.ES) {
-          "สมัครฟรีที่ console.groq.com -> API Keys (ขึ้นต้นด้วย gsk_...) โควตาเร็วมาก"
+          "Regístrate gratis en console.groq.com y crea una clave de API (empieza por gsk_…); tiene una cuota amplia"
         } else {
           "Free at console.groq.com -> API Keys (starts with gsk_...). Ultra-fast LPU inference."
         }
       AiProviderId.OPENROUTER ->
         if (language == AppLanguage.ES) {
-          "สมัครฟรีที่ openrouter.ai/keys (ขึ้นต้นด้วย sk-or-...) ใช้กับโมเดล :free ได้ฟรี"
+          "Regístrate gratis en openrouter.ai/keys (empieza por sk-or-…) y úsala con modelos :free"
         } else {
           "Free at openrouter.ai/keys (starts with sk-or-...). Works with $0 :free models."
         }
       AiProviderId.GOOGLE_AI_STUDIO ->
         if (language == AppLanguage.ES) {
-          "สร้าง Key ฟรีที่ aistudio.google.com/apikey (ขึ้นต้นด้วย AIza...) รองรับทั้งแชทและ Live Vision"
+          "Crea una clave gratuita en aistudio.google.com/apikey (empieza por AIza…); admite chat y análisis visual en vivo"
         } else {
           "Free at aistudio.google.com/apikey (starts with AIza...). Supports Chat + Live Vision."
         }
@@ -822,9 +822,9 @@ private fun ProviderKeyCard(
         StatusTagPill(
           text =
             if (hasSavedKey) {
-              if (language == AppLanguage.ES) "บันทึกแล้ว ($maskedPreview)" else "Saved ($maskedPreview)"
+              if (language == AppLanguage.ES) "Guardada ($maskedPreview)" else "Guardado ($maskedPreview)"
             } else {
-              if (language == AppLanguage.ES) "ยังไม่ใส่ Key" else "Not set"
+              if (language == AppLanguage.ES) "No se ha añadido ninguna clave" else "No establecido"
             },
           color = if (hasSavedKey) AdvantageEmerald else palette.textSecondary,
         )
@@ -846,9 +846,9 @@ private fun ProviderKeyCard(
           Text(
             text =
               if (hasSavedKey) {
-                if (language == AppLanguage.ES) "วาง Key ใหม่เพื่อเปลี่ยน..." else "Paste new key to replace..."
+                if (language == AppLanguage.ES) "Pega una clave nueva para reemplazarla…" else "Pegar nueva llave para sustituir..."
               } else {
-                if (language == AppLanguage.ES) "วาง API Key ที่นี่..." else "Paste API Key here..."
+                if (language == AppLanguage.ES) "Pega aquí la clave de API…" else "Pegue la clave API aquí..."
               },
             maxLines = 1,
           )
@@ -857,7 +857,7 @@ private fun ProviderKeyCard(
           IconButton(onClick = { showKey = !showKey }) {
             Icon(
               imageVector = if (showKey) Icons.Default.VisibilityOff else Icons.Default.Visibility,
-              contentDescription = if (showKey) "Hide key" else "Show key",
+              contentDescription = if (showKey) "Hide key" else "Mostrar clave",
             )
           }
         },
@@ -894,10 +894,10 @@ private fun ProviderKeyCard(
               strokeWidth = 2.dp,
             )
             Spacer(modifier = Modifier.width(6.dp))
-            Text(if (language == AppLanguage.ES) "กำลังทดสอบ..." else "Testing...")
+            Text(if (language == AppLanguage.ES) "Probando…" else "Probando...")
           } else {
             Text(
-              text = if (language == AppLanguage.ES) "ทดสอบ & บันทึก Key" else "Test & Save Key",
+              text = if (language == AppLanguage.ES) "Probar y guardar la clave" else "Clave de prueba y guardado",
               fontWeight = FontWeight.Bold,
             )
           }
@@ -916,12 +916,12 @@ private fun ProviderKeyCard(
           ) {
             Icon(
               imageVector = Icons.Default.DeleteOutline,
-              contentDescription = if (language == AppLanguage.ES) "ลบ Key" else "Clear key",
+              contentDescription = if (language == AppLanguage.ES) "Eliminar clave" else "Borrar clave",
               tint = ThreatCrimson,
               modifier = Modifier.size(btnIconSize),
             )
             Spacer(modifier = Modifier.width(4.dp))
-            Text(if (language == AppLanguage.ES) "ลบ" else "Clear", color = ThreatCrimson)
+            Text(if (language == AppLanguage.ES) "Eliminar" else "Claro", color = ThreatCrimson)
           }
         }
       }

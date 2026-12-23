@@ -4,10 +4,10 @@ import com.riftwise.app.data.model.ChampionData
 import com.riftwise.app.data.model.Lane
 
 enum class LiveScreenPhase(val labelES: String, val labelEn: String) {
-  CHAMP_SELECT("หน้าดราฟต์ / เลือกตัว", "Champ Select / Draft"),
-  LOADING_SCREEN("หน้าโหลดก่อนเริ่มเกม", "Loading Screen"),
-  IN_GAME("ระหว่างเกม / สกอร์บอร์ด", "In-Game / Scoreboard"),
-  UNKNOWN("วิเคราะห์หน้าจอเกม", "Live Screen Scan"),
+  CHAMP_SELECT("Selección de campeones / draft", "Champ Select / Draft"),
+  LOADING_SCREEN("Pantalla de carga", "Loading Screen"),
+  IN_GAME("En partida / marcador", "In-Game / Scoreboard"),
+  UNKNOWN("Analizar pantalla del juego", "Live Screen Scan"),
 }
 
 data class LivePickSuggestion(

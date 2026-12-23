@@ -184,8 +184,8 @@ class ChampionScanMatcher {
       cleaned.startsWith("selecting") ||
       cleaned.startsWith("empty") ||
       cleaned.startsWith("unknown") ||
-      cleaned.startsWith("กำลังเลือก") ||
-      cleaned.startsWith("ว่าง")
+      cleaned.startsWith("Seleccionando") ||
+      cleaned.startsWith("Vacío")
   }
 
   private fun normalize(value: String): String =
@@ -213,9 +213,9 @@ class ChampionScanMatcher {
         "na",
         "-",
         "?",
-        "ว่าง",
-        "ยังไม่เลือก",
-        "รอเลือก",
+        "Vacío",
+        "Sin seleccionar",
+        "Esperando selección",
       )
 
     val ALIAS_TO_ID =

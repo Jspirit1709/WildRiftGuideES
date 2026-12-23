@@ -261,14 +261,14 @@ fun PatchMetaScreen(
                 Icon(Icons.AutoMirrored.Filled.ListAlt, contentDescription = null, tint = ArcaneCyan)
                 Column(modifier = Modifier.weight(1f)) {
                   Text(
-                    text = if (lang == AppLanguage.ES) "Notas del parche e historial de balance" else "Patch Notes & Balance History",
+                    text = if (lang == AppLanguage.ES) "Notas del parche e historial de balance" else "Notas del parche e historial de equilibrio\nVersiones",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                   )
                   Text(
                     text =
                       if (lang == AppLanguage.ES) "${homeState.allPatchNotes.size} versiones • Toca para ver detalles de buffs/nerfs"
-                      else "${homeState.allPatchNotes.size} versions • Tap for buff/nerf details",
+                      else "${homeState.allPatchNotes.size} • Toque para ver detalles de mejora/nerf",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                   )
@@ -299,13 +299,13 @@ fun PatchMetaScreen(
                 Icon(Icons.Default.CloudDownload, contentDescription = null, tint = AdvantageEmerald)
                 Column(modifier = Modifier.weight(1f)) {
                   Text(
-                    text = if (lang == AppLanguage.ES) "Sincronización OTA firmada y rollback" else "Signed OTA Sync & Rollback",
+                    text = if (lang == AppLanguage.ES) "Sincronización OTA firmada y rollback" else "Sincronización y reversión OTA firmada",
                     style = MaterialTheme.typography.titleSmall,
                     fontWeight = FontWeight.Bold,
                   )
                   val repoSummary =
                     homeState.preferences.otaRepoSlug.ifBlank {
-                      if (lang == AppLanguage.ES) "No hay repo de GitHub configurado" else "No GitHub Repo configured"
+                      if (lang == AppLanguage.ES) "No hay repo de GitHub configurado" else "No hay ningún repositorio de GitHub configurado"
                     }
                   Text(
                     text = repoSummary,
@@ -346,7 +346,7 @@ fun PatchMetaScreen(
                   Text(
                     text =
                       if (lang == AppLanguage.ES) "Importar archivo JSON • Verificar integridad • Restaurar datos iniciales"
-                      else "Import .json • Verify Integrity • Restore Seed",
+                      else "Importar .json • Verificar integridad • Restaurar semilla\nHistorial de notas del parche",
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                   )
@@ -373,7 +373,7 @@ fun PatchMetaScreen(
         ) {
           item {
             Text(
-              text = if (lang == AppLanguage.ES) "Historial de notas de parche" else "Patch Notes History",
+              text = if (lang == AppLanguage.ES) "Historial de notas de parche" else "",
               style = MaterialTheme.typography.titleMedium,
               fontWeight = FontWeight.Bold,
               color = HextechGoldBright,
@@ -468,7 +468,7 @@ fun PatchMetaScreen(
                 Text(
                   text =
                     if (lang == AppLanguage.ES) "OTA Patch Pack (GitHub Releases + ECDSA)"
-                    else "Signed OTA Patch Pack (GitHub Releases)",
+                    else "Paquete de parches OTA firmado (versiones de GitHub)",
                   style = MaterialTheme.typography.titleMedium,
                   color = AdvantageEmerald,
                 )
@@ -500,7 +500,7 @@ fun PatchMetaScreen(
                 Text(
                   text =
                     if (lang == AppLanguage.ES) "Comprobar actualización OTA automáticamente al abrir la app"
-                    else "Auto-check OTA on app launch",
+                    else "Verificación automática de OTA al iniciar la aplicación",
                   style = MaterialTheme.typography.bodySmall,
                 )
                 Switch(
@@ -525,7 +525,7 @@ fun PatchMetaScreen(
                   },
                   modifier = Modifier.weight(0.9f).minimumInteractiveComponentSize().testTag("ota_save_config_button"),
                 ) {
-                  Text(if (lang == AppLanguage.ES) "Guardar" else "Save")
+                  Text(if (lang == AppLanguage.ES) "Guardar" else "Guardar")
                 }
                 Button(
                   onClick = {
@@ -542,7 +542,7 @@ fun PatchMetaScreen(
                     ),
                 ) {
                   Text(
-                    text = if (lang == AppLanguage.ES) "Comprobar OTA" else "Check OTA",
+                    text = if (lang == AppLanguage.ES) "Comprobar OTA" else "Consultar OTA",
                     fontWeight = FontWeight.Bold,
                   )
                 }
@@ -560,7 +560,7 @@ fun PatchMetaScreen(
                     Text(
                       text =
                         if (lang == AppLanguage.ES) "Descargando y verificando firma SHA256withECDSA..."
-                        else "Downloading & verifying ECDSA signature...",
+                        else "Descargando y verificando la firma ECDSA...",
                       style = MaterialTheme.typography.bodySmall,
                       color = ArcaneCyan,
                     )
@@ -609,7 +609,7 @@ fun PatchMetaScreen(
                         colors = ButtonDefaults.buttonColors(containerColor = HextechGold, contentColor = Color(0xFF140F02)),
                       ) {
                         Text(
-                          text = if (lang == AppLanguage.ES) "Aplicar paquete de parche verificado" else "Apply Verified Patch Pack",
+                          text = if (lang == AppLanguage.ES) "Aplicar paquete de parche verificado" else "Aplicar paquete de parches verificado",
                           fontWeight = FontWeight.Bold,
                         )
                       }
@@ -674,7 +674,7 @@ fun PatchMetaScreen(
                       onClick = onRollbackToPreviousPatch,
                       modifier = Modifier.minimumInteractiveComponentSize().testTag("ota_rollback_button"),
                     ) {
-                      Text(if (lang == AppLanguage.ES) "Revertir" else "Rollback")
+                      Text(if (lang == AppLanguage.ES) "Revertir" else "Revertir")
                     }
                   }
                 }

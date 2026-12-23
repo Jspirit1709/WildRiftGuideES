@@ -107,7 +107,7 @@ internal object PostGameVisionHelpers {
       spokenBriefing =
         spoken.ifBlank {
           lessonsRaw.take(3).joinToString(". ").ifBlank {
-            if (language == AppLanguage.ES) "El repaso de la partida está listo" else "Post-game review is ready."
+            if (language == AppLanguage.ES) "El repaso de la partida está listo" else "La revisión posterior al juego está lista."
           }
         },
       usedModelLabel = usedModelLabel,
@@ -246,12 +246,19 @@ internal object PostGameVisionHelpers {
     fallbackLane: Lane,
     patchVersion: String,
     language: AppLanguage,
+    playerName: String = "",
   ): String {
     val langRule =
       if (language == AppLanguage.ES) {
         "Write the 3 lessons and spokenBriefing in concise, practical Spanish (keep Wild Rift item & champion names in English like Stasis, QSS, Anti-Heal)."
       } else {
         "Write the 3 lessons and spokenBriefing in concise, practical English."
+      }
+    val playerContext =
+      if (playerName.isNotBlank()) {
+        "Player Name: $playerName (use this to personalize your post-game analysis when relevant)."
+      } else {
+        ""
       }
     val hint =
       fallbackChampion?.let {

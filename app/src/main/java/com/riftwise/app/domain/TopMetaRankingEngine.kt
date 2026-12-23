@@ -6,9 +6,9 @@ import com.riftwise.app.data.model.MatchJournalEntryData
 import kotlin.math.roundToInt
 
 enum class TopMetaSortMode(val labelEn: String, val labelES: String) {
-  MOST_PLAYED("Top Played", "ฮิต+เมต้า"),
-  HIGHEST_WINRATE("Win Rate", "ชนะสูงสุด"),
-  BAN_PRIORITY("Ban Rate", "แบนสูงสุด"),
+  MOST_PLAYED("Top Played", "Más jugados"),
+  HIGHEST_WINRATE("Win Rate", "Mayor WR"),
+  BAN_PRIORITY("Ban Rate", "Más baneados"),
 }
 
 data class TopMetaChampionEntry(

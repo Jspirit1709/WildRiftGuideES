@@ -99,16 +99,16 @@ fun CoachAppearanceQuickSheet(
             Column {
               Text(
                 text =
-                  if (lang == AppLanguage.ES) "ปรับลุค AI Coach ด่วน"
-                  else "AI Coach Quick Appearance",
+                  if (lang == AppLanguage.ES) "Ajustes rápidos de apariencia del entrenador de IA"
+                  else "Aparición rápida del entrenador de IA",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
                 color = palette.primaryBright,
               )
               Text(
                 text =
-                  if (lang == AppLanguage.ES) "ซิงค์ตรงกับการตั้งค่า Settings ทันที"
-                  else "Syncs live with global Settings",
+                  if (lang == AppLanguage.ES) "Se sincroniza de inmediato con Ajustes"
+                  else "Sincroniza en vivo con la configuración global",
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.textSecondary,
               )
@@ -148,8 +148,8 @@ fun CoachAppearanceQuickSheet(
             ) {
               Text(
                 text =
-                  if (lang == AppLanguage.ES) "ตัวอย่างการ์ด AI Coach (${(preferences.fontScaleMultiplier * 100).toInt()}%)"
-                  else "Live AI Card Preview (${(preferences.fontScaleMultiplier * 100).toInt()}%)",
+                  if (lang == AppLanguage.ES) "Vista previa de la tarjeta del entrenador de IA (${(preferences.fontScaleMultiplier * 100).toInt()}%)"
+                  else "Vista previa de la tarjeta AI en vivo (${(preferences.fontScaleMultiplier * 100).toInt()}%)",
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 color = palette.secondary,
@@ -161,7 +161,7 @@ fun CoachAppearanceQuickSheet(
                 AbilityIconBadge(
                   slot = "Q",
                   iconUrl = "",
-                  contentDescription = if (lang == AppLanguage.ES) "สกิล Q" else "Skill Q",
+                  contentDescription = if (lang == AppLanguage.ES) "Habilidad Q" else "Habilidad Q",
                   size = 32.dp,
                 )
                 Icon(
@@ -175,7 +175,7 @@ fun CoachAppearanceQuickSheet(
             Text(
               text =
                 if (lang == AppLanguage.ES) {
-                  "กดคอมโบ 1-2 เพื่อคุมเลนต้นเกม และรีบออก Stasis ก่อนไฟต์มังกร"
+                  "Usa el combo 1-2 para controlar el carril al inicio y compra Estasis pronto, antes de luchar por el dragón"
                 } else {
                   "Use Q-E poke early and rush Stasis before first Dragon skirmish."
                 },
@@ -190,7 +190,7 @@ fun CoachAppearanceQuickSheet(
       item {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
           Text(
-            text = if (lang == AppLanguage.ES) "โทนสีมืด (4 รูปแบบ)" else "Dark Theme Palette",
+            text = if (lang == AppLanguage.ES) "Paletas oscuras (4 estilos)" else "Paleta de temas oscuros",
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold,
             color = palette.primaryBright,
@@ -264,7 +264,7 @@ fun CoachAppearanceQuickSheet(
               modifier = Modifier.size(17.dp),
             )
             Text(
-              text = if (lang == AppLanguage.ES) "รูปแบบฟอนต์ (อ่านชัด)" else "Typography Font",
+              text = if (lang == AppLanguage.ES) "Tipografía (lectura clara)" else "Fuente tipográfica",
               style = MaterialTheme.typography.titleSmall,
               fontWeight = FontWeight.Bold,
               color = palette.secondary,
@@ -302,7 +302,7 @@ fun CoachAppearanceQuickSheet(
             verticalAlignment = Alignment.CenterVertically,
           ) {
             Text(
-              text = if (lang == AppLanguage.ES) "ขนาดตัวอักษร AI Coach" else "Text Size Scale",
+              text = if (lang == AppLanguage.ES) "Tamaño del texto del entrenador de IA" else "Escala de tamaño de texto",
               style = MaterialTheme.typography.titleSmall,
               fontWeight = FontWeight.Bold,
               color = palette.textPrimary,
@@ -350,7 +350,7 @@ fun CoachAppearanceQuickSheet(
       item {
         Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
           Text(
-            text = if (lang == AppLanguage.ES) "ขนาดไอคอน & เส้นขอบ" else "Icon Size & Contrast",
+            text = if (lang == AppLanguage.ES) "Tamaño de iconos y bordes" else "Tamaño y contraste del icono",
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold,
             color = palette.textPrimary,
@@ -374,8 +374,8 @@ fun CoachAppearanceQuickSheet(
           ) {
             Text(
               text =
-                if (lang == AppLanguage.ES) "เส้นขอบการ์ดคอนทราสต์สูง"
-                else "High-Contrast Card Borders",
+                if (lang == AppLanguage.ES) "Bordes de tarjeta de alto contraste"
+                else "Bordes de tarjeta de alto contraste",
               style = MaterialTheme.typography.bodyMedium,
               color = palette.textPrimary,
               modifier = Modifier.weight(1f),

@@ -388,8 +388,8 @@ fun RiftCompanionApp(appContainer: AppContainer) {
                   Icon(
                     imageVector = Icons.Default.Menu,
                     contentDescription =
-                      if (prefs.language == AppLanguage.ES) "เปิดเมนูศูนย์รวมเครื่องมือ"
-                      else "Open Game Hub Menu",
+                      if (prefs.language == AppLanguage.ES) "Abrir menú del Game Hub"
+                      else "Abrir menú de Game Hub",
                     tint = palette.textPrimary,
                   )
                 }
@@ -437,8 +437,8 @@ fun RiftCompanionApp(appContainer: AppContainer) {
                   Icon(
                     Icons.Default.Layers,
                     contentDescription =
-                      if (prefs.language == AppLanguage.ES) "โหมด Overlay-Hub (Bubble)"
-                      else "Overlay-Hub Bubble Mode",
+                      if (prefs.language == AppLanguage.ES) "Modo Overlay-Hub (Burbuja)"
+                      else "Modo de burbuja de concentrador de superposición\nTutorial de miniventana",
                     tint =
                       if (overlayHubState.isServiceRunning) palette.primaryBright
                       else palette.textMuted,
@@ -487,8 +487,8 @@ fun RiftCompanionApp(appContainer: AppContainer) {
                     Icon(
                       Icons.AutoMirrored.Filled.HelpOutline,
                       contentDescription =
-                        if (prefs.language == AppLanguage.ES) "คู่มือ Mini-Window"
-                        else "Mini-Window Tutorial",
+                        if (prefs.language == AppLanguage.ES) "Tutorial de miniventana"
+                        else "",
                       tint = palette.textMuted,
                     )
                   }
@@ -812,6 +812,9 @@ fun RiftCompanionApp(appContainer: AppContainer) {
                   onToggleOverlayZeroOcclusion = homePatchVm::setOverlayZeroOcclusionScan,
                   onChangeOverlayCountdown = homePatchVm::setOverlayCountdownSeconds,
                   onChangeAutoEndProcessMinutes = homePatchVm::setAutoEndProcessMinutes,
+                  onSyncAllData = homePatchVm::syncAllDataManually,
+                  isSyncing = homePatchVm.patchActionStatus.value is PatchActionStatus.Working,
+                  onSetPlayerName = homePatchVm::setPlayerName,
                   onBack = { navController.popBackStack() },
                 )
               }

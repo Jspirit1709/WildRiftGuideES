@@ -66,14 +66,14 @@ class OtaPatchRepository(
 
       if (!isValidRepoSlug(slug)) {
         return@withContext OtaCheckStatus.Error(
-          if (language == AppLanguage.ES) "กรุณาระบุ GitHub Repo รูปแบบ owner/repo ก่อนตรวจ OTA"
-          else "Enter a GitHub repository in owner/repo format first."
+          if (language == AppLanguage.ES) "Indica el repositorio de GitHub con el formato usuario/repositorio antes de comprobar la actualización OTA"
+          else "Primero ingrese un repositorio de GitHub en formato propietario/repositorio."
         )
       }
       if (pubKey.isBlank()) {
         return@withContext OtaCheckStatus.Error(
-          if (language == AppLanguage.ES) "กรุณาระบุ ECDSA Public Key (Base64 / PEM) เพื่อตรวจลายเซ็นดิจิทัลก่อนอัปเดต"
-          else "Configure an ECDSA Public Key (Base64 / PEM) to verify OTA signatures."
+          if (language == AppLanguage.ES) "Indica la clave pública ECDSA (Base64 / PEM) para verificar la firma digital antes de actualizar"
+          else "Configure una clave pública ECDSA (Base64/PEM) para verificar firmas OTA."
         )
       }
 
@@ -103,8 +103,8 @@ class OtaPatchRepository(
         if (sigCheck.isFailure) {
           val reason = sigCheck.exceptionOrNull()?.message ?: "Invalid signature"
           return@withContext OtaCheckStatus.Error(
-            if (language == AppLanguage.ES) "ปฏิเสธแพ็ก OTA: การตรวจลายเซ็นดิจิทัลไม่ผ่าน ($reason)"
-            else "Rejected OTA pack: digital signature verification failed ($reason)."
+            if (language == AppLanguage.ES) "Paquete OTA rechazado: la verificación de la firma digital ha fallado ($reason)"
+            else "Paquete OTA rechazado: falla en la verificación de firma digital ($reason).\nEl paquete"
           )
         }
 
@@ -130,8 +130,8 @@ class OtaPatchRepository(
           )
         if (merged.unknownDeltaErrors.isNotEmpty()) {
           return@withContext OtaCheckStatus.Error(
-            if (language == AppLanguage.ES) "ข้อมูล OTA ระบุ ID ไม่ถูกต้อง:\n${merged.unknownDeltaErrors.joinToString("\n")}"
-            else "OTA pack references unknown IDs:\n${merged.unknownDeltaErrors.joinToString("\n")}"
+            if (language == AppLanguage.ES) "El paquete OTA contiene identificadores no válidos:\n${merged.unknownDeltaErrors.joinToString("\n")}"
+            else "OTA hace referencia a ID desconocidos:\n${merged.unknownDeltaErrors.joinToString("\n")}"
           )
         }
         val payload = merged.payload
@@ -147,8 +147,8 @@ class OtaPatchRepository(
           )
         if (!validation.isValid) {
           return@withContext OtaCheckStatus.Error(
-            if (language == AppLanguage.ES) "ข้อมูล OTA ไม่ผ่าน PatchDataValidator:\n${validation.errors.joinToString("\n")}"
-            else "OTA pack failed PatchDataValidator:\n${validation.errors.joinToString("\n")}"
+            if (language == AppLanguage.ES) "El paquete OTA no ha superado la validación de datos:\n${validation.errors.joinToString("\n")}"
+            else "Error en el paquete OTA PatchDataValidator:\n${validación.errores.joinToString("\n")}"
           )
         }
 
@@ -176,8 +176,8 @@ class OtaPatchRepository(
         )
       } catch (e: Exception) {
         OtaCheckStatus.Error(
-          if (language == AppLanguage.ES) "เช็ค OTA ไม่สำเร็จ: ${e.localizedMessage ?: e::class.simpleName}"
-          else "OTA check failed: ${e.localizedMessage ?: e::class.simpleName}"
+          if (language == AppLanguage.ES) "No se pudo comprobar la actualización OTA: ${e.localizedMessage ?: e::class.simpleName}"
+          else "Error en la comprobación OTA: ${e.localizedMessage ?: e::class.simpleName}"
         )
       }
     }
@@ -195,8 +195,8 @@ class OtaPatchRepository(
         }
         is ImportResult.Invalid ->
           OtaCheckStatus.Error(
-            if (language == AppLanguage.ES) "นำเข้า OTA ไม่สำเร็จ: ${res.message}"
-            else "OTA apply failed: ${res.message}"
+            if (language == AppLanguage.ES) "No se pudo importar la actualización OTA: ${res.message}"
+            else "Error al aplicar OTA: ${res.message}"
           )
       }
     }
@@ -240,8 +240,8 @@ class OtaPatchRepository(
           it.name.endsWith("manifest.json", ignoreCase = true)
       }
         ?: return ReleaseLookup.Failed(
-          if (language == AppLanguage.ES) "ไม่พบไฟล์ $OTA_MANIFEST_FILE_DEFAULT ใน Release ${release.tagName}"
-          else "Missing $OTA_MANIFEST_FILE_DEFAULT asset in release ${release.tagName}."
+          if (language == AppLanguage.ES) "No se encontró el archivo $OTA_MANIFEST_FILE_DEFAULT en la versión ${release.tagName}"
+          else "Falta el recurso $OTA_MANIFEST_FILE_DEFAULT en la versión ${release.tagName}."
         )
     val manifest =
       manifestAdapter.fromJson(fetchString(manifestAsset.browserDownloadUrl, acceptJson = false))

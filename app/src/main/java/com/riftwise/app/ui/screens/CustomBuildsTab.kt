@@ -124,8 +124,8 @@ fun CustomBuildsTab(
         Spacer(modifier = Modifier.width(8.dp))
         Text(
           text =
-            if (language == AppLanguage.ES) "สร้างเซ็ตไอเทมเอง (+ New Custom Build)"
-            else "Create Custom Build (+ New Set)",
+            if (language == AppLanguage.ES) "Crear una configuración de objetos personalizada"
+            else "Crear compilación personalizada (+ nuevo conjunto)",
           fontWeight = FontWeight.Bold,
         )
       }
@@ -139,8 +139,8 @@ fun CustomBuildsTab(
           modifier = Modifier.fillMaxWidth().testTag("custom_builds_search_input"),
           placeholder = {
             Text(
-              if (language == AppLanguage.ES) "ค้นหาเซ็ตหรือแชมเปี้ยน..."
-              else "Search custom builds..."
+              if (language == AppLanguage.ES) "Buscar configuración o campeón…"
+              else "Buscar compilaciones personalizadas..."
             )
           },
           leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
@@ -165,8 +165,8 @@ fun CustomBuildsTab(
             Spacer(modifier = Modifier.height(8.dp))
             Text(
               text =
-                if (language == AppLanguage.ES) "ยังไม่มีเซ็ตไอเทมที่คุณสร้างเอง"
-                else "No Custom Builds Yet",
+                if (language == AppLanguage.ES) "Todavía no has creado configuraciones de objetos"
+                else "Aún no hay compilaciones personalizadas",
               style = MaterialTheme.typography.titleMedium,
               color = HextechGoldBright,
             )
@@ -174,9 +174,9 @@ fun CustomBuildsTab(
             Text(
               text =
                 if (language == AppLanguage.ES)
-                  "กดปุ่มด้านบนเพื่อเลือกแชมเปี้ยน จัดไอเทม รองเท้า ไอเทมกดใช้ และรูนด้วยตัวเอง หรือบันทึกมาจากผลวิเคราะห์ 1v5"
+                  "Pulsa el botón de arriba para elegir un campeón y configurar objetos, botas, objetos activos y runas; también puedes guardar una configuración del análisis 1v5"
                 else
-                  "Tap above to pick a champion and customize items, boots, active item, runes, and spells—or save directly from 1v5 Analyzer.",
+                  "Toca arriba para elegir un campeón y personalizar elementos, botas, elementos activos, runas y hechizos, o guardar directamente desde 1v5 Analyzer.",
               style = MaterialTheme.typography.bodySmall,
               color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -359,7 +359,7 @@ fun CustomBuildCard(
             onClick = { onInspectItem(item) },
             size = 42.dp,
             accentColor = AdvantageEmerald,
-            badgeText = if (language == AppLanguage.ES) "รองเท้า" else "Boots",
+            badgeText = if (language == AppLanguage.ES) "Botas" else "Botas",
             badgeColor = AdvantageEmerald,
             showCost = true,
             showName = true,
@@ -389,7 +389,7 @@ fun CustomBuildCard(
             onClick = { onInspectItem(t3Item) },
             size = 42.dp,
             accentColor = HextechGoldBright,
-            badgeText = if (language == AppLanguage.ES) "10น.+ T3" else "10m+ T3",
+            badgeText = if (language == AppLanguage.ES) "10 min o más • nivel 3" else "10m+T3",
             badgeColor = HextechGold,
             showCost = true,
             showName = true,

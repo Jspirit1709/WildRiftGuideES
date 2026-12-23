@@ -39,6 +39,7 @@ class LiveCoachVisionService(
     patchVersion: String,
     language: AppLanguage,
     preferredModelId: String = AiModelCatalog.AUTO_MODEL_ID,
+    playerName: String = "",
   ): LiveCoachOutcome {
     val bitmap =
       withContext(Dispatchers.IO) { decodeScaledBitmapFromUri(uri) }
@@ -57,6 +58,7 @@ class LiveCoachVisionService(
       patchVersion = patchVersion,
       language = language,
       preferredModelId = preferredModelId,
+      playerName = playerName,
     )
   }
 
@@ -68,6 +70,7 @@ class LiveCoachVisionService(
     patchVersion: String,
     language: AppLanguage,
     preferredModelId: String = AiModelCatalog.AUTO_MODEL_ID,
+    playerName: String = "",
   ): LiveCoachOutcome {
     val keyStatus = secureKeyStore?.keyStatusFlow?.value ?: ExternalApiKeyStatus()
 
@@ -83,7 +86,7 @@ class LiveCoachVisionService(
     }
 
     val scaledBitmap = withContext(Dispatchers.Default) { prepareScaledBitmap(sourceBitmap) }
-    val prompt = buildLiveCoachPrompt(fallbackChampion, fallbackLane, patchVersion, language)
+    val prompt = buildLiveCoachPrompt(fallbackChampion, fallbackLane, patchVersion, language, playerName)
     val isManualLock = preferredModelId != AiModelCatalog.AUTO_MODEL_ID
     var lastError: Exception? = null
 
@@ -339,12 +342,19 @@ class LiveCoachVisionService(
     fallbackLane: Lane,
     patchVersion: String,
     language: AppLanguage,
+    playerName: String = "",
   ): String {
     val langRule =
       if (language == AppLanguage.ES) {
         "Write headline, reasons, earlyLanePlan, threatAlert, and spokenBriefing in concise, practical Spanish (keep Wild Rift champion & item names in English such as Stasis, QSS, Anti-Heal, Steelcaps)."
       } else {
         "Write headline, reasons, earlyLanePlan, threatAlert, and spokenBriefing in concise, practical English."
+      }
+    val playerContext =
+      if (playerName.isNotBlank()) {
+        "Player Name: $playerName (use this to personalize your coaching when relevant)."
+      } else {
+        ""
       }
     val contextHint =
       fallbackChampion?.let {
@@ -361,12 +371,13 @@ class LiveCoachVisionService(
          - `UNKNOWN`.
       2. Extract picked `allies` and `enemies` using exact official Wild Rift English champion names. SKIP any empty/unpicked slots ("Picking...", blank silhouette) and IGNORE small ban icons. Count skipped empty player slots in `skippedEmptySlots`.
       3. Tailored Live Coaching:
-         - If `CHAMP_SELECT`: Give 2–3 top counter/synergy `recommendedPicks` for the player's lane/team with 1-sentence `reason`, plus 2–3 core/counter `recommendedItems` to prepare, and a crisp early game plan.
-         - If `LOADING_SCREEN` or `IN_GAME`: Leave `recommendedPicks` empty, give 3–4 exact Wild Rift items & boot enchants (`recommendedItems` e.g. Plated Steelcaps + Stasis, Oblivion Orb early, Serpent's Fang), give a punchy `earlyLanePlan` (Lv 1–5 wave control, trading, level-up spikes against the visible enemy laner/jungler), and `threatAlert`.
+         - If `CHAMP_SELECT`: Give 2–3 top counter/synergy `recommendedPicks` for the player's lane/team with 1-sentence `reason`, plus a FULL build of exactly 5 normal items + 1 boots (6 total slots) in `recommendedItems`, and a crisp early game plan.
+         - If `LOADING_SCREEN` or `IN_GAME`: Leave `recommendedPicks` empty, give a FULL build of exactly 5 normal items + 1 boots (6 total slots) in `recommendedItems` (e.g. Plated Steelcaps + Stasis, Oblivion Orb, Serpent's Fang, Infinity Edge, Lord Dominik's Regards, Guardian Angel), give a punchy `earlyLanePlan` (Lv 1–5 wave control, trading, level-up spikes against the visible enemy laner/jungler), and `threatAlert`.
       4. Use strictly Wild Rift Patch 7.3f items/mechanics (no PC LoL Mythics or Doran's items; use P/Q/W/E/R ability labels and Wild Rift Active slot items like Stasis/Quicksilver/Gargoyle/Mikael's/Stridebreaker).
-      5. Keep `spokenBriefing` to 2–3 natural spoken sentences suitable for reading aloud before the match starts.
-      6. $langRule
-      7. $contextHint
+      5. CRITICAL: Always provide a complete build of 5 items + boots (6 slots). Do not stop at 3-4 items.
+      6. Keep `spokenBriefing` to 2–3 natural spoken sentences suitable for reading aloud before the match starts.
+      7. $langRule
+      8. $contextHint
     """.trimIndent()
   }
 }

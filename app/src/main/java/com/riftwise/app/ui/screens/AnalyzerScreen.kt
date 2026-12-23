@@ -138,7 +138,7 @@ fun AnalyzerScreen(
         item {
           val tabs =
             if (lang == AppLanguage.ES) {
-              listOf("ภัยคุกคาม & Matchup", "Smart Build & ลำดับ", "รูน & แผนเล่น")
+              listOf("Amenazas y Matchup", "Smart Build y orden", "Runas y plan")
             } else {
               listOf("Matchups & Threat", "Smart Build & Order", "Runes & Plan")
             }
@@ -222,10 +222,10 @@ fun AnalyzerScreen(
                 Text(
                   text =
                     when {
-                      justSavedCustom && lang == AppLanguage.ES -> "บันทึกเข้า 'เซ็ตฉัน' เรียบร้อย ✓"
+                      justSavedCustom && lang == AppLanguage.ES -> "Guardado en Mis Builds ✓"
                       justSavedCustom -> "Saved to My Custom Builds ✓"
-                      lang == AppLanguage.ES -> "บันทึกบิลด์นี้เป็นเซ็ตของฉัน"
-                      else -> "Save as My Custom Build"
+                      lang == AppLanguage.ES -> "Guardar como Mi Build"
+                      else -> "Guardar como mi compilación personalizada"
                     },
                   color = if (justSavedCustom) AdvantageEmerald else HextechGoldBright,
                   fontWeight = FontWeight.SemiBold,

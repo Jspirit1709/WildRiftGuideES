@@ -132,7 +132,7 @@ fun QuickScanBottomSheet(
           Text(
             text =
               if (language == AppLanguage.ES) "Captura rápida y escaneo automático de campeones"
-              else "Quick Capture & Auto Champion Scan",
+              else "Captura rápida y escaneo automático de campeones",
             style = MaterialTheme.typography.titleLarge,
             color = HextechGoldBright,
           )
@@ -184,10 +184,10 @@ fun QuickScanBottomSheet(
                 text =
                   if (state.isQuickCaptureActive) {
                     if (language == AppLanguage.ES) "El modo de captura rápida está activo"
-                    else "Quick Capture Service Active"
+                    else "Servicio de captura rápida activo"
                   } else {
                     if (language == AppLanguage.ES) "Captura de pantalla rápida (notificación y Tile QS)"
-                    else "Quick Screen Capture (Notification & QS Tile)"
+                    else "Captura de pantalla rápida (notificación y mosaico QS)"
                   },
                 style = MaterialTheme.typography.titleSmall,
                 color = if (state.isQuickCaptureActive) AdvantageEmerald else ArcaneCyan,
@@ -231,7 +231,7 @@ fun QuickScanBottomSheet(
               Text(
                 text =
                   if (language == AppLanguage.ES) "Activar captura rápida en la barra de notificaciones"
-                  else "Enable Quick Screen Capture",
+                  else "Habilitar captura de pantalla rápida",
                 fontWeight = FontWeight.Bold,
               )
             }
@@ -266,10 +266,10 @@ fun QuickScanBottomSheet(
                   text =
                     state.countdownSeconds?.let { sec ->
                       if (language == AppLanguage.ES) "Capturando en ${sec}s... (Cancelar)"
-                      else "Capturing in ${sec}s... (Cancel)"
+                      else "Capturando en ${sec}s... (Cancelar)"
                     }
                       ?: if (language == AppLanguage.ES) "Capturar y escanear en 3 s"
-                      else "Capture in 3s",
+                      else "Captura en 3s",
                   fontWeight = FontWeight.Bold,
                   maxLines = 1,
                   overflow = TextOverflow.Ellipsis,
@@ -317,10 +317,10 @@ fun QuickScanBottomSheet(
               text =
                 if (isOverlayHubRunning) {
                   if (language == AppLanguage.ES) "Abrir Bubble Overlay-Hub (ocultarse antes del escaneo automático)"
-                  else "Open Bubble Overlay-Hub (Zero-Occlusion)"
+                  else "Centro de superposición de burbuja abierta (oclusión cero)"
                 } else {
                   if (language == AppLanguage.ES) "Lanzar Bubble Overlay-Hub flotante sobre el juego"
-                  else "Launch Floating Bubble Overlay-Hub"
+                  else "Lanzamiento del centro de superposición de burbujas flotantes"
                 },
               color = if (isOverlayHubRunning) AdvantageEmerald else HextechGoldBright,
               fontWeight = FontWeight.SemiBold,
@@ -353,7 +353,7 @@ fun QuickScanBottomSheet(
           Text(
             text =
               if (language == AppLanguage.ES) "Elegir imagen para escanear"
-              else "Pick Image",
+              else "Seleccionar imagen",
             color = HextechGoldBright,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -380,7 +380,7 @@ fun QuickScanBottomSheet(
           Text(
             text =
               if (language == AppLanguage.ES) "Analizar post-partida"
-              else "Post-Game",
+              else "Después del juego",
             color = AdvantageEmerald,
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -435,7 +435,7 @@ fun QuickScanBottomSheet(
                 Text(
                   text =
                     if (language == AppLanguage.ES) "Detectando campeones en la imagen..."
-                    else "Detecting champions from screenshot...",
+                    else "Detectando campeones a partir de captura de pantalla...",
                   style = MaterialTheme.typography.labelLarge,
                   color = TextPrimaryLight,
                 )
@@ -459,7 +459,7 @@ fun QuickScanBottomSheet(
           Text(
             text =
               if (language == AppLanguage.ES) "Escaneando campeones aliados y enemigos..."
-              else "Scanning allied and enemy champions...",
+              else "Escaneando campeones aliados y enemigos...",
             style = MaterialTheme.typography.bodyMedium,
             color = ArcaneCyan,
           )
@@ -488,7 +488,7 @@ fun QuickScanBottomSheet(
               modifier = Modifier.align(Alignment.End),
             ) {
               Text(
-                text = if (language == AppLanguage.ES) "Cerrar mensaje" else "Dismiss",
+                text = if (language == AppLanguage.ES) "Cerrar mensaje" else "Descartar",
                 style = MaterialTheme.typography.labelSmall,
                 color = palette.secondary,
                 fontWeight = FontWeight.Bold,
@@ -548,7 +548,7 @@ fun QuickScanBottomSheet(
                   Text(
                     text =
                       if (language == AppLanguage.ES) "Omitidos sin elegir: ${res.skippedUnpickedCount}"
-                      else "Skipped ${res.skippedUnpickedCount} empty",
+                      else "Omitido ${res.skippedUnpickedCount} vacío",
                     style = MaterialTheme.typography.labelSmall,
                     color = WarningAmber,
                     modifier = Modifier.padding(horizontal = 8.dp, vertical = 2.dp),
@@ -591,7 +591,7 @@ fun QuickScanBottomSheet(
               Text(
                 text =
                   if (language == AppLanguage.ES) "Aún no se detectaron aliados elegidos (se omiten espacios vacíos)"
-                  else "No picked allies detected yet (empty slots skipped)",
+                  else "Aún no se han detectado aliados seleccionados (se omitieron espacios vacíos)",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
               )
@@ -618,7 +618,7 @@ fun QuickScanBottomSheet(
             Text(
               text =
                 if (language == AppLanguage.ES) "Equipo enemigo (${res.enemies.size}/5)"
-                else "Enemy Team (${res.enemies.size}/5)",
+                else "Equipo enemigo (${res.enemies.size}/5)",
               style = MaterialTheme.typography.labelMedium,
               color = ThreatCrimson,
             )
@@ -626,7 +626,7 @@ fun QuickScanBottomSheet(
               Text(
                 text =
                   if (language == AppLanguage.ES) "Aún no se detectaron enemigos elegidos (se omiten espacios vacíos)"
-                  else "No picked enemies detected yet (empty slots skipped)",
+                  else "Aún no se han detectado enemigos elegidos (se omitieron los espacios vacíos)",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
               )
@@ -691,7 +691,7 @@ fun QuickScanBottomSheet(
                 Icon(Icons.Default.Groups, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                  text = if (language == AppLanguage.ES) "Draft" else "Draft",
+                  text = if (language == AppLanguage.ES) "Draft" else "Borrador",
                   maxLines = 1,
                 )
               }
@@ -714,7 +714,7 @@ fun QuickScanBottomSheet(
                 )
                 Spacer(modifier = Modifier.width(4.dp))
                 Text(
-                  text = if (language == AppLanguage.ES) "AI Coach" else "AI Coach",
+                  text = if (language == AppLanguage.ES) "AI Coach" else "Entrenador de IA",
                   maxLines = 1,
                 )
               }
@@ -757,7 +757,7 @@ private fun DetectedChampionChip(
         )
         if (isHighlightedMe) {
           Text(
-            text = if (language == AppLanguage.ES) "Tú" else "You",
+            text = if (language == AppLanguage.ES) "Tú" else "usted",
             style = MaterialTheme.typography.labelSmall,
             color = HextechGold,
           )

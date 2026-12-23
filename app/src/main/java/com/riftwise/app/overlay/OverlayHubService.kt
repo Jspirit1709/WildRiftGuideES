@@ -286,11 +286,11 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
         PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
       )
     val title =
-      if (isTh) "บันทึก Session ล่าสุดและปิดโหมดลอยอัตโนมัติ"
-      else "Recent session saved & overlay auto-closed"
+      if (isTh) "Sesión reciente guardada y overlay cerrado"
+      else "Sesión reciente guardada y superposición cerrada automáticamente"
     val body =
-      if (isTh) "ไม่มีการใช้งานครบ $timeoutMin นาที จึงบันทึกข้อมูลล่าสุดและปิด Overlay/Capture เพื่อประหยัดแบตเตอรี่"
-      else "Idle for $timeoutMin min — saved your recent session and stopped Overlay/Capture to save battery."
+      if (isTh) "Inactivo $timeoutMin min — se guardó tu sesión reciente y se detuvo Overlay/Captura para ahorrar batería."
+      else "Inactivo durante $timeoutMin min: guardó su sesión reciente y detuvo la superposición/captura para ahorrar batería."
     val notification =
       NotificationCompat.Builder(this, OVERLAY_CHANNEL_ID)
         .setSmallIcon(android.R.drawable.ic_menu_save)
@@ -1043,27 +1043,27 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
     val isTh = latestPrefs.language == com.riftwise.app.data.model.AppLanguage.ES
     val title =
       if (isHidden) {
-        if (isTh) "WR-AI Bubble (ซ่อนอยู่เบื้องหลัง)" else "WR-AI Bubble (Hidden in background)"
+        if (isTh) "Burbuja WR-AI (oculta en segundo plano)" else "Burbuja WR-AI (oculta en segundo plano)"
       } else {
-        if (isTh) "WR-AI Bubble Card (3 แท็บ)" else "WR-AI Bubble Card (3 Tabs)"
+        if (isTh) "Tarjeta Burbuja WR-AI (3 pestañas)" else "Tarjeta de burbujas WR-AI (3 pestañas)"
       }
     val text =
       if (isHidden) {
-        if (isTh) "แตะเพื่อเรียก Bubble กลับมา • หรือรอผลสแกน/โค้ชแจ้งเตือนอัตโนมัติ"
-        else "Tap to restore Bubble • Auto-wakes on new scan or coach results"
+        if (isTh) "Toca para restaurar la burbuja • Se reactiva al llegar resultados de escaneo o coach"
+        else "Toque para restaurar la burbuja • Se activa automáticamente con nuevos resultados de escaneo o entrenador"
       } else {
-        if (isTh) "แตะเพื่อเปิด/ย่อการ์ดมุมจอ • กดปิดถาวรได้ที่ปุ่มด้านล่าง"
-        else "Tap to expand/collapse card • Use Kill below to stop service"
+        if (isTh) "Toca para expandir/contraer • Usa Cerrar abajo para detener el servicio"
+        else "Toque para expandir/contraer la tarjeta • Utilice Eliminar a continuación para detener el servicio"
       }
     val primaryActionLabel =
       if (isHidden) {
-        if (isTh) "เรียก Bubble" else "Show Bubble"
+        if (isTh) "Mostrar Burbuja" else "Mostrar burbuja"
       } else {
-        if (isTh) "เปิด/ย่อ Hub" else "Toggle Hub"
+        if (isTh) "Alternar Hub" else "Buje de palanca"
       }
     val primaryActionPi = if (isHidden) restorePi else togglePi
-    val scanLabel = if (isTh) "สแกนไร้บัง" else "Clean Scan"
-    val killLabel = if (isTh) "ปิดถาวร" else "Kill"
+    val scanLabel = if (isTh) "Escaneo limpio" else "Escaneo limpio"
+    val killLabel = if (isTh) "Cerrar" else "Matar"
 
     return NotificationCompat.Builder(this, OVERLAY_CHANNEL_ID)
       .setSmallIcon(android.R.drawable.ic_menu_compass)

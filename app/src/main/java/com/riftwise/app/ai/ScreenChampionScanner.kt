@@ -50,7 +50,7 @@ class ScreenChampionScanner(
       withContext(Dispatchers.IO) { decodeScaledBitmapFromUri(uri) }
         ?: return ScreenScanOutcome.Failure(
           if (language == AppLanguage.ES) {
-            "ไม่สามารถอ่านรูปภาพหน้าจอได้ กรุณาลองแคปหรือเลือกภาพใหม่อีกครั้ง"
+            "No se pudo leer la captura. Toma otra o selecciona una imagen diferente"
           } else {
             "Could not decode screenshot image. Please capture or pick the image again."
           }
@@ -71,7 +71,7 @@ class ScreenChampionScanner(
     if (candidates.isEmpty()) {
       return ScreenScanOutcome.Failure(
         if (language == AppLanguage.ES) {
-          "ยังไม่ได้ตั้งค่า Free API Key ที่รองรับการสแกนภาพ (AI Studio, Groq Vision หรือ OpenRouter) กรุณาใส่ Key ในหน้า Settings"
+          "No has configurado una clave de API gratuita compatible con el análisis de imágenes (AI Studio, Groq Vision u OpenRouter). Añádela en Ajustes"
         } else {
           "No vision-capable AI model available. Add an AI Studio, Groq, or OpenRouter key in Settings."
         }
@@ -126,7 +126,7 @@ class ScreenChampionScanner(
     } else {
       ScreenScanOutcome.Failure(
         if (language == AppLanguage.ES) {
-          "ไม่พบข้อมูลแชมเปี้ยนในภาพหน้าจอ กรุณาลองแคปให้เห็นหน้าต่างเลือกตัวชัดเจนขึ้น"
+          "No se detectaron campeones en la captura. Toma otra donde se vea mejor la selección de campeones"
         } else {
           "No champion data returned from screenshot. Capture a clearer view of champion select or loading screen."
         }
@@ -239,7 +239,7 @@ class ScreenChampionScanner(
   }
 
   private fun buildVisionPrompt(language: AppLanguage): String {
-    val noteLang = if (language == AppLanguage.ES) "Spanish" else "English"
+    val noteLang = if (language == AppLanguage.ES) "Spanish" else "Inglés"
     return """
       Analyze this League of Legends: Wild Rift screenshot (Champion Select, Loading Screen, or Scoreboard).
       Rules:
@@ -247,7 +247,7 @@ class ScreenChampionScanner(
       2. IMPORTANT: Some player slots may NOT have picked/locked a champion yet (empty slot, silhouette, "Picking...", "Selecting...", or blank). SKIP those unpicked slots completely — do NOT guess or invent champions for empty slots, and count how many player slots look unpicked in `skippedEmptySlots`.
       3. IGNORE small greyed-out/crossed-out Ban champion icons at the top/corners of Champion Select. Only include actual picked player slots.
       4. Use exact official English Wild Rift champion names (e.g., "Lee Sin", "Kai'Sa", "Dr. Mundo", "Miss Fortune", "Nunu & Willump", "Aurelion Sol", "Wukong", "Twisted Fate").
-      5. If the player's own slot is highlighted (yellow/gold frame, "You"/"คุณ", or player highlight), set `myChampionName` to that champion and `detectedLane` to their lane badge if visible (BARON/MID/DRAGON/SUPPORT/JUNGLE).
+      5. If the player's own slot is highlighted (yellow/gold frame, "You"/"you", or player highlight), set `myChampionName` to that champion and `detectedLane` to their lane badge if visible (BARON/MID/DRAGON/SUPPORT/JUNGLE).
       6. Write `confidenceNote` concisely in $noteLang.
     """.trimIndent()
   }

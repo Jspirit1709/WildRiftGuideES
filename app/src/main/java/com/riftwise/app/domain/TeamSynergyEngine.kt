@@ -38,7 +38,7 @@ internal object TeamSynergyEngine {
           }
 
           var score = 70
-          var tagEn = "Balanced Comp"
+          var tagEn = "Compensación equilibrada"
           var tagTh = "Composición equilibrada"
           var seqLabel = "${cand.nameEn} CC → ${champion.nameEn} Burst"
           var reasonEn = ""
@@ -62,91 +62,91 @@ internal object TeamSynergyEngine {
             isAdc && (cand.id in listOf("lulu", "nami", "thresh", "nautilus", "leona", "braum", "milio", "yuumi", "rakan")) -> {
               score += 18
               if (cand.ccRating >= 7) {
-                tagEn = "CC Peel & Setup"
+                tagEn = "CC Despegue y configuración"
                 tagTh = "Tank con CC para fijar objetivos"
                 seqLabel = "${cand.nameEn} CC → ${champion.nameEn} DPS"
-                reasonEn = "${cand.nameEn} absorbs frontline threat and locks targets in place so ${champion.nameEn} deals safe sustained DPS."
+                reasonEn = "${cand.nameEn} absorbe las amenazas de primera línea y bloquea los objetivos en su lugar para que ${champion.nameEn} cause DPS sostenido y seguro."
                 reasonTh = "${cand.nameTh} absorbe la amenaza del frente y fija los objetivos para que ${champion.nameTh} inflija DPS sostenido con seguridad."
               } else {
-                tagEn = "Enchanter Peel & Buff"
-                tagTh = "ซัพพอร์ตบัฟ+กันล้วง"
+                tagEn = "Enchanter Pelar y pulir"
+                tagTh = "Apoyo: mejoras y protección contra asesinos"
                 seqLabel = "${cand.nameEn} Shield/Buff → ${champion.nameEn}"
-                reasonEn = "${cand.nameEn} boosts attack speed/shields and disengages assassins trying to dive ${champion.nameEn}."
-                reasonTh = "${cand.nameTh} ช่วยเสริมโล่ เร่งความเร็ว และปัดตัวล้วงให้ ${champion.nameTh} รอดพ้นทีมไฟต์"
+                reasonEn = "${cand.nameEn} aumenta la velocidad de ataque/escudos y desactiva a los asesinos que intentan sumergirse ${champion.nameEn}."
+                reasonTh = "${cand.nameTh} aporta escudos, velocidad y protección contra asesinos para que ${champion.nameTh} sobreviva al combate de equipo"
               }
             }
             isAdc && candIsTankCc -> {
               score += 14
-              tagEn = "Frontline Lock"
-              tagTh = "แนวหน้าเปิด+กันให้"
+              tagEn = "Cerradura de primera línea"
+              tagTh = "Primera línea: iniciar y proteger"
               seqLabel = "${cand.nameEn} Engage → ${champion.nameEn}"
-              reasonEn = "Strong frontline CC absorbs engage cooldowns while ${champion.nameEn} melts enemies front-to-back."
-              reasonTh = "${cand.nameTh} ดึงความสนใจและจับล็อกแนวหน้า ให้ ${champion.nameTh} ละลายทีละตัว"
+              reasonEn = "El fuerte CC de primera línea absorbe los tiempos de reutilización de enfrentamientos, mientras que ${champion.nameEn} derrite a los enemigos de adelante hacia atrás."
+              reasonTh = "${cand.nameTh} atrae la atención y controla la primera línea para que ${champion.nameTh} elimine a los enemigos uno a uno"
             }
             isSupport && candIsAdc -> {
               score += 15
-              tagEn = "Dragon Lane Partner"
-              tagTh = "คู่เลนดราก้อนเข้าขา"
+              tagEn = "Socio de Dragon Lane\nLa utilidad/CC de"
+              tagTh = "Buena sinergia en el carril del dragón"
               seqLabel = "${champion.nameEn} Setup → ${cand.nameEn} DPS"
-              reasonEn = "${champion.nameEn}'s utility/CC directly covers ${cand.nameEn}'s positioning and amplifies 2v2 lane kills."
-              reasonTh = "สกิลของ ${champion.nameTh} ช่วยปิดจุดอ่อนการยืนตำแหน่งและเร่งดาเมจ 2v2 คู่กับ ${cand.nameTh} ในเลนมังกร"
+              reasonEn = "${champion.nameEn} cubre directamente el posicionamiento de ${cand.nameEn} y amplifica las muertes en el carril 2 contra 2."
+              reasonTh = "Las habilidades de ${champion.nameTh} compensan los problemas de posicionamiento y aumentan el daño en los enfrentamientos 2 contra 2 junto a ${cand.nameTh} en el carril del dragón"
             }
             (isAssassin || isMage) && candIsTankCc -> {
               score += 16
-              tagEn = "Wombo CC Setup"
-              tagTh = "เปิดไฟต์ป้อนเบิร์ส"
+              tagEn = "Configuración de Wombo CC\nEl control de masas de"
+              tagTh = "Iniciar el combate para habilitar daño explosivo"
               seqLabel = "${cand.nameEn} R/CC → ${champion.nameEn} Full Combo"
-              reasonEn = "${cand.nameEn}'s crowd control eats enemy QSS/Stasis and holds carries inside ${champion.nameEn}'s full combo."
-              reasonTh = "CC ของ ${cand.nameTh} บังคับให้อีกฝั่งเสีย QSS/Stasis ก่อน แล้วเปิดช่องให้ ${champion.nameTh} ยัดคอมโบเต็มชุด"
+              reasonEn = "${cand.nameEn} devora el QSS/Estasis enemigo y retiene a los portadores dentro del combo completo de ${champion.nameEn}."
+              reasonTh = "El control de ${cand.nameTh} obliga al rival a gastar Mercurio o Estasis y deja una oportunidad para que ${champion.nameTh} ejecute su combo completo"
             }
             isEngageTank && (cand.burstRating >= 8 || cand.dpsRating >= 8) -> {
               score += 16
-              tagEn = "AoE Follow-Up Carry"
-              tagTh = "ตัวดาเมจตามไฟต์สุดแรง"
+              tagEn = "Transporte de seguimiento de AoE"
+              tagTh = "Daño de seguimiento potente"
               seqLabel = "${champion.nameEn} Engage → ${cand.nameEn} R"
-              reasonEn = "Your CC engage groups enemies tightly so ${champion.nameEn} lands massive AoE damage before targets recover."
-              reasonTh = "จังหวะเปิด CC ของ ${champion.nameTh} ช่วยรวบศัตรูเป็นก้อนให้ ${champion.nameTh} ตามซ้ำปิดไฟต์ทันที"
+              reasonEn = "Tu CC ataca a grupos enemigos con fuerza para que ${champion.nameEn} cause un daño AoE masivo antes de que los objetivos se recuperen."
+              reasonTh = "La iniciación de ${champion.nameTh} agrupa a los enemigos para que ${champion.nameTh} los remate enseguida"
             }
             isAssassin && (cand.id in listOf("shen", "galio", "tf", "yuumi", "ori", "orianna", "lulu")) -> {
               score += 17
-              tagEn = "Global Dive Cover"
-              tagTh = "อัลติซ้อนจังหวะล้วง"
+              tagEn = "Cubierta de buceo global"
+              tagTh = "Encadenar definitivas durante la incursión"
               seqLabel = "${champion.nameEn} Dive → ${cand.nameEn} R"
-              reasonEn = "${cand.nameEn} shields and follows ${champion.nameEn}'s deep backline dive for unstoppable 2-man assassinations."
-              reasonTh = "${cand.nameTh} ซ้อนโล่หรือกระโดดอัลติตามจังหวะพุ่งล้วงของ ${champion.nameTh} ปิดแครี่แบบ 2v1 ไร้ทางรอด"
+              reasonEn = "${cand.nameEn} protege y sigue la profunda zambullida en la retaguardia de ${champion.nameEn} para realizar imparables asesinatos de dos hombres."
+              reasonTh = "${cand.nameTh} añade un escudo o se lanza con su definitiva junto a ${champion.nameTh} para eliminar al tirador en un 2 contra 1"
             }
             cand.id == "yasuo" && champion.ccRating >= 7 -> {
               score += 18
-              tagEn = "Knockup Ult Chain"
-              tagTh = "งัดลอยเชื่อม Yasuo R"
+              tagEn = "Cadena Knockup Ult\nEl CC/aerotransportado de"
+              tagTh = "Levantar al rival para enlazar con la R de Yasuo"
               seqLabel = "${champion.nameEn} CC → Yasuo R"
-              reasonEn = "${champion.nameEn}'s airborne/CC opens Last Breath instantly for double backline pressure."
-              reasonTh = "สกิลงัดหรือเปิดของ ${champion.nameTh} ช่วยป้อนอัลติ Last Breath ให้ Yasuo ต่อคอมโบได้ทันที"
+              reasonEn = "${champion.nameEn} abre Last Breath instantáneamente para doble presión en la línea de fondo."
+              reasonTh = "Las habilidades de ${champion.nameTh} que levantan o inician el combate permiten a Yasuo enlazar enseguida su definitiva Último aliento"
             }
             isMage && cand.ccRating >= 7 && cand.id in listOf("jarvan_iv", "amumu", "sejuani", "maokai", "vi", "maokai") -> {
               score += 15
-              tagEn = "Lockdown Burst Chain"
-              tagTh = "ล็อกเป้าต่อเบิร์สเวท"
+              tagEn = "Cadena de ráfaga de bloqueo"
+              tagTh = "Controlar al objetivo para encadenar daño mágico"
               seqLabel = "${cand.nameEn} Lock → ${champion.nameEn} Combo"
-              reasonEn = "Guaranteed Jungle/Frontline CC ensures ${champion.nameEn}'s skillshots hit cleanly."
-              reasonTh = "ตัวเปิดอย่าง ${cand.nameTh} ช่วยหยุดศัตรูให้นิ่ง ทำให้สกิลช็อตของ ${champion.nameTh} ยัดโดน 100%"
+              reasonEn = "El CC garantizado de Jungle/Frontline garantiza que los tiros de habilidad de ${champion.nameEn} acierten limpiamente."
+              reasonTh = "Un iniciador como ${cand.nameTh} inmoviliza al enemigo y permite que los disparos de habilidad de ${champion.nameTh} acierten"
             }
             isSupport && candIsDive && cand.burstRating >= 7 -> {
               score += 13
-              tagEn = "Skirmish Roam Duo"
-              tagTh = "เดินแก๊งโรมคู่ป่า/มิด"
+              tagEn = "Dúo de escaramuzas"
+              tagTh = "Rotaciones junto al jungla o al medio"
               seqLabel = "${champion.nameEn} + ${cand.nameEn} Roam"
-              reasonEn = "Strong river/objective skirmish duo; roam mid or jungle together on timing."
-              reasonTh = "เดินแก๊งแม่น้ำและคุมมังกรคู่กับ ${cand.nameTh} ได้ดุดัน ปิดเกมเร็วได้ตั้งแต่ต้นเกม"
+              reasonEn = "Fuerte dúo de escaramuza río/objetivo; deambulan juntos por el medio o la jungla según el tiempo."
+              reasonTh = "Las rotaciones por el río y el control del dragón junto a ${cand.nameTh} permiten presionar y cerrar la partida pronto"
             }
             else -> {
               if (cand.ccRating >= 7 && champion.burstRating >= 7) {
                 score += 8
-                tagEn = "CC + Burst Pairing"
-                tagTh = "คอมโบ CC + เบิร์ส"
+                tagEn = "CC + Emparejamiento de ráfaga"
+                tagTh = "Combo de control y daño explosivo"
                 seqLabel = "${cand.nameEn} CC → ${champion.nameEn}"
-                reasonEn = "${cand.nameEn} provides reliable setup to convert ${champion.nameEn}'s burst reliably."
-                reasonTh = "${cand.nameTh} ช่วยเปิดจังหวะ CC ให้ ${champion.nameTh} ปิดคิลในทีมไฟต์ง่ายขึ้น"
+                reasonEn = "${cand.nameEn} proporciona una configuración confiable para convertir la ráfaga de ${champion.nameEn} de manera confiable."
+                reasonTh = "${cand.nameTh} inicia con control para que ${champion.nameTh} consiga eliminaciones más fácilmente en el combate de equipo"
               } else {
                 return@mapNotNull null
               }
@@ -191,11 +191,11 @@ internal object TeamSynergyEngine {
           TeamSynergyPartner(
             champion = cand,
             synergyScore = dmgBalance.roundToIntOrZero(),
-            tagEn = "Team Balance",
-            tagTh = "เสริมสมดุลทีม",
+            tagEn = "Equilibrio del equipo",
+            tagTh = "Equilibrar la composición",
             comboSequenceLabel = "${champion.nameEn} + ${cand.nameEn}",
-            reasonEn = "Complements ${champion.nameEn}'s ${champion.damageType.labelEn} output in skirmishes and objective fights.",
-            reasonTh = "ช่วยเสริมจังหวะทีมไฟต์และสมดุลดาเมจคู่กับ ${champion.nameTh} ในช่วงชิงมังกร-บารอน",
+            reasonEn = "Complementa la producción ${champion.damageType.labelEn} de ${champion.nameEn} en escaramuzas y peleas objetivas.",
+            reasonTh = "Mejora el ritmo de los combates y el equilibrio de daño junto a ${champion.nameTh} al disputar el dragón o el Barón",
           )
         }
     return combined + fallback

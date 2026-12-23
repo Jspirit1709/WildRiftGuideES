@@ -671,7 +671,7 @@ fun ItemDetailBottomSheet(
       ) {
         Column(modifier = Modifier.padding(14.dp)) {
           Text(
-            text = if (language == AppLanguage.ES) "Estadísticas del objeto" else "Item Stats",
+            text = if (language == AppLanguage.ES) "Estadísticas del objeto" else "Estadísticas de artículos",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )
@@ -699,7 +699,7 @@ fun ItemDetailBottomSheet(
           Text(
             text =
               if (language == AppLanguage.ES) "Pasiva / activa: $passiveTitle"
-              else "Passive / Active: $passiveTitle",
+              else "Pasivo / Activo: $passiveTitle",
             style = MaterialTheme.typography.titleSmall,
             color = HextechGoldBright,
           )
@@ -748,10 +748,10 @@ fun ItemDetailBottomSheet(
                 text =
                   if (isT3) {
                     if (language == AppLanguage.ES) "Mejora desde botas nivel 2 (minuto 10:00+ • +1000g)"
-                    else "Upgrades from Tier 2 at 10:00+ (+1000g)"
+                    else "Actualizaciones desde el Nivel 2 a las 10:00+ (+1000g)"
                   } else {
-                    if (language == AppLanguage.ES) "อัปเกรดขั้น 3 (ปลดล็อกนาที 10:00+ • +1000g)"
-                    else "10:00+ Tier 3 Upgrade (+1000g)"
+                    if (language == AppLanguage.ES) "Mejora de nivel 3 (se desbloquea a los 10:00 • +1000 de oro)"
+                    else "10:00+ Actualización de nivel 3 (+1000 g)\nEtiquetas de contador táctico"
                   },
                 style = MaterialTheme.typography.labelSmall,
                 fontWeight = FontWeight.Bold,
@@ -777,7 +777,7 @@ fun ItemDetailBottomSheet(
       if (item.counterTags.isNotEmpty()) {
         Spacer(modifier = Modifier.height(12.dp))
         Text(
-          text = if (language == AppLanguage.ES) "จุดเด่นแก้ทาง:" else "Tactical Counter Tags:",
+          text = if (language == AppLanguage.ES) "Ventajas de contraataque:" else ":",
           style = MaterialTheme.typography.labelMedium,
           color = AdvantageEmerald,
         )
@@ -849,8 +849,8 @@ fun SpellDetailBottomSheet(
             ) {
               Text(
                 text =
-                  if (language == AppLanguage.ES) "คูลดาวน์ ${spell.cooldownNote}"
-                  else "Cooldown ${spell.cooldownNote}",
+                  if (language == AppLanguage.ES) "Tiempo de recarga: ${spell.cooldownNote}"
+                  else "Enfriamiento ${spell.cooldownNote}",
                 style = MaterialTheme.typography.labelMedium,
                 fontWeight = FontWeight.Bold,
                 color = ArcaneCyan,
@@ -877,7 +877,7 @@ fun SpellDetailBottomSheet(
       ) {
         Column(modifier = Modifier.padding(14.dp)) {
           Text(
-            text = if (language == AppLanguage.ES) "ความสามารถและการใช้งาน" else "Effect & Usage",
+            text = if (language == AppLanguage.ES) "Efecto y uso" else "Efecto y uso",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )
@@ -904,11 +904,11 @@ private fun runeAccentColor(rune: RuneData): Color =
 
 fun runeSlotLabel(slotType: String, language: AppLanguage): String =
   when (slotType.uppercase()) {
-    "KEYSTONE" -> if (language == AppLanguage.ES) "รูนหลัก (Keystone)" else "Keystone"
-    "MINOR_1" -> if (language == AppLanguage.ES) "รูนรอง • ช่อง 1" else "Minor • Slot 1"
-    "MINOR_2" -> if (language == AppLanguage.ES) "รูนรอง • ช่อง 2" else "Minor • Slot 2"
-    "MINOR_3" -> if (language == AppLanguage.ES) "รูนรอง • ช่อง 3" else "Minor • Slot 3"
-    else -> if (language == AppLanguage.ES) "รูนรอง" else "Minor Rune"
+    "KEYSTONE" -> if (language == AppLanguage.ES) "Runa clave principal" else "Piedra angular"
+    "MINOR_1" -> if (language == AppLanguage.ES) "Runa secundaria • espacio 1" else "Menor • Ranura 1"
+    "MINOR_2" -> if (language == AppLanguage.ES) "Runa secundaria • espacio 2" else "Menor • Ranura 2"
+    "MINOR_3" -> if (language == AppLanguage.ES) "Runa secundaria • espacio 3" else "Menor • Ranura 3"
+    else -> if (language == AppLanguage.ES) "Runa secundaria" else "Runa menor"
   }
 
 @Composable
@@ -1049,7 +1049,7 @@ fun WildRiftRuneLoadoutStrip(
   ) {
     keystone?.let { ks ->
       RuneGroupBox(
-        title = if (language == AppLanguage.ES) "รูนหลัก (1)" else "Keystone (1)",
+        title = if (language == AppLanguage.ES) "Runa principal (1)" else "Piedra angular (1)",
         accent = runeAccentColor(ks),
       ) {
         RuneIconSlot(
@@ -1067,9 +1067,9 @@ fun WildRiftRuneLoadoutStrip(
     if (primaryMinors.isNotEmpty()) {
       val primaryTitle =
         if (language == AppLanguage.ES) {
-          if (primaryTreeLabel.isNotBlank()) "รูนรอง 1 • $primaryTreeLabel (3)" else "รูนรอง 1 (3)"
+          if (primaryTreeLabel.isNotBlank()) "Runa secundaria 1 • $primaryTreeLabel (3)" else "Runa secundaria 1 (3)"
         } else {
-          if (primaryTreeLabel.isNotBlank()) "Minor 1 • $primaryTreeLabel (3)" else "Minor 1 (3)"
+          if (primaryTreeLabel.isNotBlank()) "Minor 1 • $primaryTreeLabel (3)" else "Menor 1 (3)"
         }
       RuneGroupBox(
         title = primaryTitle,
@@ -1094,9 +1094,9 @@ fun WildRiftRuneLoadoutStrip(
     if (secondaryMinors.isNotEmpty()) {
       val secTitle =
         if (language == AppLanguage.ES) {
-          if (secondaryTreeLabel.isNotBlank()) "รูนรอง 2 • $secondaryTreeLabel (1)" else "รูนรอง 2 (1)"
+          if (secondaryTreeLabel.isNotBlank()) "Runa secundaria 2 • $secondaryTreeLabel (1)" else "Runa secundaria 2 (1)"
         } else {
-          if (secondaryTreeLabel.isNotBlank()) "Minor 2 • $secondaryTreeLabel (1)" else "Minor 2 (1)"
+          if (secondaryTreeLabel.isNotBlank()) "Minor 2 • $secondaryTreeLabel (1)" else "Menor 2 (1)"
         }
       RuneGroupBox(
         title = secTitle,
@@ -1109,7 +1109,7 @@ fun WildRiftRuneLoadoutStrip(
             onClick = { onInspectRune(rune) },
             size = if (compact) 32.dp else 38.dp,
             showLabel = !compact,
-            badgeOverride = if (language == AppLanguage.ES) "รอง2" else "2nd",
+            badgeOverride = if (language == AppLanguage.ES) "Sec. 2" else "2do",
             modifier = Modifier.testTag("${tagPrefix}${rune.id}"),
           )
         }
@@ -1231,7 +1231,7 @@ fun RuneDetailBottomSheet(
       ) {
         Column(modifier = Modifier.padding(14.dp)) {
           Text(
-            text = if (language == AppLanguage.ES) "เอฟเฟกต์รูน (Wild Rift)" else "Rune Effect (Wild Rift)",
+            text = if (language == AppLanguage.ES) "Efecto de la runa (Wild Rift)" else "Efecto de runa (Wild Rift)",
             style = MaterialTheme.typography.labelMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )
@@ -1431,7 +1431,7 @@ fun ChampionPickerBottomSheet(
         FilterChip(
           selected = allLanesSelected,
           onClick = { selectedLane = null },
-          label = { Text(if (language == AppLanguage.ES) "ทุกเลน" else "All Lanes") },
+          label = { Text(if (language == AppLanguage.ES) "Todos los carriles" else "Todos los carriles") },
           colors =
             FilterChipDefaults.filterChipColors(
               selectedContainerColor = pickerPalette.primaryContainer,
@@ -1523,13 +1523,13 @@ fun ChampionPickerBottomSheet(
               }
               if (isSelected) {
                 Text(
-                  text = if (language == AppLanguage.ES) "เลือกแล้ว" else "Selected",
+                  text = if (language == AppLanguage.ES) "Seleccionado" else "Seleccionado",
                   style = MaterialTheme.typography.labelMedium,
                   color = HextechGoldBright,
                 )
               } else if (isDisabled) {
                 Text(
-                  text = if (language == AppLanguage.ES) "ฝั่งตรงข้าม" else "Taken",
+                  text = if (language == AppLanguage.ES) "Elegido por el rival" else "Tomado",
                   style = MaterialTheme.typography.labelSmall,
                   color = ThreatCrimson,
                 )

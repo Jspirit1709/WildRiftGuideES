@@ -127,13 +127,13 @@ fun ThreatProfileCard(profile: EnemyTeamThreatProfile, lang: AppLanguage) {
     Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
       Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         TacticalMeterBar(
-          label = if (lang == AppLanguage.ES) "Burst de AP" else "AP Burst",
+          label = if (lang == AppLanguage.ES) "Burst de AP" else "Explosión AP",
           valuePercent = profile.apBurstScore,
           barColor = ArcaneCyan,
           modifier = Modifier.weight(1f),
         )
         TacticalMeterBar(
-          label = if (lang == AppLanguage.ES) "กายภาพ (AD)" else "Physical AD",
+          label = if (lang == AppLanguage.ES) "AD físico" else "Anuncio físico",
           valuePercent = profile.adDpsScore,
           barColor = WarningAmber,
           modifier = Modifier.weight(1f),
@@ -141,13 +141,13 @@ fun ThreatProfileCard(profile: EnemyTeamThreatProfile, lang: AppLanguage) {
       }
       Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         TacticalMeterBar(
-          label = if (lang == AppLanguage.ES) "ฮีล / ดูดเลือด" else "Healing",
+          label = if (lang == AppLanguage.ES) "Curación" else "Curación",
           valuePercent = profile.healingScore,
           barColor = AdvantageEmerald,
           modifier = Modifier.weight(1f),
         )
         TacticalMeterBar(
-          label = if (lang == AppLanguage.ES) "แทงค์ถึก" else "Frontline",
+          label = if (lang == AppLanguage.ES) "Vanguardia" else "Primera línea",
           valuePercent = profile.tankinessScore,
           barColor = HextechGold,
           modifier = Modifier.weight(1f),
@@ -155,13 +155,13 @@ fun ThreatProfileCard(profile: EnemyTeamThreatProfile, lang: AppLanguage) {
       }
       Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
         TacticalMeterBar(
-          label = if (lang == AppLanguage.ES) "CC ล็อก" else "Hard CC",
+          label = if (lang == AppLanguage.ES) "CC duro" else "CC duro",
           valuePercent = profile.ccScore,
           barColor = SkillViolet,
           modifier = Modifier.weight(1f),
         )
         TacticalMeterBar(
-          label = if (lang == AppLanguage.ES) "ตีไว (AS)" else "Attack Speed",
+          label = if (lang == AppLanguage.ES) "Vel. de ataque" else "Velocidad de ataque",
           valuePercent = profile.attackSpeedScore,
           barColor = ThreatCrimson,
           modifier = Modifier.weight(1f),
@@ -181,13 +181,13 @@ fun EnemyMatchupCard(
   val (verdictColor, verdictLabel) =
     when (analysis.verdict) {
       LaneDifficulty.EASY ->
-        AdvantageEmerald to (if (lang == AppLanguage.ES) "ได้เปรียบ" else "Advantage")
+        AdvantageEmerald to (if (lang == AppLanguage.ES) "Ventaja" else "Ventaja")
       LaneDifficulty.HARD ->
-        ThreatCrimson to (if (lang == AppLanguage.ES) "เสียเปรียบ" else "Disadvantage")
+        ThreatCrimson to (if (lang == AppLanguage.ES) "Desventaja" else "Desventaja")
       LaneDifficulty.SKILL ->
-        WarningAmber to (if (lang == AppLanguage.ES) "วัดฝีมือ" else "Skill Matchup")
+        WarningAmber to (if (lang == AppLanguage.ES) "Habilidad" else "Emparejamiento de habilidades")
       LaneDifficulty.EVEN ->
-        ArcaneCyan to (if (lang == AppLanguage.ES) "สูสี" else "Even")
+        ArcaneCyan to (if (lang == AppLanguage.ES) "Parejo" else "Incluso")
     }
 
   HextechCard(
@@ -220,7 +220,7 @@ fun EnemyMatchupCard(
               shape = RoundedCornerShape(6.dp),
             ) {
               Text(
-                text = if (lang == AppLanguage.ES) "คู่เลน" else "Lane",
+                text = if (lang == AppLanguage.ES) "Línea" else "Carril",
                 style = MaterialTheme.typography.labelSmall,
                 color = HextechGoldBright,
                 modifier = Modifier.padding(horizontal = 6.dp, vertical = 2.dp),
@@ -235,7 +235,7 @@ fun EnemyMatchupCard(
         }
         Text(
           text =
-            "${if (lang == AppLanguage.ES) "พีค:" else "Spike:"} ${analysis.keySpike(lang)}",
+            "${if (lang == AppLanguage.ES) "Pico:" else "Pico:\nClave"} ${analysis.keySpike(lang)}",
           style = MaterialTheme.typography.bodySmall,
           color = MaterialTheme.colorScheme.onSurfaceVariant,
           maxLines = 1,
@@ -294,7 +294,7 @@ fun MatchupDetailBottomSheet(
             color = HextechGoldBright,
           )
           Text(
-            text = "${if (lang == AppLanguage.ES) "จุดพีค:" else "Key Spike:"} ${analysis.keySpike(lang)}",
+            text = "${if (lang == AppLanguage.ES) "Pico clave:" else ":"} ${analysis.keySpike(lang)}",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
           )
@@ -328,7 +328,7 @@ fun MatchupDetailBottomSheet(
         },
         modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize(),
       ) {
-        Text(if (lang == AppLanguage.ES) "ดูโปรไฟล์และสกิลทั้งหมด" else "Open Champion Profile")
+        Text(if (lang == AppLanguage.ES) "Ver perfil del campeón" else "Perfil de campeón abierto")
         Spacer(modifier = Modifier.width(6.dp))
         Icon(Icons.AutoMirrored.Filled.ArrowForward, contentDescription = null, modifier = Modifier.size(16.dp))
       }
@@ -367,9 +367,9 @@ fun MatchupConfidenceBadge(
       Text(
         text =
           if (isVerified) {
-            if (lang == AppLanguage.ES) "Verified" else "Verified"
+            if (lang == AppLanguage.ES) "Verified" else "Verificado"
           } else {
-            if (lang == AppLanguage.ES) "Estimate" else "Estimate"
+            if (lang == AppLanguage.ES) "Estimate" else "Estimación"
           },
         style = MaterialTheme.typography.labelSmall,
         color = color,

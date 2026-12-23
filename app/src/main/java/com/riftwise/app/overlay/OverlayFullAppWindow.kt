@@ -123,7 +123,7 @@ fun OverlayFullAppWindowContent(
                   border = minimalSurfaceBorder(palette.primary),
                 ) {
                   Text(
-                    text = if (lang == AppLanguage.ES) "หน้าต่างลอย" else "Floating Window",
+                    text = if (lang == AppLanguage.ES) "Ventana flotante" else "Ventana flotante",
                     style = MaterialTheme.typography.labelSmall,
                     color = palette.primaryBright,
                     maxLines = 1,
@@ -143,7 +143,7 @@ fun OverlayFullAppWindowContent(
                 ) {
                   Icon(
                     imageVector = Icons.Default.CloseFullscreen,
-                    contentDescription = if (lang == AppLanguage.ES) "ย่อกลับหน้าต่างเล็ก" else "Minimize to Hub",
+                    contentDescription = if (lang == AppLanguage.ES) "Minimizar al panel" else "Minimizar al concentrador",
                     tint = palette.textSecondary,
                     modifier = Modifier.size(17.dp),
                   )
@@ -154,7 +154,7 @@ fun OverlayFullAppWindowContent(
                 ) {
                   Icon(
                     imageVector = Icons.Default.Close,
-                    contentDescription = if (lang == AppLanguage.ES) "ปิดกลับเป็น Bubble" else "Close to Bubble",
+                    contentDescription = if (lang == AppLanguage.ES) "Cerrar y volver a la burbuja" else "Cerca de la burbuja",
                     tint = ThreatCrimson,
                     modifier = Modifier.size(18.dp),
                   )

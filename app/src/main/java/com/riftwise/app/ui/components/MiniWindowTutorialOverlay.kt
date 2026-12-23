@@ -76,10 +76,10 @@ private val MINI_TUTORIAL_STEPS =
   listOf(
     MiniTutorialStep(
       icon = Icons.Default.PictureInPictureAlt,
-      titleEn = "1. Curated 3-Tab Corner Bubble Card",
-      titleTh = "1. การ์ดลอยมุมจอ Bubble 3 แท็บหลัก",
-      subtitleEn = "Compact floating card docked cleanly to a corner — Scan, AI Coach & Counter/Build.",
-      subtitleTh = "การ์ดลอยกะทัดรัดชิดมุมจอ อ่านไวไม่บังแมพ คัดเฉพาะ 3 แท็บสำคัญ: สแกน • AI โค้ช • แก้ทาง/ของ",
+      titleEn = "1. Tarjeta de burbujas de esquina seleccionada de 3 pestañas",
+      titleTh = "1. Tarjeta flotante con tres pestañas principales",
+      subtitleEn = "Tarjeta flotante compacta acoplada limpiamente a una esquina: escaneo, entrenamiento de IA y contador/construcción.",
+      subtitleTh = "Una tarjeta compacta en la esquina, fácil de leer y sin tapar el mapa. Incluye tres pestañas: análisis, entrenador de IA y contraataques/objetos",
       bulletsEn =
         listOf(
           "Tap the Bubble icon in TopBar, Home Shortcuts, or Settings to launch the corner-docked card.",
@@ -88,19 +88,19 @@ private val MINI_TUTORIAL_STEPS =
         ),
       bulletsTh =
         listOf(
-          "แตะปุ่ม Bubble บนแถบด้านบน หน้าหลัก หรือ Settings เพื่อเปิดการ์ดลอยมุมขวาบนเหนือเกม",
-          "แต่ละแท็บแสดงการ์ดสรุปสั้น 3 บรรทัดคู่แถวไอคอนบิลด์/รูน/สเปล อ่านรู้เรื่องใน 2 วินาทีโดยไม่ต้องไถจอยาว",
-          "กดไอคอนปรับตั้งบนหัวการ์ด เพื่อย้ายมุมยึดจอ (ขวาบน/ซ้ายบน/ขวาล่าง/ซ้ายล่าง), ปรับขนาด S/M/L และความทึบได้ทันที",
+          "Toca el botón Burbuja en la barra superior, la pantalla de inicio o Ajustes para abrir la tarjeta flotante sobre la esquina superior derecha del juego",
+          "Cada pestaña muestra un resumen de tres líneas y los iconos de configuración, runas y hechizos; puedes consultarlo en dos segundos sin desplazarte",
+          "Pulsa el icono de ajustes en la tarjeta para cambiar la esquina, el tamaño (S/M/L) y la opacidad",
         ),
-      tipEn = "Tip: Need Draft, Match Journal, or Patch Center? Tap 'Full App' inside the quick tuning drawer.",
-      tipTh = "ทริค: ต้องการใช้ Draft หรือ Patch Center กดปุ่ม 'แอพเต็ม' ในเมนูปรับมุมหัวการ์ดได้ตลอด",
+      tipEn = "Consejo: ¿Necesita un borrador, un diario de partidos o un centro de parches? Toca 'Aplicación completa' dentro del cajón de ajuste rápido.",
+      tipTh = "Consejo: para usar Selección de campeones o el Centro de parches, pulsa «Aplicación completa» en el menú de la tarjeta",
     ),
     MiniTutorialStep(
       icon = Icons.Default.CameraAlt,
-      titleEn = "2. Countdown Zero-Occlusion Scan",
-      titleTh = "2. นับถอยหลังซ่อนแอพ สแกนไร้การบัง",
-      subtitleEn = "Short 2s countdown minimizes Hub, hides both Bubble & Card, then captures Wild Rift cleanly.",
-      subtitleTh = "กดสแกนแล้วจะนับถอยหลังสั้นๆ 2 -> 1 ซ่อนทั้ง Bubble และแผงการ์ด เพื่อให้เก็บภาพเกมได้เต็มจอ 100%",
+      titleEn = "2. Exploración de oclusión cero con cuenta regresiva",
+      titleTh = "2. Cuenta atrás y análisis sin obstrucciones",
+      subtitleEn = "La cuenta regresiva corta de 2 minimiza Hub, oculta Bubble y Card y luego captura Wild Rift limpiamente.",
+      subtitleTh = "Al iniciar el análisis, una cuenta atrás breve de 2 a 1 oculta la burbuja y la tarjeta para capturar toda la pantalla del juego",
       bulletsEn =
         listOf(
           "Tap '2s Countdown Scan' inside the Scan card (or long-press the Bubble -> Camera) during Draft or Scoreboard.",
@@ -109,19 +109,19 @@ private val MINI_TUTORIAL_STEPS =
         ),
       bulletsTh =
         listOf(
-          "กดปุ่ม 'สแกนนับถอยหลัง 2 วิ' ในแท็บสแกน หรือกดค้างที่ Bubble -> กล้อง ช่วง Draft หรือหน้าสรุปคะแนน",
-          "Bubble จะนับ 2 -> 1 แล้วซ่อนทั้ง Bubble และการ์ดชั่วคราว ภาพสกรีนช็อตที่ได้จะไม่มีตัวแอพติดบังจอ",
-          "สแกนเสร็จการ์ดจะเด้งกลับมาพร้อมปุ่มส่งผลไป 'แก้ทาง/ของ' และ 'AI โค้ช' ในคลิกเดียว",
+          "Pulsa «Analizar con cuenta atrás de 2 s» en la pestaña de análisis o mantén pulsada la burbuja y toca la cámara durante la selección o el marcador",
+          "La burbuja cuenta de 2 a 1 y oculta temporalmente la tarjeta; la captura no tendrá elementos de la aplicación encima",
+          "Al terminar el análisis, la tarjeta vuelve a aparecer con botones para enviar los resultados a contraataques/objetos y al entrenador de IA",
         ),
-      tipEn = "Tip: Prefer instant capture? Switch Countdown to 0s inside the header tuning drawer or Settings.",
-      tipTh = "ทริค: ปรับสลับระหว่าง 'นับถอยหลัง 2 วิ' กับ 'ซ่อนทันที 0 วิ' ได้ในหัวการ์ดหรือหน้า Settings",
+      tipEn = "Consejo: ¿Prefieres la captura instantánea? Cambie Cuenta regresiva a 0 dentro del cajón de ajuste del encabezado o Configuración.",
+      tipTh = "Consejo: cambia entre «Cuenta atrás de 2 s» y «Ocultar ahora (0 s)» en la tarjeta o en Ajustes",
     ),
     MiniTutorialStep(
       icon = Icons.AutoMirrored.Filled.HelpOutline,
-      titleEn = "3. Collapse, Drag, or Exit Anytime",
-      titleTh = "3. ย่อเป็น Bubble, ย้ายมุม หรือปิดได้ทุกเมื่อ",
-      subtitleEn = "Keep teamfights clear — collapse to a tiny edge Bubble between waves.",
-      subtitleTh = "ช่วงเข้าไฟต์กดย่อเหลือแค่ Bubble เล็กๆ แล้วค่อยกางอ่าน 3 บรรทัดตอนเดินเลนหรือวาร์ปกลับบ้าน",
+      titleEn = "3. Contraer, arrastrar o salir en cualquier momento",
+      titleTh = "3. Minimiza, mueve o cierra la burbuja cuando quieras",
+      subtitleEn = "Mantén claras las peleas en equipo: colapsa hasta un pequeño borde Burbuja entre olas.",
+      subtitleTh = "Durante un combate, minimiza la tarjeta a una burbuja pequeña y vuelve a abrirla para leer el resumen al desplazarte o regresar a base",
       bulletsEn =
         listOf(
           "Tap Minimize in the header (or press Back) to shrink back into the edge Bubble.",
@@ -130,12 +130,12 @@ private val MINI_TUTORIAL_STEPS =
         ),
       bulletsTh =
         listOf(
-          "กดปุ่มย่อมุมขวาบนของหัวการ์ด (หรือปุ่ม Back) เพื่อหดกลับเป็น Bubble เล็กริมขอบจอได้ทันที",
-          "ลากแถบจับด้านซ้ายของหัวการ์ดเพื่อขยับตำแหน่งอิสระ หรือกดปุ่มมุมจอเพื่อสลับมุมอัตโนมัติ",
-          "กดปุ่ม 'X' ที่หัวการ์ด, เมนูด่วนบน Bubble หรือจาก Notification เพื่อปิดโหมดลอยเมื่อเลิกเล่น",
+          "Pulsa minimizar en la esquina superior derecha de la tarjeta (o el botón Atrás) para reducirla a una burbuja en el borde",
+          "Arrastra el asa izquierda de la tarjeta para moverla, o pulsa el botón de esquina para cambiar su posición",
+          "Pulsa «X» en la tarjeta, usa el menú rápido de la burbuja o la notificación para cerrar el modo flotante al terminar",
         ),
-      tipEn = "Ready! Toggle anytime via the '?' icon in TopBar, Settings, or the header tuning drawer.",
-      tipTh = "พร้อมลุย! เปิดดูคู่มือนี้ซ้ำได้เสมอจากปุ่ม '?' ด้านบน, Settings หรือในแถบปรับตั้งของการ์ด",
+      tipEn = "¡Listo! Alternar en cualquier momento mediante el botón '?' icono en la barra superior, Configuración o el cajón de ajuste del encabezado.",
+      tipTh = "¡Listo para jugar! Vuelve a abrir esta guía con el botón «?», desde Ajustes o en la barra de herramientas de la tarjeta",
     ),
   )
 
@@ -215,8 +215,8 @@ fun MiniWindowTutorialOverlay(
               Column {
                 Text(
                   text =
-                    if (language == AppLanguage.ES) "คู่มือ Mini-Window Mode"
-                    else "Mini-Window Mode Guide",
+                    if (language == AppLanguage.ES) "Guía de la ventana pequeña"
+                    else "Guía del modo miniventana",
                   style = MaterialTheme.typography.labelLarge,
                   fontWeight = FontWeight.Bold,
                   color = palette.secondary,
@@ -235,7 +235,7 @@ fun MiniWindowTutorialOverlay(
             ) {
               Icon(
                 imageVector = Icons.Default.Close,
-                contentDescription = if (language == AppLanguage.ES) "ปิดคู่มือ" else "Close tutorial",
+                contentDescription = if (language == AppLanguage.ES) "Cerrar guía" else "Cerrar tutorial",
                 tint = palette.textSecondary,
               )
             }
@@ -303,8 +303,8 @@ fun MiniWindowTutorialOverlay(
                       )
                       Text(
                         text =
-                          if (language == AppLanguage.ES) "Minimap & ปุ่มสกิลโล่ง"
-                          else "Minimap & controls clear",
+                          if (language == AppLanguage.ES) "Minimapa y habilidades visibles"
+                          else "Minimapa y controles claros",
                         style = MaterialTheme.typography.labelSmall,
                         color = AdvantageEmerald,
                       )
@@ -328,8 +328,8 @@ fun MiniWindowTutorialOverlay(
                       )
                       Text(
                         text =
-                          if (language == AppLanguage.ES) "ลอยมุมจอ / Split"
-                          else "Floating / Split",
+                          if (language == AppLanguage.ES) "Flotante en una esquina / dividido"
+                          else "Flotante / Dividido",
                         style = MaterialTheme.typography.labelSmall,
                         color = palette.secondary,
                       )
@@ -410,7 +410,7 @@ fun MiniWindowTutorialOverlay(
               modifier = Modifier.minimumInteractiveComponentSize().testTag("mini_tutorial_skip"),
             ) {
               Text(
-                text = if (language == AppLanguage.ES) "ข้าม" else "Skip",
+                text = if (language == AppLanguage.ES) "Omitir" else "Saltar",
                 color = palette.textMuted,
               )
             }
@@ -427,7 +427,7 @@ fun MiniWindowTutorialOverlay(
                     Modifier.minimumInteractiveComponentSize().testTag("mini_tutorial_prev"),
                 ) {
                   Text(
-                    text = if (language == AppLanguage.ES) "ย้อนกลับ" else "Back",
+                    text = if (language == AppLanguage.ES) "Atrás" else "Volver",
                     color = palette.textPrimary,
                   )
                 }
@@ -445,7 +445,7 @@ fun MiniWindowTutorialOverlay(
                     Modifier.minimumInteractiveComponentSize().testTag("mini_tutorial_next"),
                 ) {
                   Text(
-                    text = if (language == AppLanguage.ES) "ถัดไป" else "Next",
+                    text = if (language == AppLanguage.ES) "Siguiente" else "Siguiente",
                     fontWeight = FontWeight.Bold,
                   )
                 }
@@ -467,7 +467,7 @@ fun MiniWindowTutorialOverlay(
                   )
                   Spacer(modifier = Modifier.width(6.dp))
                   Text(
-                    text = if (language == AppLanguage.ES) "เริ่มใช้งานเลย" else "Got it",
+                    text = if (language == AppLanguage.ES) "Empezar" else "Entendido",
                     fontWeight = FontWeight.Bold,
                   )
                 }

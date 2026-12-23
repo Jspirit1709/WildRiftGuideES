@@ -129,14 +129,14 @@ fun BuildDiffCard(
     Text(
       text =
         if (lang == AppLanguage.ES) "Toca un objeto para ver su resumen y estadísticas"
-        else "Tap any item icon for quick stats box",
+        else "Toque el ícono de cualquier elemento para ver el cuadro de estadísticas rápidas\nNúcleo estándar",
       style = MaterialTheme.typography.labelSmall,
       color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
     Spacer(modifier = Modifier.height(8.dp))
 
     Text(
-      text = if (lang == AppLanguage.ES) "บิลด์มาตรฐาน:" else "Standard Core:",
+      text = if (lang == AppLanguage.ES) "Core estándar:" else ":",
       style = MaterialTheme.typography.labelMedium,
       color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -165,7 +165,7 @@ fun BuildDiffCard(
 
     Spacer(modifier = Modifier.height(10.dp))
     Text(
-      text = if (lang == AppLanguage.ES) "บิลด์ที่ปรับสำหรับไฟต์นี้:" else "Adapted Core:",
+      text = if (lang == AppLanguage.ES) "Core adaptado:" else "Núcleo adaptado:\nBotas",
       style = MaterialTheme.typography.labelMedium,
       color = AdvantageEmerald,
     )
@@ -195,8 +195,8 @@ fun BuildDiffCard(
     Spacer(modifier = Modifier.height(10.dp))
     Text(
       text =
-        if (lang == AppLanguage.ES) "รองเท้า (ขั้น 2 → อัปเกรด 10:00+) & ไอเทมกดใช้:"
-        else "Boots (Tier 2 → 10:00+ Tier 3) & Active:",
+        if (lang == AppLanguage.ES) "Botas (Nivel 2 → 10:00+ Nivel 3) y activo:"
+        else "(Nivel 2 → 10:00+ Nivel 3) y activas:",
       style = MaterialTheme.typography.labelMedium,
       color = HextechGoldBright,
     )
@@ -211,7 +211,7 @@ fun BuildDiffCard(
         onClick = { onInspectItem(build.recommendedBoots.item) },
         size = 44.dp,
         accentColor = AdvantageEmerald,
-        badgeText = if (lang == AppLanguage.ES) "ขั้น 2" else "Tier 2",
+        badgeText = if (lang == AppLanguage.ES) "Nivel 2" else "Nivel 2",
         badgeColor = AdvantageEmerald,
         showCost = true,
         showName = true,
@@ -230,7 +230,7 @@ fun BuildDiffCard(
           onClick = { onInspectItem(t3Boot) },
           size = 44.dp,
           accentColor = HextechGoldBright,
-          badgeText = if (lang == AppLanguage.ES) "10น.+ T3" else "10m+ T3",
+          badgeText = if (lang == AppLanguage.ES) "10m+ T3" else "10m+T3",
           badgeColor = HextechGold,
           showCost = true,
           showName = true,
@@ -325,7 +325,7 @@ fun SmartItemDetailCard(
 
     Spacer(modifier = Modifier.height(6.dp))
     Text(
-      text = "${if (lang == AppLanguage.ES) "แก้ทาง:" else "Targets:"} ${entry.targetThreat(lang)}",
+      text = "${if (lang == AppLanguage.ES) "Contrarresta:" else "Objetivos:"} ${entry.targetThreat(lang)}",
       style = MaterialTheme.typography.labelMedium,
       color = WarningAmber,
     )
@@ -333,18 +333,18 @@ fun SmartItemDetailCard(
     if (expanded) {
       Spacer(modifier = Modifier.height(8.dp))
       Text(
-        text = "• ${if (lang == AppLanguage.ES) "เหตุผล:" else "Why:"} ${entry.reason(lang)}",
+        text = "• ${if (lang == AppLanguage.ES) "Por qué:" else "Por qué:"} ${entry.reason(lang)}",
         style = MaterialTheme.typography.bodySmall,
       )
       Spacer(modifier = Modifier.height(4.dp))
       Text(
-        text = "• ${if (lang == AppLanguage.ES) "จังหวะซื้อ:" else "Timing:"} ${entry.buyTiming(lang)}",
+        text = "• ${if (lang == AppLanguage.ES) "Momento:" else "Momento:"} ${entry.buyTiming(lang)}",
         style = MaterialTheme.typography.bodySmall,
         color = ArcaneCyan,
       )
       Spacer(modifier = Modifier.height(4.dp))
       Text(
-        text = "• ${if (lang == AppLanguage.ES) "ข้อได้เปรียบ:" else "Advantage:"} ${entry.tacticalBenefit(lang)}",
+        text = "• ${if (lang == AppLanguage.ES) "Ventaja:" else "Ventaja:"} ${entry.tacticalBenefit(lang)}",
         style = MaterialTheme.typography.bodySmall,
         color = AdvantageEmerald,
       )

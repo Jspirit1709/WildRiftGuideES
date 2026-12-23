@@ -82,6 +82,7 @@ data class UserPreferences(
   val autoEndProcessMinutes: Int = 20,
   val recentChampionIds: List<String> = emptyList(),
   val customAiModelIds: List<String> = emptyList(),
+  val playerName: String = "",
 )
 
 class PreferencesRepository(private val context: Context) {
@@ -124,6 +125,7 @@ class PreferencesRepository(private val context: Context) {
     val AUTO_END_PROCESS_MINUTES = intPreferencesKey("auto_end_process_minutes")
     val RECENT_CHAMPION_IDS = stringPreferencesKey("recent_champion_ids")
     val CUSTOM_AI_MODEL_IDS = stringPreferencesKey("custom_ai_model_ids")
+    val PLAYER_NAME = stringPreferencesKey("player_name")
   }
 
   val preferencesFlow: Flow<UserPreferences> =
@@ -188,6 +190,7 @@ class PreferencesRepository(private val context: Context) {
         autoEndProcessMinutes = (prefs[Keys.AUTO_END_PROCESS_MINUTES] ?: 20).coerceIn(0, 120),
         recentChampionIds = recentList,
         customAiModelIds = customModels,
+        playerName = prefs[Keys.PLAYER_NAME] ?: "",
       )
     }
 
@@ -369,5 +372,9 @@ class PreferencesRepository(private val context: Context) {
           .filter { it.isNotEmpty() && it != clean }
       prefs[Keys.CUSTOM_AI_MODEL_IDS] = remaining.joinToString(",")
     }
+  }
+
+  suspend fun setPlayerName(name: String) {
+    context.dataStore.edit { it[Keys.PLAYER_NAME] = name.trim() }
   }
 }

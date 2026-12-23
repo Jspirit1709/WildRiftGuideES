@@ -123,7 +123,7 @@ class BuildAccuracyEngine(
     if (needsAntiHeal && ItemCounterTag.ANTI_HEAL !in boughtTags) {
       mistakeTags += MISTAKE_MISSED_ANTI_HEAL
       feedbackEn += "Missing Anti-Heal against enemy sustain (${profile.healingThreats.joinToString { it.nameEn }.ifBlank { "enemy healing" }})."
-      feedbackTh += "ขาดไอเทมตัดฮีล (Anti-Heal) ทั้งที่ฝั่งตรงข้ามมีตัวฟื้นฟูเลือด (${profile.healingThreats.joinToString { it.nameTh }.ifBlank { "ศัตรูฮีลแรง" }})"
+      feedbackTh += "Falta un objeto anti-curación pese a que el rival tiene campeones con curación (${profile.healingThreats.joinToString { it.nameTh }.ifBlank { "enemigos con mucha curación" }})"
       earnedPts -= 6.0
     }
 
@@ -132,7 +132,7 @@ class BuildAccuracyEngine(
     if (needsAntiShield && boughtIds.none { it in antiShieldIds }) {
       mistakeTags += MISTAKE_MISSED_ANTI_SHIELD
       feedbackEn += "Enemy shields went unpunished — consider Serpent's Fang or Oceanid's Trident."
-      feedbackTh += "ขาดไอเทมเจาะโล่ (Serpent's Fang / Oceanid's Trident) เพื่อลดเกราะฝั่งตรงข้าม"
+      feedbackTh += "Falta penetración de escudos (Colmillo de serpiente / Tridente de Oceanid) para reducir las defensas rivales"
       earnedPts -= 4.0
     }
 
@@ -141,7 +141,7 @@ class BuildAccuracyEngine(
     if (needsSurvivabilityActive) {
       mistakeTags += MISTAKE_NO_ENCHANT
       feedbackEn += "No Boot Enchant detected (${recEnchant.nameEn} strongly helps survive dive/CC)."
-      feedbackTh += "ยังไม่พบ Boot Enchant (${recEnchant.nameTh} ช่วยกันเบิร์สต์/CC ได้มาก)"
+      feedbackTh += "No se ha elegido un encantamiento de botas (${recEnchant.nameTh} ayuda mucho contra el daño explosivo y el control)"
     } else if (
       (recEnchant.id == "stasis_enchant" || recEnchant.id == "quicksilver_enchant") &&
         recEnchant.id !in boughtIds &&
@@ -149,7 +149,7 @@ class BuildAccuracyEngine(
     ) {
       mistakeTags += MISTAKE_MISSED_STASIS_QSS
       feedbackEn += "Consider switching Boot Enchant to ${recEnchant.nameEn} against heavy burst/CC."
-      feedbackTh += "ควรปรับ Boot Enchant เป็น ${recEnchant.nameTh} เพื่อรับมือเบิร์สต์/CC หนัก"
+      feedbackTh += "Cambia el encantamiento de botas a ${recEnchant.nameTh} para resistir mejor el daño explosivo y el control"
     }
 
     val needsTankShred =
@@ -160,7 +160,7 @@ class BuildAccuracyEngine(
     if (needsTankShred) {
       mistakeTags += MISTAKE_MISSED_PEN
       feedbackEn += "Lacked Armor/MR penetration or %HP damage vs enemy frontline tanks."
-      feedbackTh += "ขาดไอเทมเจาะเกราะ/เจาะเวท หรือดาเมจ %HP รับมือแทงก์ฝั่งตรงข้าม"
+      feedbackTh += "Falta penetración de armadura o de magia, o daño porcentual de vida para enfrentarse a los tanques rivales"
       earnedPts -= 5.0
     }
 
@@ -169,12 +169,12 @@ class BuildAccuracyEngine(
     if (deaths >= 7 || (deaths >= 5 && kills + assists < deaths * 2)) {
       mistakeTags += MISTAKE_HIGH_DEATHS
       feedbackEn += "High death count ($deaths deaths) slowed down core power spikes."
-      feedbackTh += "จำนวนตายสูง ($deaths ครั้ง) ทำให้จังหวะพาวเวอร์สไปก์ช้าลง"
+      feedbackTh += "Las $deaths muertes retrasan tu pico de poder"
     }
     if (gpm in 1..619) {
       mistakeTags += MISTAKE_LOW_GPM
       feedbackEn += "Gold tempo was ~${gpm} GPM; tighten side-wave catches between objectives."
-      feedbackTh += "อัตราฟาร์มทองเฉลี่ย ~${gpm} GPM ควรเก็บครีปเลนข้างเพิ่มก่อนเดินไฟต์"
+      feedbackTh += "Tu generación de oro es de ~${gpm} por minuto. Farmea más súbditos en los carriles laterales antes de unirte a una pelea"
     }
 
     val rawPct =
@@ -188,7 +188,7 @@ class BuildAccuracyEngine(
 
     if (feedbackEn.isEmpty() && boughtItems.isNotEmpty()) {
       feedbackEn += "Solid itemization alignment ($rawPct% match) with situational counter coverage."
-      feedbackTh += "ออกไอเทมได้สอดคล้องกับแผนรับมือ ($rawPct%) ครอบคลุมตัวแก้ทางหลักได้ดี"
+      feedbackTh += "La configuración de objetos encaja con el plan de contraataque ($rawPct%) y cubre bien las amenazas principales"
     }
 
     return BuildAccuracyReport(

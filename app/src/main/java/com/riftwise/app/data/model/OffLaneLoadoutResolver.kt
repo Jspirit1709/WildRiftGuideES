@@ -42,7 +42,7 @@ internal object OffLaneLoadoutResolver {
         minorRuneIds = champ.defaultMinorRuneIds,
         spellIds = spells,
         skillOrder = champ.skillOrder,
-        conditionNoteEn = "Primary ${lane.labelEn} setup for ${champ.nameEn}.",
+        conditionNoteEn = "Configuración primaria de ${lane.labelEn} para ${champ.nameEn}.",
         conditionNoteTh = "Set estándar para ${lane.labelES} de ${champ.nameTh}",
       )
     }
@@ -81,7 +81,7 @@ internal object OffLaneLoadoutResolver {
         Lane.SUPPORT -> if ("smite" in rawSpells) listOf("flash", "exhaust") else rawSpells
         else ->
           if ("smite" in rawSpells) {
-            listOf("flash", if (isAp || ChampionRole.MARKSMAN in champ.roles) "barrier" else "ignite")
+            listOf("flash", if (isAp || ChampionRole.MARKSMAN in champ.roles) "barrier" else "encender")
           } else rawSpells
       }
     return ResolvedLaneLoadout(
@@ -99,12 +99,12 @@ internal object OffLaneLoadoutResolver {
       conditionNoteEn =
         explicit.laneNoteEn.ifBlank {
           if (isPrimary) "Primary ${lane.labelEn} setup for ${champ.nameEn}."
-          else "Off-role ${lane.labelEn} adaptation for ${champ.nameEn}."
+          else "Adaptación fuera de rol de ${lane.labelEn} para ${champ.nameEn}."
         },
       conditionNoteTh =
         explicit.laneNoteTh.ifBlank {
           if (isPrimary) "Set estándar para ${lane.labelES} de ${champ.nameTh}"
-          else "Set ajustado para jugar ${lane.labelES} con ${champ.nameTh}"
+          else "Conjunto ajustado para jugar ${lane.labelES} con ${champ.nameTh}"
         },
     )
   }
@@ -121,11 +121,11 @@ internal object OffLaneLoadoutResolver {
       isTankLike -> "ruby_crystal"
       isAp -> "amplifying_tome"
       ChampionRole.MARKSMAN in champ.roles -> "dagger"
-      else -> "long_sword"
+      else -> "espada_larga"
     }
 
   private fun supportStarter(champ: ChampionData, isTankLike: Boolean): String =
-    if (isTankLike || ChampionRole.FIGHTER in champ.roles) "relic_shield" else "spectral_sickle"
+    if (isTankLike || ChampionRole.FIGHTER in champ.roles) "relic_shield" else "hoz_espectral"
 
   private fun buildJungle(
     champ: ChampionData,
@@ -156,7 +156,7 @@ internal object OffLaneLoadoutResolver {
         when {
           isTankLike -> "ice_overlord"
           isAp -> "first_strike"
-          else -> "conqueror"
+          else -> "conquistador"
         }
       } else resolveLegacyRuneId(champ.defaultKeystoneId)
     return ResolvedLaneLoadout(
@@ -168,7 +168,7 @@ internal object OffLaneLoadoutResolver {
       bootsId = champ.defaultBootsId,
       enchantId =
         if (champ.defaultEnchantId in listOf("locket_enchant", "mikaels_blessing")) {
-          if (isTankLike) "gargoyle_enchant" else "stasis_enchant"
+          if (isTankLike) "gargoyle_enchant" else "estasis_encantamiento"
         } else champ.defaultEnchantId,
       keystoneId = keystone,
       minorRuneIds = minors.distinct(),
@@ -176,7 +176,7 @@ internal object OffLaneLoadoutResolver {
       skillOrder = champ.skillOrder,
       conditionNoteEn =
         if (isListed) "Jungle condition: Bring Smite, Relentless Hunter for map tempo, and clear toward CC lanes."
-        else "Off-meta Jungle condition: Smite + clear speed itemization and Relentless Hunter for gank tempo.",
+        else "Condición de jungla fuera del meta: Golpe + desglose de velocidad claro y Cazador implacable para el ritmo de emboscada.",
       conditionNoteTh =
         if (isListed) "Condición jungla: lleva Smite + runa Relentless Hunter para acelerar al equipo y controlar dragón/cangrejo del río"
         else "Condición jungla alternativa: Smite obligatorio + objetos de clears de jungla y runa Relentless Hunter para moverse en grupo",
@@ -202,21 +202,21 @@ internal object OffLaneLoadoutResolver {
         isTankLike -> "plated_steelcaps"
         ChampionRole.SUPPORT in champ.roles -> "ionian_boots"
         isAp -> "boots_of_mana"
-        else -> "ionian_boots"
+        else -> "botas_ionianas"
       }
     val enchant =
       when {
         isTankLike -> "locket_enchant"
         ChampionRole.SUPPORT in champ.roles -> "mikaels_blessing"
         isAp -> "stasis_enchant"
-        else -> "locket_enchant"
+        else -> "medallón_encantamiento"
       }
     val keystone =
       when {
         isTankLike -> "guardian"
         ChampionRole.SUPPORT in champ.roles -> "summon_aery"
         isAp -> "arcane_comet"
-        else -> "ice_overlord"
+        else -> "hielo_overlord"
       }
     val minors =
       if (isTankLike || (ChampionRole.SUPPORT !in champ.roles && !isAp)) {
@@ -234,11 +234,11 @@ internal object OffLaneLoadoutResolver {
       enchantId = enchant,
       keystoneId = keystone,
       minorRuneIds = minors,
-      spellIds = listOf("flash", if (isTankLike && champ.ccRating >= 7) "ignite" else "exhaust"),
+      spellIds = listOf("flash", if (isTankLike && champ.ccRating >= 7) "ignite" else "escape"),
       skillOrder = champ.skillOrder,
       conditionNoteEn =
         if (isListed) "Support condition: Start with a Support Quest item, Exhaust/Ignite, and Locket/Mikael's utility."
-        else "Off-meta Support condition: Switch to Support Quest gold item, budget utility items, and Exhaust to peel ADC.",
+        else "Condición de soporte fuera del meta: cambie al artículo de oro de Support Quest, artículos de utilidad económicos y Escape para pelar ADC.",
       conditionNoteTh =
         if (isListed) "Condición soporte: build de soporte (500g), lleva Exhaust/Ignite y prioriza objetos de equipo/Locket"
         else "Condición soporte alternativa: cambia a build de soporte 500g, lleva Exhaust y prioriza objetos baratos que ayuden al carry",
@@ -270,7 +270,7 @@ internal object OffLaneLoadoutResolver {
         when {
           isAp && champ.burstRating >= 7 -> "electrocute"
           isAp -> "arcane_comet"
-          else -> "conqueror"
+          else -> "conquistador"
         }
       } else resolveLegacyRuneId(champ.defaultKeystoneId)
     val minors =
@@ -288,14 +288,14 @@ internal object OffLaneLoadoutResolver {
         else champ.defaultEnchantId,
       keystoneId = keystone,
       minorRuneIds = minors,
-      spellIds = listOf("flash", if (ChampionRole.MARKSMAN in champ.roles || champ.mobilityRating <= 4) "barrier" else "ignite"),
+      spellIds = listOf("flash", if (ChampionRole.MARKSMAN in champ.roles || champ.mobilityRating <= 4) "barrier" else "encender"),
       skillOrder = champ.skillOrder,
       conditionNoteEn =
         if (isListed) "Mid condition: Prioritize waveclear + burst boots and roam to side lanes after cannon waves."
-        else "Off-meta Mid condition: Swap to solo-lane burst/waveclear items and Flash + Ignite/Barrier.",
+        else "Condición intermedia fuera del meta: cambiar a elementos de ráfaga/eliminación de ondas de carril en solitario y Flash + Ignite/Barrier.",
       conditionNoteTh =
         if (isListed) "Condición mid: prioriza limpiar oleadas rápido, objetos de burst/Mana Boots y gankear tras limpiar la oleada de tanque"
-        else "Condición mid alternativa: ajusta a objetos de clear/burst en solitario, lleva Ignite o Barrier para el 1v1",
+        else "Condición media alternativa: ajusta a objetos de clear/burst en solitario, lleva Ignite o Barrier para el 1v1",
     )
   }
 
@@ -317,7 +317,7 @@ internal object OffLaneLoadoutResolver {
       }
     val keystone =
       if (champ.defaultKeystoneId in listOf("summon_aery", "guardian", "ice_overlord")) {
-        if (isTankLike) "grasp_undying" else "conqueror"
+        if (isTankLike) "grasp_undying" else "conquistador"
       } else resolveLegacyRuneId(champ.defaultKeystoneId)
     return ResolvedLaneLoadout(
       lane = Lane.BARON,
@@ -328,15 +328,15 @@ internal object OffLaneLoadoutResolver {
       bootsId = if (isTankLike || ChampionRole.FIGHTER in champ.roles) "plated_steelcaps" else champ.defaultBootsId,
       enchantId =
         if (champ.defaultEnchantId in listOf("locket_enchant", "mikaels_blessing")) {
-          if (isTankLike) "gargoyle_enchant" else "stasis_enchant"
+          if (isTankLike) "gargoyle_enchant" else "estasis_encantamiento"
         } else champ.defaultEnchantId,
       keystoneId = keystone,
       minorRuneIds = listOf("demolish", "bone_plating", "overgrowth", "last_stand"),
-      spellIds = listOf("flash", if (champ.mobilityRating <= 4 && isTankLike) "ghost" else "ignite"),
+      spellIds = listOf("flash", if (champ.mobilityRating <= 4 && isTankLike) "ghost" else "encender"),
       skillOrder = champ.skillOrder,
       conditionNoteEn =
         if (isListed) "Baron Lane condition: Build 1v1 sustain/durability with Grasp/Conqueror and Bone Plating."
-        else "Off-meta Baron condition: Focus on sustain, Bone Plating for short trades, and side-lane durability.",
+        else "Condición de Baron fuera del meta: enfoque en sustentación, revestimiento óseo para intercambios cortos y durabilidad en el carril lateral.",
       conditionNoteTh =
         if (isListed) "Condición barón: refuerza tanques/robo de vida en 1v1 con Grasp o Conqueror + Bone Plating"
         else "Condición barón alternativa: ajusta runas/objetos para aguantar el 1v1, pon Bone Plating para reducir el daño de los trades de línea",
@@ -384,7 +384,7 @@ internal object OffLaneLoadoutResolver {
       skillOrder = champ.skillOrder,
       conditionNoteEn =
         if (isListed) "Dragon Lane condition: Take Flash + Barrier/Exhaust and scale around 2v2 skirmishes & QSS/Stasis."
-        else "Off-meta Dragon carry condition: Prioritize sustained DPS/waveclear with Flash + Barrier for 2v2 survival.",
+        else "Condición de transporte del Dragón fuera del meta: prioriza el DPS sostenido/limpieza de ondas con Flash + Barrera para supervivencia 2v2.",
       conditionNoteTh =
         if (isListed) "Condición dragón: lleva Flash + Barrier, juega 2v2 con el soporte y maximiza el DPS en dragón"
         else "Condición dragón alternativa: ajusta los objetos a DPS/farm de oleada, lleva Flash + Barrier para sobrevivir en el 2v2 de línea",

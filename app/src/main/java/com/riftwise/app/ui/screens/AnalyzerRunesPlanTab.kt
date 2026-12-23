@@ -56,7 +56,7 @@ fun RunesRecommendationCard(
     Text(
       text =
         if (lang == AppLanguage.ES) "Toca una runa para ver su resumen"
-        else "Tap any rune icon for quick info",
+        else "Toca cualquier ícono de runa para obtener información rápida",
       style = MaterialTheme.typography.labelSmall,
       color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
@@ -91,15 +91,15 @@ fun SpellsAndSkillOrderCard(
   HextechCard(accentColor = ArcaneCyan) {
     Text(
       text =
-        if (lang == AppLanguage.ES) "Summoner Spells & อัปสกิล ($skillOrder):"
-        else "Summoner Spells & Skill Order ($skillOrder):",
+        if (lang == AppLanguage.ES) "Hechizos de invocador y orden de habilidades ($skillOrder):"
+        else "Orden de habilidades y hechizos de invocador ($skillOrder):",
       style = MaterialTheme.typography.titleSmall,
     )
     Spacer(modifier = Modifier.height(2.dp))
     Text(
       text =
-        if (lang == AppLanguage.ES) "แตะที่รูป Spell เพื่อดูกล่องข้อมูลย่อ"
-        else "Tap a spell icon for quick info",
+        if (lang == AppLanguage.ES) "Toca el icono del hechizo para ver un resumen"
+        else "Toca el ícono de un hechizo para obtener información rápida",
       style = MaterialTheme.typography.labelSmall,
       color = MaterialTheme.colorScheme.onSurfaceVariant,
     )

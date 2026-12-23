@@ -229,7 +229,7 @@ class HomeAndPatchViewModel(
             appPatch = appPatch,
             reason =
               if (lang == AppLanguage.ES) "Error al comprobar las notas oficiales del parche: $msg"
-              else "Failed to check official patch notes: $msg",
+              else "No se pudieron verificar las notas oficiales del parche: $msg",
           )
         return@launch
       }
@@ -309,7 +309,7 @@ class HomeAndPatchViewModel(
           val syncedSuffix =
             if (syncedCount > 0) {
               if (lang == AppLanguage.ES) " • Winrate/Tier sincronizados para ${syncedCount} campeones"
-              else " • Synced $syncedCount champ stats"
+              else "• Estadísticas del campeón $syncedCount sincronizadas"
             } else ""
           _liveVersionState.value =
             if (cmp <= 0) {
@@ -418,6 +418,148 @@ class HomeAndPatchViewModel(
     }
   }
 
+  fun syncAllDataManually() {
+    viewModelScope.launch {
+      val prefs = preferencesRepository.preferencesFlow.first()
+      val lang = prefs.language
+      val appPatch = prefs.activePatchLabel.ifBlank { homeUiState.value.activePatch?.version ?: "7.3f" }
+      _patchActionStatus.value = PatchActionStatus.Working
+
+      val repo = otaPatchRepository
+      val otaSuccess = if (repo != null && repo.isValidRepoSlug(prefs.otaRepoSlug) && prefs.otaPublicKeyBase64.isNotBlank()) {
+        when (val otaRes = repo.checkAndVerifyLatestRelease(language = lang)) {
+          is OtaCheckStatus.UpdateReady -> {
+            _otaStatus.value = otaRes
+            val applied = repo.applyVerifiedOtaPack(otaRes.download, lang)
+            if (applied is OtaCheckStatus.Applied) {
+              _validationResult.value = otaRes.download.validation
+              syncLiveVersionStateToPatch(applied.patchVersion)
+              true
+            } else {
+              false
+            }
+          }
+          is OtaCheckStatus.UpToDate -> {
+            _otaStatus.value = otaRes
+            true
+          }
+          else -> {
+            _otaStatus.value = OtaCheckStatus.Idle
+            false
+          }
+        }
+      } else {
+        true
+      }
+
+      val server = MetaServerRegion.fromId(prefs.selectedMetaServerId)
+      _metaRefreshState.value = MetaRefreshState.Refreshing(server)
+
+      when (server) {
+        MetaServerRegion.CN_DIAMOND_PLUS -> {
+          val service = serverMetaSyncService
+          if (service == null) {
+            _metaRefreshState.value = MetaRefreshState.Failed(server, "Server sync service unavailable.")
+            return@launch
+          }
+          val champs = repository.champions.first()
+          val result = service.fetchCnRankedStats(champs)
+          if (result.isSuccess) {
+            val payload = result.getOrThrow()
+            val updated = repository.updateChampionMetaMetrics(payload.updates, patchLabelOverride = appPatch)
+            val now = System.currentTimeMillis()
+            preferencesRepository.setMetaSyncTimestamp(now)
+            _metaRefreshState.value =
+              MetaRefreshState.Synced(
+                server = server,
+                patchVersion = appPatch,
+                updatedCount = updated,
+                syncedAtMs = now,
+                note =
+                  if (lang == AppLanguage.ES) {
+                    "Estadísticas de rango Diamond+ actualizadas ($updated campeones)"
+                  } else {
+                    "Synced CN Diamond+ stats ($updated champions)"
+                  },
+              )
+          } else {
+            val err = result.exceptionOrNull()?.localizedMessage ?: "Connection failed"
+            _metaRefreshState.value =
+              MetaRefreshState.Failed(
+                server = server,
+                message =
+                  if (lang == AppLanguage.ES) "No se pudieron obtener las estadísticas del servidor CN: $err"
+                  else "Error de sincronización del servidor CN: $err",
+              )
+          }
+        }
+
+        MetaServerRegion.GLOBAL_SEA -> {
+          if (repo != null && repo.isValidRepoSlug(prefs.otaRepoSlug) && prefs.otaPublicKeyBase64.isNotBlank()) {
+            when (val otaRes = repo.checkAndVerifyLatestRelease(language = lang)) {
+              is OtaCheckStatus.UpdateReady -> {
+                _otaStatus.value = otaRes
+                val applied = repo.applyVerifiedOtaPack(otaRes.download, lang)
+                if (applied is OtaCheckStatus.Applied) {
+                  val now = System.currentTimeMillis()
+                  preferencesRepository.setMetaSyncTimestamp(now)
+                  _metaRefreshState.value =
+                    MetaRefreshState.Synced(
+                      server = server,
+                      patchVersion = applied.patchVersion,
+                      updatedCount = otaRes.download.validation.championsCount,
+                      syncedAtMs = now,
+                      note =
+                        if (lang == AppLanguage.ES) "Parche Global/SEA OTA ${applied.patchVersion} aplicado"
+                        else "Parche OTA global/mar aplicado ${applied.patchVersion}",
+                    )
+                } else if (applied is OtaCheckStatus.Error) {
+                  _metaRefreshState.value = MetaRefreshState.Failed(server, applied.message)
+                }
+              }
+              is OtaCheckStatus.UpToDate -> {
+                val now = System.currentTimeMillis()
+                preferencesRepository.setMetaSyncTimestamp(now)
+                _metaRefreshState.value =
+                  MetaRefreshState.Synced(
+                    server = server,
+                    patchVersion = otaRes.currentPatch,
+                    updatedCount = repository.champions.first().size,
+                    syncedAtMs = now,
+                    note =
+                      if (lang == AppLanguage.ES) "Meta Global/SEA ya está en el parche ${otaRes.currentPatch}"
+                      else "Global/SEA Meta ya está en el parche ${otaRes.currentPatch}",
+                  )
+              }
+              is OtaCheckStatus.Error -> {
+                _metaRefreshState.value = MetaRefreshState.Failed(server, otaRes.message)
+              }
+              else -> Unit
+            }
+          } else {
+            _metaRefreshState.value =
+              MetaRefreshState.Failed(
+                server = server,
+                message =
+                  if (lang == AppLanguage.ES) {
+                    "Configura el repo OTA en el Centro de Parches o cambia al servidor oficial CN para estadísticas en vivo."
+                  } else {
+                    "Configure OTA Repo in Patch Center or switch to CN Official for live stats."
+                  },
+              )
+          }
+        }
+      }
+
+      val message = if (lang == AppLanguage.ES) {
+        "Datos actualizados: parche OTA ${if (otaSuccess) "✓" else "✗"}, estadísticas del servidor ${server.id}"
+      } else {
+        "Data synced: OTA patch ${if (otaSuccess) "✓" else "✗"}, server stats ${server.id}"
+      }
+      _patchActionStatus.value = PatchActionStatus.Message(isError = false, text = message)
+    }
+  }
+
   fun refreshServerMetaStats() {
     viewModelScope.launch {
       val prefs = preferencesRepository.preferencesFlow.first()
@@ -461,7 +603,7 @@ class HomeAndPatchViewModel(
                 server = server,
                 message =
                   if (lang == AppLanguage.ES) "No se pudieron obtener las estadísticas del servidor CN: $err"
-                  else "CN server sync failed: $err",
+                  else "Error de sincronización del servidor CN: $err",
               )
           }
         }
@@ -484,7 +626,7 @@ class HomeAndPatchViewModel(
                       syncedAtMs = now,
                       note =
                         if (lang == AppLanguage.ES) "Parche Global/SEA OTA ${applied.patchVersion} aplicado"
-                        else "Applied Global/SEA OTA Patch ${applied.patchVersion}",
+                        else "Parche OTA global/mar aplicado ${applied.patchVersion}",
                     )
                 } else if (applied is OtaCheckStatus.Error) {
                   _metaRefreshState.value = MetaRefreshState.Failed(server, applied.message)
@@ -501,7 +643,7 @@ class HomeAndPatchViewModel(
                     syncedAtMs = now,
                     note =
                       if (lang == AppLanguage.ES) "Meta Global/SEA ya está en el parche ${otaRes.currentPatch}"
-                      else "Global/SEA Meta already on Patch ${otaRes.currentPatch}",
+                      else "Global/SEA Meta ya está en el parche ${otaRes.currentPatch}",
                   )
               }
               is OtaCheckStatus.Error -> {
@@ -515,7 +657,7 @@ class HomeAndPatchViewModel(
                 server = server,
                 message =
                   if (lang == AppLanguage.ES) {
-                    "กรุณาตั้งค่า OTA Repo ใน Patch Center หรือสลับเป็นเซิร์ฟจีน (CN) เพื่อดึงสถิติสด"
+                    "Configura el repo OTA en el Centro de Parches o cambia al servidor oficial CN para estadísticas en vivo."
                   } else {
                     "Configure OTA Repo in Patch Center or switch to CN Official for live stats."
                   },
@@ -612,6 +754,10 @@ class HomeAndPatchViewModel(
 
   fun setAutoEndProcessMinutes(minutes: Int) {
     viewModelScope.launch { preferencesRepository.setAutoEndProcessMinutes(minutes) }
+  }
+
+  fun setPlayerName(name: String) {
+    viewModelScope.launch { preferencesRepository.setPlayerName(name) }
   }
 
   fun clearCoachCache() {
@@ -751,14 +897,14 @@ class HomeAndPatchViewModel(
         _validationResult.value = ready.validation
         syncLiveVersionStateToPatch(outcome.patchVersion)
         val syncedCount = autoSyncServerMetaAfterPatch(outcome.patchVersion, lang)
-        val syncNoteTh = if (syncedCount > 0) " และซิงค์ Winrate/Tier ($syncedCount แชมป์)" else ""
+        val syncNoteTh = if (syncedCount > 0) " y estadísticas sincronizadas ($syncedCount campeones)" else ""
         val syncNoteEn = if (syncedCount > 0) " & synced $syncedCount champ stats" else ""
         _patchActionStatus.value =
           PatchActionStatus.Message(
             isError = false,
             text =
               if (lang == AppLanguage.ES) {
-                "อัปเดต OTA Patch ${outcome.patchVersion} สำเร็จ$syncNoteTh (บันทึกจุด Rollback แล้ว)"
+                "Parche OTA ${outcome.patchVersion} aplicado$syncNoteTh (copia de rollback guardada)."
               } else {
                 "Applied signed OTA Patch ${outcome.patchVersion}$syncNoteEn (Rollback snapshot saved)."
               },
@@ -781,7 +927,7 @@ class HomeAndPatchViewModel(
               isError = false,
               text =
                 if (lang == AppLanguage.ES) {
-                  "ย้อนกลับเป็น Patch ${result.patchVersion} เรียบร้อย"
+                  "Se revirtió correctamente al Parche ${result.patchVersion}."
                 } else {
                   "Rolled back cleanly to Patch ${result.patchVersion}."
                 },

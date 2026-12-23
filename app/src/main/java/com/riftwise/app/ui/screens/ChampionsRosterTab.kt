@@ -116,7 +116,7 @@ fun ChampionsRosterTab(
               selected = state.sortMode == ChampionSortMode.TIER,
               onClick = { onSortModeChange(ChampionSortMode.TIER) },
               modifier = Modifier.testTag("sort_tier_chip"),
-              label = { Text(if (language == AppLanguage.ES) "Tier" else "Sort: Tier") },
+              label = { Text(if (language == AppLanguage.ES) "Tier" else "Ordenar: Nivel") },
             )
           }
           item {
@@ -124,7 +124,7 @@ fun ChampionsRosterTab(
               selected = state.sortMode == ChampionSortMode.WIN_RATE,
               onClick = { onSortModeChange(ChampionSortMode.WIN_RATE) },
               modifier = Modifier.testTag("sort_winrate_chip"),
-              label = { Text(if (language == AppLanguage.ES) "Winrate" else "Sort: WR") },
+              label = { Text(if (language == AppLanguage.ES) "Winrate" else "Tipo: WR") },
             )
           }
           item {
@@ -140,7 +140,7 @@ fun ChampionsRosterTab(
                 )
               },
               label = {
-                val labelBase = if (language == AppLanguage.ES) "Filtro" else "Filter"
+                val labelBase = if (language == AppLanguage.ES) "Filtro" else "Filtro"
                 Text(if (activeFilterCount > 0) "$labelBase ($activeFilterCount)" else labelBase)
               },
             )
@@ -168,8 +168,8 @@ fun ChampionsRosterTab(
         HextechCard {
           Text(
             text =
-              if (language == AppLanguage.ES) "ไม่พบแชมเปี้ยนที่ตรงกับเงื่อนไข"
-              else "No champions match the selected filters.",
+              if (language == AppLanguage.ES) "No hay campeones que coincidan con los filtros."
+              else "Ningún campeón coincide con los filtros seleccionados.",
             style = MaterialTheme.typography.bodyMedium,
           )
         }
@@ -251,7 +251,7 @@ fun ChampionsRosterTab(
           verticalAlignment = Alignment.CenterVertically,
         ) {
           Text(
-            text = if (language == AppLanguage.ES) "กรองแชมเปี้ยน" else "Filter Champions",
+            text = if (language == AppLanguage.ES) "Filtrar campeones" else "Campeones de filtro",
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.Bold,
             color = HextechGoldBright,
@@ -264,7 +264,7 @@ fun ChampionsRosterTab(
                 onToggleOnlyFavorites(false)
               },
             ) {
-              Text(if (language == AppLanguage.ES) "ล้างทั้งหมด" else "Reset", color = ArcaneCyan)
+              Text(if (language == AppLanguage.ES) "Restablecer" else "Restablecer", color = ArcaneCyan)
             }
           }
         }
@@ -273,11 +273,11 @@ fun ChampionsRosterTab(
           selected = state.onlyFavorites,
           onClick = { onToggleOnlyFavorites(!state.onlyFavorites) },
           leadingIcon = { Icon(Icons.Default.Star, contentDescription = null, modifier = Modifier.size(16.dp)) },
-          label = { Text(if (language == AppLanguage.ES) "เฉพาะตัวโปรด (Favorites)" else "Favorites Only") },
+          label = { Text(if (language == AppLanguage.ES) "Solo favoritos" else "Sólo favoritos") },
         )
 
         Text(
-          text = if (language == AppLanguage.ES) "ตำแหน่งเลน (Lane)" else "Lane",
+          text = if (language == AppLanguage.ES) "Línea" else "Carril",
           style = MaterialTheme.typography.labelLarge,
           color = HextechGold,
         )
@@ -295,7 +295,7 @@ fun ChampionsRosterTab(
         }
 
         Text(
-          text = if (language == AppLanguage.ES) "บทบาท (Role)" else "Role",
+          text = if (language == AppLanguage.ES) "Rol" else "Rol",
           style = MaterialTheme.typography.labelLarge,
           color = ArcaneCyan,
         )
@@ -316,7 +316,7 @@ fun ChampionsRosterTab(
           onClick = { showFilterSheet = false },
           modifier = Modifier.fillMaxWidth().minimumInteractiveComponentSize(),
         ) {
-          Text(if (language == AppLanguage.ES) "ตกลง (${state.filteredChampions.size} ตัว)" else "Apply (${state.filteredChampions.size})")
+          Text(if (language == AppLanguage.ES) "Aplicar (${state.filteredChampions.size})" else "Aplicar (${state.filteredChampions.size})")
         }
         Spacer(modifier = Modifier.height(10.dp))
       }
