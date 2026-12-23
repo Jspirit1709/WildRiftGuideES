@@ -6,4 +6,6 @@
     <string name="overlay_hub_channel_name">WildRift Guide Centro de Overlay</string>
     <string name="overlay_hub_channel_desc">Burbuja flotante de overlay para asistencia en partida</string>
     <string name="quick_scan_tile_label">WildRift Guide Escaneo Rápido</string>
+    <string name="device_admin_label">Administración de Dispositivo</string>
+    <string name="device_admin_description">Permite que la app se ejecute en segundo plano sin ser interrumpida por el sistema mientras juegas Wild Rift</string>
 </resources>
