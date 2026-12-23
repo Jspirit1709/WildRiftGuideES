@@ -1,23 +1,13 @@
-*.iml
-.gradle/
-/local.properties
-/.idea/
-.DS_Store
-/build/
-*/build/
-captures/
-.externalNativeBuild/
-.cxx/
-*.apk
-*.ap_
-*.aab
-*.jks
-*.keystore
-*.env
-.env*
-google-services.json
-tools/*.pem
-!tools/pack_public_key.pem
-__pycache__/
+# Python cache
+.cache/riftwise/builds/
 *.pyc
-.pytest_cache/
+__pycache__/
+
+# Python virtual env
+venv/
+.venv/
+
+# Riftwise pipeline
+riftwise_completo.txt
+crear.py
+ahri_wrchina.html
