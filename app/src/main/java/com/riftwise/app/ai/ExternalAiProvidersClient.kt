@@ -167,6 +167,135 @@ class ExternalAiProvidersClient(
     bitmap: Bitmap,
     prompt: String,
   ): String =
+
+  suspend fun generateTextJson(
+    spec: AiModelSpec,
+    apiKey: String,
+    prompt: String,
+  ): String =
+    withContext(Dispatchers.IO) {
+      when (spec.provider) {
+        AiProviderId.GOOGLE_AI_STUDIO -> {
+          val url =
+            "https://generativelanguage.googleapis.com/v1beta/models/${spec.remoteModelId}:generateContent"
+          val payloadJson =
+            ExternalAiModelDiscoveryUtils.toJson(
+              mapOf(
+                "contents" to
+                  listOf(
+                    mapOf(
+                      "parts" to
+                        listOf(
+                          mapOf("text" to prompt)
+                        )
+                    )
+                  ),
+                "generationConfig" to
+                  mapOf(
+                    "temperature" to 0.3,
+                    "maxOutputTokens" to 2048,
+                    "responseMimeType" to "application/json",
+                  ),
+              )
+            )
+          val request =
+            Request.Builder()
+              .url(url)
+              .addHeader("x-goog-api-key", apiKey.trim())
+              .addHeader("Content-Type", "application/json")
+              .post(payloadJson.toRequestBody(jsonMediaType))
+              .build()
+          httpClient.newCall(request).execute().use { response ->
+            val raw = response.body?.string().orEmpty()
+            if (!response.isSuccessful) {
+              throw ExternalAiHttpException(
+                statusCode = response.code,
+                provider = spec.provider,
+                message = "Gemini text generation failed: $raw",
+              )
+            }
+            raw
+          }
+        }
+        AiProviderId.GROQ -> {
+          val url = "https://api.groq.com/openai/v1/chat/completions"
+          val payloadJson =
+            ExternalAiModelDiscoveryUtils.toJson(
+              mapOf(
+                "model" to spec.remoteModelId,
+                "messages" to
+                  listOf(
+                    mapOf("role" to "user", "content" to prompt)
+                  ),
+                "response_format" to mapOf("type" to "json_object"),
+                "temperature" to 0.3,
+                "max_tokens" to 2048,
+              )
+            )
+          val request =
+            Request.Builder()
+              .url(url)
+              .addHeader("Authorization", "Bearer ${apiKey.trim()}")
+              .addHeader("Content-Type", "application/json")
+              .post(payloadJson.toRequestBody(jsonMediaType))
+              .build()
+          httpClient.newCall(request).execute().use { response ->
+            val raw = response.body?.string().orEmpty()
+            if (!response.isSuccessful) {
+              throw ExternalAiHttpException(
+                statusCode = response.code,
+                provider = spec.provider,
+                message = "Groq text generation failed: $raw",
+              )
+            }
+            raw
+          }
+        }
+        AiProviderId.OPENROUTER -> {
+          val url = "https://openrouter.ai/api/v1/chat/completions"
+          val payloadJson =
+            ExternalAiModelDiscoveryUtils.toJson(
+              mapOf(
+                "model" to spec.remoteModelId,
+                "messages" to
+                  listOf(
+                    mapOf("role" to "user", "content" to prompt)
+                  ),
+                "response_format" to mapOf("type" to "json_object"),
+                "temperature" to 0.3,
+                "max_tokens" to 2048,
+              )
+            )
+          val request =
+            Request.Builder()
+              .url(url)
+              .addHeader("Authorization", "Bearer ${apiKey.trim()}")
+              .addHeader("Content-Type", "application/json")
+              .post(payloadJson.toRequestBody(jsonMediaType))
+              .build()
+          httpClient.newCall(request).execute().use { response ->
+            val raw = response.body?.string().orEmpty()
+            if (!response.isSuccessful) {
+              throw ExternalAiHttpException(
+                statusCode = response.code,
+                provider = spec.provider,
+                message = "OpenRouter text generation failed: $raw",
+              )
+            }
+            raw
+          }
+        }
+        else -> throw IllegalArgumentException("External client only handles external providers")
+      }
+    }
+      .flowOn(Dispatchers.IO)
+
+  suspend fun generateVisionJson(
+    spec: AiModelSpec,
+    apiKey: String,
+    bitmap: Bitmap,
+    prompt: String,
+  ): String =
     withContext(Dispatchers.IO) {
       val jpegB64 = bitmapToJpegBase64(bitmap)
       when (spec.provider) {

@@ -84,6 +84,7 @@ data class UserPreferences(
   val customAiModelIds: List<String> = emptyList(),
   val playerName: String = "",
   val adminModeEnabled: Boolean = false,
+  val autoBuildEnabled: Boolean = false,
 )
 
 class PreferencesRepository(private val context: Context) {
@@ -128,6 +129,7 @@ class PreferencesRepository(private val context: Context) {
     val CUSTOM_AI_MODEL_IDS = stringPreferencesKey("custom_ai_model_ids")
     val PLAYER_NAME = stringPreferencesKey("player_name")
     val ADMIN_MODE_ENABLED = booleanPreferencesKey("admin_mode_enabled")
+    val AUTO_BUILD_ENABLED = booleanPreferencesKey("auto_build_enabled")
   }
 
   val preferencesFlow: Flow<UserPreferences> =
@@ -194,6 +196,7 @@ class PreferencesRepository(private val context: Context) {
         customAiModelIds = customModels,
         playerName = prefs[Keys.PLAYER_NAME] ?: "",
         adminModeEnabled = prefs[Keys.ADMIN_MODE_ENABLED] ?: false,
+        autoBuildEnabled = prefs[Keys.AUTO_BUILD_ENABLED] ?: false,
       )
     }
 
@@ -383,5 +386,9 @@ class PreferencesRepository(private val context: Context) {
 
   suspend fun setAdminModeEnabled(enabled: Boolean) {
     context.dataStore.edit { it[Keys.ADMIN_MODE_ENABLED] = enabled }
+  }
+
+  suspend fun setAutoBuildEnabled(enabled: Boolean) {
+    context.dataStore.edit { it[Keys.AUTO_BUILD_ENABLED] = enabled }
   }
 }

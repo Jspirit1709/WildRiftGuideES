@@ -8,4 +8,6 @@
     <string name="quick_scan_tile_label">WildRift Guide Escaneo Rápido</string>
     <string name="device_admin_label">Administración de Dispositivo</string>
     <string name="device_admin_description">Permite que la app se ejecute en segundo plano sin ser interrumpida por el sistema mientras juegas Wild Rift</string>
+    <string name="auto_build_channel_name">Auto-Build IA</string>
+    <string name="auto_build_channel_desc">Generación automática de builds con IA mientras juegas</string>
 </resources>

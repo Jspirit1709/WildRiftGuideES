@@ -766,6 +766,17 @@ class HomeAndPatchViewModel(
     viewModelScope.launch { preferencesRepository.setAdminModeEnabled(enabled) }
   }
 
+  fun setAutoBuildEnabled(enabled: Boolean) {
+    viewModelScope.launch {
+      preferencesRepository.setAutoBuildEnabled(enabled)
+      if (enabled) {
+        com.riftwise.app.ai.AutoBuildService.startMonitoring(application)
+      } else {
+        com.riftwise.app.ai.AutoBuildService.stopMonitoring(application)
+      }
+    }
+  }
+
   fun clearCoachCache() {
     viewModelScope.launch {
       geminiCoachService?.clearPersistentCache() ?: gameDao?.clearAllCoachCache()

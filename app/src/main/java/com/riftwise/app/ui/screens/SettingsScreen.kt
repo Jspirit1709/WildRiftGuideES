@@ -144,6 +144,7 @@ fun SettingsScreen(
   isSyncing: Boolean = false,
   onSetPlayerName: (String) -> Unit = {},
   onToggleAdminMode: (Boolean) -> Unit = {},
+  onToggleAutoBuild: (Boolean) -> Unit = {},
   onBack: () -> Unit,
 ) {
   BackHandler(onBack = onBack)
@@ -606,6 +607,52 @@ fun SettingsScreen(
                   modifier = Modifier.testTag("settings_admin_mode_switch"),
                 )
               }
+            }
+          }
+        }
+
+        // Auto-Build con IA
+        item(key = "settings_autobuild_section") {
+          HextechCard(
+            accentColor = HextechGold,
+            modifier = Modifier.testTag("settings_autobuild_card"),
+          ) {
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              horizontalArrangement = Arrangement.SpaceBetween,
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              Column(modifier = Modifier.weight(1f)) {
+                Row(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                  Icon(
+                    imageVector = Icons.Default.AutoAwesome,
+                    contentDescription = null,
+                    tint = HextechGold,
+                    modifier = Modifier.size(20.dp),
+                  )
+                  Text(
+                    text = if (lang == AppLanguage.ES) "Auto-Build IA" else "AI Auto-Build",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.SemiBold,
+                    color = palette.textPrimary,
+                  )
+                }
+                Text(
+                  text =
+                    if (lang == AppLanguage.ES) {
+                      "Genera builds automáticamente con IA cuando cargues Wild Rift. Detecta campeones y recomienda items por fase (early/mid/late)."
+                    } else {
+                      "Auto-generate builds with AI when loading Wild Rift. Detects champions and recommends items by phase (early/mid/late)."
+                    },
+                  style = MaterialTheme.typography.bodySmall,
+                  color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+              }
+              Switch(
+                checked = preferences.autoBuildEnabled,
+                onCheckedChange = onToggleAutoBuild,
+                modifier = Modifier.testTag("settings_autobuild_switch"),
+              )
             }
           }
         }

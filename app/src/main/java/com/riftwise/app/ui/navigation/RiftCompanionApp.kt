@@ -816,6 +816,7 @@ fun RiftCompanionApp(appContainer: AppContainer) {
                   isSyncing = homePatchVm.patchActionStatus.value is com.riftwise.app.ui.viewmodel.PatchActionStatus.Working,
                   onSetPlayerName = homePatchVm::setPlayerName,
                   onToggleAdminMode = homePatchVm::setAdminModeEnabled,
+                  onToggleAutoBuild = homePatchVm::setAutoBuildEnabled,
                   onBack = { navController.popBackStack() },
                 )
               }

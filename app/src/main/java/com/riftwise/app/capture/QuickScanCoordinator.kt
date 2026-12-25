@@ -6,6 +6,8 @@ import android.graphics.BitmapFactory
 import android.net.Uri
 import com.riftwise.app.ai.ScreenChampionScanner
 import com.riftwise.app.ai.ScreenScanOutcome
+import com.riftwise.app.ai.AiBuildGenerator
+import com.riftwise.app.ai.AiBuildOutcome
 import com.riftwise.app.data.local.PreferencesRepository
 import com.riftwise.app.data.model.AppLanguage
 import com.riftwise.app.data.model.ChampionData
@@ -56,6 +58,7 @@ class QuickScanCoordinator(
   private val onApplyDetectedRoster:
     (myChampionId: String?, lane: Lane, allyIds: List<String>, enemyIds: List<String>) -> Unit,
 ) {
+  private val buildGenerator = AiBuildGenerator(context)
   private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
   private var scanJob: Job? = null
   private var countdownJob: Job? = null
@@ -301,6 +304,28 @@ class QuickScanCoordinator(
         autoAppliedToAllModes = true,
         lastCaptureSummary = summary,
       )
+    }
+
+    // Generar build automáticamente si está activado y hay un campeón detectado
+    scope.launch {
+      val prefs = preferencesRepository.preferencesFlow.first()
+      if (prefs.autoBuildEnabled && result.myChampion != null) {
+        generateAutoBuild(result.myChampion, result.detectedLane, language)
+      }
+    }
+  }
+
+  private suspend fun generateAutoBuild(champion: ChampionData, lane: Lane, language: AppLanguage) {
+    val outcome = buildGenerator.generateBuild(champion, lane, language)
+    when (outcome) {
+      is AiBuildOutcome.Success -> {
+        // Aquí podríamos guardar la build generada o mostrarla en UI
+        // Por ahora solo logueamos el resultado
+        android.util.Log.d("QuickScanCoordinator", "Build generada: ${outcome.explanation}")
+      }
+      is AiBuildOutcome.Failure -> {
+        android.util.Log.w("QuickScanCoordinator", "Fallo generando build: ${outcome.message}")
+      }
     }
   }
 
