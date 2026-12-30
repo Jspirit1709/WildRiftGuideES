@@ -17,6 +17,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.cancelChildren
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
@@ -92,7 +93,7 @@ class AutoBuildService : Service() {
     override fun onDestroy() {
         super.onDestroy()
         stopMonitoring()
-        serviceScope.cancel()
+        serviceScope.coroutineContext.cancelChildren()
     }
 
     private fun startMonitoring() {

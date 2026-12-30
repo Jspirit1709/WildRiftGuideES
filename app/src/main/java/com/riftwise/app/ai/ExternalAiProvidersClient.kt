@@ -161,13 +161,6 @@ class ExternalAiProvidersClient(
     }
       .flowOn(Dispatchers.IO)
 
-  suspend fun generateVisionJson(
-    spec: AiModelSpec,
-    apiKey: String,
-    bitmap: Bitmap,
-    prompt: String,
-  ): String =
-
   suspend fun generateTextJson(
     spec: AiModelSpec,
     apiKey: String,
@@ -288,7 +281,6 @@ class ExternalAiProvidersClient(
         else -> throw IllegalArgumentException("External client only handles external providers")
       }
     }
-      .flowOn(Dispatchers.IO)
 
   suspend fun generateVisionJson(
     spec: AiModelSpec,

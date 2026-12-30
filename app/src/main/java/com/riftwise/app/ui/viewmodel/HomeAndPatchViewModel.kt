@@ -71,6 +71,7 @@ sealed interface PatchActionStatus {
 }
 
 class HomeAndPatchViewModel(
+  private val context: Context,
   private val repository: GameDataRepository,
   private val preferencesRepository: PreferencesRepository,
   private val gameDao: GameDao? = null,
@@ -770,9 +771,9 @@ class HomeAndPatchViewModel(
     viewModelScope.launch {
       preferencesRepository.setAutoBuildEnabled(enabled)
       if (enabled) {
-        com.riftwise.app.ai.AutoBuildService.startMonitoring(application)
+        com.riftwise.app.ai.AutoBuildService.startMonitoring(context.applicationContext)
       } else {
-        com.riftwise.app.ai.AutoBuildService.stopMonitoring(application)
+        com.riftwise.app.ai.AutoBuildService.stopMonitoring(context.applicationContext)
       }
     }
   }
@@ -965,6 +966,7 @@ class HomeAndPatchViewModel(
   fun getSampleSchemaJson(): String = repository.buildSamplePatchPackTemplateJson()
 
   class Factory(
+    private val context: Context,
     private val repository: GameDataRepository,
     private val preferencesRepository: PreferencesRepository,
     private val gameDao: GameDao? = null,
@@ -976,6 +978,7 @@ class HomeAndPatchViewModel(
     @Suppress("UNCHECKED_CAST")
     override fun <T : ViewModel> create(modelClass: Class<T>): T =
       HomeAndPatchViewModel(
+        context = context,
         repository = repository,
         preferencesRepository = preferencesRepository,
         gameDao = gameDao,

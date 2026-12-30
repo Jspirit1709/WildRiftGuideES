@@ -649,7 +649,7 @@ fun SettingsScreen(
               verticalAlignment = Alignment.CenterVertically,
             ) {
               Column(modifier = Modifier.weight(1f)) {
-                Row(verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                Row(horizontalArrangement = Arrangement.spacedBy(4.dp)) {
                   Icon(
                     imageVector = Icons.Default.AutoAwesome,
                     contentDescription = null,

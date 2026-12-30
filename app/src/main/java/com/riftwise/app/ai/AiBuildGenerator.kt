@@ -9,6 +9,7 @@ import com.riftwise.app.data.ai.AiModelCatalog
 import com.riftwise.app.data.ai.AiModelSpec
 import com.riftwise.app.data.ai.AiProviderId
 import com.riftwise.app.data.ai.ExternalApiKeyStatus
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.TimeoutCancellationException
