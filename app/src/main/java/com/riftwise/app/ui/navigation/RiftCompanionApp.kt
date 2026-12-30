@@ -817,6 +817,7 @@ fun RiftCompanionApp(appContainer: AppContainer) {
                   onSetPlayerName = homePatchVm::setPlayerName,
                   onToggleAdminMode = homePatchVm::setAdminModeEnabled,
                   onToggleAutoBuild = homePatchVm::setAutoBuildEnabled,
+                  onToggleBubblePositionLocked = homePatchVm::setBubblePositionLocked,
                   onBack = { navController.popBackStack() },
                 )
               }

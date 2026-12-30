@@ -85,6 +85,7 @@ data class UserPreferences(
   val playerName: String = "",
   val adminModeEnabled: Boolean = false,
   val autoBuildEnabled: Boolean = false,
+  val bubblePositionLocked: Boolean = false,
 )
 
 class PreferencesRepository(private val context: Context) {
@@ -130,6 +131,7 @@ class PreferencesRepository(private val context: Context) {
     val PLAYER_NAME = stringPreferencesKey("player_name")
     val ADMIN_MODE_ENABLED = booleanPreferencesKey("admin_mode_enabled")
     val AUTO_BUILD_ENABLED = booleanPreferencesKey("auto_build_enabled")
+    val BUBBLE_POSITION_LOCKED = booleanPreferencesKey("bubble_position_locked")
   }
 
   val preferencesFlow: Flow<UserPreferences> =
@@ -197,6 +199,7 @@ class PreferencesRepository(private val context: Context) {
         playerName = prefs[Keys.PLAYER_NAME] ?: "",
         adminModeEnabled = prefs[Keys.ADMIN_MODE_ENABLED] ?: false,
         autoBuildEnabled = prefs[Keys.AUTO_BUILD_ENABLED] ?: false,
+        bubblePositionLocked = prefs[Keys.BUBBLE_POSITION_LOCKED] ?: false,
       )
     }
 
@@ -390,5 +393,9 @@ class PreferencesRepository(private val context: Context) {
 
   suspend fun setAutoBuildEnabled(enabled: Boolean) {
     context.dataStore.edit { it[Keys.AUTO_BUILD_ENABLED] = enabled }
+  }
+
+  suspend fun setBubblePositionLocked(locked: Boolean) {
+    context.dataStore.edit { it[Keys.BUBBLE_POSITION_LOCKED] = locked }
   }
 }

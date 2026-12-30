@@ -350,7 +350,7 @@ class OverlayHubService : Service(), OverlayVisibilityDelegate {
         onDragDelta = { dx, dy ->
           if (appContainer.overlayHubCoordinator.state.value.isExpanded) {
             dragHubBy(dx, dy)
-          } else {
+          } else if (!latestPrefs.bubblePositionLocked) {
             val (sw, sh, d) = readDisplayMetricsPx()
             val wPx = (bubbleView?.width ?: (56f * d).roundToInt()).coerceAtLeast(1)
             val hPx = (bubbleView?.height ?: (56f * d).roundToInt()).coerceAtLeast(1)

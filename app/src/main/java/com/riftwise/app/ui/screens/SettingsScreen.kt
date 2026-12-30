@@ -147,6 +147,7 @@ fun SettingsScreen(
   onSetPlayerName: (String) -> Unit = {},
   onToggleAdminMode: (Boolean) -> Unit = {},
   onToggleAutoBuild: (Boolean) -> Unit = {},
+  onToggleBubblePositionLocked: (Boolean) -> Unit = {},
   onBack: () -> Unit,
 ) {
   BackHandler(onBack = onBack)
@@ -1001,6 +1002,35 @@ fun SettingsScreen(
                   label = { Text(anchor.displayLabel()) },
                 )
               }
+            }
+
+            Spacer(modifier = Modifier.height(12.dp))
+            Row(
+              modifier = Modifier.fillMaxWidth(),
+              horizontalArrangement = Arrangement.SpaceBetween,
+              verticalAlignment = Alignment.CenterVertically,
+            ) {
+              Column(modifier = Modifier.weight(1f)) {
+                Text(
+                  text =
+                    if (lang == AppLanguage.ES) "Fijar posición de burbuja"
+                    else "Lock bubble position",
+                  style = MaterialTheme.typography.titleMedium,
+                )
+                Text(
+                  text =
+                    if (lang == AppLanguage.ES)
+                      "La burbuja no se moverá de donde la coloques"
+                    else "Bubble won't move from where you place it",
+                  style = MaterialTheme.typography.bodySmall,
+                  color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+              }
+              Switch(
+                checked = preferences.bubblePositionLocked,
+                onCheckedChange = onToggleBubblePositionLocked,
+                modifier = Modifier.testTag("settings_bubble_position_locked"),
+              )
             }
 
             Spacer(modifier = Modifier.height(8.dp))

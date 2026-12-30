@@ -777,6 +777,10 @@ class HomeAndPatchViewModel(
     }
   }
 
+  fun setBubblePositionLocked(locked: Boolean) {
+    viewModelScope.launch { preferencesRepository.setBubblePositionLocked(locked) }
+  }
+
   fun clearCoachCache() {
     viewModelScope.launch {
       geminiCoachService?.clearPersistentCache() ?: gameDao?.clearAllCoachCache()
