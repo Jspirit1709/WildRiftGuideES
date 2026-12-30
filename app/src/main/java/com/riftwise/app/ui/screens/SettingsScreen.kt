@@ -43,6 +43,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.minimumInteractiveComponentSize
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -569,14 +570,26 @@ fun SettingsScreen(
                 ),
             )
             Spacer(modifier = Modifier.height(8.dp))
+            var showSaved by remember { mutableStateOf(false) }
             Button(
               onClick = {
-                onSetPlayerName(preferences.playerName)
+                showSaved = true
               },
               modifier = Modifier.fillMaxWidth(),
               colors = ButtonDefaults.buttonColors(containerColor = palette.primary),
             ) {
-              Text(if (lang == AppLanguage.ES) "Aceptar" else "Accept")
+              Text(
+                if (showSaved)
+                  if (lang == AppLanguage.ES) "✓ Guardado" else "✓ Saved"
+                else
+                  if (lang == AppLanguage.ES) "Aceptar" else "Accept"
+              )
+            }
+            LaunchedEffect(showSaved) {
+              if (showSaved) {
+                kotlinx.coroutines.delay(2000)
+                showSaved = false
+              }
             }
           }
         }
