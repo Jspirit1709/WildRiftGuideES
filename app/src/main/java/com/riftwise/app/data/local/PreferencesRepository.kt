@@ -88,7 +88,7 @@ data class UserPreferences(
   val bubblePositionLocked: Boolean = false,
 )
 
-class PreferencesRepository(private val context: Context) {
+class PreferencesRepository(val context: Context) {
   private object Keys {
     val LANGUAGE = stringPreferencesKey("app_language")
     val FONT_SCALE = floatPreferencesKey("font_scale_multiplier")

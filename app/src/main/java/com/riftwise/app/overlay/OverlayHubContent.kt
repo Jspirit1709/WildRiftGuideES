@@ -243,7 +243,6 @@ fun OverlayHubRootContent(
     viewModel(
       factory =
         HomeAndPatchViewModel.Factory(
-          LocalContext.current,
           appContainer.gameDataRepository,
           appContainer.preferencesRepository,
           appContainer.gameDao,

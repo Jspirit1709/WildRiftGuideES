@@ -132,7 +132,6 @@ fun RiftCompanionApp(appContainer: AppContainer) {
     viewModel(
       factory =
         HomeAndPatchViewModel.Factory(
-          LocalContext.current,
           appContainer.gameDataRepository,
           appContainer.preferencesRepository,
           appContainer.gameDao,
