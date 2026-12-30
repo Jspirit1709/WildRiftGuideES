@@ -128,12 +128,11 @@ private data class TopLevelNavItem(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun RiftCompanionApp(appContainer: AppContainer) {
-  val context = LocalContext.current
   val homePatchVm: HomeAndPatchViewModel =
     viewModel(
       factory =
         HomeAndPatchViewModel.Factory(
-          context,
+          LocalContext.current,
           appContainer.gameDataRepository,
           appContainer.preferencesRepository,
           appContainer.gameDao,
